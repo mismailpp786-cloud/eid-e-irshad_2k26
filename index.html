@@ -6,7 +6,6 @@
     <title>EID-E IRSHAD — Campus Fiesta 2k26</title>
     <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
@@ -14,8 +13,7 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .hero {
-            background:
-                linear-gradient(180deg, #bae6fd 0%, #e0f2fe 32%, #fef9c3 68%, #bbf7d0 100%);
+            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 32%, #fef9c3 68%, #bbf7d0 100%);
             color: #0f172a;
             padding: 20px 14px 40px;
             text-align: center;
@@ -25,199 +23,36 @@
             box-shadow: 0 10px 28px rgba(6, 78, 59, 0.16);
         }
 
-        .hero-sky-clouds-layer {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 2;
-        }
-
-        .hero-trees-layer {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 4;
-        }
-
-        .tree-branch-left {
-            position: absolute;
-            top: -8px;
-            left: -14px;
-            width: 230px;
-            height: 205px;
-        }
-
-        .tree-branch-right {
-            position: absolute;
-            top: -8px;
-            right: -14px;
-            width: 230px;
-            height: 205px;
-        }
+        .hero-sky-clouds-layer { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+        .hero-trees-layer { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+        .tree-branch-left { position: absolute; top: -8px; left: -14px; width: 230px; height: 205px; }
+        .tree-branch-right { position: absolute; top: -8px; right: -14px; width: 230px; height: 205px; }
 
         @media (max-width: 640px) {
-            .tree-branch-left {
-                top: -6px;
-                left: -24px;
-                width: 118px;
-                height: 105px;
-            }
-            .tree-branch-right {
-                top: -6px;
-                right: -24px;
-                width: 118px;
-                height: 105px;
-            }
+            .tree-branch-left { top: -6px; left: -24px; width: 118px; height: 105px; }
+            .tree-branch-right { top: -6px; right: -24px; width: 118px; height: 105px; }
         }
 
-        .hero-bunting-layer {
-            position: absolute;
-            top: 40px;
-            left: 0;
-            width: 100%;
-            pointer-events: none;
-            z-index: 5;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            max-width: 780px;
-            margin: 0 auto;
-        }
-
-        .college-top-label {
-            font-family: 'Montserrat', 'Anek Malayalam', sans-serif;
-            font-size: 0.84rem;
-            font-weight: 800;
-            color: #064e3b;
-            margin-bottom: 4px;
-        }
-
-        .hero-calligraphy-img {
-            max-height: 72px !important;
-            width: auto !important;
-            max-width: 82% !important;
-            object-fit: contain;
-            margin: 4px auto;
-            display: block;
-            filter: brightness(0) saturate(100%);
-        }
-
-        .calligraphy-fallback {
-            font-family: 'Anek Malayalam', sans-serif;
-            font-size: 1.45rem;
-            font-weight: 900;
-            color: #0f172a;
-            margin-bottom: 4px;
-        }
-
-        .malayalam-tagline {
-            font-family: 'Anek Malayalam', sans-serif;
-            font-size: 1rem;
-            font-weight: 800;
-            color: #065f46;
-            margin: 2px 0 6px;
-        }
-
-        .main-title-poster {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(2.1rem, 6.2vw, 3.5rem);
-            font-weight: 900;
-            line-height: 1.02;
-            margin: 4px 0;
-            color: #991b1b;
-            text-shadow: 0 3px 0 #fde047, 0 8px 18px rgba(153, 27, 27, 0.25);
-        }
-
-        .sub-title-fiesta {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(1rem, 2.8vw, 1.4rem);
-            font-weight: 900;
-            color: #78350f;
-            margin: 2px 0 8px;
-        }
-
-        .samajam-badge {
-            background: #991b1b;
-            color: #fff;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 5px 14px;
-            border-radius: 6px;
-            display: inline-block;
-        }
-
-        .dec-date-card {
-            display: inline-block;
-            margin-top: 12px;
-            background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
-            border: 2px solid #fbbf24;
-            border-radius: 12px;
-            overflow: hidden;
-            min-width: 220px;
-        }
-
-        .dec-month-bar {
-            background: #991b1b;
-            color: #fef08a;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 900;
-            padding: 4px 10px;
-            border-bottom: 1px solid rgba(251, 191, 36, 0.45);
-        }
-
-        .dec-days-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            color: #ffffff;
-            padding: 6px;
-        }
-
-        .dec-day-col {
-            padding: 0 8px;
-            border-right: 1px solid rgba(255, 255, 255, 0.28);
-        }
-
+        .hero-bunting-layer { position: absolute; top: 40px; left: 0; width: 100%; pointer-events: none; z-index: 5; }
+        .hero-content { position: relative; z-index: 10; max-width: 780px; margin: 0 auto; }
+        .college-top-label { font-family: 'Montserrat', 'Anek Malayalam', sans-serif; font-size: 0.84rem; font-weight: 800; color: #064e3b; margin-bottom: 4px; }
+        .hero-calligraphy-img { max-height: 72px !important; width: auto !important; max-width: 82% !important; object-fit: contain; margin: 4px auto; display: block; filter: brightness(0) saturate(100%); }
+        .calligraphy-fallback { font-family: 'Anek Malayalam', sans-serif; font-size: 1.45rem; font-weight: 900; color: #0f172a; margin-bottom: 4px; }
+        .malayalam-tagline { font-family: 'Anek Malayalam', sans-serif; font-size: 1rem; font-weight: 800; color: #065f46; margin: 2px 0 6px; }
+        .main-title-poster { font-family: 'Montserrat', sans-serif; font-size: clamp(2.1rem, 6.2vw, 3.5rem); font-weight: 900; line-height: 1.02; margin: 4px 0; color: #991b1b; text-shadow: 0 3px 0 #fde047, 0 8px 18px rgba(153, 27, 27, 0.25); }
+        .sub-title-fiesta { font-family: 'Montserrat', sans-serif; font-size: clamp(1rem, 2.8vw, 1.4rem); font-weight: 900; color: #78350f; margin: 2px 0 8px; }
+        .samajam-badge { background: #991b1b; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 800; padding: 5px 14px; border-radius: 6px; display: inline-block; }
+        .dec-date-card { display: inline-block; margin-top: 12px; background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%); border: 2px solid #fbbf24; border-radius: 12px; overflow: hidden; min-width: 220px; }
+        .dec-month-bar { background: #991b1b; color: #fef08a; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 900; padding: 4px 10px; border-bottom: 1px solid rgba(251, 191, 36, 0.45); }
+        .dec-days-row { display: grid; grid-template-columns: repeat(3, 1fr); color: #ffffff; padding: 6px; }
+        .dec-day-col { padding: 0 8px; border-right: 1px solid rgba(255, 255, 255, 0.28); }
         .dec-day-col:last-child { border-right: none; }
+        .dec-day-col .num { display: block; font-family: 'Montserrat', sans-serif; font-size: 1.3rem; font-weight: 900; line-height: 1.1; }
+        .dec-day-col .day { display: block; font-family: 'Montserrat', sans-serif; font-size: 0.65rem; font-weight: 700; color: #fde68a; }
+        .college-address-text { font-size: 0.76rem; font-weight: 700; color: #1e293b; margin-top: 8px; }
 
-        .dec-day-col .num {
-            display: block;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 900;
-            line-height: 1.1;
-        }
-
-        .dec-day-col .day {
-            display: block;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.65rem;
-            font-weight: 700;
-            color: #fde68a;
-        }
-
-        .college-address-text {
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: #1e293b;
-            margin-top: 8px;
-        }
-
-        @keyframes cloudDriftSlow {
-            0% { transform: translateX(-8%); }
-            50% { transform: translateX(8%); }
-            100% { transform: translateX(-8%); }
-        }
-
-        .sky-cloud-puff {
-            position: absolute;
-            animation: cloudDriftSlow 20s ease-in-out infinite;
-            opacity: 0.88;
-        }
-
+        @keyframes cloudDriftSlow { 0% { transform: translateX(-8%); } 50% { transform: translateX(8%); } 100% { transform: translateX(-8%); } }
+        .sky-cloud-puff { position: absolute; animation: cloudDriftSlow 20s ease-in-out infinite; opacity: 0.88; }
         .nav-card.upcoming-highlight { border-color: #dc2626; }
     </style>
 </head>
@@ -243,15 +78,11 @@
             </svg>
         </div>
 
-        <div class="hero-trees-layer" id="heroTreesLayer" aria-hidden="true">
+        <div class="hero-trees-layer" aria-hidden="true">
             <svg class="tree-branch-left" viewBox="0 0 240 215">
                 <defs>
-                    <linearGradient id="barkGradL" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#6b4423"/><stop offset="100%" stop-color="#3e2410"/>
-                    </linearGradient>
-                    <linearGradient id="leafGradA" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#4ade80"/><stop offset="55%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/>
-                    </linearGradient>
+                    <linearGradient id="barkGradL" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6b4423"/><stop offset="100%" stop-color="#3e2410"/></linearGradient>
+                    <linearGradient id="leafGradA" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="55%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></linearGradient>
                 </defs>
                 <path d="M-5,8 Q72,34 168,112" stroke="url(#barkGradL)" stroke-width="10" fill="none" stroke-linecap="round"/>
                 <path d="M58,34 Q90,12 128,10" stroke="url(#barkGradL)" stroke-width="6" fill="none" stroke-linecap="round"/>
@@ -265,12 +96,8 @@
 
             <svg class="tree-branch-right" viewBox="0 0 240 215">
                 <defs>
-                    <linearGradient id="barkGradR" x1="100%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#6b4423"/><stop offset="100%" stop-color="#3e2410"/>
-                    </linearGradient>
-                    <linearGradient id="leafGradB" x1="100%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#4ade80"/><stop offset="55%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/>
-                    </linearGradient>
+                    <linearGradient id="barkGradR" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#6b4423"/><stop offset="100%" stop-color="#3e2410"/></linearGradient>
+                    <linearGradient id="leafGradB" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="55%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></linearGradient>
                 </defs>
                 <path d="M245,8 Q168,34 72,112" stroke="url(#barkGradR)" stroke-width="10" fill="none" stroke-linecap="round"/>
                 <path d="M182,34 Q150,12 112,10" stroke="url(#barkGradR)" stroke-width="6" fill="none" stroke-linecap="round"/>
@@ -305,17 +132,14 @@
 
         <div class="hero-content">
             <div class="college-top-label">Rahmaniyya Arabic College</div>
-
             <div class="calligraphy-box">
                 <img src="calligraphy.png" alt="സർഗ്ഗാത്മകത പൂക്കുന്നു" class="hero-calligraphy-img" onerror="this.style.display='none'; document.getElementById('calligraphyFallbackText').style.display='block';">
                 <div id="calligraphyFallbackText" class="calligraphy-fallback" style="display: none;">സർഗ്ഗാത്മകത പൂക്കുന്നു</div>
             </div>
-
             <div class="malayalam-tagline">“ഇനി കല കതിരിടും കാലം”</div>
             <h1 class="main-title-poster">Eid-E Irshad</h1>
             <div class="sub-title-fiesta">Campus Fiesta 2k26</div>
             <div class="samajam-badge">IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
-
             <div>
                 <div class="dec-date-card">
                     <div class="dec-month-bar">2026 December</div>
@@ -326,10 +150,7 @@
                     </div>
                 </div>
             </div>
-
-            <div class="college-address-text">
-                Attassery, Po Trikkadeeri, Palakkad Dt, Kerala - 679502
-            </div>
+            <div class="college-address-text">Attassery, Po Trikkadeeri, Palakkad Dt, Kerala - 679502</div>
         </div>
     </div>
 
@@ -346,122 +167,34 @@
             </div>
 
             <div class="home-nav-grid">
-                <div class="nav-card" onclick="location.href='points.html'">
-                    <div style="font-size: 1.35rem;">📊</div>
-                    <div class="nav-card-info">
-                        <h3>Live Scoreboard</h3>
-                        <p>തത്സമയ മാസ്റ്റർ സ്കോർബോർഡ്</p>
-                    </div>
-                    <div class="nav-card-arrow">&rarr;</div>
-                </div>
-
-                <div class="nav-card" onclick="location.href='results.html'">
-                    <div style="font-size: 1.35rem;">🏆</div>
-                    <div class="nav-card-info">
-                        <h3>Results Studio</h3>
-                        <p>ഫലങ്ങളും പോസ്റ്ററുകളും</p>
-                    </div>
-                    <div class="nav-card-arrow">&rarr;</div>
-                </div>
-
-                <div class="nav-card" onclick="location.href='register.html'">
-                    <div style="font-size: 1.35rem;">📝</div>
-                    <div class="nav-card-info">
-                        <h3>Event Register</h3>
-                        <p>ടീം പ്രോഗ്രാം മാട്രിക്സ്</p>
-                    </div>
-                    <div class="nav-card-arrow">&rarr;</div>
-                </div>
-
-                <div class="nav-card" onclick="location.href='teams.html'">
-                    <div style="font-size: 1.35rem;">👥</div>
-                    <div class="nav-card-info">
-                        <h3>Teams Roster</h3>
-                        <p>ടീം അംഗങ്ങളും പോയിന്റും</p>
-                    </div>
-                    <div class="nav-card-arrow">&rarr;</div>
-                </div>
-
-                <div class="nav-card upcoming-highlight" onclick="location.href='schedule.html'">
-                    <div style="font-size: 1.35rem;">🗓️</div>
-                    <div class="nav-card-info">
-                        <h3 style="color:#dc2626;">Upcoming Program</h3>
-                        <p>വരാനിരിക്കുന്ന പ്രോഗ്രാമുകൾ</p>
-                    </div>
-                    <div class="nav-card-arrow" style="color:#dc2626;">&rarr;</div>
-                </div>
+                <div class="nav-card" onclick="location.href='points.html'"><div style="font-size: 1.35rem;">📊</div><div class="nav-card-info"><h3>Live Scoreboard</h3><p>തത്സമയ മാസ്റ്റർ സ്കോർബോർഡ്</p></div><div class="nav-card-arrow">&rarr;</div></div>
+                <div class="nav-card" onclick="location.href='results.html'"><div style="font-size: 1.35rem;">🏆</div><div class="nav-card-info"><h3>Results Studio</h3><p>ഫലങ്ങളും പോസ്റ്ററുകളും</p></div><div class="nav-card-arrow">&rarr;</div></div>
+                <div class="nav-card" onclick="location.href='register.html'"><div style="font-size: 1.35rem;">📝</div><div class="nav-card-info"><h3>Event Register</h3><p>ടീം പ്രോഗ്രാം മാട്രിക്സ്</p></div><div class="nav-card-arrow">&rarr;</div></div>
+                <div class="nav-card" onclick="location.href='teams.html'"><div style="font-size: 1.35rem;">👥</div><div class="nav-card-info"><h3>Teams Roster</h3><p>ടീം അംഗങ്ങളും പോയിന്റും</p></div><div class="nav-card-arrow">&rarr;</div></div>
+                <div class="nav-card upcoming-highlight" onclick="location.href='schedule.html'"><div style="font-size: 1.35rem;">🗓️</div><div class="nav-card-info"><h3 style="color:#dc2626;">Upcoming Program</h3><p>വരാനിരിക്കുന്ന പ്രോഗ്രാമുകൾ</p></div><div class="nav-card-arrow" style="color:#dc2626;">&rarr;</div></div>
             </div>
         </div>
     </div>
 
-    <!-- Fish Catching Mini-Game Bar (Just above the Sea) -->
-    <div class="fish-game-bar">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="fish-you-btn" onclick="openFishPlayerModal()" id="fishYouBtn">
-                👤 YOU
-            </button>
-            <span class="fish-player-score-pill" id="currentPlayerScorePill" style="display:none;">
-                <span id="activePlayerLabel">Player</span>: <strong id="activePlayerScore">0</strong> pts
-            </span>
-        </div>
-
-        <button type="button" class="fish-top-score-card" onclick="openFishLeaderboardModal()" id="fishTopScoreBtn">
-            🏆 Top Catcher: <span id="topCatcherNameText">No scores yet</span>
-        </button>
-    </div>
-
-    <!-- Sea & Interactive Fish / Jellyfish Stage -->
-    <div class="sea-ocean-stage" id="seaFishStage" aria-hidden="false">
+    <!-- Calm Sea with Diverse Tropical Fish, Seahorse, Jellyfish & Corals -->
+    <div class="sea-ocean-stage" id="seaFishStage" aria-hidden="true">
         <div class="sea-wave-track-back">
-            <svg viewBox="0 0 1200 75" width="50%" height="100%" preserveAspectRatio="none">
-                <path d="M0,25 Q150,5 300,25 T600,25 T900,25 T1200,25 L1200,75 L0,75 Z" fill="#0369a1" opacity="0.75"/>
-            </svg>
-            <svg viewBox="0 0 1200 75" width="50%" height="100%" preserveAspectRatio="none">
-                <path d="M0,25 Q150,5 300,25 T600,25 T900,25 T1200,25 L1200,75 L0,75 Z" fill="#0369a1" opacity="0.75"/>
-            </svg>
+            <svg viewBox="0 0 1200 75" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,25 Q150,5 300,25 T600,25 T900,25 T1200,25 L1200,75 L0,75 Z" fill="#0369a1" opacity="0.75"/></svg>
+            <svg viewBox="0 0 1200 75" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,25 Q150,5 300,25 T600,25 T900,25 T1200,25 L1200,75 L0,75 Z" fill="#0369a1" opacity="0.75"/></svg>
         </div>
         <div class="sea-wave-track-front">
-            <svg viewBox="0 0 1200 58" width="50%" height="100%" preserveAspectRatio="none">
-                <path d="M0,18 Q150,36 300,18 T600,18 T900,18 T1200,18 L1200,58 L0,58 Z" fill="#0284c7" opacity="0.94"/>
-            </svg>
-            <svg viewBox="0 0 1200 58" width="50%" height="100%" preserveAspectRatio="none">
-                <path d="M0,18 Q150,36 300,18 T600,18 T900,18 T1200,18 L1200,58 L0,58 Z" fill="#0284c7" opacity="0.94"/>
-            </svg>
+            <svg viewBox="0 0 1200 58" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,18 Q150,36 300,18 T600,18 T900,18 T1200,18 L1200,58 L0,58 Z" fill="#0284c7" opacity="0.94"/></svg>
+            <svg viewBox="0 0 1200 58" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,18 Q150,36 300,18 T600,18 T900,18 T1200,18 L1200,58 L0,58 Z" fill="#0284c7" opacity="0.94"/></svg>
+        </div>
+        <div class="sea-coral-floor">
+            <svg width="46" height="42" viewBox="0 0 50 45"><path d="M25,44 Q20,25 10,18 M25,44 Q25,22 25,8 M25,44 Q32,26 42,16" stroke="#f97316" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+            <svg width="36" height="40" viewBox="0 0 40 42"><path d="M12,42 Q8,22 15,8 M20,42 Q24,20 18,4 M28,42 Q34,24 26,12" stroke="#4ade80" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+            <svg width="42" height="38" viewBox="0 0 46 40"><path d="M14,39 C10,20 18,12 20,39 M24,39 C22,14 30,8 30,39 M33,39 C34,22 40,18 38,39" fill="#f472b6"/></svg>
+            <svg width="36" height="40" viewBox="0 0 40 42"><path d="M12,42 Q8,22 15,8 M20,42 Q24,20 18,4 M28,42 Q34,24 26,12" stroke="#2dd4bf" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+            <svg width="44" height="42" viewBox="0 0 50 45"><path d="M25,44 Q18,24 8,16 M25,44 Q28,20 26,6 M25,44 Q34,28 44,20" stroke="#fbbf24" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
         </div>
     </div>
 
-    <!-- Modal: Select Player ("YOU") -->
-    <div id="fishPlayerModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeFishPlayerModal()">&times;</span>
-            <h3 style="margin: 0 0 8px; font-weight: 900; color: var(--accent-gold);">🎣 നിങ്ങളുടെ പേര് തിരഞ്ഞെടുക്കുക</h3>
-            <p style="font-size:0.75rem; color:var(--text-muted); margin:0 0 12px;">
-                മീനിനെ തൊട്ടാൽ <strong>+1</strong> സ്കോർ • നീരാളിയെ (Jellyfish) തൊട്ടാൽ <strong>-1</strong> കുറയും!
-            </p>
-            <div id="playerLockNote" style="display:none; background:rgba(234,179,8,0.16); border:1px solid #eab308; padding:8px 10px; border-radius:8px; font-size:0.74rem; font-weight:800; margin-bottom:10px;">
-                🔒 ഈ അക്കൗണ്ടിൽ/ഡിവൈസിൽ പേര് ലോക്ക് ചെയ്തിട്ടുണ്ട്. മാറ്റാൻ കഴിയില്ല.
-            </div>
-            <div class="form-group">
-                <label>പങ്കെടുക്കുന്നവർ (All Participants):</label>
-                <select id="fishPlayerSelect" class="form-control">
-                    <option value="">-- പേര് തിരഞ്ഞെടുക്കുക --</option>
-                </select>
-            </div>
-            <button type="button" class="btn-submit" id="confirmFishPlayerBtn" onclick="confirmFishPlayer()">Start Catching 🐟</button>
-        </div>
-    </div>
-
-    <!-- Modal: Mini Game Scoreboard -->
-    <div id="fishLeaderboardModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeFishLeaderboardModal()">&times;</span>
-            <h3 style="margin: 0 0 10px; font-weight: 900; color: var(--accent-gold);">🏆 Game Scoreboard</h3>
-            <p style="font-size:0.75rem; color:var(--text-muted); margin:0 0 10px;">ഇന്ന് ഏറ്റവും കൂടുതൽ മീനിനെ പിടിച്ചവർ (All Devices Live)</p>
-            <div id="fishLeaderboardList"></div>
-        </div>
-    </div>
-
-    <!-- Admin Login Modal -->
     <div id="adminLoginModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeAdminLoginModal()">&times;</span>
@@ -476,255 +209,10 @@
         </div>
     </div>
 
-    <footer>
-        &copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM &bull; Rahmaniyya Arabic College
-    </footer>
+    <footer>&copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM &bull; Rahmaniyya Arabic College</footer>
 
     <script src="app.js"></script>
     <script>
-        const FISH_GAME_STORAGE_KEY = "eid_irshad_fish_game_scores_v2";
-        const FISH_LOCKED_PLAYER_KEY = "eid_irshad_locked_fish_player_v2";
-        const FISH_DEVICE_ID_KEY = "eid_irshad_device_uid_v1";
-
-        function getDeviceSlotKey() {
-            let uid = localStorage.getItem(FISH_DEVICE_ID_KEY);
-            if (!uid) {
-                uid = "dev_" + Math.random().toString(36).slice(2, 10);
-                localStorage.setItem(FISH_DEVICE_ID_KEY, uid);
-            }
-            return uid;
-        }
-
-        let activeFishPlayer = localStorage.getItem(FISH_LOCKED_PLAYER_KEY) || "";
-        let fishGameScores = {};
-
-        function getTodayKey() {
-            const d = new Date();
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-        }
-
-        function speakPlayerNameOnCatch(fullName) {
-            if (!("speechSynthesis" in window)) return;
-            try {
-                window.speechSynthesis.cancel();
-                const spokenName = String(fullName || "").replace(/^\d+\.\s*/, "").replace(/\(.*?\)/g, "").trim();
-                if (!spokenName) return;
-                const utter = new SpeechSynthesisUtterance(spokenName);
-                utter.lang = "en-IN";
-                utter.rate = 1.05;
-                window.speechSynthesis.speak(utter);
-            } catch (e) {}
-        }
-
-        function loadFishScores() {
-            try {
-                const raw = localStorage.getItem(FISH_GAME_STORAGE_KEY);
-                fishGameScores = raw ? JSON.parse(raw) : {};
-            } catch (e) {
-                fishGameScores = {};
-            }
-            updateFishGameUI();
-
-            if (typeof db !== "undefined") {
-                db.collection("fiesta2k26").doc("fishGameScores").onSnapshot((doc) => {
-                    if (doc.exists && doc.data()) {
-                        const cloud = doc.data();
-                        if (cloud.date === getTodayKey() && cloud.scores && typeof cloud.scores === "object") {
-                            const merged = Object.assign({}, fishGameScores);
-                            Object.keys(cloud.scores).forEach(k => {
-                                const cVal = Number(cloud.scores[k]) || 0;
-                                const lVal = Number(merged[k]) || 0;
-                                merged[k] = Math.max(cVal, lVal);
-                            });
-                            fishGameScores = merged;
-                            localStorage.setItem(FISH_GAME_STORAGE_KEY, JSON.stringify(fishGameScores));
-                            updateFishGameUI();
-                        }
-                    }
-                }, () => {});
-            }
-        }
-
-        function saveFishScores() {
-            localStorage.setItem(FISH_GAME_STORAGE_KEY, JSON.stringify(fishGameScores));
-            if (typeof db !== "undefined") {
-                db.collection("fiesta2k26").doc("fishGameScores").set({
-                    date: getTodayKey(),
-                    scores: fishGameScores,
-                    updatedAt: Date.now()
-                }, { merge: true }).catch(() => {});
-            }
-        }
-
-        function populateFishPlayerDropdown() {
-            const sel = document.getElementById("fishPlayerSelect");
-            const lockNote = document.getElementById("playerLockNote");
-            const confirmBtn = document.getElementById("confirmFishPlayerBtn");
-            if (!sel) return;
-
-            const teams = typeof normalizeTeamsData === "function" ? normalizeTeamsData(appData.teams) : { teamA: {}, teamB: {} };
-            const allNames = [];
-
-            ["teamA", "teamB"].forEach(tKey => {
-                const tLabel = tKey === "teamA" ? "ZELLIJ" : "IZNIK";
-                ["senior", "junior", "subjunior"].forEach(cat => {
-                    (teams[tKey]?.[cat] || []).forEach(n => {
-                        allNames.push({ name: n, label: `${n} (${tLabel})` });
-                    });
-                });
-            });
-
-            sel.innerHTML = `<option value="">-- പേര് തിരഞ്ഞെടുക്കുക --</option>`;
-            allNames.forEach(item => {
-                const opt = document.createElement("option");
-                opt.value = item.name;
-                opt.textContent = item.label;
-                if (item.name === activeFishPlayer) opt.selected = true;
-                sel.appendChild(opt);
-            });
-
-            if (activeFishPlayer) {
-                sel.disabled = true;
-                if (lockNote) lockNote.style.display = "block";
-                if (confirmBtn) confirmBtn.textContent = "Continue Catching 🐟";
-            } else {
-                sel.disabled = false;
-                if (lockNote) lockNote.style.display = "none";
-                if (confirmBtn) confirmBtn.textContent = "Start Catching 🐟";
-            }
-        }
-
-        function openFishPlayerModal() {
-            populateFishPlayerDropdown();
-            const m = document.getElementById("fishPlayerModal");
-            if (m) m.style.display = "flex";
-        }
-
-        function closeFishPlayerModal() {
-            const m = document.getElementById("fishPlayerModal");
-            if (m) m.style.display = "none";
-        }
-
-        function confirmFishPlayer() {
-            const sel = document.getElementById("fishPlayerSelect");
-            if (!activeFishPlayer) {
-                if (!sel || !sel.value) {
-                    alert("ദയവായി നിങ്ങളുടെ പേര് തിരഞ്ഞെടുക്കുക!");
-                    return;
-                }
-                activeFishPlayer = sel.value;
-                localStorage.setItem(FISH_LOCKED_PLAYER_KEY, activeFishPlayer);
-                localStorage.setItem(FISH_DEVICE_ID_KEY, getDeviceSlotKey());
-            }
-            if (typeof fishGameScores[activeFishPlayer] !== "number") {
-                fishGameScores[activeFishPlayer] = 0;
-            }
-            saveFishScores();
-            updateFishGameUI();
-            closeFishPlayerModal();
-        }
-
-        function openFishLeaderboardModal() {
-            renderFishLeaderboard();
-            const m = document.getElementById("fishLeaderboardModal");
-            if (m) m.style.display = "flex";
-        }
-
-        function closeFishLeaderboardModal() {
-            const m = document.getElementById("fishLeaderboardModal");
-            if (m) m.style.display = "none";
-        }
-
-        function getSortedFishLeaders() {
-            return Object.entries(fishGameScores)
-                .map(([name, score]) => ({ name, score: Number(score) || 0 }))
-                .sort((a, b) => b.score - a.score);
-        }
-
-        function updateFishGameUI() {
-            const pill = document.getElementById("currentPlayerScorePill");
-            const pLabel = document.getElementById("activePlayerLabel");
-            const pScore = document.getElementById("activePlayerScore");
-            const youBtn = document.getElementById("fishYouBtn");
-            const topText = document.getElementById("topCatcherNameText");
-
-            if (activeFishPlayer) {
-                if (pill) pill.style.display = "inline-block";
-                if (pLabel) pLabel.textContent = activeFishPlayer;
-                if (pScore) pScore.textContent = fishGameScores[activeFishPlayer] || 0;
-                if (youBtn) {
-                    youBtn.textContent = "🔒 YOU";
-                    youBtn.classList.add("locked-name");
-                }
-            } else {
-                if (pill) pill.style.display = "none";
-                if (youBtn) {
-                    youBtn.textContent = "👤 YOU";
-                    youBtn.classList.remove("locked-name");
-                }
-            }
-
-            const leaders = getSortedFishLeaders();
-            if (topText) {
-                if (leaders.length > 0 && leaders[0].score > 0) {
-                    topText.textContent = `${leaders[0].name} (${leaders[0].score})`;
-                } else {
-                    topText.textContent = "No scores yet";
-                }
-            }
-            renderFishLeaderboard();
-        }
-
-        function renderFishLeaderboard() {
-            const listEl = document.getElementById("fishLeaderboardList");
-            if (!listEl) return;
-            const leaders = getSortedFishLeaders();
-            if (leaders.length === 0) {
-                listEl.innerHTML = `<p style="text-align:center; font-size:0.8rem; color:var(--text-muted);">ഇതുവരെ ആരും മീനിനെ പിടിച്ചിട്ടില്ല!</p>`;
-                return;
-            }
-            listEl.innerHTML = leaders.map((item, idx) => {
-                const rankBadge = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `#${idx + 1}`;
-                return `
-                    <div class="fish-lb-row">
-                        <span>${rankBadge}. ${item.name}</span>
-                        <span style="color:#059669;">${item.score} pts</span>
-                    </div>
-                `;
-            }).join("");
-        }
-
-        function showFloatingDelta(x, y, text, color) {
-            const pop = document.createElement("div");
-            pop.className = "floating-score-pop";
-            pop.style.left = `${x}px`;
-            pop.style.top = `${y}px`;
-            pop.style.color = color;
-            pop.textContent = text;
-            document.body.appendChild(pop);
-            setTimeout(() => pop.remove(), 860);
-        }
-
-        function recordFishTouch(isJellyfish, clientX, clientY) {
-            if (!activeFishPlayer) {
-                openFishPlayerModal();
-                return false;
-            }
-            const current = Number(fishGameScores[activeFishPlayer]) || 0;
-            const next = isJellyfish ? Math.max(0, current - 1) : current + 1;
-            fishGameScores[activeFishPlayer] = next;
-            saveFishScores();
-            updateFishGameUI();
-
-            if (isJellyfish) {
-                showFloatingDelta(clientX, clientY, "-1", "#dc2626");
-            } else {
-                showFloatingDelta(clientX, clientY, "+1", "#16a34a");
-                speakPlayerNameOnCatch(activeFishPlayer);
-            }
-            return true;
-        }
-
         (function spawnFallingLeaves() {
             const hero = document.getElementById("mainHeroSection");
             if (!hero) return;
@@ -735,38 +223,38 @@
                 leaf.style.left = `${Math.random() * 94 + 2}%`;
                 leaf.style.animationDuration = `${7 + Math.random() * 5}s`;
                 leaf.style.animationDelay = `${Math.random() * 6}s`;
-                const color = leafColors[i % leafColors.length];
-                leaf.innerHTML = `<svg width="20" height="14" viewBox="0 0 24 16"><path d="M2,8 C7,1 17,1 22,8 C17,15 7,15 2,8 Z" fill="${color}" stroke="#14532d" stroke-width="0.9"/></svg>`;
+                leaf.innerHTML = `<svg width="20" height="14" viewBox="0 0 24 16"><path d="M2,8 C7,1 17,1 22,8 C17,15 7,15 2,8 Z" fill="${leafColors[i % leafColors.length]}" stroke="#14532d" stroke-width="0.9"/></svg>`;
                 hero.appendChild(leaf);
             }
         })();
 
+        // Colorful birds flying right across the top near the trees
         (function initInteractiveBirds() {
             const birdPalette = [
                 { body: "#f97316", wing: "#ea580c", belly: "#fff7ed" },
-                { body: "#0284c7", wing: "#0369a1", belly: "#f0f9ff" },
+                { body: "#2563eb", wing: "#1d4ed8", belly: "#eff6ff" },
                 { body: "#dc2626", wing: "#991b1b", belly: "#fef2f2" },
-                { body: "#16a34a", wing: "#15803d", belly: "#f0fdf4" },
-                { body: "#eab308", wing: "#ca8a04", belly: "#fefce8" }
+                { body: "#65a30d", wing: "#4d7c0f", belly: "#f7fee7" },
+                { body: "#0284c7", wing: "#0369a1", belly: "#f0f9ff" }
             ];
             const isMobile = window.innerWidth <= 640;
             const speedScale = isMobile ? 0.55 : 1.0;
 
             const birds = [];
-            for (let i = 0; i < 6; i++) {
+            for (let i = 0; i < 8; i++) {
                 const pal = birdPalette[i % birdPalette.length];
                 const el = document.createElement("div");
                 el.className = "interactive-bird";
                 el.innerHTML = `
-                    <svg width="46" height="32" viewBox="0 0 50 36">
-                        <ellipse cx="25" cy="20" rx="11.5" ry="6.2" fill="${pal.body}" stroke="#0f172a" stroke-width="0.8"/>
+                    <svg width="44" height="30" viewBox="0 0 50 36">
+                        <ellipse cx="25" cy="20" rx="11.5" ry="6.2" fill="${pal.body}" stroke="#0f172a" stroke-width="0.7"/>
                         <ellipse cx="27" cy="22" rx="6.8" ry="3.2" fill="${pal.belly}"/>
-                        <circle cx="35" cy="17" r="4.4" fill="${pal.body}" stroke="#0f172a" stroke-width="0.8"/>
+                        <circle cx="35" cy="17" r="4.4" fill="${pal.body}" stroke="#0f172a" stroke-width="0.7"/>
                         <polygon points="39.5,16.5 46,17.5 39.5,19" fill="#f59e0b"/>
                         <polygon points="13.5,20 5,15.5 7.5,21.5" fill="${pal.wing}"/>
                         <circle cx="36.2" cy="16.2" r="1.2" fill="#0f172a"/>
                         <g class="bird-wing-anim">
-                            <path d="M24,18 C16,3 6,2 2.5,10.5 C10,12.5 17.5,16 24,18.5 Z" fill="${pal.wing}" stroke="#0f172a" stroke-width="0.7"/>
+                            <path d="M24,18 C16,3 6,2 2.5,10.5 C10,12.5 17.5,16 24,18.5 Z" fill="${pal.wing}" stroke="#0f172a" stroke-width="0.6"/>
                         </g>
                     </svg>
                 `;
@@ -775,19 +263,18 @@
                 const dir = i % 2 === 0 ? 1 : -1;
                 const bObj = {
                     el,
-                    x: Math.random() * Math.max(200, window.innerWidth - 90) + 20,
-                    y: 36 + Math.random() * 195,
-                    vx: dir * (1.25 + Math.random() * 0.7) * speedScale,
-                    vy: (Math.random() - 0.5) * 0.6 * speedScale,
+                    x: Math.random() * Math.max(180, window.innerWidth - 90) + 20,
+                    y: 26 + Math.random() * 145,
+                    vx: dir * (1.2 + Math.random() * 0.8) * speedScale,
+                    vy: (Math.random() - 0.5) * 0.55 * speedScale,
                     phase: Math.random() * Math.PI * 2
                 };
                 birds.push(bObj);
 
                 el.addEventListener("pointerdown", (e) => {
                     e.stopPropagation();
-                    const spd = (isMobile ? 1.5 : 3.0) + Math.random() * 0.7;
-                    bObj.vx = (bObj.vx >= 0 ? -1 : 1) * spd;
-                    bObj.vy = (Math.random() > 0.5 ? -1 : 1) * (isMobile ? 0.7 : 1.4);
+                    bObj.vx = (bObj.vx >= 0 ? -1 : 1) * ((isMobile ? 1.5 : 3.0) + Math.random() * 0.6);
+                    bObj.vy = (Math.random() > 0.5 ? -1 : 1) * (isMobile ? 0.6 : 1.2);
                 });
             }
 
@@ -796,192 +283,111 @@
                 birds.forEach(b => {
                     b.phase += 0.045;
                     b.x += b.vx;
-                    b.y += b.vy + Math.sin(b.phase) * 0.3;
-                    if (b.y < 18) { b.y = 18; b.vy = Math.abs(b.vy); }
-                    if (b.y > 265) { b.y = 265; b.vy = -Math.abs(b.vy); }
+                    b.y += b.vy + Math.sin(b.phase) * 0.28;
+                    if (b.y < 14) { b.y = 14; b.vy = Math.abs(b.vy); }
+                    if (b.y > 195) { b.y = 195; b.vy = -Math.abs(b.vy); }
                     if (b.x > maxW + 30) b.x = -50;
                     if (b.x < -60) b.x = maxW + 25;
-
-                    const flipX = b.vx < 0 ? -1 : 1;
-                    const tilt = Math.max(-20, Math.min(20, b.vy * 8));
-                    b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) scaleX(${flipX}) rotate(${tilt}deg)`;
+                    b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) scaleX(${b.vx < 0 ? -1 : 1}) rotate(${Math.max(-18, Math.min(18, b.vy * 8))}deg)`;
                 });
                 requestAnimationFrame(stepBirds);
             }
             requestAnimationFrame(stepBirds);
         })();
 
-        // Fish & Jellyfish: Disappear on single click, respawn after delay
-        (function initInteractiveFishAndJellyfish() {
+        // Rich variety of fish, seahorse & jellyfish from reference image
+        (function initDiverseSeaLife() {
             const stage = document.getElementById("seaFishStage");
             if (!stage) return;
 
             const isMobile = window.innerWidth <= 640;
-            const fishSpeedFactor = isMobile ? 0.24 : 0.9;
-
+            const speedFactor = isMobile ? 0.28 : 0.85;
             const creatures = [];
-            const fishDesigns = [
-                { main: "#f97316", stripe: "#fef08a", fin: "#ea580c", style: "straight" },
-                { main: "#06b6d4", stripe: "#fde047", fin: "#0284c7", style: "wavy" },
-                { main: "#ec4899", stripe: "#fbcfe8", fin: "#be185d", style: "wavy" },
-                { main: "#eab308", stripe: "#f97316", fin: "#ca8a04", style: "straight" },
-                { main: "#22c55e", stripe: "#bbf7d0", fin: "#15803d", style: "wavy" },
-                { main: "#8b5cf6", stripe: "#ddd6fe", fin: "#6d28d9", style: "straight" }
+
+            const seaSvgs = [
+                // 1. Clownfish (orange & white)
+                `<svg width="46" height="28" viewBox="0 0 54 32"><path d="M10,16 C18,4 38,5 48,16 C38,27 18,28 10,16 Z" fill="#f97316" stroke="#0f172a" stroke-width="1"/><path d="M22,6 Q25,16 22,26" stroke="#fff" stroke-width="4" fill="none"/><path d="M33,7 Q36,16 33,25" stroke="#fff" stroke-width="3.5" fill="none"/><polygon points="10,16 2,8 5,16 2,24" fill="#ea580c" stroke="#0f172a" stroke-width="1"/><circle cx="40" cy="13" r="2.2" fill="#0f172a"/></svg>`,
+                // 2. Yellow & Blue Striped Angelfish
+                `<svg width="44" height="32" viewBox="0 0 48 36"><ellipse cx="24" cy="18" rx="14" ry="11" fill="#fde047" stroke="#0f172a" stroke-width="1"/><path d="M18,8 Q21,18 18,28 M26,8 Q29,18 26,28" stroke="#0284c7" stroke-width="3" fill="none"/><polygon points="10,18 2,11 4,18 2,25" fill="#facc15"/><circle cx="32" cy="15" r="2.2" fill="#0f172a"/></svg>`,
+                // 3. Blue Regal Tang (Dory)
+                `<svg width="48" height="28" viewBox="0 0 54 32"><path d="M10,16 C18,5 40,5 49,16 C40,27 18,27 10,16 Z" fill="#2563eb" stroke="#0f172a" stroke-width="1"/><path d="M16,13 Q26,8 36,16 Q26,20 16,13 Z" fill="#0f172a"/><polygon points="10,16 1,9 4,16 1,23" fill="#facc15" stroke="#0f172a" stroke-width="0.9"/><circle cx="41" cy="13" r="2.2" fill="#fff"/><circle cx="42" cy="13" r="1.2" fill="#0f172a"/></svg>`,
+                // 4. Pink Dotted Butterflyfish
+                `<svg width="46" height="30" viewBox="0 0 52 34"><path d="M10,17 C16,4 36,4 46,17 C36,30 16,30 10,17 Z" fill="#fb7185" stroke="#0f172a" stroke-width="1"/><circle cx="24" cy="14" r="1.8" fill="#ffe4e6"/><circle cx="30" cy="20" r="1.8" fill="#ffe4e6"/><circle cx="20" cy="20" r="1.5" fill="#ffe4e6"/><polygon points="10,17 2,10 5,17 2,24" fill="#f97316"/><circle cx="38" cy="14" r="2.2" fill="#0f172a"/></svg>`,
+                // 5. Lionfish (Red/White stripes)
+                `<svg width="48" height="34" viewBox="0 0 54 38"><path d="M12,19 C20,8 38,9 46,19 C38,29 20,30 12,19 Z" fill="#fed7aa" stroke="#9a3412" stroke-width="1"/><path d="M18,11 L15,3 M24,9 L24,2 M30,10 L33,3 M20,27 L17,34 M28,28 L29,35" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round"/><path d="M22,10 L22,28 M30,11 L30,27" stroke="#dc2626" stroke-width="2.5"/><circle cx="39" cy="16" r="2.2" fill="#0f172a"/></svg>`,
+                // 6. Yellow Beak Butterflyfish
+                `<svg width="46" height="30" viewBox="0 0 52 34"><path d="M10,18 C16,5 34,6 45,17 L50,18 L44,21 C34,30 16,30 10,18 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="1"/><path d="M28,7 L28,27" stroke="#0f172a" stroke-width="2.5"/><polygon points="10,18 2,11 4,18 2,25" fill="#1e293b"/><circle cx="37" cy="15" r="2" fill="#0f172a"/></svg>`,
+                // 7. Seahorse (Orange)
+                `<svg width="26" height="44" viewBox="0 0 28 48"><path d="M16,6 C22,6 24,12 20,16 C16,20 12,24 14,32 C16,38 22,40 16,44 C10,46 8,40 12,38 C15,36 11,30 10,24 C9,18 11,14 13,11 L8,10 L13,8 Z" fill="#f97316" stroke="#7c2d12" stroke-width="1"/><circle cx="17" cy="10" r="1.5" fill="#0f172a"/></svg>`,
+                // 8. Blue Jellyfish
+                `<svg width="36" height="46" viewBox="0 0 44 52" class="jellyfish-bell"><path d="M6,22 C6,7 38,7 38,22 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/><path d="M13,22 Q10,36 14,48 M22,22 Q25,38 22,50 M31,22 Q34,36 30,48" stroke="#bae6fd" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+                // 9. Pink Jellyfish
+                `<svg width="36" height="46" viewBox="0 0 44 52" class="jellyfish-bell"><path d="M6,22 C6,7 38,7 38,22 Z" fill="#f472b6" stroke="#0f172a" stroke-width="1"/><path d="M13,22 Q10,36 14,48 M22,22 Q25,38 22,50 M31,22 Q34,36 30,48" stroke="#fbcfe8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+                // 10. Green Jellyfish
+                `<svg width="36" height="46" viewBox="0 0 44 52" class="jellyfish-bell"><path d="M6,22 C6,7 38,7 38,22 Z" fill="#4ade80" stroke="#0f172a" stroke-width="1"/><path d="M13,22 Q10,36 14,48 M22,22 Q25,38 22,50 M31,22 Q34,36 30,48" stroke="#bbf7d0" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
             ];
 
-            function respawnCreature(item) {
-                const w = stage.clientWidth || window.innerWidth;
-                const h = stage.clientHeight || 160;
-                item.x = Math.random() * Math.max(120, w - 70) + 10;
-                item.y = 18 + Math.random() * Math.max(40, h - 55);
-                const dir = Math.random() > 0.5 ? 1 : -1;
-                const spd = (0.75 + Math.random() * 0.45) * fishSpeedFactor;
-                item.vx = dir * spd;
-                item.vy = (Math.random() - 0.5) * 0.25 * fishSpeedFactor;
-                item.caught = false;
-                item.el.style.opacity = "1";
-                item.el.style.pointerEvents = "auto";
-            }
-
-            function handleCreatureCaught(item, isJelly, e) {
-                e.stopPropagation();
-                if (item.caught) return;
-                const counted = recordFishTouch(isJelly, e.clientX, e.clientY);
-                if (!counted) return;
-
-                item.caught = true;
-                item.el.style.opacity = "0";
-                item.el.style.pointerEvents = "none";
-
-                setTimeout(() => {
-                    respawnCreature(item);
-                }, 2000);
-            }
-
-            fishDesigns.forEach((cfg, i) => {
+            seaSvgs.forEach((svgStr, idx) => {
                 const el = document.createElement("div");
                 el.className = "interactive-fish";
-                el.innerHTML = `
-                    <svg width="48" height="28" viewBox="0 0 54 32">
-                        <path d="M10,16 C18,4 38,5 48,16 C38,27 18,28 10,16 Z" fill="${cfg.main}" stroke="#0f172a" stroke-width="1.1"/>
-                        <path d="M23,7 Q26,16 23,25" stroke="${cfg.stripe}" stroke-width="2.4" fill="none"/>
-                        <path d="M31,8 Q34,16 31,24" stroke="${cfg.stripe}" stroke-width="2.2" fill="none"/>
-                        <polygon points="10,16 2,7 5,16 2,25" fill="${cfg.fin}" stroke="#0f172a" stroke-width="1"/>
-                        <polygon points="24,7 30,2 33,8" fill="${cfg.fin}"/>
-                        <circle cx="40" cy="13" r="2.8" fill="#ffffff"/>
-                        <circle cx="41" cy="13" r="1.4" fill="#0f172a"/>
-                    </svg>
-                `;
+                el.innerHTML = svgStr;
                 stage.appendChild(el);
 
-                const dir = i % 2 === 0 ? 1 : -1;
-                const baseSpeed = (0.8 + Math.random() * 0.5) * fishSpeedFactor;
+                const isVertical = idx >= 6;
+                const dir = idx % 2 === 0 ? 1 : -1;
                 const item = {
-                    type: "fish",
                     el,
-                    caught: false,
+                    isVertical,
                     x: Math.random() * Math.max(150, (stage.clientWidth || window.innerWidth) - 70) + 10,
-                    y: 22 + Math.random() * 88,
-                    vx: dir * baseSpeed,
-                    vy: (Math.random() - 0.5) * 0.25 * fishSpeedFactor,
-                    swayStyle: cfg.style,
+                    y: 16 + Math.random() * (isVertical ? 82 : 98),
+                    vx: dir * (isVertical ? 0.52 : 0.92 + Math.random() * 0.45) * speedFactor,
+                    vy: (Math.random() - 0.5) * 0.25 * speedFactor,
                     phase: Math.random() * Math.PI * 2
                 };
                 creatures.push(item);
 
-                el.addEventListener("pointerdown", (e) => handleCreatureCaught(item, false, e));
+                el.addEventListener("pointerdown", (e) => {
+                    e.stopPropagation();
+                    item.vx = -item.vx * 1.25;
+                    item.vy = (Math.random() > 0.5 ? -1 : 1) * (isMobile ? 0.3 : 0.9);
+                });
             });
 
-            const jellyColors = [
-                { bell: "#38bdf8", tentacle: "#bae6fd" },
-                { bell: "#f472b6", tentacle: "#fbcfe8" },
-                { bell: "#a78bfa", tentacle: "#ddd6fe" }
-            ];
-
-            jellyColors.forEach((jc, idx) => {
-                const el = document.createElement("div");
-                el.className = "interactive-fish";
-                el.innerHTML = `
-                    <svg width="38" height="46" viewBox="0 0 44 52" class="jellyfish-bell">
-                        <path d="M6,22 C6,7 38,7 38,22 Z" fill="${jc.bell}" stroke="#0f172a" stroke-width="1"/>
-                        <path d="M13,22 Q10,36 14,48" stroke="${jc.tentacle}" stroke-width="2" fill="none" stroke-linecap="round"/>
-                        <path d="M22,22 Q25,38 22,50" stroke="${jc.tentacle}" stroke-width="2" fill="none" stroke-linecap="round"/>
-                        <path d="M31,22 Q34,36 30,48" stroke="${jc.tentacle}" stroke-width="2" fill="none" stroke-linecap="round"/>
-                    </svg>
-                `;
-                stage.appendChild(el);
-
-                const dir = idx % 2 === 0 ? 1 : -1;
-                const jellyItem = {
-                    type: "jelly",
-                    el,
-                    caught: false,
-                    x: Math.random() * Math.max(150, (stage.clientWidth || window.innerWidth) - 70) + 20,
-                    y: 14 + Math.random() * 70,
-                    vx: dir * (0.5 + Math.random() * 0.3) * fishSpeedFactor,
-                    vy: (Math.random() - 0.5) * 0.2 * fishSpeedFactor,
-                    phase: Math.random() * Math.PI * 2
-                };
-                creatures.push(jellyItem);
-
-                el.addEventListener("pointerdown", (e) => handleCreatureCaught(jellyItem, true, e));
-            });
-
-            function stepCreatures() {
+            function step() {
                 const w = stage.clientWidth || window.innerWidth;
-                const h = stage.clientHeight || 160;
+                const h = stage.clientHeight || 175;
                 creatures.forEach(c => {
-                    if (c.caught) return;
                     c.phase += isMobile ? 0.025 : 0.05;
                     c.x += c.vx;
-
-                    if (c.type === "fish") {
-                        const waveAmp = isMobile ? 0.22 : 0.75;
-                        const waveOffset = c.swayStyle === "wavy" ? Math.sin(c.phase) * waveAmp : 0;
-                        c.y += c.vy + waveOffset;
-                        if (c.y < 12) { c.y = 12; c.vy = Math.abs(c.vy); }
-                        if (c.y > h - 38) { c.y = h - 38; c.vy = -Math.abs(c.vy); }
-                        if (c.x > w + 25) c.x = -50;
-                        if (c.x < -55) c.x = w + 20;
-
-                        const flipX = c.vx < 0 ? -1 : 1;
-                        const angle = Math.max(-18, Math.min(18, (c.vy + waveOffset) * 9));
-                        c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0) scaleX(${flipX}) rotate(${angle}deg)`;
-                    } else {
-                        c.y += c.vy + Math.cos(c.phase * 0.8) * (isMobile ? 0.16 : 0.38);
-                        if (c.y < 10) { c.y = 10; c.vy = Math.abs(c.vy); }
-                        if (c.y > h - 52) { c.y = h - 52; c.vy = -Math.abs(c.vy); }
-                        if (c.x > w + 25) c.x = -45;
-                        if (c.x < -50) c.x = w + 20;
-                        const tilt = Math.sin(c.phase) * 8;
-                        c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0) rotate(${tilt}deg)`;
-                    }
+                    c.y += c.vy + Math.sin(c.phase) * (c.isVertical ? 0.22 : 0.45);
+                    if (c.y < 10) { c.y = 10; c.vy = Math.abs(c.vy); }
+                    if (c.y > h - (c.isVertical ? 54 : 40)) { c.y = h - (c.isVertical ? 54 : 40); c.vy = -Math.abs(c.vy); }
+                    if (c.x > w + 30) c.x = -50;
+                    if (c.x < -55) c.x = w + 25;
+                    const transform = c.isVertical
+                        ? `translate3d(${c.x}px, ${c.y}px, 0) rotate(${Math.sin(c.phase) * 7}deg)`
+                        : `translate3d(${c.x}px, ${c.y}px, 0) scaleX(${c.vx < 0 ? -1 : 1}) rotate(${Math.max(-16, Math.min(16, c.vy * 9))}deg)`;
+                    c.el.style.transform = transform;
                 });
-                requestAnimationFrame(stepCreatures);
+                requestAnimationFrame(step);
             }
-            requestAnimationFrame(stepCreatures);
+            requestAnimationFrame(step);
         })();
 
         (function initScreenBubbleTouch() {
-            const spawnBubblesAt = (clientX, clientY) => {
-                for (let i = 0; i < 4; i++) {
-                    const bubble = document.createElement("span");
-                    bubble.className = "touch-bubble-pop";
-                    const size = 12 + Math.random() * 16;
-                    const offsetX = (Math.random() - 0.5) * 32;
-                    const offsetY = (Math.random() - 0.5) * 22;
-                    const driftX = (Math.random() - 0.5) * 50;
-                    bubble.style.width = `${size}px`;
-                    bubble.style.height = `${size}px`;
-                    bubble.style.left = `${clientX + offsetX}px`;
-                    bubble.style.top = `${clientY + offsetY}px`;
-                    bubble.style.setProperty("--drift-x", `${driftX}px`);
-                    document.body.appendChild(bubble);
-                    setTimeout(() => bubble.remove(), 880);
-                }
-            };
             document.addEventListener("pointerdown", (e) => {
-                spawnBubblesAt(e.clientX, e.clientY);
+                for (let i = 0; i < 4; i++) {
+                    const b = document.createElement("span");
+                    b.className = "touch-bubble-pop";
+                    const sz = 12 + Math.random() * 16;
+                    b.style.width = `${sz}px`;
+                    b.style.height = `${sz}px`;
+                    b.style.left = `${e.clientX + (Math.random() - 0.5) * 30}px`;
+                    b.style.top = `${e.clientY + (Math.random() - 0.5) * 20}px`;
+                    b.style.setProperty("--drift-x", `${(Math.random() - 0.5) * 50}px`);
+                    document.body.appendChild(b);
+                    setTimeout(() => b.remove(), 880);
+                }
             }, { passive: true });
         })();
 
@@ -989,16 +395,12 @@
             const audio = document.getElementById("bgMusicPlayer");
             if (!audio) return;
             audio.volume = 0.45;
-            const tryPlay = () => { audio.play().catch(() => {}); };
+            const tryPlay = () => audio.play().catch(() => {});
             tryPlay();
             window.addEventListener("DOMContentLoaded", tryPlay);
             document.addEventListener("click", tryPlay, { once: true });
             document.addEventListener("touchstart", tryPlay, { once: true });
         })();
-
-        window.addEventListener("DOMContentLoaded", () => {
-            loadFishScores();
-        });
     </script>
 </body>
 </html>
