@@ -57,7 +57,6 @@
             .photo-inputs-grid { grid-template-columns: 1fr; }
         }
 
-        /* 1:1 Poster Frame Container */
         #posterCanvas {
             width: 100%;
             max-width: 440px;
@@ -112,53 +111,17 @@
             line-height: 1.05;
         }
 
-        /* Scene 1: Tree + Art Supplies + Cream Card (Picsart_26-12-17_20-07-39-501.jpg) */
         .scene-tree-art {
             background: linear-gradient(180deg, #faf8f2 0%, #f5f1e6 100%);
             color: #0f172a;
         }
-        .scene-tree-art .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            z-index: 2;
-        }
-        .scene-tree-art .college-head {
-            text-align: center;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.56rem;
-            font-weight: 800;
-            color: #1e293b;
-        }
-        .scene-tree-art .res-circle {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 1.5px dashed #475569;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Montserrat', sans-serif;
-            line-height: 1;
-        }
+        .scene-tree-art .top-bar { display: flex; justify-content: space-between; align-items: flex-start; z-index: 2; }
+        .scene-tree-art .college-head { text-align: center; font-family: 'Montserrat', sans-serif; font-size: 0.56rem; font-weight: 800; color: #1e293b; }
+        .scene-tree-art .res-circle { width: 44px; height: 44px; border-radius: 50%; border: 1.5px dashed #475569; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; line-height: 1; }
         .scene-tree-art .res-circle small { font-size: 0.44rem; font-weight: 800; }
         .scene-tree-art .res-circle strong { font-size: 0.92rem; font-weight: 900; }
-        .scene-tree-art .body-split {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex: 1;
-            margin: 6px 0;
-            z-index: 2;
-        }
-        .scene-tree-art .info-panel {
-            width: 56%;
-            background: #f0ece1;
-            border-radius: 18px;
-            padding: 12px;
-        }
+        .scene-tree-art .body-split { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; margin: 6px 0; z-index: 2; }
+        .scene-tree-art .info-panel { width: 56%; background: #f0ece1; border-radius: 18px; padding: 12px; }
         .scene-tree-art .cat-lbl { font-size: 0.62rem; font-weight: 800; color: #334155; }
         .scene-tree-art .prog-lbl { font-size: 0.92rem; font-weight: 900; color: #0f172a; margin-bottom: 8px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
         .scene-tree-art .win-line { display: flex; align-items: center; gap: 7px; margin: 6px 0; }
@@ -166,474 +129,86 @@
         .scene-tree-art .win-n { font-size: 0.72rem; font-weight: 900; color: #0f172a; }
         .scene-tree-art .win-t { font-size: 0.56rem; font-weight: 800; color: #475569; }
         .scene-tree-art .tree-art-col { width: 44%; display: flex; justify-content: center; align-items: flex-end; }
-        .scene-tree-art .foot-bar {
-            background: #ffffff;
-            padding: 5px 10px;
-            border-radius: 4px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.52rem;
-            font-weight: 800;
-            color: #1e293b;
-            z-index: 2;
-        }
+        .scene-tree-art .foot-bar { background: #ffffff; padding: 5px 10px; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-size: 0.52rem; font-weight: 800; color: #1e293b; z-index: 2; }
 
-        /* Scene 2: Botanical Leaves + White Pills (1797518283045.png) */
-        .scene-leaves-pills {
-            background: #f9f7f2;
-            color: #0f172a;
-        }
-        .scene-leaves-pills .top-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .scene-leaves-pills .res-ring {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            border: 1px solid #334155;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Montserrat', sans-serif;
-            line-height: 1.05;
-        }
+        .scene-leaves-pills { background: #f9f7f2; color: #0f172a; }
+        .scene-leaves-pills .top-row { display: flex; justify-content: space-between; align-items: center; }
+        .scene-leaves-pills .res-ring { width: 42px; height: 42px; border-radius: 50%; border: 1px solid #334155; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; line-height: 1.05; }
         .scene-leaves-pills .res-ring span { font-size: 0.45rem; font-weight: 700; }
         .scene-leaves-pills .res-ring strong { font-size: 0.9rem; font-weight: 900; }
-        .scene-leaves-pills .mid-area {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex: 1;
-            margin: 6px 0;
-        }
+        .scene-leaves-pills .mid-area { display: flex; align-items: center; gap: 10px; flex: 1; margin: 6px 0; }
         .scene-leaves-pills .leaf-side { width: 44%; display: flex; justify-content: center; align-items: center; }
         .scene-leaves-pills .winners-side { width: 56%; }
-        .scene-leaves-pills .pill-item {
-            background: #ffffff;
-            border-radius: 999px;
-            padding: 6px 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 7px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-        }
-        .scene-leaves-pills .num-badge {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: #fde047;
-            color: #0f172a;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 0.78rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
+        .scene-leaves-pills .pill-item { background: #ffffff; border-radius: 999px; padding: 6px 10px; display: flex; align-items: center; gap: 8px; margin-top: 7px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); }
+        .scene-leaves-pills .num-badge { width: 24px; height: 24px; border-radius: 50%; background: #fde047; color: #0f172a; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.78rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-        /* Scene 3: Orange Header + Medal Bars + Botanical Right (Picsart_26-12-17_20-13-03-683.jpg) */
-        .scene-orange-medals {
-            background: #fbf8f1;
-            color: #0f172a;
-            padding: 0;
-        }
-        .scene-orange-medals .org-top {
-            background: linear-gradient(90deg, #ea580c 0%, #f97316 100%);
-            color: #ffffff;
-            padding: 10px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .scene-orange-medals .org-body {
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 10px;
-            padding: 12px 14px;
-            flex: 1;
-            align-items: center;
-        }
-        .scene-orange-medals .res-box-badge {
-            border: 1.5px solid #ea580c;
-            border-radius: 6px;
-            padding: 3px 8px;
-            text-align: center;
-            font-family: 'Montserrat', sans-serif;
-            display: inline-block;
-        }
-        .scene-orange-medals .medal-strip {
-            padding: 5px 9px;
-            border-radius: 4px;
-            margin-top: 6px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .scene-orange-medals { background: #fbf8f1; color: #0f172a; padding: 0; }
+        .scene-orange-medals .org-top { background: linear-gradient(90deg, #ea580c 0%, #f97316 100%); color: #ffffff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
+        .scene-orange-medals .org-body { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 10px; padding: 12px 14px; flex: 1; align-items: center; }
+        .scene-orange-medals .res-box-badge { border: 1.5px solid #ea580c; border-radius: 6px; padding: 3px 8px; text-align: center; font-family: 'Montserrat', sans-serif; display: inline-block; }
+        .scene-orange-medals .medal-strip { padding: 5px 9px; border-radius: 4px; margin-top: 6px; display: flex; align-items: center; gap: 8px; }
         .scene-orange-medals .m1 { background: #fde047; }
         .scene-orange-medals .m2 { background: #e2e8f0; }
         .scene-orange-medals .m3 { background: #fed7aa; }
-        .scene-orange-medals .date-card-right {
-            background: #fef3c7;
-            border: 1px solid #f59e0b;
-            border-radius: 10px;
-            padding: 8px;
-            text-align: center;
-        }
-        .scene-orange-medals .org-foot {
-            background: #ea580c;
-            color: #ffffff;
-            text-align: center;
-            padding: 5px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.52rem;
-            font-weight: 800;
-        }
+        .scene-orange-medals .date-card-right { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 10px; padding: 8px; text-align: center; }
+        .scene-orange-medals .org-foot { background: #ea580c; color: #ffffff; text-align: center; padding: 5px; font-family: 'Montserrat', sans-serif; font-size: 0.52rem; font-weight: 800; }
 
-        /* Scene 4: Big Gray 01 + Teal Square + Dots (Picsart_26-12-17_20-14-21-962.jpg) */
-        .scene-teal-big01 {
-            background: #ffffff;
-            color: #0f172a;
-        }
-        .scene-teal-big01 .top-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            align-items: center;
-        }
-        .scene-teal-big01 .ghost-num {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 3.4rem;
-            font-weight: 900;
-            color: #cbd5e1;
-            line-height: 0.95;
-            letter-spacing: -2px;
-        }
-        .scene-teal-big01 .teal-box {
-            background: #0f766e;
-            color: #ffffff;
-            height: 115px;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 1.1rem;
-            letter-spacing: 1px;
-        }
-        .scene-teal-big01 .bot-grid {
-            display: grid;
-            grid-template-columns: 1.25fr 0.75fr;
-            gap: 8px;
-            align-items: end;
-        }
+        .scene-teal-big01 { background: #ffffff; color: #0f172a; }
+        .scene-teal-big01 .top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
+        .scene-teal-big01 .ghost-num { font-family: 'Montserrat', sans-serif; font-size: 3.4rem; font-weight: 900; color: #cbd5e1; line-height: 0.95; letter-spacing: -2px; }
+        .scene-teal-big01 .teal-box { background: #0f766e; color: #ffffff; height: 115px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.1rem; letter-spacing: 1px; }
+        .scene-teal-big01 .bot-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 8px; align-items: end; }
         .scene-teal-big01 .dots-row { display: flex; gap: 3px; margin-top: 2px; }
         .scene-teal-big01 .dots-row span { width: 6px; height: 6px; border-radius: 50%; background: #0f766e; display: inline-block; }
 
-        /* Scene 5: Purple Circle + Vertical RESULTS + Purple Footer (Picsart_26-12-17_20-16-54-692.jpg) */
-        .scene-purple-vert {
-            background: #ffffff;
-            color: #0f172a;
-            padding: 0;
-        }
-        .scene-purple-vert .p-main-pad {
-            padding: 14px 16px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-        }
-        .scene-purple-vert .vert-res-label {
-            position: absolute;
-            right: 10px;
-            top: 38%;
-            writing-mode: vertical-rl;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 300;
-            letter-spacing: 3px;
-            color: #cbd5e1;
-        }
-        .scene-purple-vert .purp-circle {
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: #581c87;
-            color: #ffffff;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 0.72rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-        .scene-purple-vert .purp-foot {
-            background: linear-gradient(90deg, #4c1d95, #581c87);
-            color: #ffffff;
-            padding: 8px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.52rem;
-            font-weight: 800;
-        }
+        .scene-purple-vert { background: #ffffff; color: #0f172a; padding: 0; }
+        .scene-purple-vert .p-main-pad { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+        .scene-purple-vert .vert-res-label { position: absolute; right: 10px; top: 38%; writing-mode: vertical-rl; font-family: 'Montserrat', sans-serif; font-size: 1.2rem; font-weight: 300; letter-spacing: 3px; color: #cbd5e1; }
+        .scene-purple-vert .purp-circle { width: 22px; height: 22px; border-radius: 50%; background: #581c87; color: #ffffff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.72rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .scene-purple-vert .purp-foot { background: linear-gradient(90deg, #4c1d95, #581c87); color: #ffffff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; font-family: 'Montserrat', sans-serif; font-size: 0.52rem; font-weight: 800; }
 
-        /* Scene 6: Deep Blue Total Score (Picsart_26-12-17_20-18-27-279.jpg) */
-        .scene-blue-total {
-            background: radial-gradient(circle at 80% 20%, #1d4ed8 0%, #0f172a 75%);
-            color: #ffffff;
-        }
-        .scene-blue-total .glass-score-pill {
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            border-radius: 999px;
-            padding: 8px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: 10px;
-            backdrop-filter: blur(6px);
-        }
-        .scene-blue-total .num-orb {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background: #3b82f6;
-            color: #ffffff;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 0.82rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 10px;
-        }
+        .scene-blue-total { background: radial-gradient(circle at 80% 20%, #1d4ed8 0%, #0f172a 75%); color: #ffffff; }
+        .scene-blue-total .glass-score-pill { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; margin-top: 10px; backdrop-filter: blur(6px); }
+        .scene-blue-total .num-orb { width: 26px; height: 26px; border-radius: 50%; background: #3b82f6; color: #ffffff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.82rem; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; }
 
-        /* Scene 7: Lavender + Mosque + Olive Badges (Picsart_26-12-17_20-20-41-929.jpg) */
-        .scene-lavender-mosque {
-            background: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 55%, #8b5cf6 100%);
-            color: #0f172a;
-        }
-        .scene-lavender-mosque .top-banner-strip {
-            background: rgba(255, 255, 255, 0.82);
-            border-radius: 999px;
-            padding: 5px 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .scene-lavender-mosque .white-sheet {
-            background: #ffffff;
-            border-radius: 22px 22px 10px 10px;
-            padding: 12px 14px;
-            margin-top: 8px;
-        }
-        .scene-lavender-mosque .olive-sq {
-            width: 28px;
-            height: 28px;
-            border-radius: 7px;
-            background: #84995a;
-            color: #ffffff;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
+        .scene-lavender-mosque { background: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 55%, #8b5cf6 100%); color: #0f172a; }
+        .scene-lavender-mosque .top-banner-strip { background: rgba(255, 255, 255, 0.82); border-radius: 999px; padding: 5px 12px; display: flex; justify-content: space-between; align-items: center; }
+        .scene-lavender-mosque .white-sheet { background: #ffffff; border-radius: 22px 22px 10px 10px; padding: 12px 14px; margin-top: 8px; }
+        .scene-lavender-mosque .olive-sq { width: 28px; height: 28px; border-radius: 7px; background: #84995a; color: #ffffff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-        /* Scene 8: Crimson Red + Nib Flower (Picsart_26-12-17_20-22-07-609.jpg) */
-        .scene-red-nib {
-            background: #c8281e;
-            color: #ffffff;
-        }
-        .scene-red-nib .nib-split {
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            align-items: center;
-            flex: 1;
-        }
-        .scene-red-nib .gold-res-num {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 900;
-            color: #facc15;
-            line-height: 1;
-        }
-        .scene-red-nib .line-win {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-            padding: 6px 0;
-        }
+        .scene-red-nib { background: #c8281e; color: #ffffff; }
+        .scene-red-nib .nib-split { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; flex: 1; }
+        .scene-red-nib .gold-res-num { font-family: 'Montserrat', sans-serif; font-size: 2.2rem; font-weight: 900; color: #facc15; line-height: 1; }
+        .scene-red-nib .line-win { border-bottom: 1px solid rgba(255, 255, 255, 0.28); padding: 6px 0; }
 
-        /* Scene 9: Star of the Fest Single Photo (1797519260808.png) */
-        .scene-star-photo {
-            background: radial-gradient(circle at 50% 30%, #0f766e 0%, #042f2e 85%);
-            color: #ffffff;
-        }
-        .scene-star-photo .star-grid {
-            display: grid;
-            grid-template-columns: 0.95fr 1.05fr;
-            gap: 10px;
-            align-items: center;
-            margin: 6px 0;
-        }
-        .scene-star-photo .star-script {
-            font-family: 'Pacifico', cursive;
-            color: #facc15;
-            font-size: 1.35rem;
-            line-height: 1.05;
-            text-shadow: 0 3px 0 #78350f;
-        }
-        .scene-star-photo .single-photo-box {
-            width: 100%;
-            aspect-ratio: 3 / 4;
-            border-radius: 12px;
-            border: 3px solid #fde68a;
-            background: #e2e8f0;
-            color: #0f172a;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 0.72rem;
-        }
+        .scene-star-photo { background: radial-gradient(circle at 50% 30%, #0f766e 0%, #042f2e 85%); color: #ffffff; }
+        .scene-star-photo .star-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 10px; align-items: center; margin: 6px 0; }
+        .scene-star-photo .star-script { font-family: 'Pacifico', cursive; color: #facc15; font-size: 1.35rem; line-height: 1.05; text-shadow: 0 3px 0 #78350f; }
+        .scene-star-photo .single-photo-box { width: 100%; aspect-ratio: 3 / 4; border-radius: 12px; border: 3px solid #fde68a; background: #e2e8f0; color: #0f172a; overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.72rem; }
         .scene-star-photo .single-photo-box img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* Scene 10: Blue 3-Photo Left Column (Picsart_26-12-17_20-28-49-827.jpg) */
-        .scene-blue-3photo {
-            background: #f8fafc;
-            color: #0f172a;
-        }
-        .scene-blue-3photo .layout-two {
-            display: grid;
-            grid-template-columns: 0.85fr 1.15fr;
-            gap: 10px;
-            height: 100%;
-            align-items: center;
-        }
-        .scene-blue-3photo .left-photos {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .scene-blue-3photo .p-slot-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .scene-blue-3photo .blue-sq-frame {
-            width: 52px;
-            height: 52px;
-            border-radius: 10px;
-            border: 2.5px solid #2563eb;
-            background: #e2e8f0;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.48rem;
-            font-weight: 800;
-            flex-shrink: 0;
-        }
+        .scene-blue-3photo { background: #f8fafc; color: #0f172a; }
+        .scene-blue-3photo .layout-two { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 10px; height: 100%; align-items: center; }
+        .scene-blue-3photo .left-photos { display: flex; flex-direction: column; gap: 6px; }
+        .scene-blue-3photo .p-slot-row { display: flex; align-items: center; gap: 6px; }
+        .scene-blue-3photo .blue-sq-frame { width: 52px; height: 52px; border-radius: 10px; border: 2.5px solid #2563eb; background: #e2e8f0; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 0.48rem; font-weight: 800; flex-shrink: 0; }
         .scene-blue-3photo .blue-sq-frame img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* Scene 11: Pink/Gold 3-Photo Row (Picsart_26-12-17_20-30-05-402.jpg) */
-        .scene-pink-3photo {
-            background: #ffffff;
-            color: #0f172a;
-        }
-        .scene-pink-3photo .row-3-frames {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin: 8px 0;
-        }
-        .scene-pink-3photo .pink-gold-frame {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            border-radius: 14px;
-            border: 2.5px solid #ca8a04;
-            box-shadow: inset 0 0 0 2px #db2777;
-            background: #f1f5f9;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.52rem;
-            font-weight: 800;
-        }
+        .scene-pink-3photo { background: #ffffff; color: #0f172a; }
+        .scene-pink-3photo .row-3-frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+        .scene-pink-3photo .pink-gold-frame { width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; border: 2.5px solid #ca8a04; box-shadow: inset 0 0 0 2px #db2777; background: #f1f5f9; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 0.52rem; font-weight: 800; }
         .scene-pink-3photo .pink-gold-frame img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* Scene 12: Trophy Final Point Status (Picsart_26-12-17_20-31-24-892.jpg) */
-        .scene-trophy-final {
-            background: #f8fafc;
-            color: #0f172a;
-        }
-        .scene-trophy-final .trophy-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 8px;
-            align-items: center;
-            flex: 1;
-        }
-        .scene-trophy-final .score-pair {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4px;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 1.05rem;
-            color: #581c87;
-            margin: 8px 0;
-        }
+        .scene-trophy-final { background: #f8fafc; color: #0f172a; }
+        .scene-trophy-final .trophy-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 8px; align-items: center; flex: 1; }
+        .scene-trophy-final .score-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.05rem; color: #581c87; margin: 8px 0; }
 
-        /* Scene 13: Dark Charcoal 3-Photo + Red Pattern (Picsart_26-12-17_20-32-23-741.jpg) */
-        .scene-dark-3photo {
-            background: #18181b;
-            color: #ffffff;
-            padding: 0;
-        }
-        .scene-dark-3photo .dark-pad {
-            padding: 12px 14px 6px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .scene-dark-3photo .dark-3-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin: 8px 0;
-        }
-        .scene-dark-3photo .gold-photo-box {
-            width: 100%;
-            aspect-ratio: 3 / 4;
-            border: 2px solid #fbbf24;
-            background: linear-gradient(160deg, #fdba74, #b45309);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.5rem;
-            font-weight: 900;
-            color: #0f172a;
-        }
+        .scene-dark-3photo { background: #18181b; color: #ffffff; padding: 0; }
+        .scene-dark-3photo .dark-pad { padding: 12px 14px 6px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .scene-dark-3photo .dark-3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+        .scene-dark-3photo .gold-photo-box { width: 100%; aspect-ratio: 3 / 4; border: 2px solid #fbbf24; background: linear-gradient(160deg, #fdba74, #b45309); overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: 900; color: #0f172a; }
         .scene-dark-3photo .gold-photo-box img { width: 100%; height: 100%; object-fit: cover; }
-        .scene-dark-3photo .red-ornament-strip {
-            height: 24px;
-            background: repeating-linear-gradient(90deg, #dc2626 0px, #dc2626 14px, #991b1b 14px, #991b1b 28px);
-            border-top: 1px solid #fbbf24;
-        }
+        .scene-dark-3photo .red-ornament-strip { height: 24px; background: repeating-linear-gradient(90deg, #dc2626 0px, #dc2626 14px, #991b1b 14px, #991b1b 28px); border-top: 1px solid #fbbf24; }
     </style>
 </head>
 <body>
@@ -724,7 +299,7 @@
 
                     <div class="form-group">
                         <label>അല്ലെങ്കിൽ പുതിയ പേര് ടൈപ്പ് ചെയ്യുക:</label>
-                        <input type="text" id="resProgCustom" class="form-control" placeholder="ഉദാ: QIRA'ATH" oninput="updatePosterPreview()">
+                        <input type="text" id="resProgCustom" class="form-control" placeholder="പുതിയ പ്രോഗ്രാം പേര്" oninput="updatePosterPreview()">
                     </div>
 
                     <div class="photo-upload-box">
@@ -793,7 +368,6 @@
                     </div>
                 </div>
 
-                <!-- Poster Preview Box with Faithful Reference Scenes -->
                 <div class="poster-preview-wrapper">
                     <span style="font-size:0.75rem; font-weight:800; color:var(--text-muted); margin-bottom:8px; font-family:'Montserrat',sans-serif;">📱 LIVE POSTER PREVIEW (1:1)</span>
 
@@ -813,10 +387,10 @@
                             <div class="body-split">
                                 <div class="info-panel">
                                     <div class="cat-lbl dyn-cat">SENIOR</div>
-                                    <div class="prog-lbl dyn-prog">QIRA'ATH</div>
-                                    <div class="win-line"><span class="rank-num" style="color:#65a30d;">01<sup style="font-size:0.5rem;">st</sup></span><div><div class="win-n dyn-w1">MUHAMMED ISMAIL</div><div class="win-t dyn-t1">IZNIK</div></div></div>
-                                    <div class="win-line"><span class="rank-num" style="color:#f59e0b;">02<sup style="font-size:0.5rem;">nd</sup></span><div><div class="win-n dyn-w2">MUHAMMED RAMEES</div><div class="win-t dyn-t2">ZELLIJ</div></div></div>
-                                    <div class="win-line"><span class="rank-num" style="color:#b45309;">03<sup style="font-size:0.5rem;">rd</sup></span><div><div class="win-n dyn-w3">MUHAMMED ADHIL</div><div class="win-t dyn-t3">IZNIK</div></div></div>
+                                    <div class="prog-lbl dyn-prog">ഖിറാഅത്ത്</div>
+                                    <div class="win-line"><span class="rank-num" style="color:#65a30d;">01<sup style="font-size:0.5rem;">st</sup></span><div><div class="win-n dyn-w1">300. Safwan (C)</div><div class="win-t dyn-t1">ZELLIJ</div></div></div>
+                                    <div class="win-line"><span class="rank-num" style="color:#f59e0b;">02<sup style="font-size:0.5rem;">nd</sup></span><div><div class="win-n dyn-w2">100. Shibili (C)</div><div class="win-t dyn-t2">IZNIK</div></div></div>
+                                    <div class="win-line"><span class="rank-num" style="color:#b45309;">03<sup style="font-size:0.5rem;">rd</sup></span><div><div class="win-n dyn-w3">301. Ramees (Vc)</div><div class="win-t dyn-t3">ZELLIJ</div></div></div>
                                 </div>
                                 <div class="tree-art-col">
                                     <svg viewBox="0 0 150 180" width="100%" height="150">
@@ -857,10 +431,10 @@
                                 </div>
                                 <div class="winners-side">
                                     <div class="cat-lbl dyn-cat" style="font-size:0.62rem; font-weight:800; color:#475569;">SENIOR</div>
-                                    <div class="prog-lbl dyn-prog" style="font-size:0.95rem; font-weight:900; margin-bottom:4px;">Qira'ath</div>
-                                    <div class="pill-item"><span class="num-badge">1</span><div><div class="win-n dyn-w1" style="font-size:0.72rem; font-weight:900;">MUHAMMED ISMAIL</div><div class="win-t dyn-t1" style="font-size:0.55rem; color:#475569;">Iznik</div></div></div>
-                                    <div class="pill-item"><span class="num-badge">2</span><div><div class="win-n dyn-w2" style="font-size:0.72rem; font-weight:900;">MUHAMMED RAMEES</div><div class="win-t dyn-t2" style="font-size:0.55rem; color:#475569;">Zellij</div></div></div>
-                                    <div class="pill-item"><span class="num-badge">3</span><div><div class="win-n dyn-w3" style="font-size:0.72rem; font-weight:900;">MUHAMMED ADHIL</div><div class="win-t dyn-t3" style="font-size:0.55rem; color:#475569;">Iznik</div></div></div>
+                                    <div class="prog-lbl dyn-prog" style="font-size:0.95rem; font-weight:900; margin-bottom:4px;">ഖിറാഅത്ത്</div>
+                                    <div class="pill-item"><span class="num-badge">1</span><div><div class="win-n dyn-w1" style="font-size:0.72rem; font-weight:900;">300. Safwan (C)</div><div class="win-t dyn-t1" style="font-size:0.55rem; color:#475569;">ZELLIJ</div></div></div>
+                                    <div class="pill-item"><span class="num-badge">2</span><div><div class="win-n dyn-w2" style="font-size:0.72rem; font-weight:900;">100. Shibili (C)</div><div class="win-t dyn-t2" style="font-size:0.55rem; color:#475569;">IZNIK</div></div></div>
+                                    <div class="pill-item"><span class="num-badge">3</span><div><div class="win-n dyn-w3" style="font-size:0.72rem; font-weight:900;">301. Ramees (Vc)</div><div class="win-t dyn-t3" style="font-size:0.55rem; color:#475569;">ZELLIJ</div></div></div>
                                 </div>
                             </div>
                             <div style="text-align:center; font-family:'Montserrat',sans-serif; font-size:0.52rem; font-weight:800; color:#334155;">IRSHADUNNASIHEEN SAHITHYA SAMAJAM • Rahmaniyya Arabic College</div>
@@ -879,11 +453,11 @@
                                 <div>
                                     <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
                                         <div class="res-box-badge"><div style="font-size:0.44rem; font-weight:800;">RESULT</div><strong style="font-size:0.95rem;" class="dyn-resno">01</strong></div>
-                                        <div><div class="prog-lbl dyn-prog" style="font-size:0.95rem; font-weight:900;">QIRA'ATH</div><span style="background:#dc2626; color:#fff; font-size:0.52rem; font-weight:800; padding:1px 7px; border-radius:3px;" class="dyn-cat">SENIOR</span></div>
+                                        <div><div class="prog-lbl dyn-prog" style="font-size:0.95rem; font-weight:900;">ഖിറാഅത്ത്</div><span style="background:#dc2626; color:#fff; font-size:0.52rem; font-weight:800; padding:1px 7px; border-radius:3px;" class="dyn-cat">SENIOR</span></div>
                                     </div>
-                                    <div class="medal-strip m1"><span style="font-weight:900; font-size:0.75rem;">1st</span><div><div class="win-n dyn-w1" style="font-size:0.7rem; font-weight:900;">MUHAMMED ISMAIL</div><div class="win-t dyn-t1" style="font-size:0.52rem;">IZNIK</div></div></div>
-                                    <div class="medal-strip m2"><span style="font-weight:900; font-size:0.75rem;">2nd</span><div><div class="win-n dyn-w2" style="font-size:0.7rem; font-weight:900;">MUHAMMED RAMEES</div><div class="win-t dyn-t2" style="font-size:0.52rem;">ZELLIJ</div></div></div>
-                                    <div class="medal-strip m3"><span style="font-weight:900; font-size:0.75rem;">3rd</span><div><div class="win-n dyn-w3" style="font-size:0.7rem; font-weight:900;">MUHAMMED ADHIL</div><div class="win-t dyn-t3" style="font-size:0.52rem;">IZNIK</div></div></div>
+                                    <div class="medal-strip m1"><span style="font-weight:900; font-size:0.75rem;">1st</span><div><div class="win-n dyn-w1" style="font-size:0.7rem; font-weight:900;">300. Safwan (C)</div><div class="win-t dyn-t1" style="font-size:0.52rem;">ZELLIJ</div></div></div>
+                                    <div class="medal-strip m2"><span style="font-weight:900; font-size:0.75rem;">2nd</span><div><div class="win-n dyn-w2" style="font-size:0.7rem; font-weight:900;">100. Shibili (C)</div><div class="win-t dyn-t2" style="font-size:0.52rem;">IZNIK</div></div></div>
+                                    <div class="medal-strip m3"><span style="font-weight:900; font-size:0.75rem;">3rd</span><div><div class="win-n dyn-w3" style="font-size:0.7rem; font-weight:900;">301. Ramees (Vc)</div><div class="win-t dyn-t3" style="font-size:0.52rem;">ZELLIJ</div></div></div>
                                     <div style="font-family:'Pacifico',cursive; font-size:0.85rem; margin-top:6px; color:#1e293b;">Congratulations</div>
                                 </div>
                                 <div class="date-card-right">
@@ -916,13 +490,13 @@
                             </div>
                             <div class="bot-grid">
                                 <div>
-                                    <div class="win-line"><span style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:0.75rem;">1<sup style="font-size:0.48rem;">st</sup></span><div><div class="win-n dyn-w1" style="font-size:0.72rem; font-weight:900;">MUHAMMED ISMAIL</div><div class="win-t dyn-t1" style="font-size:0.55rem; color:#475569;">IZNIK</div><div class="dots-row"><span></span><span></span><span></span></div></div></div>
-                                    <div class="win-line"><span style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:0.75rem;">2<sup style="font-size:0.48rem;">nd</sup></span><div><div class="win-n dyn-w2" style="font-size:0.72rem; font-weight:900;">MUHAMMED RAMEES</div><div class="win-t dyn-t2" style="font-size:0.55rem; color:#475569;">ZELLIJ</div><div class="dots-row"><span></span><span></span><span></span></div></div></div>
-                                    <div class="win-line"><span style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:0.75rem;">3<sup style="font-size:0.48rem;">rd</sup></span><div><div class="win-n dyn-w3" style="font-size:0.72rem; font-weight:900;">MUHAMMED ADHIL</div><div class="win-t dyn-t3" style="font-size:0.55rem; color:#475569;">IZNIK</div><div class="dots-row"><span></span><span></span><span></span></div></div></div>
+                                    <div class="win-line"><span style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:0.75rem;">1<sup style="font-size:0.48rem;">st</sup></span><div><div class="win-n dyn-w1" style="font-size:0.72rem; font-weight:900;">300. Safwan (C)</div><div class="win-t dyn-t1" style="font-size:0.55rem; color:#475569;">ZELLIJ</div><div class="dots-row"><span></span><span></span><span></span></div></div></div>
+                                    <div class="win-line"><span style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:0.75rem;">2<sup style="font-size:0.48rem;">nd</sup></span><div><div class="win-n dyn-w2" style="font-size:0.72rem; font-weight:900;">100. Shibili (C)</div><div class="win-t dyn-t2" style="font-size:0.55rem; color:#475569;">IZNIK</div><div class="dots-row"><span></span><span></span><span></span></div></div></div>
+                                    <div class="win-line"><span style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:0.75rem;">3<sup style="font-size:0.48rem;">rd</sup></span><div><div class="win-n dyn-w3" style="font-size:0.72rem; font-weight:900;">301. Ramees (Vc)</div><div class="win-t dyn-t3" style="font-size:0.55rem; color:#475569;">ZELLIJ</div><div class="dots-row"><span></span><span></span><span></span></div></div></div>
                                 </div>
                                 <div>
                                     <div style="font-family:'Pacifico',cursive; font-size:0.85rem; color:#0f172a;" class="dyn-cat">Senior</div>
-                                    <div class="prog-lbl dyn-prog" style="font-size:0.95rem; font-weight:900; color:#0f766e;">QIRA'ATH</div>
+                                    <div class="prog-lbl dyn-prog" style="font-size:0.95rem; font-weight:900; color:#0f766e;">ഖിറാഅത്ത്</div>
                                 </div>
                             </div>
                             <div style="font-family:'Montserrat',sans-serif; font-size:0.52rem; font-weight:800; color:#334155;">RAHMANIYYA ARABIC COLLEGE • IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
@@ -935,12 +509,12 @@
                                 <div style="font-family:'Montserrat',sans-serif; font-size:0.54rem; font-weight:800; color:#475569;">RAHMANIYYA ARABIC COLLEGE | IRSHADUNNASIHEEN SAHITHYA SAMAJAM<br><strong style="color:#0f172a;">EID-E IRSHAD • Campus Fiesta 2k26</strong> • 2026 DECEMBER 18 | 19 | 20</div>
                                 <div style="display:flex; align-items:center; gap:10px; margin:8px 0;">
                                     <span style="font-family:'Montserrat',sans-serif; font-size:1.85rem; font-weight:300; color:#581c87;" class="dyn-resno">01</span>
-                                    <div><div class="cat-lbl dyn-cat" style="font-size:0.62rem; font-weight:800; color:#581c87;">SENIOR</div><div class="prog-lbl dyn-prog" style="font-size:1.05rem; font-weight:900; color:#4c1d95;">QIRA'ATH</div></div>
+                                    <div><div class="cat-lbl dyn-cat" style="font-size:0.62rem; font-weight:800; color:#581c87;">SENIOR</div><div class="prog-lbl dyn-prog" style="font-size:1.05rem; font-weight:900; color:#4c1d95;">ഖിറാഅത്ത്</div></div>
                                 </div>
                                 <div>
-                                    <div class="win-line"><span class="purp-circle">1</span><div><div class="win-n dyn-w1" style="font-size:0.74rem; font-weight:900;">MUHAMMED ISMAIL</div><div class="win-t dyn-t1" style="font-size:0.56rem; color:#475569;">IZNIK</div></div></div>
-                                    <div class="win-line"><span class="purp-circle">2</span><div><div class="win-n dyn-w2" style="font-size:0.74rem; font-weight:900;">MUHAMMED RAMEES</div><div class="win-t dyn-t2" style="font-size:0.56rem; color:#475569;">ZELLIJ</div></div></div>
-                                    <div class="win-line"><span class="purp-circle">3</span><div><div class="win-n dyn-w3" style="font-size:0.74rem; font-weight:900;">MUHAMMED ADHIL</div><div class="win-t dyn-t3" style="font-size:0.56rem; color:#475569;">IZNIK</div></div></div>
+                                    <div class="win-line"><span class="purp-circle">1</span><div><div class="win-n dyn-w1" style="font-size:0.74rem; font-weight:900;">300. Safwan (C)</div><div class="win-t dyn-t1" style="font-size:0.56rem; color:#475569;">ZELLIJ</div></div></div>
+                                    <div class="win-line"><span class="purp-circle">2</span><div><div class="win-n dyn-w2" style="font-size:0.74rem; font-weight:900;">100. Shibili (C)</div><div class="win-t dyn-t2" style="font-size:0.56rem; color:#475569;">IZNIK</div></div></div>
+                                    <div class="win-line"><span class="purp-circle">3</span><div><div class="win-n dyn-w3" style="font-size:0.74rem; font-weight:900;">301. Ramees (Vc)</div><div class="win-t dyn-t3" style="font-size:0.56rem; color:#475569;">ZELLIJ</div></div></div>
                                 </div>
                             </div>
                             <div class="purp-foot">
@@ -985,14 +559,14 @@
                             <div style="display:flex; justify-content:space-between; align-items:center; margin:6px 0; color:#ffffff;">
                                 <div style="display:flex; align-items:center; gap:8px;">
                                     <div style="background:#3b0764; color:#fff; padding:4px 9px; border-radius:8px; font-family:'Montserrat',sans-serif; font-weight:900; font-size:1.05rem;" class="dyn-resno">01</div>
-                                    <div><span style="background:#581c87; padding:1px 6px; font-size:0.56rem; font-weight:900;" class="dyn-cat">SENIOR</span><div style="font-size:0.78rem; font-weight:900;" class="dyn-prog">QIRA'ATH</div></div>
+                                    <div><span style="background:#581c87; padding:1px 6px; font-size:0.56rem; font-weight:900;" class="dyn-cat">SENIOR</span><div style="font-size:0.78rem; font-weight:900;" class="dyn-prog">ഖിറാഅത്ത്</div></div>
                                 </div>
                                 <div style="font-family:'Montserrat',sans-serif; font-size:0.52rem; font-weight:800; text-align:right;">2026 December<br><strong>18 | 19 | 20</strong></div>
                             </div>
                             <div class="white-sheet">
-                                <div class="win-line"><span class="olive-sq">01</span><div><div class="win-n dyn-w1" style="font-size:0.74rem; font-weight:900;">MUHAMMED ISMAIL</div><div class="win-t dyn-t1" style="font-size:0.56rem; color:#475569;">IZNIK</div></div></div>
-                                <div class="win-line"><span class="olive-sq">02</span><div><div class="win-n dyn-w2" style="font-size:0.74rem; font-weight:900;">MUHAMMED RAMEES</div><div class="win-t dyn-t2" style="font-size:0.56rem; color:#475569;">ZELLIJ</div></div></div>
-                                <div class="win-line" style="border:none;"><span class="olive-sq">03</span><div><div class="win-n dyn-w3" style="font-size:0.74rem; font-weight:900;">MUHAMMED ADHIL</div><div class="win-t dyn-t3" style="font-size:0.56rem; color:#475569;">IZNIK</div></div></div>
+                                <div class="win-line"><span class="olive-sq">01</span><div><div class="win-n dyn-w1" style="font-size:0.74rem; font-weight:900;">300. Safwan (C)</div><div class="win-t dyn-t1" style="font-size:0.56rem; color:#475569;">ZELLIJ</div></div></div>
+                                <div class="win-line"><span class="olive-sq">02</span><div><div class="win-n dyn-w2" style="font-size:0.74rem; font-weight:900;">100. Shibili (C)</div><div class="win-t dyn-t2" style="font-size:0.56rem; color:#475569;">IZNIK</div></div></div>
+                                <div class="win-line" style="border:none;"><span class="olive-sq">03</span><div><div class="win-n dyn-w3" style="font-size:0.74rem; font-weight:900;">301. Ramees (Vc)</div><div class="win-t dyn-t3" style="font-size:0.56rem; color:#475569;">ZELLIJ</div></div></div>
                             </div>
                         </div>
 
@@ -1003,10 +577,10 @@
                                     <div style="font-family:'Montserrat',sans-serif; font-size:0.58rem; font-weight:900; color:#facc15;">RESULT</div>
                                     <div class="gold-res-num dyn-resno">01</div>
                                     <div class="cat-lbl dyn-cat" style="font-size:0.72rem; font-weight:800; margin-top:4px;">SENIOR</div>
-                                    <div class="prog-lbl dyn-prog" style="font-size:1rem; font-weight:900; margin-bottom:8px;">Qira'ath</div>
-                                    <div class="line-win"><div class="win-n dyn-w1" style="font-size:0.72rem; font-weight:900;">Muhammed Ismail</div><div class="win-t dyn-t1" style="font-size:0.56rem; color:#fde68a;">Iznik</div></div>
-                                    <div class="line-win"><div class="win-n dyn-w2" style="font-size:0.72rem; font-weight:900;">Muhammed Ramees</div><div class="win-t dyn-t2" style="font-size:0.56rem; color:#fde68a;">Zellij</div></div>
-                                    <div class="line-win" style="border:none;"><div class="win-n dyn-w3" style="font-size:0.72rem; font-weight:900;">Muhammed Adhil</div><div class="win-t dyn-t3" style="font-size:0.56rem; color:#fde68a;">Iznik</div></div>
+                                    <div class="prog-lbl dyn-prog" style="font-size:1rem; font-weight:900; margin-bottom:8px;">ഖിറാഅത്ത്</div>
+                                    <div class="line-win"><div class="win-n dyn-w1" style="font-size:0.72rem; font-weight:900;">300. Safwan (C)</div><div class="win-t dyn-t1" style="font-size:0.56rem; color:#fde68a;">ZELLIJ</div></div>
+                                    <div class="line-win"><div class="win-n dyn-w2" style="font-size:0.72rem; font-weight:900;">100. Shibili (C)</div><div class="win-t dyn-t2" style="font-size:0.56rem; color:#fde68a;">IZNIK</div></div>
+                                    <div class="line-win" style="border:none;"><div class="win-n dyn-w3" style="font-size:0.72rem; font-weight:900;">301. Ramees (Vc)</div><div class="win-t dyn-t3" style="font-size:0.56rem; color:#fde68a;">ZELLIJ</div></div>
                                 </div>
                                 <div style="display:flex; justify-content:center; align-items:flex-end; height:100%;">
                                     <svg viewBox="0 0 130 190" width="115" height="175">
@@ -1037,8 +611,8 @@
                             <div class="star-grid">
                                 <div>
                                     <div class="star-script">Star<br>of the<br>FEST</div>
-                                    <div style="margin-top:10px; font-weight:900; font-size:0.85rem; color:#fde047;" class="dyn-w1">MUHAMMED ISMAIL</div>
-                                    <div style="font-weight:800; font-size:0.72rem; color:#e2e8f0;" class="dyn-t1">IZNIK</div>
+                                    <div style="margin-top:10px; font-weight:900; font-size:0.85rem; color:#fde047;" class="dyn-w1">300. Safwan (C)</div>
+                                    <div style="font-weight:800; font-size:0.72rem; color:#e2e8f0;" class="dyn-t1">ZELLIJ</div>
                                 </div>
                                 <div class="single-photo-box" id="starPhotoFrame">PHOTO</div>
                             </div>
@@ -1049,9 +623,9 @@
                         <div class="poster-scene scene-blue-3photo" id="scene-blue-3photo">
                             <div class="layout-two">
                                 <div class="left-photos">
-                                    <div class="p-slot-row"><div class="blue-sq-frame" id="bFrame1">1st</div><div><div style="font-size:0.52rem; font-weight:900; color:#2563eb;">1st PLACE</div><div class="win-n dyn-w1" style="font-size:0.65rem; font-weight:900;">MUHAMMED ISMAIL</div><div class="win-t dyn-t1" style="font-size:0.5rem;">IZNIK</div></div></div>
-                                    <div class="p-slot-row"><div class="blue-sq-frame" id="bFrame2">2nd</div><div><div style="font-size:0.52rem; font-weight:900; color:#2563eb;">2nd PLACE</div><div class="win-n dyn-w2" style="font-size:0.65rem; font-weight:900;">MUHAMMED RAMEES</div><div class="win-t dyn-t2" style="font-size:0.5rem;">ZELLIJ</div></div></div>
-                                    <div class="p-slot-row"><div class="blue-sq-frame" id="bFrame3">3rd</div><div><div style="font-size:0.52rem; font-weight:900; color:#2563eb;">3rd PLACE</div><div class="win-n dyn-w3" style="font-size:0.65rem; font-weight:900;">MUHAMMED ADHIL</div><div class="win-t dyn-t3" style="font-size:0.5rem;">IZNIK</div></div></div>
+                                    <div class="p-slot-row"><div class="blue-sq-frame" id="bFrame1">1st</div><div><div style="font-size:0.52rem; font-weight:900; color:#2563eb;">1st PLACE</div><div class="win-n dyn-w1" style="font-size:0.65rem; font-weight:900;">300. Safwan (C)</div><div class="win-t dyn-t1" style="font-size:0.5rem;">ZELLIJ</div></div></div>
+                                    <div class="p-slot-row"><div class="blue-sq-frame" id="bFrame2">2nd</div><div><div style="font-size:0.52rem; font-weight:900; color:#2563eb;">2nd PLACE</div><div class="win-n dyn-w2" style="font-size:0.65rem; font-weight:900;">100. Shibili (C)</div><div class="win-t dyn-t2" style="font-size:0.5rem;">IZNIK</div></div></div>
+                                    <div class="p-slot-row"><div class="blue-sq-frame" id="bFrame3">3rd</div><div><div style="font-size:0.52rem; font-weight:900; color:#2563eb;">3rd PLACE</div><div class="win-n dyn-w3" style="font-size:0.65rem; font-weight:900;">301. Ramees (Vc)</div><div class="win-t dyn-t3" style="font-size:0.5rem;">ZELLIJ</div></div></div>
                                 </div>
                                 <div style="text-align:right;">
                                     <span style="background:#2563eb; color:#fff; font-family:'Montserrat',sans-serif; font-size:0.56rem; font-weight:900; padding:2px 7px; border-radius:4px;">RESULT <span class="dyn-resno">01</span></span>
@@ -1061,7 +635,7 @@
                                         <span class="eid-mini-logo">EID-E<br>IRSHAD</span>
                                     </div>
                                     <div class="cat-lbl dyn-cat" style="font-family:'Pacifico',cursive; font-size:0.85rem; color:#0f172a;">Senior</div>
-                                    <div class="prog-lbl dyn-prog" style="font-size:1.15rem; font-weight:900; color:#2563eb;">QIRA'ATH</div>
+                                    <div class="prog-lbl dyn-prog" style="font-size:1.15rem; font-weight:900; color:#2563eb;">ഖിറാഅത്ത്</div>
                                     <div style="font-family:'Montserrat',sans-serif; font-size:0.54rem; font-weight:800; margin-top:8px;">2026 DECEMBER 18 • 19 • 20</div>
                                 </div>
                             </div>
@@ -1079,14 +653,14 @@
                                     <div style="text-align:right;">
                                         <span style="background:#db2777; color:#fff; font-size:0.54rem; font-weight:900; padding:1px 6px; border-radius:4px;">RESULT <span class="dyn-resno">01</span></span>
                                         <div class="cat-lbl dyn-cat" style="font-size:0.6rem; font-weight:900;">SENIOR</div>
-                                        <div class="prog-lbl dyn-prog" style="font-size:0.9rem; font-weight:900;">QIRA'ATH</div>
+                                        <div class="prog-lbl dyn-prog" style="font-size:0.9rem; font-weight:900;">ഖിറാഅത്ത്</div>
                                     </div>
                                 </div>
                             </div>
                             <div class="row-3-frames">
-                                <div style="text-align:center;"><div class="pink-gold-frame" id="pFrame1">1st</div><div style="font-size:0.52rem; font-weight:900; color:#db2777; margin-top:2px;">1st PLACE</div><div class="win-n dyn-w1" style="font-size:0.64rem; font-weight:900;">MUHAMMED ISMAIL</div><div class="win-t dyn-t1" style="font-size:0.5rem;">IZNIK</div></div>
-                                <div style="text-align:center;"><div class="pink-gold-frame" id="pFrame2">2nd</div><div style="font-size:0.52rem; font-weight:900; color:#db2777; margin-top:2px;">2nd PLACE</div><div class="win-n dyn-w2" style="font-size:0.64rem; font-weight:900;">MUHAMMED RAMEES</div><div class="win-t dyn-t2" style="font-size:0.5rem;">ZELLIJ</div></div>
-                                <div style="text-align:center;"><div class="pink-gold-frame" id="pFrame3">3rd</div><div style="font-size:0.52rem; font-weight:900; color:#db2777; margin-top:2px;">3rd PLACE</div><div class="win-n dyn-w3" style="font-size:0.64rem; font-weight:900;">MUHAMMED ADHIL</div><div class="win-t dyn-t3" style="font-size:0.5rem;">IZNIK</div></div>
+                                <div style="text-align:center;"><div class="pink-gold-frame" id="pFrame1">1st</div><div style="font-size:0.52rem; font-weight:900; color:#db2777; margin-top:2px;">1st PLACE</div><div class="win-n dyn-w1" style="font-size:0.64rem; font-weight:900;">300. Safwan (C)</div><div class="win-t dyn-t1" style="font-size:0.5rem;">ZELLIJ</div></div>
+                                <div style="text-align:center;"><div class="pink-gold-frame" id="pFrame2">2nd</div><div style="font-size:0.52rem; font-weight:900; color:#db2777; margin-top:2px;">2nd PLACE</div><div class="win-n dyn-w2" style="font-size:0.64rem; font-weight:900;">100. Shibili (C)</div><div class="win-t dyn-t2" style="font-size:0.5rem;">IZNIK</div></div>
+                                <div style="text-align:center;"><div class="pink-gold-frame" id="pFrame3">3rd</div><div style="font-size:0.52rem; font-weight:900; color:#db2777; margin-top:2px;">3rd PLACE</div><div class="win-n dyn-w3" style="font-size:0.64rem; font-weight:900;">301. Ramees (Vc)</div><div class="win-t dyn-t3" style="font-size:0.5rem;">ZELLIJ</div></div>
                             </div>
                             <div style="text-align:center; font-family:'Montserrat',sans-serif; font-size:0.54rem; font-weight:900;">2026 DECEMBER • 18 • 19 • 20 FRI • SAT • SUN</div>
                         </div>
@@ -1130,13 +704,13 @@
                                         <span class="mal-calli-badge" style="color:#fbbf24;">സർഗ്ഗാത്മകത പൂക്കുന്നു</span>
                                     </div>
                                     <div style="margin-top:6px;"><span style="background:#dc2626; color:#fff; font-size:0.56rem; font-weight:900; padding:2px 7px; border-radius:4px;">RESULT <span class="dyn-resno">01</span></span></div>
-                                    <div style="font-size:0.78rem; font-weight:900; color:#fbbf24; margin-top:4px;"><span class="dyn-cat">SENIOR</span> • <span class="dyn-prog">QIRA'ATH</span></div>
+                                    <div style="font-size:0.78rem; font-weight:900; color:#fbbf24; margin-top:4px;"><span class="dyn-cat">SENIOR</span> • <span class="dyn-prog">ഖിറാഅത്ത്</span></div>
                                     <div style="font-size:0.5rem; opacity:0.85;">2026 December 18 | 19 | 20 • Fri. Sat. Sun.</div>
                                 </div>
                                 <div class="dark-3-grid">
-                                    <div style="text-align:center;"><div class="gold-photo-box" id="dFrame1">1st</div><div style="font-size:0.5rem; font-weight:900; color:#fbbf24; margin-top:2px;">1st PLACE</div><div class="win-n dyn-w1" style="font-size:0.62rem; font-weight:900;">MUHAMMED ISMAIL</div><div class="win-t dyn-t1" style="font-size:0.48rem; opacity:0.85;">IZNIK</div></div>
-                                    <div style="text-align:center;"><div class="gold-photo-box" id="dFrame2">2nd</div><div style="font-size:0.5rem; font-weight:900; color:#fbbf24; margin-top:2px;">2nd PLACE</div><div class="win-n dyn-w2" style="font-size:0.62rem; font-weight:900;">MUHAMMED RAMEES</div><div class="win-t dyn-t2" style="font-size:0.48rem; opacity:0.85;">ZELLIJ</div></div>
-                                    <div style="text-align:center;"><div class="gold-photo-box" id="dFrame3">3rd</div><div style="font-size:0.5rem; font-weight:900; color:#fbbf24; margin-top:2px;">3rd PLACE</div><div class="win-n dyn-w3" style="font-size:0.62rem; font-weight:900;">MUHAMMED ADHIL</div><div class="win-t dyn-t3" style="font-size:0.48rem; opacity:0.85;">IZNIK</div></div>
+                                    <div style="text-align:center;"><div class="gold-photo-box" id="dFrame1">1st</div><div style="font-size:0.5rem; font-weight:900; color:#fbbf24; margin-top:2px;">1st PLACE</div><div class="win-n dyn-w1" style="font-size:0.62rem; font-weight:900;">300. Safwan (C)</div><div class="win-t dyn-t1" style="font-size:0.48rem; opacity:0.85;">ZELLIJ</div></div>
+                                    <div style="text-align:center;"><div class="gold-photo-box" id="dFrame2">2nd</div><div style="font-size:0.5rem; font-weight:900; color:#fbbf24; margin-top:2px;">2nd PLACE</div><div class="win-n dyn-w2" style="font-size:0.62rem; font-weight:900;">100. Shibili (C)</div><div class="win-t dyn-t2" style="font-size:0.48rem; opacity:0.85;">IZNIK</div></div>
+                                    <div style="text-align:center;"><div class="gold-photo-box" id="dFrame3">3rd</div><div style="font-size:0.5rem; font-weight:900; color:#fbbf24; margin-top:2px;">3rd PLACE</div><div class="win-n dyn-w3" style="font-size:0.62rem; font-weight:900;">301. Ramees (Vc)</div><div class="win-t dyn-t3" style="font-size:0.48rem; opacity:0.85;">ZELLIJ</div></div>
                                 </div>
                                 <div style="text-align:center; font-family:'Montserrat',sans-serif; font-size:0.5rem; font-weight:800;">IRSHADUNNASIHEEN SAHITHYA SAMAJAM • RAHMANIYYA ARABIC COLLEGE</div>
                             </div>
@@ -1168,22 +742,86 @@
     <footer>&copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM</footer>
     <script src="app.js"></script>
     <script>
-        const FALLBACK_SCHEDULE_PROGRAMS = {
+        // Exact programs per Category & Section from EID-E IRSHAD PROGRAM LIST PDF
+        const EXACT_CATEGORY_PROGRAMS = {
             senior: {
-                onStage: ["Arabic Speech", "പ്രസംഗം മലയാളം", "മലയാള ഗാനം", "ഖുർആൻ പ്രഭാഷണം", "സംഘഗാനം", "നിമിഷ പ്രസംഗം", "മാപ്പിളപ്പാട്ട്", "ഖിറാഅത്ത്", "Announcement", "മധുര മലയാളം"],
-                offStage: ["ARABIC CALLIGRAPHY", "Malayalam Essay", "Story Writing"]
+                onStage: [
+                    "ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "അറബിക് പ്രസംഗം", "മധുരമലയാളം",
+                    "ഖുർആൻ പ്രഭാഷണം", "അനൗൺസ്മെന്റ്", "മലയാള ഗാനം", "അറബി ഗാനം",
+                    "നിമിഷ പ്രസംഗം", "സംഘഗാനം"
+                ],
+                offStage: [
+                    "മലയാള പ്രബന്ധം", "ഇംഗ്ലീഷ് പ്രബന്ധം", "അറബിക് പ്രബന്ധം", "മലയാളം കയ്യെഴുത്ത്",
+                    "ഇംഗ്ലീഷ് കയ്യെഴുത്ത്", "അറബിക് കയ്യെഴുത്ത്", "ചിത്ര രചന", "പോസ്റ്റർ ഡിസൈൻ",
+                    "അറബി വായന", "കഥാരചന", "അടിക്കുറിപ്പ് രചന", "Al Poster Design",
+                    "സുഡോക്കോ", "ഹിഫ്ള്", "കാലിഗ്രഫി", "കമ്പ്യൂട്ടർ ടൈപ്പിംഗ്",
+                    "ട്രാൻസിലേഷൻ M to A", "ട്രാൻസിലേഷൻ M to E", "അറബിക് പദപ്പയറ്റ്",
+                    "ക്വിസ്", "Writing", "മദ്ഹ്ഗാന രചന"
+                ]
             },
             junior: {
-                onStage: ["ഖിറാഅത്ത്", "കവിതാപാരായണം", "Arabic Song", "പ്രസംഗം മലയാളം", "മധുര മലയാളം", "സംഘഗാനം", "English Speech", "അറബി ഗാനം", "മലയാള ഗാനം"],
-                offStage: ["Pencil Drawing", "Hand Writing"]
+                onStage: [
+                    "ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "ഇംഗ്ലീഷ് പ്രസംഗം", "മധുരമലയാളം",
+                    "അനൗൺസ്മെന്റ്", "മലയാള ഗാനം", "അറബി ഗാനം", "കവിത പാരായണം",
+                    "സംഘഗാനം"
+                ],
+                offStage: [
+                    "മലയാള പ്രബന്ധം", "ഇംഗ്ലീഷ് പ്രബന്ധം", "അറബിക് പ്രബന്ധം", "മലയാളം കയ്യെഴുത്ത്",
+                    "ഇംഗ്ലീഷ് കയ്യെഴുത്ത്", "അറബിക് കയ്യെഴുത്ത്", "ചിത്ര രചന", "പോസ്റ്റർ ഡിസൈൻ",
+                    "അറബി വായന", "കഥാരചന", "അടിക്കുറിപ്പ് രചന", "ഇംഗ്ലീഷ് വായന",
+                    "IQ Test", "അറബിക് പദപ്പയറ്റ്", "ഹിഫ്ള്", "കാലിഗ്രഫി", "ക്വിസ്"
+                ]
             },
             subjunior: {
-                onStage: ["മലയാള ഗാനം", "സംഘഗാനം", "ഖിറാഅത്ത്", "കഥ പറയൽ", "അറബി ഗാനം", "ബാങ്ക് വിളി", "മലയാള പ്രസംഗം"],
-                offStage: ["Coloring", "Poem Recitation"]
+                onStage: [
+                    "ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "കഥ പറയൽ", "ബാങ്ക് വിളി",
+                    "മലയാള ഗാനം", "അറബി ഗാനം", "സംഘഗാനം"
+                ],
+                offStage: [
+                    "മലയാള പ്രബന്ധം", "പെൻസിൽ ഡ്രോയിംഗ്", "ഇംഗ്ലീഷ് വായന", "മലയാളം കയ്യെഴുത്ത്",
+                    "ഇംഗ്ലീഷ് കയ്യെഴുത്ത്", "അറബിക് കയ്യെഴുത്ത്", "ചിത്ര രചന", "മലയാളം വായന",
+                    "കാലിഗ്രഫി", "ഖുർആൻ മെമ്മറി", "കഥാരചന", "ക്വിസ്", "മെമ്മറി ടെസ്റ്റ്"
+                ]
             },
             general: {
-                onStage: ["Table Talk", "Motivation", "ബുർദ", "Campus Song", "തദ്‌രീസ്", "കഥാ പ്രസംഗം", "ഖുതുബ", "ഖവാലി"],
-                offStage: ["Wall Poster", "Magazine"]
+                onStage: [
+                    "മോട്ടിവേഷൻ സ്പീച്ച്", "കഥാപ്രസംഗം", "ബുർദ", "റീൽ മേക്കിങ്",
+                    "ക്യാമ്പസ് സോങ്", "തദ്‌രീസ്", "ഖുതുബ & മആശറ", "സയൻസ് പ്രൊജക്ട്",
+                    "Table Talk", "ഖവാലി", "സ്പോട്ട് മാഗസിൻ"
+                ],
+                offStage: [
+                    "മോട്ടിവേഷൻ സ്പീച്ച്", "കഥാപ്രസംഗം", "ബുർദ", "റീൽ മേക്കിങ്",
+                    "ക്യാമ്പസ് സോങ്", "തദ്‌രീസ്", "ഖുതുബ & മആശറ", "സയൻസ് പ്രൊജക്ട്",
+                    "Table Talk", "ഖവാലി", "സ്പോട്ട് മാഗസിൻ"
+                ]
+            }
+        };
+
+        // Exact students from Team List (Team A = ZELLIJ, Team B = IZNIK)
+        const EXACT_TEAM_ROSTERS = {
+            teamA: {
+                senior: [
+                    "300. Safwan (C)", "301. Ramees (Vc)", "302. fayiz (Vc)", "303. Thangal",
+                    "304. Asaf", "305. Thasnif", "306. Thwahir", "307. Irfan"
+                ],
+                junior: [
+                    "308. Qasim", "309. Sinan MT", "310. Ashiq", "311. Saeed"
+                ],
+                subjunior: [
+                    "312. Shahin", "313. Muhsin", "314. Razi", "315. Anshid"
+                ]
+            },
+            teamB: {
+                senior: [
+                    "100. Shibili (C)", "101. Ismail (Vc)", "102. Abdul vahab (Vc)", "103. Sinan P.k",
+                    "104. Adhil", "105. Rahees", "106. Amir", "107. Afsal"
+                ],
+                junior: [
+                    "108. Sinan edayoor", "109. Sinan cherushola", "110. Aslam", "111. Hijaz", "112. Jazeel"
+                ],
+                subjunior: [
+                    "113. Nijad", "114. Farhan", "115. Nusaif"
+                ]
             }
         };
 
@@ -1220,7 +858,9 @@
         function onProgramDropdownSelect() {
             const drop = document.getElementById("resProgSelect");
             const custom = document.getElementById("resProgCustom");
-            if (drop && custom && drop.value) custom.value = drop.value;
+            if (drop && custom && drop.value) {
+                custom.value = drop.value;
+            }
             updatePosterPreview();
         }
 
@@ -1234,21 +874,41 @@
             return String(list.length + 1).padStart(2, "0");
         }
 
+        function getStudentsForSelectedCategory(cKey) {
+            const teams = normalizeTeamsData(appData.teams);
+            const getList = (tKey, cat) => {
+                const arr = (teams[tKey] && Array.isArray(teams[tKey][cat]) && teams[tKey][cat].length > 0)
+                    ? teams[tKey][cat]
+                    : (EXACT_TEAM_ROSTERS[tKey]?.[cat] || []);
+                return arr.map(s => String(s).trim()).filter(Boolean);
+            };
+
+            const buildEntries = (cat) => [
+                ...getList("teamA", cat).map(name => ({ name, team: "teamA", label: `🔵 ${name} (ZELLIJ)` })),
+                ...getList("teamB", cat).map(name => ({ name, team: "teamB", label: `🟣 ${name} (IZNIK)` }))
+            ];
+
+            if (cKey === "general") {
+                return [...buildEntries("senior"), ...buildEntries("junior"), ...buildEntries("subjunior")];
+            }
+            return buildEntries(cKey);
+        }
+
         function updatePosterPreview() {
             const resInput = document.getElementById("resNoInput");
             const resNo = (resInput && resInput.value) ? resInput.value : getNextAutoResultNo();
             const subTitle = (document.getElementById("resSubTitleInput")?.value || "SENIOR").trim();
             const progCustom = (document.getElementById("resProgCustom")?.value || "").trim();
             const progDrop = document.getElementById("resProgSelect")?.value || "";
-            const progName = progCustom || progDrop || "QIRA'ATH";
+            const progName = progCustom || progDrop || "ഖിറാഅത്ത്";
 
-            const w1Name = (document.getElementById("win1Name")?.value || "").trim() || "MUHAMMED ISMAIL";
+            const w1Name = (document.getElementById("win1Name")?.value || "").trim() || "300. Safwan (C)";
             const w1Team = resolveTeamKey(document.getElementById("win1Team")?.value || "teamA") === "teamB" ? "IZNIK" : "ZELLIJ";
 
-            const w2Name = (document.getElementById("win2Name")?.value || "").trim() || "MUHAMMED RAMEES";
+            const w2Name = (document.getElementById("win2Name")?.value || "").trim() || "100. Shibili (C)";
             const w2Team = resolveTeamKey(document.getElementById("win2Team")?.value || "teamB") === "teamB" ? "IZNIK" : "ZELLIJ";
 
-            const w3Name = (document.getElementById("win3Name")?.value || "").trim() || "MUHAMMED ADHIL";
+            const w3Name = (document.getElementById("win3Name")?.value || "").trim() || "301. Ramees (Vc)";
             const w3Team = resolveTeamKey(document.getElementById("win3Team")?.value || "teamA") === "teamB" ? "IZNIK" : "ZELLIJ";
 
             document.querySelectorAll(".dyn-resno").forEach(el => el.textContent = resNo);
@@ -1287,39 +947,39 @@
             const catSelect = document.getElementById("resCatSelect");
             const secSelect = document.getElementById("resSectionSelect");
             const progSelect = document.getElementById("resProgSelect");
+            const progCustom = document.getElementById("resProgCustom");
             if (!catSelect || !secSelect || !progSelect) return;
 
             const catVal = catSelect.value || "Senior";
             const secVal = secSelect.value || "onStage";
             const cKey = normalizeCategoryKey(catVal);
 
-            const progs = normalizeProgramsData(appData.programs);
-            let sectionProgs = (progs[cKey] && progs[cKey][secVal]) ? progs[cKey][secVal] : [];
-            if (!sectionProgs.length && FALLBACK_SCHEDULE_PROGRAMS[cKey]?.[secVal]) {
-                sectionProgs = FALLBACK_SCHEDULE_PROGRAMS[cKey][secVal];
+            let sectionProgs = EXACT_CATEGORY_PROGRAMS[cKey]?.[secVal] || [];
+            if (cKey === "general" && appData.programs?.general?.onStage?.length) {
+                sectionProgs = appData.programs.general.onStage;
             }
 
-            progSelect.innerHTML = "";
-            sectionProgs.forEach((p, idx) => {
+            progSelect.innerHTML = "<option value=''>-- പ്രോഗ്രാം തിരഞ്ഞെടുക്കുക --</option>";
+            sectionProgs.forEach((p) => {
                 const opt = document.createElement("option");
                 opt.value = p;
                 opt.textContent = p;
-                if (idx === 0) opt.selected = true;
                 progSelect.appendChild(opt);
             });
 
-            const teams = normalizeTeamsData(appData.teams);
-            const rosterKey = cKey === "general" ? "senior" : cKey;
-            const combined = [
-                ...(teams.teamA[rosterKey] || []).map(s => ({ name: s.replace(/(\(C\)|\(Vc\))/g, "").trim(), team: "teamA", label: `🔵 ${s} (ZELLIJ)` })),
-                ...(teams.teamB[rosterKey] || []).map(s => ({ name: s.replace(/(\(C\)|\(Vc\))/g, "").trim(), team: "teamB", label: `🟣 ${s} (IZNIK)` }))
-            ];
+            if (sectionProgs.length > 0) {
+                progSelect.value = sectionProgs[0];
+                if (progCustom && !document.getElementById("editingResultId")?.value) {
+                    progCustom.value = sectionProgs[0];
+                }
+            }
 
+            const rosterEntries = getStudentsForSelectedCategory(cKey);
             [1, 2, 3].forEach(rank => {
                 const sel = document.getElementById(`selWinner${rank}`);
                 if (sel) {
                     sel.innerHTML = "<option value=''>-- വിദ്യാർത്ഥിയെ തിരഞ്ഞെടുക്കുക --</option>";
-                    combined.forEach(st => {
+                    rosterEntries.forEach(st => {
                         const winOpt = document.createElement("option");
                         winOpt.value = `${st.name}|${st.team}`;
                         winOpt.textContent = st.label;
@@ -1329,7 +989,10 @@
             });
 
             const subTitleInput = document.getElementById("resSubTitleInput");
-            if (subTitleInput) subTitleInput.value = catVal.toUpperCase();
+            if (subTitleInput) {
+                const secLabel = secVal === "onStage" ? "ON STAGE" : "OFF STAGE";
+                subTitleInput.value = `${catVal.toUpperCase()} • ${secLabel}`;
+            }
 
             const resInput = document.getElementById("resNoInput");
             if (resInput && !document.getElementById("editingResultId")?.value) {
