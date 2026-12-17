@@ -1,6 +1,6 @@
 :root {
     --bg-color: #f4f8e8;
-    --card-bg: rgba(255, 255, 255, 0.88);
+    --card-bg: rgba(255, 255, 255, 0.9);
     --text-color: #0f172a;
     --text-muted: #475569;
     --border-color: #d4af37;
@@ -14,7 +14,7 @@
 
 [data-theme="dark"] {
     --bg-color: #062019;
-    --card-bg: rgba(15, 45, 36, 0.88);
+    --card-bg: rgba(15, 45, 36, 0.9);
     --text-color: #f8fafc;
     --text-muted: #cbd5e1;
     --border-color: #eab308;
@@ -245,9 +245,9 @@ body.admin-mode .admin-only {
 }
 
 .nav-card {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(240, 253, 244, 0.85));
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(240, 253, 244, 0.88));
     color: #0f172a;
-    border: 1.5px solid rgba(212, 175, 55, 0.7);
+    border: 1.5px solid rgba(212, 175, 55, 0.72);
     border-radius: 14px;
     padding: 14px 12px;
     display: flex;
@@ -259,7 +259,7 @@ body.admin-mode .admin-only {
 }
 
 [data-theme="dark"] .nav-card {
-    background: linear-gradient(145deg, rgba(6, 78, 59, 0.75), rgba(15, 23, 42, 0.85));
+    background: linear-gradient(145deg, rgba(6, 78, 59, 0.78), rgba(15, 23, 42, 0.88));
     color: #f8fafc;
 }
 
@@ -295,15 +295,15 @@ body.admin-mode .admin-only {
     transform: translateX(4px);
 }
 
-/* Nature Animations on Homepage */
+/* Realistic Nature Animations */
 @keyframes treeSwayLeft {
-    0%, 100% { transform: rotate(-2.5deg); }
-    50% { transform: rotate(3deg); }
+    0%, 100% { transform: rotate(-3.2deg) translateY(0); }
+    50% { transform: rotate(3.8deg) translateY(2px); }
 }
 
 @keyframes treeSwayRight {
-    0%, 100% { transform: rotate(2.5deg); }
-    50% { transform: rotate(-3deg); }
+    0%, 100% { transform: rotate(3.2deg) translateY(0); }
+    50% { transform: rotate(-3.8deg) translateY(2px); }
 }
 
 @keyframes buntingSway {
@@ -311,44 +311,43 @@ body.admin-mode .admin-only {
     50% { transform: rotate(1.5deg) translateY(3px); }
 }
 
-@keyframes leafFall {
+@keyframes realisticLeafFall {
     0% {
-        transform: translate3d(0, -40px, 0) rotate(0deg);
+        transform: translate3d(0, -45px, 0) rotate(0deg) scale(0.95);
         opacity: 0;
     }
-    15% {
+    15% { opacity: 0.95; }
+    50% {
+        transform: translate3d(44px, 240px, 0) rotate(155deg) scale(1);
         opacity: 0.92;
     }
-    50% {
-        transform: translate3d(38px, 240px, 0) rotate(140deg);
-        opacity: 0.9;
-    }
-    85% {
-        opacity: 0.85;
-    }
-    100% {
-        transform: translate3d(-25px, 520px, 0) rotate(300deg);
-        opacity: 0;
-    }
-}
-
-@keyframes birdFlyRight {
-    0% {
-        transform: translateX(-12vw) translateY(0px) scale(0.95);
-        opacity: 0;
-    }
-    15% { opacity: 0.85; }
-    50% { transform: translateX(50vw) translateY(-16px) scale(1); }
     85% { opacity: 0.85; }
     100% {
-        transform: translateX(112vw) translateY(8px) scale(0.95);
+        transform: translate3d(-32px, 540px, 0) rotate(320deg) scale(0.92);
         opacity: 0;
     }
 }
 
-@keyframes wingFlap {
-    0%, 100% { transform: scaleY(1); }
-    50% { transform: scaleY(0.35); }
+@keyframes birdGlideAcross {
+    0% {
+        transform: translateX(-14vw) translateY(6px);
+        opacity: 0;
+    }
+    12% { opacity: 0.95; }
+    50% {
+        transform: translateX(50vw) translateY(-18px);
+        opacity: 0.95;
+    }
+    88% { opacity: 0.95; }
+    100% {
+        transform: translateX(114vw) translateY(4px);
+        opacity: 0;
+    }
+}
+
+@keyframes realisticWingBeat {
+    0%, 100% { transform: rotateX(0deg) scaleY(1); }
+    50% { transform: rotateX(65deg) scaleY(0.45); }
 }
 
 @keyframes waveMoveBack {
@@ -361,19 +360,22 @@ body.admin-mode .admin-only {
     100% { transform: translateX(0); }
 }
 
-@keyframes fishLeap {
+@keyframes gameFishJump {
     0%, 100% {
-        transform: translate(0, 8px) rotate(18deg);
+        transform: translate(0, 12px) rotate(22deg) scale(0.96);
         opacity: 0;
     }
-    20% { opacity: 1; }
-    50% {
-        transform: translate(26px, -24px) rotate(-22deg);
+    18% {
         opacity: 1;
+        transform: translate(10px, -4px) rotate(6deg) scale(1);
     }
-    80% {
-        transform: translate(52px, 6px) rotate(32deg);
-        opacity: 0.9;
+    50% {
+        opacity: 1;
+        transform: translate(32px, -28px) rotate(-24deg) scale(1.04);
+    }
+    82% {
+        opacity: 0.95;
+        transform: translate(56px, 4px) rotate(36deg) scale(0.98);
     }
 }
 
@@ -384,12 +386,12 @@ body.admin-mode .admin-only {
 
 .tree-branch-left {
     transform-origin: top left;
-    animation: treeSwayLeft 5.5s ease-in-out infinite;
+    animation: treeSwayLeft 5.2s ease-in-out infinite;
 }
 
 .tree-branch-right {
     transform-origin: top right;
-    animation: treeSwayRight 6s ease-in-out infinite;
+    animation: treeSwayRight 5.8s ease-in-out infinite;
 }
 
 .bunting-sway {
@@ -399,31 +401,33 @@ body.admin-mode .admin-only {
 
 .falling-leaf {
     position: absolute;
-    top: -30px;
+    top: -35px;
     pointer-events: none;
     z-index: 6;
-    animation: leafFall linear infinite;
+    animation: realisticLeafFall linear infinite;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.16));
 }
 
 .flying-bird-wrap {
     position: absolute;
     pointer-events: none;
     z-index: 7;
-    animation: birdFlyRight linear infinite;
+    animation: birdGlideAcross linear infinite;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
 }
 
-.bird-wings {
-    transform-origin: center;
-    animation: wingFlap 0.42s ease-in-out infinite;
+.bird-wing-top {
+    transform-origin: 18px 14px;
+    animation: realisticWingBeat 0.38s ease-in-out infinite;
 }
 
 .sea-ocean-stage {
     position: relative;
     width: 100%;
-    height: 115px;
+    height: 122px;
     overflow: hidden;
-    background: linear-gradient(180deg, rgba(224, 242, 254, 0) 0%, rgba(14, 165, 233, 0.25) 45%, rgba(2, 132, 199, 0.85) 100%);
-    margin-top: 24px;
+    background: linear-gradient(180deg, rgba(224, 242, 254, 0) 0%, rgba(14, 165, 233, 0.28) 42%, rgba(3, 105, 161, 0.92) 100%);
+    margin-top: 22px;
     z-index: 5;
 }
 
@@ -432,9 +436,9 @@ body.admin-mode .admin-only {
     bottom: 0;
     left: 0;
     width: 200%;
-    height: 68px;
+    height: 70px;
     display: flex;
-    animation: waveMoveBack 9s linear infinite;
+    animation: waveMoveBack 8.5s linear infinite;
 }
 
 .sea-wave-track-front {
@@ -442,17 +446,18 @@ body.admin-mode .admin-only {
     bottom: 0;
     left: 0;
     width: 200%;
-    height: 54px;
+    height: 56px;
     display: flex;
-    animation: waveMoveFront 6.5s linear infinite;
+    animation: waveMoveFront 6s linear infinite;
 }
 
-.leaping-fish {
+.game-fish-actor {
     position: absolute;
-    bottom: 24px;
+    bottom: 22px;
     pointer-events: none;
     z-index: 8;
-    animation: fishLeap 4.6s ease-in-out infinite;
+    animation: gameFishJump 4.4s ease-in-out infinite;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.28));
 }
 
 /* Poster Builder & Results Studio Styles */
