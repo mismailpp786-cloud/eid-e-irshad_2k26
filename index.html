@@ -13,14 +13,13 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .hero {
-            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 32%, #fef9c3 68%, #bbf7d0 100%);
+            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 36%, #fef9c3 72%, #f4f8e8 100%);
             color: #0f172a;
-            padding: 20px 14px 40px;
+            padding: 16px 14px 34px;
             text-align: center;
-            border-bottom: 4px solid #d4af37;
+            border-bottom: none;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 10px 28px rgba(6, 78, 59, 0.16);
         }
 
         .hero-sky-clouds-layer { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
@@ -33,23 +32,23 @@
             .tree-branch-right { top: -6px; right: -24px; width: 118px; height: 105px; }
         }
 
-        .hero-bunting-layer { position: absolute; top: 40px; left: 0; width: 100%; pointer-events: none; z-index: 5; }
+        .hero-bunting-layer { position: absolute; top: 38px; left: 0; width: 100%; pointer-events: none; z-index: 5; }
         .hero-content { position: relative; z-index: 10; max-width: 780px; margin: 0 auto; }
         .college-top-label { font-family: 'Montserrat', 'Anek Malayalam', sans-serif; font-size: 0.84rem; font-weight: 800; color: #064e3b; margin-bottom: 4px; }
-        .hero-calligraphy-img { max-height: 72px !important; width: auto !important; max-width: 82% !important; object-fit: contain; margin: 4px auto; display: block; filter: brightness(0) saturate(100%); }
-        .calligraphy-fallback { font-family: 'Anek Malayalam', sans-serif; font-size: 1.45rem; font-weight: 900; color: #0f172a; margin-bottom: 4px; }
-        .malayalam-tagline { font-family: 'Anek Malayalam', sans-serif; font-size: 1rem; font-weight: 800; color: #065f46; margin: 2px 0 6px; }
-        .main-title-poster { font-family: 'Montserrat', sans-serif; font-size: clamp(2.1rem, 6.2vw, 3.5rem); font-weight: 900; line-height: 1.02; margin: 4px 0; color: #991b1b; text-shadow: 0 3px 0 #fde047, 0 8px 18px rgba(153, 27, 27, 0.25); }
-        .sub-title-fiesta { font-family: 'Montserrat', sans-serif; font-size: clamp(1rem, 2.8vw, 1.4rem); font-weight: 900; color: #78350f; margin: 2px 0 8px; }
+        .hero-calligraphy-img { max-height: 70px !important; width: auto !important; max-width: 82% !important; object-fit: contain; margin: 4px auto; display: block; filter: brightness(0) saturate(100%); }
+        .calligraphy-fallback { font-family: 'Anek Malayalam', sans-serif; font-size: 1.4rem; font-weight: 900; color: #0f172a; margin-bottom: 4px; }
+        .malayalam-tagline { font-family: 'Anek Malayalam', sans-serif; font-size: 0.98rem; font-weight: 800; color: #065f46; margin: 2px 0 4px; }
+        .main-title-poster { font-family: 'Montserrat', sans-serif; font-size: clamp(2.1rem, 6.2vw, 3.5rem); font-weight: 900; line-height: 1.02; margin: 2px 0; color: #991b1b; text-shadow: 0 3px 0 #fde047, 0 8px 18px rgba(153, 27, 27, 0.25); }
+        .sub-title-fiesta { font-family: 'Montserrat', sans-serif; font-size: clamp(1rem, 2.8vw, 1.4rem); font-weight: 900; color: #78350f; margin: 2px 0 6px; }
         .samajam-badge { background: #991b1b; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 800; padding: 5px 14px; border-radius: 6px; display: inline-block; }
-        .dec-date-card { display: inline-block; margin-top: 12px; background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%); border: 2px solid #fbbf24; border-radius: 12px; overflow: hidden; min-width: 220px; }
+        .dec-date-card { display: inline-block; margin-top: 10px; background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%); border: 2px solid #fbbf24; border-radius: 12px; overflow: hidden; min-width: 220px; }
         .dec-month-bar { background: #991b1b; color: #fef08a; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 900; padding: 4px 10px; border-bottom: 1px solid rgba(251, 191, 36, 0.45); }
         .dec-days-row { display: grid; grid-template-columns: repeat(3, 1fr); color: #ffffff; padding: 6px; }
         .dec-day-col { padding: 0 8px; border-right: 1px solid rgba(255, 255, 255, 0.28); }
         .dec-day-col:last-child { border-right: none; }
         .dec-day-col .num { display: block; font-family: 'Montserrat', sans-serif; font-size: 1.3rem; font-weight: 900; line-height: 1.1; }
         .dec-day-col .day { display: block; font-family: 'Montserrat', sans-serif; font-size: 0.65rem; font-weight: 700; color: #fde68a; }
-        .college-address-text { font-size: 0.76rem; font-weight: 700; color: #1e293b; margin-top: 8px; }
+        .college-address-text { font-size: 0.76rem; font-weight: 700; color: #1e293b; margin-top: 6px; }
 
         @keyframes cloudDriftSlow { 0% { transform: translateX(-8%); } 50% { transform: translateX(8%); } 100% { transform: translateX(-8%); } }
         .sky-cloud-puff { position: absolute; animation: cloudDriftSlow 20s ease-in-out infinite; opacity: 0.88; }
@@ -176,15 +175,14 @@
         </div>
     </div>
 
-    <!-- Sea Stage -->
     <div class="sea-ocean-stage" id="seaFishStage" aria-hidden="true">
         <div class="sea-wave-track-back">
-            <svg viewBox="0 0 1200 32" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,16 Q150,2 300,16 T600,16 T900,16 T1200,16 L1200,32 L0,32 Z" fill="#0369a1" opacity="0.72"/></svg>
-            <svg viewBox="0 0 1200 32" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,16 Q150,2 300,16 T600,16 T900,16 T1200,16 L1200,32 L0,32 Z" fill="#0369a1" opacity="0.72"/></svg>
+            <svg viewBox="0 0 1200 32" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,16 Q150,2 300,16 T600,16 T900,16 T1200,16 L1200,32 L0,32 Z" fill="#0369a1" opacity="0.55"/></svg>
+            <svg viewBox="0 0 1200 32" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,16 Q150,2 300,16 T600,16 T900,16 T1200,16 L1200,32 L0,32 Z" fill="#0369a1" opacity="0.55"/></svg>
         </div>
         <div class="sea-wave-track-front">
-            <svg viewBox="0 0 1200 26" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,12 Q150,24 300,12 T600,12 T900,12 T1200,12 L1200,26 L0,26 Z" fill="#38bdf8" opacity="0.88"/></svg>
-            <svg viewBox="0 0 1200 26" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,12 Q150,24 300,12 T600,12 T900,12 T1200,12 L1200,26 L0,26 Z" fill="#38bdf8" opacity="0.88"/></svg>
+            <svg viewBox="0 0 1200 26" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,12 Q150,24 300,12 T600,12 T900,12 T1200,12 L1200,26 L0,26 Z" fill="#38bdf8" opacity="0.72"/></svg>
+            <svg viewBox="0 0 1200 26" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,12 Q150,24 300,12 T600,12 T900,12 T1200,12 L1200,26 L0,26 Z" fill="#38bdf8" opacity="0.72"/></svg>
         </div>
 
         <div class="sea-water-clip" id="seaWaterClip">
@@ -229,26 +227,20 @@
             }
         })();
 
-        // Distinct birds flying between tree branches & swooping down to peck water
-        (function initHeroBranchAndWaterPeckBirds() {
+        // 9 Birds: fly between trees, perch on tree branches, and dive to catch a tiny fish from the water
+        (function initFullBirdEcosystem() {
             const hero = document.getElementById("mainHeroSection");
-            const seaStage = document.getElementById("seaFishStage");
-            if (!hero || !seaStage) return;
+            if (!hero) return;
 
             const isMobile = window.innerWidth <= 640;
             const speedScale = isMobile ? 0.65 : 1.0;
 
             const birdDesigns = [
-                // Red Cardinal
-                `<svg width="46" height="32" viewBox="0 0 50 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#ef4444" stroke="#0f172a" stroke-width="1"/><path d="M26,14 L29,9 L33,14 Z" fill="#dc2626" stroke="#0f172a" stroke-width="0.9"/><circle cx="33" cy="16" r="4.2" fill="#ef4444" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#38bdf8" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#1e293b"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#334155" stroke="#0f172a" stroke-width="0.7"/></g></svg>`,
-                // Yellow Goldfinch
-                `<svg width="46" height="32" viewBox="0 0 50 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#facc15" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#38bdf8" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#334155"/><circle cx="34.2" cy="15.2" r="1.2" fill="#fff"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#475569" stroke="#0f172a" stroke-width="0.7"/></g></svg>`,
-                // Blue Jay / Tit
-                `<svg width="46" height="32" viewBox="0 0 50 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#f472b6" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.2" fill="#2563eb" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#a855f7" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#1d4ed8"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#1e40af" stroke="#0f172a" stroke-width="0.7"/></g></svg>`,
-                // Orange Finch
-                `<svg width="46" height="32" viewBox="0 0 50 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#fb923c" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.2" fill="#f97316" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#475569" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#7c2d12"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#9a3412" stroke="#0f172a" stroke-width="0.7"/></g></svg>`,
-                // Olive Green Warbler
-                `<svg width="46" height="32" viewBox="0 0 50 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#60a5fa" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.2" fill="#4ade80" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#fb923c" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#0284c7"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#2563eb" stroke="#0f172a" stroke-width="0.7"/></g></svg>`
+                `<svg width="44" height="30" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#ef4444" stroke="#0f172a" stroke-width="1"/><path d="M26,14 L29,9 L33,14 Z" fill="#dc2626" stroke="#0f172a" stroke-width="0.9"/><circle cx="33" cy="16" r="4.2" fill="#ef4444" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#38bdf8" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#1e293b"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#334155" stroke="#0f172a" stroke-width="0.7"/></g><g class="bird-caught-fish" style="display:none;"><path d="M43,17 Q48,14 52,17 Q48,20 43,17 Z" fill="#fb923c" stroke="#0f172a" stroke-width="0.6"/></g></svg>`,
+                `<svg width="44" height="30" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#facc15" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#38bdf8" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#334155"/><circle cx="34.2" cy="15.2" r="1.2" fill="#fff"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#475569" stroke="#0f172a" stroke-width="0.7"/></g><g class="bird-caught-fish" style="display:none;"><path d="M43,17 Q48,14 52,17 Q48,20 43,17 Z" fill="#fb923c" stroke="#0f172a" stroke-width="0.6"/></g></svg>`,
+                `<svg width="44" height="30" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#f472b6" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.2" fill="#2563eb" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#a855f7" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#1d4ed8"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#1e40af" stroke="#0f172a" stroke-width="0.7"/></g><g class="bird-caught-fish" style="display:none;"><path d="M43,17 Q48,14 52,17 Q48,20 43,17 Z" fill="#fb923c" stroke="#0f172a" stroke-width="0.6"/></g></svg>`,
+                `<svg width="44" height="30" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#fb923c" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.2" fill="#f97316" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#475569" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#7c2d12"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#9a3412" stroke="#0f172a" stroke-width="0.7"/></g><g class="bird-caught-fish" style="display:none;"><path d="M43,17 Q48,14 52,17 Q48,20 43,17 Z" fill="#fb923c" stroke="#0f172a" stroke-width="0.6"/></g></svg>`,
+                `<svg width="44" height="30" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#60a5fa" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.2" fill="#4ade80" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#fb923c" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#0284c7"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#2563eb" stroke="#0f172a" stroke-width="0.7"/></g><g class="bird-caught-fish" style="display:none;"><path d="M43,17 Q48,14 52,17 Q48,20 43,17 Z" fill="#fb923c" stroke="#0f172a" stroke-width="0.6"/></g></svg>`
             ];
 
             function spawnPeckSplash(screenX, screenY) {
@@ -261,87 +253,106 @@
             }
 
             const birds = [];
-            for (let i = 0; i < 6; i++) {
+            for (let i = 0; i < 9; i++) {
                 const el = document.createElement("div");
-                el.className = "hero-flying-bird";
+                el.className = "scene-flying-bird";
                 el.innerHTML = birdDesigns[i % birdDesigns.length];
                 hero.appendChild(el);
 
-                const heroH = hero.clientHeight || 360;
+                const heroW = hero.clientWidth || window.innerWidth;
+                const heroH = hero.clientHeight || 340;
+
                 const bObj = {
                     el,
-                    x: Math.random() * Math.max(180, (hero.clientWidth || window.innerWidth) - 80) + 20,
-                    y: 28 + Math.random() * Math.min(130, heroH * 0.4),
-                    vx: (i % 2 === 0 ? 1 : -1) * (1.25 + Math.random() * 0.6) * speedScale,
+                    fishEl: el.querySelector(".bird-caught-fish"),
+                    x: Math.random() * Math.max(160, heroW - 80) + 20,
+                    y: 22 + Math.random() * Math.min(125, heroH * 0.38),
+                    vx: (i % 2 === 0 ? 1 : -1) * (1.15 + Math.random() * 0.65) * speedScale,
                     vy: 0,
-                    state: "branch_fly", // "branch_fly" -> "peck_dive" -> "climb_back"
-                    timer: 140 + i * 75,
-                    peckCount: 0,
+                    state: "branch_fly", // branch_fly | perching | diving_fish | lifting_fish
+                    timer: 130 + i * 55,
                     phase: Math.random() * Math.PI * 2
                 };
                 birds.push(bObj);
 
                 el.addEventListener("pointerdown", (e) => {
                     e.stopPropagation();
-                    bObj.state = "climb_back";
-                    bObj.vx = -bObj.vx;
-                    bObj.vy = -1.6 * speedScale;
+                    el.classList.remove("perched");
+                    bObj.fishEl.style.display = "none";
+                    bObj.state = "branch_fly";
+                    bObj.vx = -bObj.vx * 1.2;
+                    bObj.timer = 180;
                 });
             }
 
             function stepBirds() {
                 const w = hero.clientWidth || window.innerWidth;
-                const h = hero.clientHeight || 360;
-                const peckLineY = h - 34;
+                const h = hero.clientHeight || 340;
+                const perchY = isMobile ? 48 : 82;
+                const leftPerchX = isMobile ? 38 : 110;
+                const rightPerchX = w - (isMobile ? 82 : 160);
+                const diveBottomY = h - 26;
 
                 birds.forEach((b, idx) => {
                     b.phase += 0.05;
                     b.timer--;
 
-                    if (b.state === "branch_fly") {
-                        // Glide between left and right tree branch areas
-                        const targetX = idx % 2 === 0 ? w * 0.78 : w * 0.2;
-                        b.vx += Math.sign(targetX - b.x) * 0.03 * speedScale;
-                        const maxVx = 1.7 * speedScale;
+                    if (b.state === "perching") {
+                        b.el.classList.add("perched");
+                        if (b.timer <= 0) {
+                            b.el.classList.remove("perched");
+                            b.state = "branch_fly";
+                            b.vx = (b.x < w / 2 ? 1 : -1) * (1.4 * speedScale);
+                            b.timer = 190 + idx * 35;
+                        }
+                    } else if (b.state === "branch_fly") {
+                        const targetX = idx % 2 === 0 ? rightPerchX : leftPerchX;
+                        b.vx += Math.sign(targetX - b.x) * 0.025 * speedScale;
+                        const maxVx = 1.8 * speedScale;
                         b.vx = Math.max(-maxVx, Math.min(maxVx, b.vx));
-                        b.vy = Math.sin(b.phase) * 0.42 * speedScale;
+                        b.vy = Math.sin(b.phase) * 0.4 * speedScale;
 
                         b.x += b.vx;
                         b.y += b.vy;
-                        if (b.y < 16) b.y = 16;
-                        if (b.y > Math.max(95, h * 0.45)) b.y = Math.max(95, h * 0.45);
+                        if (b.y < 14) b.y = 14;
+                        if (b.y > Math.max(90, h * 0.44)) b.y = Math.max(90, h * 0.44);
 
-                        if (b.timer <= 0 && idx % 2 === 0) {
-                            b.state = "peck_dive";
-                            b.peckCount = 0;
-                            b.timer = 130;
+                        if (b.timer <= 0) {
+                            if (idx % 3 === 0) {
+                                b.state = "diving_fish";
+                                b.timer = 130;
+                            } else {
+                                b.state = "perching";
+                                b.x = idx % 2 === 0 ? rightPerchX : leftPerchX;
+                                b.y = perchY + (idx % 2 === 0 ? 4 : -4);
+                                b.timer = 115;
+                            }
                         }
-                    } else if (b.state === "peck_dive") {
-                        // Dive down to peck the water
-                        b.x += b.vx * 0.85;
+                    } else if (b.state === "diving_fish") {
+                        b.x += b.vx * 0.75;
                         b.y += 2.2 * speedScale;
-                        if (b.y >= peckLineY) {
-                            b.y = peckLineY;
-                            b.peckCount++;
+                        if (b.y >= diveBottomY) {
+                            b.y = diveBottomY;
+                            b.fishEl.style.display = "block";
                             const rect = b.el.getBoundingClientRect();
-                            spawnPeckSplash(rect.left + 36, rect.top + 18);
-                            b.state = "climb_back";
-                            b.timer = 95;
+                            spawnPeckSplash(rect.left + 32, rect.top + 22);
+                            b.state = "lifting_fish";
+                            b.timer = 135;
                         }
-                    } else if (b.state === "climb_back") {
-                        // Rise back up toward tree branches
+                    } else if (b.state === "lifting_fish") {
                         b.x += b.vx;
                         b.y -= 1.8 * speedScale;
-                        if (b.y <= 34 || b.timer <= 0) {
+                        if (b.y <= 28 || b.timer <= 0) {
+                            b.fishEl.style.display = "none";
                             b.state = "branch_fly";
-                            b.timer = 200 + idx * 45;
+                            b.timer = 210 + idx * 30;
                         }
                     }
 
                     if (b.x > w + 25) b.x = -50;
                     if (b.x < -55) b.x = w + 20;
 
-                    const angle = b.state === "peck_dive" ? 28 : (b.state === "climb_back" ? -22 : Math.max(-16, Math.min(16, b.vy * 8)));
+                    const angle = b.state === "perching" ? 0 : (b.state === "diving_fish" ? 28 : (b.state === "lifting_fish" ? -24 : Math.max(-16, Math.min(16, b.vy * 8))));
                     b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) scaleX(${b.vx < 0 ? -1 : 1}) rotate(${angle}deg)`;
                 });
 
@@ -350,7 +361,6 @@
             requestAnimationFrame(stepBirds);
         })();
 
-        // Fish stay underwater inside #seaWaterClip; leaping fish jump in an arc above surface
         (function initUnderwaterAndLeapingFish() {
             const waterClip = document.getElementById("seaWaterClip");
             const stage = document.getElementById("seaFishStage");
@@ -400,7 +410,7 @@
             function stepSwimmers() {
                 const w = stage.clientWidth || window.innerWidth;
                 const waterTop = 36;
-                const waterBottom = 142;
+                const waterBottom = 140;
 
                 swimmers.forEach(s => {
                     s.phase += isMobile ? 0.025 : 0.05;
@@ -410,19 +420,11 @@
                         if (!s.jumping) {
                             s.y = 58 + Math.sin(s.phase) * 10;
                             s.jumpTimer--;
-                            if (s.jumpTimer <= 0) {
-                                s.jumping = true;
-                                s.jumpPhase = 0;
-                            }
+                            if (s.jumpTimer <= 0) { s.jumping = true; s.jumpPhase = 0; }
                         } else {
                             s.jumpPhase += 0.045;
-                            const arcHeight = Math.sin(s.jumpPhase * Math.PI) * 56;
-                            s.y = 34 - arcHeight;
-                            if (s.jumpPhase >= 1) {
-                                s.jumping = false;
-                                s.y = 58;
-                                s.jumpTimer = 240 + Math.random() * 140;
-                            }
+                            s.y = 34 - Math.sin(s.jumpPhase * Math.PI) * 56;
+                            if (s.jumpPhase >= 1) { s.jumping = false; s.y = 58; s.jumpTimer = 240 + Math.random() * 140; }
                         }
                     } else {
                         s.y += Math.sin(s.phase) * 0.35 * speedFactor;
