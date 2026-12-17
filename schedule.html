@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Upcoming Program Schedule — EID-E IRSHAD 2K26</title>
+    <title>Upcoming Program — EID-E IRSHAD 2K26</title>
     <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Firebase SDKs -->
@@ -13,216 +13,141 @@
 
     <link rel="stylesheet" href="style.css">
     <style>
-        .countdown-hero-card {
-            background: linear-gradient(135deg, #064e3b 0%, #065f46 55%, #022c22 100%);
+        .countdown-compact-card {
+            background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
             color: #ffffff;
             border: 2px solid #fbbf24;
-            border-radius: 18px;
-            padding: 18px;
-            margin-bottom: 18px;
-            box-shadow: var(--shadow-md);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 12px;
             text-align: center;
         }
-        .countdown-title {
-            font-family: 'Anek Malayalam', 'Montserrat', sans-serif;
-            font-size: 0.9rem;
+        .cd-label-sm {
+            font-size: 0.72rem;
             font-weight: 800;
             color: #fde047;
-            margin-bottom: 6px;
+            margin-bottom: 3px;
         }
-        .countdown-next-prog {
-            font-family: 'Montserrat', 'Anek Malayalam', sans-serif;
-            font-size: 1.25rem;
+        .cd-prog-sm {
+            font-size: 0.96rem;
             font-weight: 900;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
-        .countdown-clock-row {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
+        .cd-row-compact {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            max-width: 270px;
+            margin: 0 auto;
         }
-        .time-unit-box {
+        .cd-box-sm {
             background: rgba(0, 0, 0, 0.35);
-            border: 1.5px solid #fbbf24;
-            border-radius: 12px;
-            padding: 8px 14px;
-            min-width: 74px;
+            border: 1px solid #fbbf24;
+            border-radius: 8px;
+            padding: 5px 4px;
         }
-        .time-unit-num {
+        .cd-num-sm {
             display: block;
             font-family: 'Montserrat', sans-serif;
-            font-size: 1.45rem;
+            font-size: 1.05rem;
             font-weight: 900;
-            color: #ffffff;
             line-height: 1.1;
         }
-        .time-unit-lbl {
+        .cd-unit-sm {
             display: block;
-            font-size: 0.68rem;
-            font-weight: 800;
-            color: #fde68a;
-            margin-top: 2px;
-        }
-
-        .spotlight-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-        .spotlight-card {
-            background: var(--card-bg);
-            border-radius: 14px;
-            padding: 14px 16px;
-            border: 1.5px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-        }
-        .spotlight-card.live-now-card {
-            border: 2px solid #059669;
-            background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), var(--card-bg));
-        }
-        .spotlight-card.upcoming-red-card {
-            border: 2px solid #dc2626;
-            background: linear-gradient(145deg, rgba(220, 38, 38, 0.14), var(--card-bg));
-        }
-        .status-pill-live {
-            display: inline-block;
-            background: #059669;
-            color: #ffffff;
-            font-size: 0.68rem;
-            font-weight: 900;
-            padding: 2px 9px;
-            border-radius: 999px;
-            margin-bottom: 6px;
-            font-family: 'Montserrat', sans-serif;
-        }
-        .status-pill-upcoming-red {
-            display: inline-block;
-            background: #dc2626;
-            color: #ffffff;
-            font-size: 0.68rem;
-            font-weight: 900;
-            padding: 2px 9px;
-            border-radius: 999px;
-            margin-bottom: 6px;
-            font-family: 'Montserrat', sans-serif;
-        }
-        .status-pill-later {
-            display: inline-block;
-            background: rgba(220, 38, 38, 0.16);
-            color: #dc2626;
-            border: 1px solid #dc2626;
-            font-size: 0.68rem;
-            font-weight: 900;
-            padding: 2px 9px;
-            border-radius: 999px;
-            margin-bottom: 6px;
-            font-family: 'Montserrat', sans-serif;
-        }
-        .spot-prog-title {
-            font-size: 1.08rem;
-            font-weight: 900;
-            margin: 2px 0 4px;
-        }
-        .spot-meta {
-            font-size: 0.78rem;
+            font-size: 0.6rem;
             font-weight: 700;
-            color: var(--text-muted);
+            color: #fde68a;
         }
 
-        .day-tabs-bar {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 14px;
+        .compact-spot-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
         }
-        .day-tab-btn {
+        @media (max-width: 600px) {
+            .compact-spot-row { grid-template-columns: 1fr; gap: 6px; }
+        }
+        .spot-mini-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            padding: 8px 10px;
+        }
+        .spot-mini-card.live-box { border-color: #059669; }
+        .spot-mini-card.up-red-box { border-color: #dc2626; background: rgba(220, 38, 38, 0.08); }
+        .tag-live-sm {
+            display: inline-block; background: #059669; color: #fff;
+            font-size: 0.58rem; font-weight: 900; padding: 1px 6px; border-radius: 999px;
+        }
+        .tag-up-red-sm {
+            display: inline-block; background: #dc2626; color: #fff;
+            font-size: 0.58rem; font-weight: 900; padding: 1px 6px; border-radius: 999px;
+        }
+        .spot-name-sm { font-size: 0.82rem; font-weight: 900; margin-top: 3px; }
+        .spot-sub-sm { font-size: 0.65rem; font-weight: 700; color: var(--text-muted); }
+
+        .day-tabs-compact {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .day-btn-sm {
             background: var(--card-bg);
             color: var(--text-color);
-            border: 1.5px solid var(--border-color);
-            padding: 8px 14px;
-            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            padding: 5px 9px;
+            border-radius: 8px;
             font-weight: 800;
-            font-size: 0.8rem;
+            font-size: 0.68rem;
             cursor: pointer;
-            transition: all 0.2s ease;
         }
-        .day-tab-btn.active-tab {
+        .day-btn-sm.active-tab {
             background: #064e3b;
             color: #fde047;
             border-color: #fbbf24;
         }
 
-        .schedule-table-wrap {
-            width: 100%;
-            overflow-x: auto;
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-color);
-            border-radius: 14px;
-            box-shadow: var(--shadow-sm);
-        }
-        .sched-table {
+        .sched-table-compact {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.86rem;
+            font-size: 0.72rem;
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
         }
-        .sched-table th, .sched-table td {
-            padding: 10px 12px;
-            border-bottom: 1px solid rgba(100, 116, 139, 0.25);
+        .sched-table-compact th, .sched-table-compact td {
+            padding: 6px 7px;
+            border-bottom: 1px solid rgba(100, 116, 139, 0.22);
             text-align: left;
         }
-        .sched-table th {
-            background: rgba(6, 78, 59, 0.12);
-            font-family: 'Montserrat', sans-serif;
+        .sched-table-compact th {
+            background: rgba(6, 78, 59, 0.14);
+            font-size: 0.64rem;
             font-weight: 900;
-            font-size: 0.76rem;
         }
-        .row-live-highlight {
-            background: rgba(5, 150, 105, 0.16) !important;
-            font-weight: 800;
-        }
-        .row-upcoming-red {
-            background: rgba(220, 38, 38, 0.12) !important;
-        }
-        .break-banner-row td {
-            background: rgba(234, 179, 8, 0.16);
+        .row-up-red td { background: rgba(220, 38, 38, 0.09); }
+        .row-now-grn td { background: rgba(5, 150, 105, 0.14); font-weight: 800; }
+        .break-row-sm td {
+            background: rgba(234, 179, 8, 0.14);
             text-align: center;
+            font-size: 0.65rem;
             font-weight: 800;
-            font-size: 0.78rem;
-            color: #92400e;
+            padding: 4px;
         }
-        [data-theme="dark"] .break-banner-row td {
-            color: #fde047;
+        .pill-red-mini {
+            background: #dc2626; color: #fff; padding: 1px 6px;
+            border-radius: 999px; font-size: 0.56rem; font-weight: 900; white-space: nowrap;
         }
-        .badge-upcoming-red {
-            background: #dc2626;
-            color: #fff;
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-size: 0.68rem;
-            font-weight: 900;
-            font-family: 'Montserrat', sans-serif;
-            white-space: nowrap;
+        .pill-grn-mini {
+            background: #059669; color: #fff; padding: 1px 6px;
+            border-radius: 999px; font-size: 0.56rem; font-weight: 900; white-space: nowrap;
         }
-        .badge-live-green {
-            background: #059669;
-            color: #fff;
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-size: 0.68rem;
-            font-weight: 900;
-            font-family: 'Montserrat', sans-serif;
-            white-space: nowrap;
-        }
-        .badge-done-gray {
-            background: rgba(100, 116, 139, 0.22);
-            color: var(--text-muted);
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-size: 0.68rem;
-            font-weight: 800;
-            white-space: nowrap;
+        .pill-gry-mini {
+            background: rgba(100, 116, 139, 0.2); color: var(--text-muted); padding: 1px 6px;
+            border-radius: 999px; font-size: 0.56rem; font-weight: 700; white-space: nowrap;
         }
     </style>
 </head>
@@ -238,68 +163,53 @@
 
     <div class="top-nav-bar">
         <button class="back-home-btn" onclick="location.href='index.html'">⬅️ Back</button>
-        <span class="nav-page-title">🗓️ UPCOMING PROGRAM SCHEDULE</span>
-        <div style="display:flex; gap:8px;">
+        <span class="nav-page-title">🗓️ UPCOMING PROGRAM</span>
+        <div style="display:flex; gap:6px;">
             <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">🌙 Dark</button>
             <button class="admin-top-btn" onclick="openAdminLoginModal()" id="adminLoginBtn">🔐 Admin</button>
         </div>
     </div>
 
     <div class="container">
-        <h1 class="page-title">പ്രോഗ്രാം ഷെഡ്യൂൾ & കൗണ്ട്ഡൗൺ</h1>
-        <p class="page-subtitle">ഇനി വരാൻ പോകുന്ന പ്രോഗ്രാമുകൾ, തുടങ്ങാനുള്ള സമയം, തത്സമയ സ്റ്റാറ്റസ്</p>
-
-        <div class="countdown-hero-card">
-            <div class="countdown-title" id="countdownHeadingText">⏳ അടുത്ത പ്രോഗ്രാം തുടങ്ങാൻ ബാക്കിയുള്ള സമയം</div>
-            <div class="countdown-next-prog" id="countdownNextProgramName">ലോഡ് ചെയ്യുന്നു...</div>
-            <div class="countdown-clock-row">
-                <div class="time-unit-box">
-                    <span class="time-unit-num" id="cdHours">00</span>
-                    <span class="time-unit-lbl">മണിക്കൂർ</span>
-                </div>
-                <div class="time-unit-box">
-                    <span class="time-unit-num" id="cdMinutes">00</span>
-                    <span class="time-unit-lbl">മിനിറ്റ്</span>
-                </div>
-                <div class="time-unit-box">
-                    <span class="time-unit-num" id="cdSeconds">00</span>
-                    <span class="time-unit-lbl">സെക്കൻഡ്</span>
-                </div>
+        <div class="countdown-compact-card">
+            <div class="cd-label-sm" id="countdownHeadingText">⏳ അടുത്ത പ്രോഗ്രാം തുടങ്ങാൻ</div>
+            <div class="cd-prog-sm" id="countdownNextProgramName">ലോഡ് ചെയ്യുന്നു...</div>
+            <div class="cd-row-compact">
+                <div class="cd-box-sm"><span class="cd-num-sm" id="cdHours">00</span><span class="cd-unit-sm">മണിക്കൂർ</span></div>
+                <div class="cd-box-sm"><span class="cd-num-sm" id="cdMinutes">00</span><span class="cd-unit-sm">മിനിറ്റ്</span></div>
+                <div class="cd-box-sm"><span class="cd-num-sm" id="cdSeconds">00</span><span class="cd-unit-sm">സെക്കൻഡ്</span></div>
             </div>
         </div>
 
-        <div class="spotlight-grid">
-            <div class="spotlight-card live-now-card" id="currentRunningBox">
-                <span class="status-pill-live">● NOW / CURRENT</span>
-                <div class="spot-prog-title" id="nowProgTitle">—</div>
-                <div class="spot-meta" id="nowProgMeta">സമയം & വിഭാഗം</div>
+        <div class="compact-spot-row">
+            <div class="spot-mini-card live-box">
+                <span class="tag-live-sm">CURRENT</span>
+                <div class="spot-name-sm" id="nowProgTitle">—</div>
+                <div class="spot-sub-sm" id="nowProgMeta"></div>
             </div>
-
-            <div class="spotlight-card upcoming-red-card" id="nextUpcomingBox">
-                <span class="status-pill-upcoming-red">🔴 UPCOMING (NEXT)</span>
-                <div class="spot-prog-title" id="nextProgTitle">—</div>
-                <div class="spot-meta" id="nextProgMeta">സമയം & വിഭാഗം</div>
+            <div class="spot-mini-card up-red-box">
+                <span class="tag-up-red-sm">UPCOMING</span>
+                <div class="spot-name-sm" id="nextProgTitle">—</div>
+                <div class="spot-sub-sm" id="nextProgMeta"></div>
             </div>
-
-            <div class="spotlight-card" id="afterNextBox">
-                <span class="status-pill-later">🔴 UPCOMING (AFTER NEXT)</span>
-                <div class="spot-prog-title" id="afterNextProgTitle">—</div>
-                <div class="spot-meta" id="afterNextProgMeta">സമയം & വിഭാഗം</div>
+            <div class="spot-mini-card up-red-box">
+                <span class="tag-up-red-sm">UPCOMING</span>
+                <div class="spot-name-sm" id="afterNextProgTitle">—</div>
+                <div class="spot-sub-sm" id="afterNextProgMeta"></div>
             </div>
         </div>
 
-        <div class="day-tabs-bar">
-            <button type="button" class="day-tab-btn active-tab" data-day="ALL" onclick="selectScheduleDay('ALL', this)">എല്ലാ ദിവസവും</button>
-            <button type="button" class="day-tab-btn" data-day="DAY-1" onclick="selectScheduleDay('DAY-1', this)">DAY-1 • 18 DEC (വെള്ളി)</button>
-            <button type="button" class="day-tab-btn" data-day="DAY-2" onclick="selectScheduleDay('DAY-2', this)">DAY-2 • 19 DEC (ശനി)</button>
-            <button type="button" class="day-tab-btn" data-day="DAY-3" onclick="selectScheduleDay('DAY-3', this)">DAY-3 • 20 DEC (ഞായർ)</button>
+        <div class="day-tabs-compact">
+            <button type="button" class="day-btn-sm active-tab" data-day="ALL" onclick="selectScheduleDay('ALL', this)">എല്ലാം</button>
+            <button type="button" class="day-btn-sm" data-day="DAY-1" onclick="selectScheduleDay('DAY-1', this)">18 Dec (വെള്ളി)</button>
+            <button type="button" class="day-btn-sm" data-day="DAY-2" onclick="selectScheduleDay('DAY-2', this)">19 Dec (ശനി)</button>
+            <button type="button" class="day-btn-sm" data-day="DAY-3" onclick="selectScheduleDay('DAY-3', this)">20 Dec (ഞായർ)</button>
         </div>
 
-        <div class="schedule-table-wrap">
-            <table class="sched-table">
+        <div style="overflow-x:auto; border:1px solid var(--border-color); border-radius:10px;">
+            <table class="sched-table-compact">
                 <thead>
                     <tr>
-                        <th>Day / No</th>
                         <th>Time</th>
                         <th>Category</th>
                         <th>Program</th>
@@ -330,56 +240,53 @@
     <script src="app.js"></script>
     <script>
         const FIESTA_SCHEDULE_ITEMS = [
-            // DAY-1: 18 DEC 2026 FRIDAY
-            { day: "DAY-1", dayLabel: "18 DEC FRIDAY", no: "01", timeStr: "2:15 to 2:55 PM", startISO: "2026-12-18T14:15:00+05:30", endISO: "2026-12-18T14:55:00+05:30", category: "Junior", program: "ഖിറാഅത്ത്" },
-            { day: "DAY-1", dayLabel: "18 DEC FRIDAY", no: "02", timeStr: "2:55 to 3:30 PM", startISO: "2026-12-18T14:55:00+05:30", endISO: "2026-12-18T15:30:00+05:30", category: "Sub Junior", program: "മലയാള ഗാനം" },
-            { day: "DAY-1", dayLabel: "18 DEC FRIDAY", no: "03", timeStr: "4:15 to 4:50 PM", startISO: "2026-12-18T16:15:00+05:30", endISO: "2026-12-18T16:50:00+05:30", category: "Senior", program: "Arabic Speech" },
-            { day: "DAY-1", dayLabel: "18 DEC FRIDAY", no: "04", timeStr: "4:50 to 5:30 PM", startISO: "2026-12-18T16:50:00+05:30", endISO: "2026-12-18T17:30:00+05:30", category: "Junior", program: "കവിതാപാരായണം" },
-            { day: "DAY-1", dayLabel: "18 DEC FRIDAY", no: "05", timeStr: "5:30 to 5:45 PM", startISO: "2026-12-18T17:30:00+05:30", endISO: "2026-12-18T17:45:00+05:30", category: "Sub Junior", program: "സംഘഗാനം" },
-            { day: "DAY-1", dayLabel: "18 DEC FRIDAY", isBreak: true, afterNo: "05", breakText: "മഗ്‌രിബിന് ശേഷം" },
-            { day: "DAY-1", dayLabel: "18 DEC FRIDAY", no: "06", timeStr: "6:30 to 7:30 PM", startISO: "2026-12-18T18:30:00+05:30", endISO: "2026-12-18T19:30:00+05:30", category: "General", program: "Table Talk" },
-            { day: "DAY-1", dayLabel: "18 DEC FRIDAY", no: "07", timeStr: "8:40 to 9:15 PM", startISO: "2026-12-18T20:40:00+05:30", endISO: "2026-12-18T21:15:00+05:30", category: "Senior", program: "പ്രസംഗം മലയാളം" },
-            { day: "DAY-1", dayLabel: "18 DEC FRIDAY", no: "08", timeStr: "9:15 to 9:55 PM", startISO: "2026-12-18T21:15:00+05:30", endISO: "2026-12-18T21:55:00+05:30", category: "Junior", program: "Arabic Song" },
-            { day: "DAY-1", dayLabel: "18 DEC FRIDAY", no: "09", timeStr: "9:55 to 10:45 PM", startISO: "2026-12-18T21:55:00+05:30", endISO: "2026-12-18T22:45:00+05:30", category: "General", program: "Motivation" },
+            { day: "DAY-1", dayLabel: "18 Dec", timeStr: "2:15-2:55 PM", startISO: "2026-12-18T14:15:00+05:30", endISO: "2026-12-18T14:55:00+05:30", category: "Junior", program: "ഖിറാഅത്ത്" },
+            { day: "DAY-1", dayLabel: "18 Dec", timeStr: "2:55-3:30 PM", startISO: "2026-12-18T14:55:00+05:30", endISO: "2026-12-18T15:30:00+05:30", category: "Sub Junior", program: "മലയാള ഗാനം" },
+            { day: "DAY-1", dayLabel: "18 Dec", timeStr: "4:15-4:50 PM", startISO: "2026-12-18T16:15:00+05:30", endISO: "2026-12-18T16:50:00+05:30", category: "Senior", program: "Arabic Speech" },
+            { day: "DAY-1", dayLabel: "18 Dec", timeStr: "4:50-5:30 PM", startISO: "2026-12-18T16:50:00+05:30", endISO: "2026-12-18T17:30:00+05:30", category: "Junior", program: "കവിതാപാരായണം" },
+            { day: "DAY-1", dayLabel: "18 Dec", timeStr: "5:30-5:45 PM", startISO: "2026-12-18T17:30:00+05:30", endISO: "2026-12-18T17:45:00+05:30", category: "Sub Junior", program: "സംഘഗാനം" },
+            { day: "DAY-1", dayLabel: "18 Dec", isBreak: true, breakText: "മഗ്‌രിബിന് ശേഷം" },
+            { day: "DAY-1", dayLabel: "18 Dec", timeStr: "6:30-7:30 PM", startISO: "2026-12-18T18:30:00+05:30", endISO: "2026-12-18T19:30:00+05:30", category: "General", program: "Table Talk" },
+            { day: "DAY-1", dayLabel: "18 Dec", timeStr: "8:40-9:15 PM", startISO: "2026-12-18T20:40:00+05:30", endISO: "2026-12-18T21:15:00+05:30", category: "Senior", program: "പ്രസംഗം മലയാളം" },
+            { day: "DAY-1", dayLabel: "18 Dec", timeStr: "9:15-9:55 PM", startISO: "2026-12-18T21:15:00+05:30", endISO: "2026-12-18T21:55:00+05:30", category: "Junior", program: "Arabic Song" },
+            { day: "DAY-1", dayLabel: "18 Dec", timeStr: "9:55-10:45 PM", startISO: "2026-12-18T21:55:00+05:30", endISO: "2026-12-18T22:45:00+05:30", category: "General", program: "Motivation" },
 
-            // DAY-2: 19 DEC 2026 SATURDAY
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "01", timeStr: "8:30 to 9:00 AM", startISO: "2026-12-19T08:30:00+05:30", endISO: "2026-12-19T09:00:00+05:30", category: "Sub Junior", program: "ഖിറാഅത്ത്" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "02", timeStr: "9:00 to 9:40 AM", startISO: "2026-12-19T09:00:00+05:30", endISO: "2026-12-19T09:40:00+05:30", category: "Junior", program: "പ്രസംഗം മലയാളം" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "03", timeStr: "9:40 to 10:20 AM", startISO: "2026-12-19T09:40:00+05:30", endISO: "2026-12-19T10:20:00+05:30", category: "Senior", program: "മലയാള ഗാനം" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "04", timeStr: "10:20 to 10:50 AM", startISO: "2026-12-19T10:20:00+05:30", endISO: "2026-12-19T10:50:00+05:30", category: "Sub Junior", program: "കഥ പറയൽ" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "05", timeStr: "10:50 to 11:20 AM", startISO: "2026-12-19T10:50:00+05:30", endISO: "2026-12-19T11:20:00+05:30", category: "General", program: "ബുർദ" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "06", timeStr: "11:20 to 11:45 AM", startISO: "2026-12-19T11:20:00+05:30", endISO: "2026-12-19T11:45:00+05:30", category: "Junior", program: "സംഘഗാനം" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", isBreak: true, afterNo: "06", breakText: "ളുഹ്റിന് ശേഷം" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "07", timeStr: "1:30 to 2:30 PM", startISO: "2026-12-19T13:30:00+05:30", endISO: "2026-12-19T14:30:00+05:30", category: "Senior", program: "ഖുർആൻ പ്രഭാഷണം" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "08", timeStr: "2:30 to 3:10 PM", startISO: "2026-12-19T14:30:00+05:30", endISO: "2026-12-19T15:10:00+05:30", category: "Junior", program: "മധുര മലയാളം" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "09", timeStr: "3:10 to 3:30 PM", startISO: "2026-12-19T15:10:00+05:30", endISO: "2026-12-19T15:30:00+05:30", category: "Senior", program: "സംഘഗാനം" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "10", timeStr: "4:15 to 4:35 PM", startISO: "2026-12-19T16:15:00+05:30", endISO: "2026-12-19T16:35:00+05:30", category: "General", program: "Campus Song" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "11", timeStr: "4:35 to 5:05 PM", startISO: "2026-12-19T16:35:00+05:30", endISO: "2026-12-19T17:05:00+05:30", category: "Junior", program: "English Speech" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "12", timeStr: "5:05 to 5:45 PM", startISO: "2026-12-19T17:05:00+05:30", endISO: "2026-12-19T17:45:00+05:30", category: "Junior / Sub Junior", program: "അറബി ഗാനം (അസറിന് ശേഷം / മഗ്‌രിബിന് ശേഷം)" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "13", timeStr: "6:30 to 7:30 PM", startISO: "2026-12-19T18:30:00+05:30", endISO: "2026-12-19T19:30:00+05:30", category: "General", program: "തദ്‌രീസ്" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "14", timeStr: "8:40 to 9:15 PM", startISO: "2026-12-19T20:40:00+05:30", endISO: "2026-12-19T21:15:00+05:30", category: "Senior", program: "നിമിഷ പ്രസംഗം" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "15", timeStr: "9:15 to 9:55 PM", startISO: "2026-12-19T21:15:00+05:30", endISO: "2026-12-19T21:55:00+05:30", category: "Sub Junior", program: "ബാങ്ക് വിളി" },
-            { day: "DAY-2", dayLabel: "19 DEC SATURDAY", no: "16", timeStr: "9:55 to 10:30 PM", startISO: "2026-12-19T21:55:00+05:30", endISO: "2026-12-19T22:30:00+05:30", category: "Senior", program: "മാപ്പിളപ്പാട്ട്" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "8:30-9:00 AM", startISO: "2026-12-19T08:30:00+05:30", endISO: "2026-12-19T09:00:00+05:30", category: "Sub Junior", program: "ഖിറാഅത്ത്" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "9:00-9:40 AM", startISO: "2026-12-19T09:00:00+05:30", endISO: "2026-12-19T09:40:00+05:30", category: "Junior", program: "പ്രസംഗം മലയാളം" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "9:40-10:20 AM", startISO: "2026-12-19T09:40:00+05:30", endISO: "2026-12-19T10:20:00+05:30", category: "Senior", program: "മലയാള ഗാനം" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "10:20-10:50 AM", startISO: "2026-12-19T10:20:00+05:30", endISO: "2026-12-19T10:50:00+05:30", category: "Sub Junior", program: "കഥ പറയൽ" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "10:50-11:20 AM", startISO: "2026-12-19T10:50:00+05:30", endISO: "2026-12-19T11:20:00+05:30", category: "General", program: "ബുർദ" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "11:20-11:45 AM", startISO: "2026-12-19T11:20:00+05:30", endISO: "2026-12-19T11:45:00+05:30", category: "Junior", program: "സംഘഗാനം" },
+            { day: "DAY-2", dayLabel: "19 Dec", isBreak: true, breakText: "ളുഹ്റിന് ശേഷം" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "1:30-2:30 PM", startISO: "2026-12-19T13:30:00+05:30", endISO: "2026-12-19T14:30:00+05:30", category: "Senior", program: "ഖുർആൻ പ്രഭാഷണം" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "2:30-3:10 PM", startISO: "2026-12-19T14:30:00+05:30", endISO: "2026-12-19T15:10:00+05:30", category: "Junior", program: "മധുര മലയാളം" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "3:10-3:30 PM", startISO: "2026-12-19T15:10:00+05:30", endISO: "2026-12-19T15:30:00+05:30", category: "Senior", program: "സംഘഗാനം" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "4:15-4:35 PM", startISO: "2026-12-19T16:15:00+05:30", endISO: "2026-12-19T16:35:00+05:30", category: "General", program: "Campus Song" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "4:35-5:05 PM", startISO: "2026-12-19T16:35:00+05:30", endISO: "2026-12-19T17:05:00+05:30", category: "Junior", program: "English Speech" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "5:05-5:45 PM", startISO: "2026-12-19T17:05:00+05:30", endISO: "2026-12-19T17:45:00+05:30", category: "Jr / Sub Jr", program: "അറബി ഗാനം" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "6:30-7:30 PM", startISO: "2026-12-19T18:30:00+05:30", endISO: "2026-12-19T19:30:00+05:30", category: "General", program: "തദ്‌രീസ്" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "8:40-9:15 PM", startISO: "2026-12-19T20:40:00+05:30", endISO: "2026-12-19T21:15:00+05:30", category: "Senior", program: "നിമിഷ പ്രസംഗം" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "9:15-9:55 PM", startISO: "2026-12-19T21:15:00+05:30", endISO: "2026-12-19T21:55:00+05:30", category: "Sub Junior", program: "ബാങ്ക് വിളി" },
+            { day: "DAY-2", dayLabel: "19 Dec", timeStr: "9:55-10:30 PM", startISO: "2026-12-19T21:55:00+05:30", endISO: "2026-12-19T22:30:00+05:30", category: "Senior", program: "മാപ്പിളപ്പാട്ട്" },
 
-            // DAY-3: 20 DEC 2026 SUNDAY
-            { day: "DAY-3", dayLabel: "20 DEC SUNDAY", no: "01", timeStr: "8:30 to 9:10 AM", startISO: "2026-12-20T08:30:00+05:30", endISO: "2026-12-20T09:10:00+05:30", category: "Senior", program: "ഖിറാഅത്ത്" },
-            { day: "DAY-3", dayLabel: "20 DEC SUNDAY", no: "02", timeStr: "9:10 to 9:50 AM", startISO: "2026-12-20T09:10:00+05:30", endISO: "2026-12-20T09:50:00+05:30", category: "Junior", program: "മലയാള ഗാനം" },
-            { day: "DAY-3", dayLabel: "20 DEC SUNDAY", no: "03", timeStr: "9:50 to 10:50 AM", startISO: "2026-12-20T09:50:00+05:30", endISO: "2026-12-20T10:50:00+05:30", category: "General", program: "കഥാ പ്രസംഗം" },
-            { day: "DAY-3", dayLabel: "20 DEC SUNDAY", no: "04", timeStr: "10:50 to 11:30 AM", startISO: "2026-12-20T10:50:00+05:30", endISO: "2026-12-20T11:30:00+05:30", category: "Sub Junior", program: "മലയാള പ്രസംഗം" },
-            { day: "DAY-3", dayLabel: "20 DEC SUNDAY", no: "05", timeStr: "11:30 to 12:00 PM", startISO: "2026-12-20T11:30:00+05:30", endISO: "2026-12-20T12:00:00+05:30", category: "Senior", program: "Announcement" },
-            { day: "DAY-3", dayLabel: "20 DEC SUNDAY", isBreak: true, afterNo: "05", breakText: "ളുഹ്റിന് ശേഷം" },
-            { day: "DAY-3", dayLabel: "20 DEC SUNDAY", no: "06", timeStr: "1:30 to 2:00 PM", startISO: "2026-12-20T13:30:00+05:30", endISO: "2026-12-20T14:00:00+05:30", category: "General", program: "ഖുതുബ" },
-            { day: "DAY-3", dayLabel: "20 DEC SUNDAY", no: "07", timeStr: "2:00 to 2:40 PM", startISO: "2026-12-20T14:00:00+05:30", endISO: "2026-12-20T14:40:00+05:30", category: "Junior", program: "മലയാള ഗാനം" },
-            { day: "DAY-3", dayLabel: "20 DEC SUNDAY", no: "08", timeStr: "2:40 to 3:30 PM", startISO: "2026-12-20T14:40:00+05:30", endISO: "2026-12-20T15:30:00+05:30", category: "Senior", program: "മധുര മലയാളം" },
-            { day: "DAY-3", dayLabel: "20 DEC SUNDAY", isBreak: true, afterNo: "08", breakText: "അസറിന് ശേഷം" },
-            { day: "DAY-3", dayLabel: "20 DEC SUNDAY", no: "09", timeStr: "4:15 to 4:55 PM", startISO: "2026-12-20T16:15:00+05:30", endISO: "2026-12-20T16:55:00+05:30", category: "General", program: "ഖവാലി" }
+            { day: "DAY-3", dayLabel: "20 Dec", timeStr: "8:30-9:10 AM", startISO: "2026-12-20T08:30:00+05:30", endISO: "2026-12-20T09:10:00+05:30", category: "Senior", program: "ഖിറാഅത്ത്" },
+            { day: "DAY-3", dayLabel: "20 Dec", timeStr: "9:10-9:50 AM", startISO: "2026-12-20T09:10:00+05:30", endISO: "2026-12-20T09:50:00+05:30", category: "Junior", program: "മലയാള ഗാനം" },
+            { day: "DAY-3", dayLabel: "20 Dec", timeStr: "9:50-10:50 AM", startISO: "2026-12-20T09:50:00+05:30", endISO: "2026-12-20T10:50:00+05:30", category: "General", program: "കഥാ പ്രസംഗം" },
+            { day: "DAY-3", dayLabel: "20 Dec", timeStr: "10:50-11:30 AM", startISO: "2026-12-20T10:50:00+05:30", endISO: "2026-12-20T11:30:00+05:30", category: "Sub Junior", program: "മലയാള പ്രസംഗം" },
+            { day: "DAY-3", dayLabel: "20 Dec", timeStr: "11:30-12:00 PM", startISO: "2026-12-20T11:30:00+05:30", endISO: "2026-12-20T12:00:00+05:30", category: "Senior", program: "Announcement" },
+            { day: "DAY-3", dayLabel: "20 Dec", isBreak: true, breakText: "ളുഹ്റിന് ശേഷം" },
+            { day: "DAY-3", dayLabel: "20 Dec", timeStr: "1:30-2:00 PM", startISO: "2026-12-20T13:30:00+05:30", endISO: "2026-12-20T14:00:00+05:30", category: "General", program: "ഖുതുബ" },
+            { day: "DAY-3", dayLabel: "20 Dec", timeStr: "2:00-2:40 PM", startISO: "2026-12-20T14:00:00+05:30", endISO: "2026-12-20T14:40:00+05:30", category: "Junior", program: "മലയാള ഗാനം" },
+            { day: "DAY-3", dayLabel: "20 Dec", timeStr: "2:40-3:30 PM", startISO: "2026-12-20T14:40:00+05:30", endISO: "2026-12-20T15:30:00+05:30", category: "Senior", program: "മധുര മലയാളം" },
+            { day: "DAY-3", dayLabel: "20 Dec", isBreak: true, breakText: "അസറിന് ശേഷം" },
+            { day: "DAY-3", dayLabel: "20 Dec", timeStr: "4:15-4:55 PM", startISO: "2026-12-20T16:15:00+05:30", endISO: "2026-12-20T16:55:00+05:30", category: "General", program: "ഖവാലി" }
         ];
 
         let selectedDayFilter = "ALL";
 
         function selectScheduleDay(dayKey, btnEl) {
             selectedDayFilter = dayKey;
-            document.querySelectorAll(".day-tab-btn").forEach(b => b.classList.remove("active-tab"));
+            document.querySelectorAll(".day-btn-sm").forEach(b => b.classList.remove("active-tab"));
             if (btnEl) btnEl.classList.add("active-tab");
             updateScheduleAndCountdown();
         }
@@ -399,11 +306,8 @@
                 const startMs = new Date(item.startISO).getTime();
                 const endMs = new Date(item.endISO).getTime();
                 if (!Number.isNaN(startMs) && !Number.isNaN(endMs)) {
-                    if (nowMs >= startMs && nowMs <= endMs) {
-                        runningItem = item;
-                    } else if (nowMs < startMs) {
-                        upcomingList.push(item);
-                    }
+                    if (nowMs >= startMs && nowMs <= endMs) runningItem = item;
+                    else if (nowMs < startMs) upcomingList.push(item);
                 }
             });
 
@@ -415,46 +319,27 @@
             if (nextItem) {
                 const diffMs = Math.max(0, new Date(nextItem.startISO).getTime() - nowMs);
                 const totalSec = Math.floor(diffMs / 1000);
-                const hrs = Math.floor(totalSec / 3600);
-                const mins = Math.floor((totalSec % 3600) / 60);
-                const secs = totalSec % 60;
-
-                if (cdHeading) cdHeading.textContent = `⏳ അടുത്ത പ്രോഗ്രാം (${nextItem.dayLabel} • ${nextItem.timeStr}) തുടങ്ങാൻ ബാക്കിയുള്ള സമയം`;
-                if (cdProgName) cdProgName.textContent = `🔴 ${nextItem.program} (${nextItem.category})`;
-                document.getElementById("cdHours").textContent = formatPad(hrs);
-                document.getElementById("cdMinutes").textContent = formatPad(mins);
-                document.getElementById("cdSeconds").textContent = formatPad(secs);
+                if (cdHeading) cdHeading.textContent = `⏳ അടുത്ത പ്രോഗ്രാം (${nextItem.dayLabel} • ${nextItem.timeStr}) തുടങ്ങാൻ`;
+                if (cdProgName) cdProgName.textContent = `${nextItem.program} (${nextItem.category})`;
+                document.getElementById("cdHours").textContent = formatPad(Math.floor(totalSec / 3600));
+                document.getElementById("cdMinutes").textContent = formatPad(Math.floor((totalSec % 3600) / 60));
+                document.getElementById("cdSeconds").textContent = formatPad(totalSec % 60);
             } else {
-                if (cdHeading) cdHeading.textContent = "✅ ഷെഡ്യൂൾ ചെയ്ത പ്രോഗ്രാമുകൾ പൂർത്തിയായി";
-                if (cdProgName) cdProgName.textContent = "EID-E IRSHAD CAMPUS FIESTA 2K26";
+                if (cdHeading) cdHeading.textContent = "✅ ഷെഡ്യൂൾ പൂർത്തിയായി";
+                if (cdProgName) cdProgName.textContent = "EID-E IRSHAD 2K26";
                 document.getElementById("cdHours").textContent = "00";
                 document.getElementById("cdMinutes").textContent = "00";
                 document.getElementById("cdSeconds").textContent = "00";
             }
 
-            if (runningItem) {
-                document.getElementById("nowProgTitle").textContent = runningItem.program;
-                document.getElementById("nowProgMeta").textContent = `${runningItem.dayLabel} • ${runningItem.category} • ${runningItem.timeStr}`;
-            } else {
-                document.getElementById("nowProgTitle").textContent = nextItem ? "അടുത്ത പ്രോഗ്രാമിനായി കാത്തിരിക്കുന്നു" : "നിലവിൽ പ്രോഗ്രാം ഇല്ല";
-                document.getElementById("nowProgMeta").textContent = nextItem ? `അടുത്തത്: ${nextItem.timeStr}` : "";
-            }
+            document.getElementById("nowProgTitle").textContent = runningItem ? runningItem.program : (nextItem ? "കാത്തിരിക്കുന്നു" : "—");
+            document.getElementById("nowProgMeta").textContent = runningItem ? `${runningItem.category} • ${runningItem.timeStr}` : (nextItem ? `അടുത്തത്: ${nextItem.timeStr}` : "");
 
-            if (nextItem) {
-                document.getElementById("nextProgTitle").textContent = nextItem.program;
-                document.getElementById("nextProgMeta").textContent = `${nextItem.dayLabel} • ${nextItem.category} • ${nextItem.timeStr}`;
-            } else {
-                document.getElementById("nextProgTitle").textContent = "വരാനിരിക്കുന്ന പ്രോഗ്രാമുകൾ ഇല്ല";
-                document.getElementById("nextProgMeta").textContent = "";
-            }
+            document.getElementById("nextProgTitle").textContent = nextItem ? nextItem.program : "—";
+            document.getElementById("nextProgMeta").textContent = nextItem ? `${nextItem.dayLabel} • ${nextItem.category} • ${nextItem.timeStr}` : "";
 
-            if (afterNextItem) {
-                document.getElementById("afterNextProgTitle").textContent = afterNextItem.program;
-                document.getElementById("afterNextProgMeta").textContent = `${afterNextItem.dayLabel} • ${afterNextItem.category} • ${afterNextItem.timeStr}`;
-            } else {
-                document.getElementById("afterNextProgTitle").textContent = "—";
-                document.getElementById("afterNextProgMeta").textContent = "";
-            }
+            document.getElementById("afterNextProgTitle").textContent = afterNextItem ? afterNextItem.program : "—";
+            document.getElementById("afterNextProgMeta").textContent = afterNextItem ? `${afterNextItem.dayLabel} • ${afterNextItem.category} • ${afterNextItem.timeStr}` : "";
 
             const tbody = document.getElementById("scheduleTableBody");
             if (!tbody) return;
@@ -466,41 +351,29 @@
             let rowsHtml = "";
             filtered.forEach(item => {
                 if (item.isBreak) {
-                    rowsHtml += `
-                        <tr class="break-banner-row">
-                            <td colspan="5">🕌 ${item.breakText} (${item.dayLabel})</td>
-                        </tr>
-                    `;
+                    rowsHtml += `<tr class="break-row-sm"><td colspan="4">🕌 ${item.breakText} (${item.dayLabel})</td></tr>`;
                     return;
                 }
-
                 const startMs = new Date(item.startISO).getTime();
                 const endMs = new Date(item.endISO).getTime();
-
-                let rowClass = "";
-                let statusBadge = "";
-
+                let cls = "";
+                let badge = `<span class="pill-gry-mini">DONE</span>`;
                 if (nowMs >= startMs && nowMs <= endMs) {
-                    rowClass = "row-live-highlight";
-                    statusBadge = `<span class="badge-live-green">NOW RUNNING</span>`;
+                    cls = "row-now-grn";
+                    badge = `<span class="pill-grn-mini">NOW</span>`;
                 } else if (nowMs < startMs) {
-                    rowClass = "row-upcoming-red";
-                    statusBadge = `<span class="badge-upcoming-red">UPCOMING</span>`;
-                } else {
-                    statusBadge = `<span class="badge-done-gray">COMPLETED</span>`;
+                    cls = "row-up-red";
+                    badge = `<span class="pill-red-mini">UPCOMING</span>`;
                 }
-
                 rowsHtml += `
-                    <tr class="${rowClass}">
-                        <td><strong>${item.day}</strong> • #${item.no}</td>
-                        <td>${item.timeStr}</td>
+                    <tr class="${cls}">
+                        <td>${item.dayLabel}<br><small style="opacity:0.8;">${item.timeStr}</small></td>
                         <td>${item.category}</td>
-                        <td><strong>${item.program}</strong></td>
-                        <td>${statusBadge}</td>
+                        <td>${item.program}</td>
+                        <td>${badge}</td>
                     </tr>
                 `;
             });
-
             tbody.innerHTML = rowsHtml;
         }
 
