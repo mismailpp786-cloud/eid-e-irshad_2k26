@@ -118,7 +118,7 @@ body.admin-mode .admin-only { display: block; }
     justify-content: space-between;
     align-items: center;
     max-width: 1080px;
-    margin: 0 auto 12px;
+    margin: 0 auto 8px;
     padding: 0 8px;
     position: relative;
     z-index: 25;
@@ -155,10 +155,10 @@ body.admin-mode .admin-only { display: block; }
 
 .container {
     max-width: 1080px;
-    margin: 14px auto;
+    margin: -18px auto 6px;
     padding: 0 12px;
     position: relative;
-    z-index: 12;
+    z-index: 15;
 }
 
 .battle-nav-hub {
@@ -166,8 +166,8 @@ body.admin-mode .admin-only { display: block; }
     backdrop-filter: blur(12px);
     border: 2px solid var(--border-color);
     border-radius: 16px;
-    padding: 14px;
-    margin-bottom: 18px;
+    padding: 13px;
+    margin-bottom: 10px;
     box-shadow: var(--shadow-md);
 }
 
@@ -219,7 +219,7 @@ body.admin-mode .admin-only { display: block; }
     color: #0f172a;
     border: 1.5px solid rgba(212, 175, 55, 0.75);
     border-radius: 12px;
-    padding: 11px 10px;
+    padding: 10px 9px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -258,7 +258,7 @@ body.admin-mode .admin-only { display: block; }
 }
 @keyframes waterPeckSplash {
     0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.95; }
-    100% { transform: translate(-50%, -50%) scale(1.7); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
 }
 
 .tree-branch-left { transform-origin: top left; animation: treeSwayLeft 5.2s ease-in-out infinite; }
@@ -266,14 +266,13 @@ body.admin-mode .admin-only { display: block; }
 .bunting-sway { transform-origin: top center; animation: buntingSway 4.2s ease-in-out infinite; }
 .falling-leaf { position: absolute; top: -35px; pointer-events: none; z-index: 6; animation: realisticLeafFall linear infinite; }
 
-/* Birds flying inside the hero sky & diving down to drink/peck water */
-.hero-flying-bird {
+.scene-flying-bird {
     position: absolute;
     top: 0;
     left: 0;
     pointer-events: auto;
     cursor: pointer;
-    z-index: 22;
+    z-index: 35;
     user-select: none;
     touch-action: manipulation;
     filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.25));
@@ -281,25 +280,27 @@ body.admin-mode .admin-only { display: block; }
 }
 
 .bird-wing-anim { transform-origin: 22px 16px; animation: wingFlutter 0.3s ease-in-out infinite; }
+.scene-flying-bird.perched .bird-wing-anim { animation: none; transform: rotate(-4deg); }
 
 .water-peck-ring {
     position: fixed;
     width: 24px;
     height: 12px;
-    border: 2px solid #38bdf8;
+    border: 2px solid #7dd3fc;
     border-radius: 50%;
     pointer-events: none;
     z-index: 1200;
     animation: waterPeckSplash 0.65s ease-out forwards;
 }
 
+/* Seamless sea stage without hard dividing line */
 .sea-ocean-stage {
     position: relative;
     width: 100%;
-    height: 185px;
+    height: 180px;
     overflow: visible;
-    background: linear-gradient(180deg, rgba(186, 230, 253, 0.0) 0%, rgba(186, 230, 253, 0.0) 24%, rgba(14, 165, 233, 0.45) 26%, rgba(2, 132, 199, 0.88) 65%, rgba(3, 105, 161, 0.98) 100%);
-    margin-top: 24px;
+    background: transparent;
+    margin-top: 8px;
     z-index: 8;
 }
 
@@ -307,8 +308,8 @@ body.admin-mode .admin-only { display: block; }
     position: absolute;
     inset: 0;
     overflow: hidden;
-    border-top: 2px solid rgba(125, 211, 252, 0.65);
-    background: linear-gradient(180deg, rgba(14, 165, 233, 0.36) 0%, rgba(2, 132, 199, 0.86) 55%, rgba(3, 105, 161, 0.98) 100%);
+    border: none;
+    background: linear-gradient(180deg, rgba(14, 165, 233, 0.25) 0%, rgba(2, 132, 199, 0.85) 45%, rgba(3, 105, 161, 0.98) 100%);
 }
 
 .sea-coral-floor {
@@ -325,8 +326,8 @@ body.admin-mode .admin-only { display: block; }
     opacity: 0.92;
 }
 
-.sea-wave-track-back { position: absolute; top: -8px; left: 0; width: 200%; height: 28px; display: flex; animation: waveMoveBack 9s linear infinite; pointer-events: none; z-index: 14; }
-.sea-wave-track-front { position: absolute; top: -4px; left: 0; width: 200%; height: 22px; display: flex; animation: waveMoveFront 6.5s linear infinite; pointer-events: none; z-index: 15; }
+.sea-wave-track-back { position: absolute; top: -12px; left: 0; width: 200%; height: 28px; display: flex; animation: waveMoveBack 9s linear infinite; pointer-events: none; z-index: 14; }
+.sea-wave-track-front { position: absolute; top: -6px; left: 0; width: 200%; height: 22px; display: flex; animation: waveMoveFront 6.5s linear infinite; pointer-events: none; z-index: 15; }
 
 .interactive-fish {
     position: absolute;
