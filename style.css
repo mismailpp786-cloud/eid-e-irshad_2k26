@@ -247,7 +247,7 @@ body.admin-mode .admin-only { display: block; }
     50% { transform: translate3d(36px, 210px, 0) rotate(145deg); opacity: 0.88; }
     100% { transform: translate3d(-25px, 460px, 0) rotate(290deg); opacity: 0; }
 }
-@keyframes wingFlutter { 0%, 100% { transform: rotate(-18deg) scaleY(1); } 50% { transform: rotate(22deg) scaleY(0.4); } }
+@keyframes wingFlutter { 0%, 100% { transform: rotate(-20deg) scaleY(1); } 50% { transform: rotate(22deg) scaleY(0.38); } }
 @keyframes waveMoveBack { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 @keyframes waveMoveFront { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
 @keyframes jellyfishPulse { 0%, 100% { transform: scaleY(1) scaleX(1); } 50% { transform: scaleY(0.9) scaleX(1.08); } }
@@ -266,22 +266,31 @@ body.admin-mode .admin-only { display: block; }
     position: fixed;
     pointer-events: auto;
     cursor: pointer;
-    z-index: 40;
+    z-index: 45;
     user-select: none;
     touch-action: manipulation;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.24));
 }
 
-.bird-wing-anim { transform-origin: 20px 14px; animation: wingFlutter 0.34s ease-in-out infinite; }
+.bird-wing-anim { transform-origin: 20px 15px; animation: wingFlutter 0.32s ease-in-out infinite; }
 
+/* Sea stage where water surface sits cleanly so fish stay inside water unless leaping */
 .sea-ocean-stage {
     position: relative;
     width: 100%;
-    height: 175px;
-    overflow: hidden;
-    background: linear-gradient(180deg, rgba(186, 230, 253, 0.14) 0%, rgba(14, 165, 233, 0.42) 34%, rgba(3, 105, 161, 0.96) 100%);
-    margin-top: 12px;
+    height: 185px;
+    overflow: visible;
+    background: linear-gradient(180deg, rgba(186, 230, 253, 0.0) 0%, rgba(186, 230, 253, 0.0) 24%, rgba(14, 165, 233, 0.45) 26%, rgba(2, 132, 199, 0.88) 65%, rgba(3, 105, 161, 0.98) 100%);
+    margin-top: 24px;
     z-index: 8;
+}
+
+.sea-water-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-top: 2px solid rgba(125, 211, 252, 0.65);
+    background: linear-gradient(180deg, rgba(14, 165, 233, 0.36) 0%, rgba(2, 132, 199, 0.86) 55%, rgba(3, 105, 161, 0.98) 100%);
 }
 
 .sea-coral-floor {
@@ -289,23 +298,23 @@ body.admin-mode .admin-only { display: block; }
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 46px;
+    height: 44px;
     pointer-events: none;
-    z-index: 10;
+    z-index: 12;
     display: flex;
     justify-content: space-around;
     align-items: flex-end;
-    opacity: 0.9;
+    opacity: 0.92;
 }
 
-.sea-wave-track-back { position: absolute; bottom: 0; left: 0; width: 200%; height: 78px; display: flex; animation: waveMoveBack 9s linear infinite; pointer-events: none; }
-.sea-wave-track-front { position: absolute; bottom: 0; left: 0; width: 200%; height: 58px; display: flex; animation: waveMoveFront 6.5s linear infinite; pointer-events: none; }
+.sea-wave-track-back { position: absolute; top: -8px; left: 0; width: 200%; height: 28px; display: flex; animation: waveMoveBack 9s linear infinite; pointer-events: none; z-index: 14; }
+.sea-wave-track-front { position: absolute; top: -4px; left: 0; width: 200%; height: 22px; display: flex; animation: waveMoveFront 6.5s linear infinite; pointer-events: none; z-index: 15; }
 
 .interactive-fish {
     position: absolute;
     pointer-events: auto;
     cursor: pointer;
-    z-index: 16;
+    z-index: 11;
     user-select: none;
     touch-action: manipulation;
 }
