@@ -46,97 +46,79 @@
             width: 100%;
             max-width: 420px;
             aspect-ratio: 1 / 1;
-            border-radius: 16px;
+            border-radius: 14px;
             padding: 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
             text-align: left;
         }
 
-        /* Model 1: Royal Purple (Sahityotsav inspired) */
         #posterCanvas.poster-model-1 {
-            background: radial-gradient(circle at 85% 20%, #701a75 0%, #3b0764 55%, #1e062c 100%);
+            background: linear-gradient(145deg, #4c1d95 0%, #2e1065 100%);
             color: #ffffff;
-            border: 3px solid #facc15;
+            border: 2.5px solid #facc15;
         }
-        #posterCanvas.poster-model-1 .p-num-big { font-size: 2.3rem; font-weight: 900; color: #ffffff; line-height: 1; }
+        #posterCanvas.poster-model-1 .p-num-big { font-size: 2.2rem; font-weight: 900; color: #facc15; line-height: 1; }
         #posterCanvas.poster-model-1 .p-cat-pill { background: #facc15; color: #0f172a; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
-        #posterCanvas.poster-model-1 .p-prog-title { font-size: 1.15rem; font-weight: 900; color: #fde047; margin-top: 3px; }
+        #posterCanvas.poster-model-1 .p-prog-title { font-size: 1.12rem; font-weight: 900; color: #ffffff; margin-top: 3px; }
         #posterCanvas.poster-model-1 .p-win-item { background: rgba(255, 255, 255, 0.1); border-left: 4px solid #facc15; padding: 7px 10px; border-radius: 6px; }
 
-        /* Model 2: Emerald Green (Calligraphy inspired) */
         #posterCanvas.poster-model-2 {
-            background: linear-gradient(145deg, #15803d 0%, #166534 55%, #052e16 100%);
+            background: linear-gradient(145deg, #065f46 0%, #022c22 100%);
             color: #ffffff;
-            border: 3px solid #86efac;
+            border: 2.5px solid #34d399;
         }
-        #posterCanvas.poster-model-2 .p-num-big { font-size: 2.4rem; font-weight: 900; color: #ffffff; line-height: 1; }
-        #posterCanvas.poster-model-2 .p-cat-pill { background: #fde047; color: #052e16; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
-        #posterCanvas.poster-model-2 .p-prog-title { font-size: 1.15rem; font-weight: 900; color: #ffffff; margin-top: 3px; }
-        #posterCanvas.poster-model-2 .p-win-item { background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.22); padding: 7px 10px; border-radius: 8px; }
+        #posterCanvas.poster-model-2 .p-num-big { font-size: 2.2rem; font-weight: 900; color: #fde047; line-height: 1; }
+        #posterCanvas.poster-model-2 .p-cat-pill { background: #fde047; color: #022c22; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
+        #posterCanvas.poster-model-2 .p-prog-title { font-size: 1.12rem; font-weight: 900; color: #ffffff; margin-top: 3px; }
+        #posterCanvas.poster-model-2 .p-win-item { background: rgba(0, 0, 0, 0.25); border-left: 4px solid #34d399; padding: 7px 10px; border-radius: 6px; }
 
-        /* Model 3: Sunset Maroon (Noorul Huda inspired) */
         #posterCanvas.poster-model-3 {
-            background: linear-gradient(180deg, #7f1d1d 0%, #991b1b 45%, #450a0a 100%);
+            background: linear-gradient(145deg, #881337 0%, #4c0519 100%);
             color: #ffffff;
-            border: 3px solid #fb923c;
-        }
-        #posterCanvas.poster-model-3::before {
-            content: "";
-            position: absolute;
-            width: 190px;
-            height: 190px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #fde047 0%, #f97316 70%, transparent 100%);
-            top: 48px;
-            right: -35px;
-            opacity: 0.45;
-            pointer-events: none;
+            border: 2.5px solid #fda4af;
         }
         #posterCanvas.poster-model-3 .p-num-big { font-size: 2.2rem; font-weight: 900; color: #fde047; line-height: 1; }
-        #posterCanvas.poster-model-3 .p-cat-pill { background: #fb923c; color: #0f172a; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
+        #posterCanvas.poster-model-3 .p-cat-pill { background: #fda4af; color: #4c0519; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
         #posterCanvas.poster-model-3 .p-prog-title { font-size: 1.12rem; font-weight: 900; color: #ffffff; margin-top: 3px; }
-        #posterCanvas.poster-model-3 .p-win-item { background: rgba(0, 0, 0, 0.42); border-left: 4px solid #fb923c; padding: 7px 10px; border-radius: 8px; }
+        #posterCanvas.poster-model-3 .p-win-item { background: rgba(0, 0, 0, 0.28); border-left: 4px solid #fda4af; padding: 7px 10px; border-radius: 6px; }
 
-        /* Model 4: Minimal Clean Light (Eid-e Irshad inspired) */
         #posterCanvas.poster-model-4 {
-            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            background: #ffffff;
             color: #0f172a;
-            border: 3px solid #064e3b;
+            border: 2.5px solid #064e3b;
         }
         #posterCanvas.poster-model-4 .p-top-line { border-bottom-color: rgba(15, 23, 42, 0.14); }
         #posterCanvas.poster-model-4 .p-sub-brand { color: #475569; }
-        #posterCanvas.poster-model-4 .p-num-big { font-size: 2.1rem; font-weight: 900; color: #0f172a; line-height: 1; }
+        #posterCanvas.poster-model-4 .p-num-big { font-size: 2.1rem; font-weight: 900; color: #064e3b; line-height: 1; }
         #posterCanvas.poster-model-4 .p-cat-pill { background: #fef3c7; color: #991b1b; border: 1px solid #f59e0b; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
-        #posterCanvas.poster-model-4 .p-prog-title { font-size: 1.15rem; font-weight: 900; color: #064e3b; margin-top: 3px; }
-        #posterCanvas.poster-model-4 .p-win-item { background: #f1f5f9; border-left: 4px solid #059669; padding: 7px 10px; border-radius: 8px; color: #0f172a; }
+        #posterCanvas.poster-model-4 .p-prog-title { font-size: 1.12rem; font-weight: 900; color: #0f172a; margin-top: 3px; }
+        #posterCanvas.poster-model-4 .p-win-item { background: #f8fafc; border-left: 4px solid #059669; padding: 7px 10px; border-radius: 6px; color: #0f172a; }
         #posterCanvas.poster-model-4 .p-foot-line { border-top-color: rgba(15, 23, 42, 0.14); color: #334155; }
 
-        /* Model 5: Classic Brown & Gold */
         #posterCanvas.poster-model-5 {
-            background: linear-gradient(135deg, #451a03 0%, #78350f 55%, #290f02 100%);
+            background: linear-gradient(145deg, #78350f 0%, #290f02 100%);
             color: #ffffff;
-            border: 3px solid #fbbf24;
+            border: 2.5px solid #fbbf24;
         }
         #posterCanvas.poster-model-5 .p-num-big { font-size: 2.2rem; font-weight: 900; color: #fbbf24; line-height: 1; }
         #posterCanvas.poster-model-5 .p-cat-pill { background: #fbbf24; color: #290f02; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
         #posterCanvas.poster-model-5 .p-prog-title { font-size: 1.12rem; font-weight: 900; color: #fef08a; margin-top: 3px; }
-        #posterCanvas.poster-model-5 .p-win-item { background: #ffffff; color: #0f172a; border-radius: 8px; padding: 7px 10px; }
+        #posterCanvas.poster-model-5 .p-win-item { background: #ffffff; color: #0f172a; border-radius: 6px; padding: 7px 10px; }
 
-        /* Model 6: Deep Forest Card */
         #posterCanvas.poster-model-6 {
-            background: linear-gradient(150deg, #16a34a 0%, #14532d 65%, #052e16 100%);
+            background: linear-gradient(145deg, #1e3a8a 0%, #0f172a 100%);
             color: #ffffff;
-            border: 3px solid #fde047;
+            border: 2.5px solid #93c5fd;
         }
-        #posterCanvas.poster-model-6 .p-num-big { font-size: 2.3rem; font-weight: 900; color: #fde047; line-height: 1; }
-        #posterCanvas.poster-model-6 .p-cat-pill { background: rgba(0, 0, 0, 0.35); color: #fde047; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
+        #posterCanvas.poster-model-6 .p-num-big { font-size: 2.2rem; font-weight: 900; color: #fde047; line-height: 1; }
+        #posterCanvas.poster-model-6 .p-cat-pill { background: #93c5fd; color: #0f172a; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
         #posterCanvas.poster-model-6 .p-prog-title { font-size: 1.12rem; font-weight: 900; color: #ffffff; margin-top: 3px; }
-        #posterCanvas.poster-model-6 .p-win-item { background: rgba(5, 46, 22, 0.78); border: 1px solid rgba(253, 224, 71, 0.45); padding: 7px 10px; border-radius: 8px; }
+        #posterCanvas.poster-model-6 .p-win-item { background: rgba(255, 255, 255, 0.1); border-left: 4px solid #93c5fd; padding: 7px 10px; border-radius: 6px; }
 
         .p-top-line {
             display: flex;
@@ -144,8 +126,6 @@
             align-items: center;
             border-bottom: 1px solid rgba(255, 255, 255, 0.22);
             padding-bottom: 7px;
-            position: relative;
-            z-index: 2;
         }
         .p-brand-name { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.82rem; color: #fbbf24; }
         .p-sub-brand { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.56rem; opacity: 0.85; }
@@ -154,15 +134,11 @@
             align-items: center;
             gap: 12px;
             margin: 8px 0;
-            position: relative;
-            z-index: 2;
         }
         .p-winners-list {
             display: flex;
             flex-direction: column;
             gap: 6px;
-            position: relative;
-            z-index: 2;
         }
         .p-win-flex { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .p-win-title { font-family: 'Montserrat', 'Anek Malayalam', sans-serif; font-weight: 900; font-size: 0.88rem; }
@@ -175,8 +151,6 @@
             opacity: 0.85;
             border-top: 1px solid rgba(255, 255, 255, 0.22);
             padding-top: 6px;
-            position: relative;
-            z-index: 2;
         }
     </style>
 </head>
@@ -213,12 +187,12 @@
                     <div class="form-group">
                         <label>പോസ്റ്റർ ഡിസൈൻ മോഡൽ തിരഞ്ഞെടുക്കുക:</label>
                         <div class="layout-picker-grid">
-                            <button type="button" id="mBtn1" class="model-select-btn active-model" style="background:#581c87;" onclick="setPosterLayout('poster-model-1', this)">1. Royal Purple</button>
-                            <button type="button" id="mBtn2" class="model-select-btn" style="background:#15803d;" onclick="setPosterLayout('poster-model-2', this)">2. Emerald Green</button>
-                            <button type="button" id="mBtn3" class="model-select-btn" style="background:#991b1b;" onclick="setPosterLayout('poster-model-3', this)">3. Sunset Maroon</button>
-                            <button type="button" id="mBtn4" class="model-select-btn" style="background:#0f172a;" onclick="setPosterLayout('poster-model-4', this)">4. Minimal Light</button>
-                            <button type="button" id="mBtn5" class="model-select-btn" style="background:#78350f;" onclick="setPosterLayout('poster-model-5', this)">5. Classic Brown</button>
-                            <button type="button" id="mBtn6" class="model-select-btn" style="background:#14532d;" onclick="setPosterLayout('poster-model-6', this)">6. Forest Card</button>
+                            <button type="button" id="mBtn1" class="model-select-btn active-model" style="background:#4c1d95;" onclick="setPosterLayout('poster-model-1', this)">Model 1</button>
+                            <button type="button" id="mBtn2" class="model-select-btn" style="background:#065f46;" onclick="setPosterLayout('poster-model-2', this)">Model 2</button>
+                            <button type="button" id="mBtn3" class="model-select-btn" style="background:#881337;" onclick="setPosterLayout('poster-model-3', this)">Model 3</button>
+                            <button type="button" id="mBtn4" class="model-select-btn" style="background:#064e3b;" onclick="setPosterLayout('poster-model-4', this)">Model 4</button>
+                            <button type="button" id="mBtn5" class="model-select-btn" style="background:#78350f;" onclick="setPosterLayout('poster-model-5', this)">Model 5</button>
+                            <button type="button" id="mBtn6" class="model-select-btn" style="background:#1e3a8a;" onclick="setPosterLayout('poster-model-6', this)">Model 6</button>
                         </div>
                     </div>
 
