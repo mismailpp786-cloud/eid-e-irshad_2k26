@@ -1,4 +1,3 @@
-// Firebase Configuration & Initialization
 const firebaseConfig = {
     apiKey: "AIzaSyBJ7gw3JRcvYIft5vA-4nxhE1AVPrpTDmw",
     authDomain: "eid-e-irshad-2k26.firebaseapp.com",
@@ -14,7 +13,7 @@ if (!firebase.apps.length) {
 const db = firebase.firestore();
 const auth = firebase.auth();
 
-const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v1";
+const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v2";
 
 const defaultData = {
     teams: {
@@ -23,7 +22,7 @@ const defaultData = {
             senior: [
                 "300. Safwan (C)",
                 "301. Ramees (Vc)",
-                "302. fayiz (Vc)",
+                "302. Fayiz (Vc)",
                 "303. Thangal",
                 "304. Asaf",
                 "305. Thasnif",
@@ -54,16 +53,16 @@ const defaultData = {
             senior: [
                 "100. Shibili (C)",
                 "101. Ismail (Vc)",
-                "102. Abdul vahab (Vc)",
-                "103. Sinan P.k",
+                "102. Abdul Vahab (Vc)",
+                "103. Sinan P.K",
                 "104. Adhil",
                 "105. Rahees",
                 "106. Amir",
                 "107. Afsal"
             ],
             junior: [
-                "108. Sinan edayoor",
-                "109. Sinan cherushola",
+                "108. Sinan Edayoor",
+                "109. Sinan Cherushola",
                 "110. Aslam",
                 "111. Hijaz",
                 "112. Jazeel"
@@ -76,7 +75,7 @@ const defaultData = {
             general: [
                 "100. Shibili (C)",
                 "101. Ismail (Vc)",
-                "108. Sinan edayoor",
+                "108. Sinan Edayoor",
                 "113. Nijad"
             ]
         }
@@ -253,11 +252,10 @@ function closeAdminLoginModal() {
 function submitAdminLogin() {
     const emailInput = document.getElementById("adminEmailInput");
     const passInput = document.getElementById("adminPassInput");
-
     if (!emailInput || !passInput) return;
+
     const email = emailInput.value.trim();
     const password = passInput.value.trim();
-
     if (!email || !password) {
         alert("ദയവായി ജിമെയിലും പാസ്‌വേഡും നൽകുക!");
         return;
@@ -547,11 +545,8 @@ function calculateAndDisplayHomeScores() {
 }
 
 function updateIndexScoreboard(ptsA, ptsB) {
-    const validPtsA = Number(ptsA);
-    const validPtsB = Number(ptsB);
-
-    const finalPtsA = Number.isFinite(validPtsA) && validPtsA >= 0 ? validPtsA : 0;
-    const finalPtsB = Number.isFinite(validPtsB) && validPtsB >= 0 ? validPtsB : 0;
+    const finalPtsA = Number.isFinite(Number(ptsA)) && Number(ptsA) >= 0 ? Number(ptsA) : 0;
+    const finalPtsB = Number.isFinite(Number(ptsB)) && Number(ptsB) >= 0 ? Number(ptsB) : 0;
 
     const elPtsA = document.getElementById("homePtsA");
     const elPtsB = document.getElementById("homePtsB");
@@ -562,12 +557,8 @@ function updateIndexScoreboard(ptsA, ptsB) {
     if (elPtsB) elPtsB.textContent = finalPtsB;
 
     const total = finalPtsA + finalPtsB;
-    let pctA = 50, pctB = 50;
-
-    if (total > 0 && Number.isFinite(total)) {
-        pctA = (finalPtsA / total) * 100;
-        pctB = (finalPtsB / total) * 100;
-    }
+    const pctA = total > 0 ? (finalPtsA / total) * 100 : 50;
+    const pctB = total > 0 ? (finalPtsB / total) * 100 : 50;
 
     if (elBarA) elBarA.style.width = pctA + "%";
     if (elBarB) elBarB.style.width = pctB + "%";
