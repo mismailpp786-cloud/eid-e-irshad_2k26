@@ -15,6 +15,21 @@
 
     <link rel="stylesheet" href="style.css">
     <style>
+        .admin-lock-banner {
+            background: rgba(153, 27, 27, 0.12);
+            border: 1.5px solid #dc2626;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        body.admin-mode .admin-lock-banner {
+            display: none !important;
+        }
+        body:not(.admin-mode) #studioControlsWrap {
+            display: none !important;
+        }
+
         .layout-picker-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
@@ -111,10 +126,7 @@
             line-height: 1.05;
         }
 
-        .scene-tree-art {
-            background: linear-gradient(180deg, #faf8f2 0%, #f5f1e6 100%);
-            color: #0f172a;
-        }
+        .scene-tree-art { background: linear-gradient(180deg, #faf8f2 0%, #f5f1e6 100%); color: #0f172a; }
         .scene-tree-art .top-bar { display: flex; justify-content: space-between; align-items: flex-start; z-index: 2; }
         .scene-tree-art .college-head { text-align: center; font-family: 'Montserrat', sans-serif; font-size: 0.56rem; font-weight: 800; color: #1e293b; }
         .scene-tree-art .res-circle { width: 44px; height: 44px; border-radius: 50%; border: 1.5px dashed #475569; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; line-height: 1; }
@@ -232,11 +244,19 @@
 
     <div class="container" style="max-width: 1080px; margin: 25px auto;">
         <h1 class="page-title">ഫല പ്രഖ്യാപന സ്റ്റുഡിയോ</h1>
-        <p class="page-subtitle">മത്സര ഫലങ്ങൾ പ്രസിദ്ധീകരിക്കാനും പോസ്റ്ററുകൾ നിർമ്മിക്കാനുമുള്ള സംവിധാനം</p>
+        <p class="page-subtitle">അഡ്മിന് മാത്രം ഫലങ്ങൾ പ്രസിദ്ധീകരിക്കാനും പോസ്റ്ററുകൾ നിർമ്മിക്കാനുമുള്ള സംവിധാനം</p>
 
-        <div class="builder-section">
+        <!-- Non-Admin Lock Notice -->
+        <div class="admin-lock-banner" id="nonAdminLockNotice">
+            <h3 style="margin:0 0 6px; color:#dc2626; font-weight:900;">🔒 അഡ്മിൻ ലോഗിൻ ആവശ്യമാണ്</h3>
+            <p style="margin:0 0 12px; font-size:0.86rem; color:var(--text-muted);">റിസൾട്ട് ഉണ്ടാക്കാനും പോസ്റ്റർ ജനറേറ്റ് ചെയ്യാനും അഡ്മിൻ ലോഗിൻ ചെയ്യുക. താഴെ പ്രസിദ്ധീകരിച്ച ഫലങ്ങൾ കാണാം.</p>
+            <button type="button" class="btn-submit" style="max-width:220px; margin:0 auto;" onclick="openAdminLoginModal()">🔐 Admin Login</button>
+        </div>
+
+        <!-- Admin-Only Builder Section -->
+        <div class="builder-section" id="studioControlsWrap">
             <h3 style="margin: 0 0 15px; font-family:'Montserrat',sans-serif; font-size:1.15rem; font-weight:900; color:var(--accent-gold);">
-                🛠️ Poster Design & Result Publisher
+                🛠️ Poster Design & Result Publisher (Admin Only)
             </h3>
             <input type="hidden" id="editingResultId" value="">
             <div class="builder-grid">
@@ -372,7 +392,6 @@
                     <span style="font-size:0.75rem; font-weight:800; color:var(--text-muted); margin-bottom:8px; font-family:'Montserrat',sans-serif;">📱 LIVE POSTER PREVIEW (1:1)</span>
 
                     <div id="posterCanvas">
-                        <!-- 1. Tree + Art Supplies -->
                         <div class="poster-scene scene-tree-art active-scene" id="scene-tree-art">
                             <div>
                                 <div class="college-head">RAHMANIYYA ARABIC COLLEGE<br>IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
@@ -407,7 +426,6 @@
                             <div class="foot-bar">IRSHADUNNASIHEEN SAHITHYA SAMAJAM • RAHMANIYYA ARABIC COLLEGE</div>
                         </div>
 
-                        <!-- 2. Botanical Leaves + White Pills -->
                         <div class="poster-scene scene-leaves-pills" id="scene-leaves-pills">
                             <div>
                                 <div class="college-head" style="text-align:center; font-family:'Montserrat',sans-serif; font-size:0.58rem; font-weight:800;">Rahmaniyya Arabic College<br><span style="font-size:0.48rem; opacity:0.8;">IRSHADUNNASIHEEN SAHITHYA SAMAJAM</span></div>
@@ -440,7 +458,6 @@
                             <div style="text-align:center; font-family:'Montserrat',sans-serif; font-size:0.52rem; font-weight:800; color:#334155;">IRSHADUNNASIHEEN SAHITHYA SAMAJAM • Rahmaniyya Arabic College</div>
                         </div>
 
-                        <!-- 3. Orange Top + Medal Rows + Botanical Right -->
                         <div class="poster-scene scene-orange-medals" id="scene-orange-medals">
                             <div class="org-top">
                                 <div style="display:flex; align-items:center; gap:6px;">
@@ -475,7 +492,6 @@
                             <div class="org-foot">IRSHADUNNASIHEEN SAHITHYA SAMAJAM • RAHMANIYYA ARABIC COLLEGE</div>
                         </div>
 
-                        <!-- 4. Big Gray 01 + Teal Square + Dots -->
                         <div class="poster-scene scene-teal-big01" id="scene-teal-big01">
                             <div class="top-grid">
                                 <div>
@@ -502,7 +518,6 @@
                             <div style="font-family:'Montserrat',sans-serif; font-size:0.52rem; font-weight:800; color:#334155;">RAHMANIYYA ARABIC COLLEGE • IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
                         </div>
 
-                        <!-- 5. Purple Circle + Vertical RESULTS + Purple Footer -->
                         <div class="poster-scene scene-purple-vert" id="scene-purple-vert">
                             <div class="p-main-pad">
                                 <div class="vert-res-label">RESULTS</div>
@@ -523,7 +538,6 @@
                             </div>
                         </div>
 
-                        <!-- 6. Deep Blue Total Score -->
                         <div class="poster-scene scene-blue-total" id="scene-blue-total">
                             <div>
                                 <div style="font-family:'Montserrat',sans-serif; font-size:0.54rem; font-weight:800; opacity:0.85;">RAHMANIYYA ARABIC COLLEGE • IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
@@ -547,7 +561,6 @@
                             <div style="font-family:'Montserrat',sans-serif; font-size:0.52rem; font-weight:800; opacity:0.85;">IRSHADUNNASIHEEN SAHITHYA SAMAJAM • RAHMANIYYA ARABIC COLLEGE • 2026 Dec 18 | 19 | 20</div>
                         </div>
 
-                        <!-- 7. Lavender + Mosque + Olive Badges -->
                         <div class="poster-scene scene-lavender-mosque" id="scene-lavender-mosque">
                             <div class="top-banner-strip">
                                 <div style="font-family:'Montserrat',sans-serif; font-size:0.52rem; font-weight:900; color:#0f172a;">RAHMANIYYA ARABIC COLLEGE</div>
@@ -570,7 +583,6 @@
                             </div>
                         </div>
 
-                        <!-- 8. Crimson Red + Nib Flower -->
                         <div class="poster-scene scene-red-nib" id="scene-red-nib">
                             <div class="nib-split">
                                 <div>
@@ -599,7 +611,6 @@
                             </div>
                         </div>
 
-                        <!-- 9. Star of the Fest Single Photo -->
                         <div class="poster-scene scene-star-photo" id="scene-star-photo">
                             <div style="text-align:center;">
                                 <div style="font-family:'Montserrat',sans-serif; font-size:0.56rem; font-weight:900;">RAHMANIYYA ARABIC COLLEGE • IRSHADUNNASIHEEN</div>
@@ -619,7 +630,6 @@
                             <div style="text-align:center; font-family:'Montserrat',sans-serif; font-size:0.52rem; font-weight:800; color:#fde68a;">2026 DECEMBER 18 | 19 | 20 • Fri. Sat. Sun.</div>
                         </div>
 
-                        <!-- 10. Blue 3-Photo Left Column -->
                         <div class="poster-scene scene-blue-3photo" id="scene-blue-3photo">
                             <div class="layout-two">
                                 <div class="left-photos">
@@ -641,7 +651,6 @@
                             </div>
                         </div>
 
-                        <!-- 11. Pink/Gold 3-Photo Row -->
                         <div class="poster-scene scene-pink-3photo" id="scene-pink-3photo">
                             <div>
                                 <div style="font-family:'Montserrat',sans-serif; font-size:0.52rem; font-weight:800;">RAHMANIYYA ARABIC COLLEGE • IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
@@ -665,7 +674,6 @@
                             <div style="text-align:center; font-family:'Montserrat',sans-serif; font-size:0.54rem; font-weight:900;">2026 DECEMBER • 18 • 19 • 20 FRI • SAT • SUN</div>
                         </div>
 
-                        <!-- 12. Trophy Final Point Status -->
                         <div class="poster-scene scene-trophy-final" id="scene-trophy-final">
                             <div style="display:flex; justify-content:space-between; align-items:center;">
                                 <div style="font-family:'Montserrat',sans-serif; font-size:0.54rem; font-weight:900;">RAHMANIYYA ARABIC COLLEGE<br><span style="font-weight:700;">IRSHADUNNASIHEEN SAHITHYA SAMAJAM</span></div>
@@ -694,7 +702,6 @@
                             </div>
                         </div>
 
-                        <!-- 13. Dark Charcoal 3-Photo + Red Pattern -->
                         <div class="poster-scene scene-dark-3photo" id="scene-dark-3photo">
                             <div class="dark-pad">
                                 <div style="text-align:center;">
@@ -742,7 +749,6 @@
     <footer>&copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM</footer>
     <script src="app.js"></script>
     <script>
-        // Exact programs per Category & Section from EID-E IRSHAD PROGRAM LIST PDF
         const EXACT_CATEGORY_PROGRAMS = {
             senior: {
                 onStage: [
@@ -797,7 +803,6 @@
             }
         };
 
-        // Exact students from Team List (Team A = ZELLIJ, Team B = IZNIK)
         const EXACT_TEAM_ROSTERS = {
             teamA: {
                 senior: [
@@ -829,11 +834,25 @@
         const uploadedWinnerPhotos = { 1: "", 2: "", 3: "" };
 
         window.addEventListener("DOMContentLoaded", () => {
+            syncAdminBuilderAccess();
             onResultCategoryChange();
             renderPublishedResults();
         });
 
+        function syncAdminBuilderAccess() {
+            const studioWrap = document.getElementById("studioControlsWrap");
+            const lockNotice = document.getElementById("nonAdminLockNotice");
+            if (isAdmin) {
+                if (studioWrap) studioWrap.style.display = "block";
+                if (lockNotice) lockNotice.style.display = "none";
+            } else {
+                if (studioWrap) studioWrap.style.display = "none";
+                if (lockNotice) lockNotice.style.display = "block";
+            }
+        }
+
         function switchPosterScene(sceneId, btnEl) {
+            if (!isAdmin) return;
             activeSceneId = sceneId;
             document.querySelectorAll(".poster-scene").forEach(sc => sc.classList.remove("active-scene"));
             const target = document.getElementById(sceneId);
@@ -845,6 +864,7 @@
         }
 
         function handleWinnerPhotoUpload(rank, inputEl) {
+            if (!isAdmin) return;
             const file = inputEl.files && inputEl.files[0];
             if (!file) return;
             const reader = new FileReader();
@@ -1014,7 +1034,7 @@
         }
 
         function publishResultToSite() {
-            if (!isAdmin) {
+            if (!isAdmin && !auth.currentUser) {
                 alert("ഫലം പ്രസിദ്ധീകരിക്കാൻ അഡ്മിൻ ലോഗിൻ ആവശ്യമാണ്!");
                 openAdminLoginModal();
                 return;
@@ -1032,7 +1052,7 @@
                 return;
             }
 
-            const existingList = appData.results || [];
+            const existingList = Array.isArray(appData.results) ? appData.results : [];
             const isDuplicate = existingList.some(r => {
                 if (editingId && r.id === editingId) return false;
                 return normalizeCategoryKey(r.category) === normalizeCategoryKey(category) &&
@@ -1067,7 +1087,7 @@
 
             document.getElementById("editingResultId").value = "";
             saveAppData(false, clonedData, () => {
-                alert("ഫലം വിജയകരമായി പ്രസിദ്ധീകരിച്ചു!");
+                alert("ഫലം പ്രസിദ്ധീകരിച്ചു, ലൈവ് സ്കോർ അപ്‌ഡേറ്റ് ചെയ്തു!");
                 if (typeof confetti === "function") confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
                 document.getElementById("resProgCustom").value = "";
                 document.getElementById("win1Name").value = "";
@@ -1104,7 +1124,7 @@
                 let clonedData = JSON.parse(JSON.stringify(appData));
                 clonedData.results = (clonedData.results || []).filter(r => r.id !== resultId);
                 saveAppData(false, clonedData, () => {
-                    alert("ഫലം വിജയകരമായി നീക്കം ചെയ്തു!");
+                    alert("ഫലം നീക്കം ചെയ്തു!");
                     renderPublishedResults();
                 });
             }
