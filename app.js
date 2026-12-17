@@ -16,14 +16,38 @@ const auth = firebase.auth();
 
 const defaultData = {
     teams: {
-        teamA: { name: "ZELLIJ", senior: [], junior: [], subjunior: [], general: [] },
-        teamB: { name: "IZNIK", senior: [], junior: [], subjunior: [], general: [] }
+        teamA: {
+            name: "ZELLIJ",
+            senior: ["SAFWAN (C)", "MUHAMMED RAMEES", "MUHAMMED ANAS", "SHAHAL"],
+            junior: ["ZUHAIR CK", "MUHAMMED SINAN", "ADIL KM"],
+            subjunior: ["RASHID KP", "FAIZAL MP", "NASIM VT"],
+            general: ["SAFWAN (C)", "MUHAMMED RAMEES", "ZUHAIR CK", "RASHID KP"]
+        },
+        teamB: {
+            name: "IZNIK",
+            senior: ["SHIBILI (C)", "MUHAMMED ISMAIL", "MUHAMMED ADHIL", "ISMAIL"],
+            junior: ["JUNAID", "YASEEN MK", "IRFAN TP"],
+            subjunior: ["ANWAR SHAH", "SALMAN PK", "NIHAL KT"],
+            general: ["SHIBILI (C)", "MUHAMMED ISMAIL", "JUNAID", "ANWAR SHAH"]
+        }
     },
     programs: {
-        senior: { onStage: [], offStage: [] },
-        junior: { onStage: [], offStage: [] },
-        subjunior: { onStage: [], offStage: [] },
-        general: { onStage: [], offStage: [] }
+        senior: {
+            onStage: ["QIRA'ATH", "പ്രസംഗം മലയാളം", "Arabic Speech", "മലയാള ഗാനം", "നിമിഷ പ്രസംഗം", "മാപ്പിളപ്പാട്ട്", "ഖുർആൻ പ്രഭാഷണം", "മധുര മലയാളം", "സംഘഗാനം"],
+            offStage: ["ARABIC CALLIGRAPHY", "Malayalam Essay", "Story Writing"]
+        },
+        junior: {
+            onStage: ["ഖിറാഅത്ത്", "കവിതാപാരായണം", "Arabic Song", "പ്രസംഗം മലയാളം", "മധുര മലയാളം", "സംഘഗാനം", "English Speech", "മലയാള ഗാനം"],
+            offStage: ["Pencil Drawing", "Hand Writing"]
+        },
+        subjunior: {
+            onStage: ["മലയാള ഗാനം", "സംഘഗാനം", "ഖിറാഅത്ത്", "കഥ പറയൽ", "ബാങ്ക് വിളി", "മലയാള പ്രസംഗം"],
+            offStage: ["Coloring", "Poem Recitation"]
+        },
+        general: {
+            onStage: ["Table Talk", "Motivation", "ബുർദ", "Campus Song", "തദ്‌രീസ്", "കഥാ പ്രസംഗം", "ഖുതുബ", "ഖവാലി"],
+            offStage: ["Wall Poster", "Magazine"]
+        }
     },
     results: [],
     registrations: {},
@@ -34,7 +58,7 @@ const defaultData = {
 
 let appData = JSON.parse(JSON.stringify(defaultData));
 let isAdmin = false;
-let currentPosterLayout = "poster-model-1";
+let currentPosterLayout = "m-classic-light";
 let computedGrandTotals = {
     teamA: 0,
     teamB: 0,
@@ -45,7 +69,7 @@ let computedGrandTotals = {
 let GROUP_EVENTS_LIST = [
     "GROUP SONG", "PATRIOTIC SONG", "BURDA", "MOULID", "QAWWALI",
     "DUFF MUTTU", "KOLKKALI", "ARABANA MUTTU", "VATTAPPATTU",
-    "QUIZ", "DEBATE", "MAGAZINE", "WALL POSTER", "DOCUMENTARY"
+    "QUIZ", "DEBATE", "MAGAZINE", "WALL POSTER", "DOCUMENTARY", "സംഘഗാനം", "ഖവാലി", "ബുർദ"
 ];
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -232,7 +256,9 @@ function normalizeTeamsData(teams) {
             teams[tKey] = fallback[tKey];
         } else {
             ["senior", "junior", "subjunior", "general"].forEach(cKey => {
-                if (!Array.isArray(teams[tKey][cKey])) teams[tKey][cKey] = [];
+                if (!Array.isArray(teams[tKey][cKey]) || teams[tKey][cKey].length === 0) {
+                    teams[tKey][cKey] = fallback[tKey][cKey];
+                }
             });
         }
     });
@@ -245,13 +271,14 @@ function normalizeProgramsData(programs) {
     ["senior", "junior", "subjunior", "general"].forEach(cKey => {
         const catObj = programs[cKey];
         if (!catObj || typeof catObj !== "object" || Array.isArray(catObj)) {
-            programs[cKey] = {
-                onStage: Array.isArray(catObj) ? catObj : [],
-                offStage: []
-            };
+            programs[cKey] = fallback[cKey];
         } else {
-            if (!Array.isArray(catObj.onStage)) catObj.onStage = [];
-            if (!Array.isArray(catObj.offStage)) catObj.offStage = [];
+            if (!Array.isArray(catObj.onStage) || catObj.onStage.length === 0) {
+                catObj.onStage = fallback[cKey].onStage;
+            }
+            if (!Array.isArray(catObj.offStage) || catObj.offStage.length === 0) {
+                catObj.offStage = fallback[cKey].offStage;
+            }
             delete catObj.sports;
         }
     });
@@ -263,7 +290,7 @@ function getPointsMapForProgram(progName) {
         return { 1: 10, 2: 5, 3: 3 };
     }
     const upperProg = String(progName || "").trim().toUpperCase();
-    const isGroup = GROUP_EVENTS_LIST.some(g => upperProg.includes(g));
+    const isGroup = GROUP_EVENTS_LIST.some(g => upperProg.includes(g.toUpperCase()));
     return isGroup ? { 1: 10, 2: 6, 3: 3 } : { 1: 5, 2: 3, 3: 1 };
 }
 
