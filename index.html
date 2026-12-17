@@ -64,7 +64,6 @@
             letter-spacing: 0.4px;
         }
 
-        /* Black color filter on calligraphy.png so it stands out crisply */
         .hero-calligraphy-img {
             max-height: 78px !important;
             width: auto !important;
@@ -215,7 +214,6 @@
     </div>
 
     <div class="hero" id="mainHeroSection">
-        <!-- Sky & Clouds Layer -->
         <div class="hero-sky-clouds-layer" aria-hidden="true">
             <svg class="sky-cloud-puff" style="top: 16px; left: 12%; width: 130px; height: 56px; animation-duration: 20s;" viewBox="0 0 140 60">
                 <path d="M25,48 H115 A14,14 0 0,0 116,20 A22,22 0 0,0 74,14 A20,20 0 0,0 36,22 A13,13 0 0,0 25,48 Z" fill="#ffffff"/>
@@ -228,7 +226,6 @@
             </svg>
         </div>
 
-        <!-- Swaying Trees Layer -->
         <div class="hero-trees-layer" id="heroTreesLayer" aria-hidden="true">
             <svg class="tree-branch-left" style="position:absolute; top:-8px; left:-14px; width:240px; height:215px;" viewBox="0 0 240 215">
                 <defs>
@@ -459,7 +456,7 @@
             }
         })();
 
-        // Flying Birds across the sky (Change direction on touch/click)
+        // Flying Birds across the sky
         (function initInteractiveBirds() {
             const birdPalette = [
                 { body: "#f97316", wing: "#ea580c", belly: "#fff7ed" },
@@ -468,6 +465,9 @@
                 { body: "#16a34a", wing: "#15803d", belly: "#f0fdf4" },
                 { body: "#eab308", wing: "#ca8a04", belly: "#fefce8" }
             ];
+
+            const isMobile = window.innerWidth <= 640;
+            const birdSpeedScale = isMobile ? 0.65 : 1.0;
 
             const birds = [];
             for (let i = 0; i < 8; i++) {
@@ -494,27 +494,27 @@
                     el,
                     x: Math.random() * Math.max(220, window.innerWidth - 100) + 20,
                     y: 36 + Math.random() * 210,
-                    vx: dir * (1.5 + Math.random() * 1.0),
-                    vy: (Math.random() - 0.5) * 0.8,
+                    vx: dir * (1.35 + Math.random() * 0.8) * birdSpeedScale,
+                    vy: (Math.random() - 0.5) * 0.65 * birdSpeedScale,
                     phase: Math.random() * Math.PI * 2
                 };
                 birds.push(bObj);
 
                 el.addEventListener("pointerdown", (e) => {
                     e.stopPropagation();
-                    const speed = 3.4 + Math.random() * 1.4;
+                    const speed = (isMobile ? 2.1 : 3.2) + Math.random() * 0.9;
                     const newDir = bObj.vx >= 0 ? -1 : 1;
                     bObj.vx = newDir * speed;
-                    bObj.vy = (Math.random() > 0.5 ? -1 : 1) * (1.8 + Math.random() * 1.5);
+                    bObj.vy = (Math.random() > 0.5 ? -1 : 1) * (1.2 + Math.random() * 1.0);
                 });
             }
 
             function stepBirds() {
                 const maxW = window.innerWidth;
                 birds.forEach(b => {
-                    b.phase += 0.055;
+                    b.phase += 0.045;
                     b.x += b.vx;
-                    b.y += b.vy + Math.sin(b.phase) * 0.4;
+                    b.y += b.vy + Math.sin(b.phase) * 0.3;
 
                     if (b.y < 18) { b.y = 18; b.vy = Math.abs(b.vy); }
                     if (b.y > 275) { b.y = 275; b.vy = -Math.abs(b.vy); }
@@ -523,7 +523,7 @@
                     if (b.x < -60) b.x = maxW + 25;
 
                     const flipX = b.vx < 0 ? -1 : 1;
-                    const tilt = Math.max(-24, Math.min(24, b.vy * 8));
+                    const tilt = Math.max(-22, Math.min(22, b.vy * 8));
                     b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) scaleX(${flipX}) rotate(${tilt}deg)`;
                 });
                 requestAnimationFrame(stepBirds);
@@ -531,10 +531,13 @@
             requestAnimationFrame(stepBirds);
         })();
 
-        // More Colorful Fish & Jellyfish (Change direction on touch/click)
+        // Colorful Fish & Jellyfish (Slow & smooth on mobile)
         (function initInteractiveFishAndJellyfish() {
             const stage = document.getElementById("seaFishStage");
             if (!stage) return;
+
+            const isMobile = window.innerWidth <= 640;
+            const fishSpeedFactor = isMobile ? 0.36 : 0.95;
 
             const creatures = [];
 
@@ -566,13 +569,14 @@
                 stage.appendChild(el);
 
                 const dir = i % 2 === 0 ? 1 : -1;
+                const baseSpeed = (0.85 + Math.random() * 0.65) * fishSpeedFactor;
                 const item = {
                     type: "fish",
                     el,
                     x: Math.random() * Math.max(160, (stage.clientWidth || window.innerWidth) - 80) + 10,
                     y: 22 + Math.random() * 98,
-                    vx: dir * (1.1 + Math.random() * 0.9),
-                    vy: (Math.random() - 0.5) * 0.5,
+                    vx: dir * baseSpeed,
+                    vy: (Math.random() - 0.5) * 0.35 * fishSpeedFactor,
                     swayStyle: cfg.style,
                     phase: Math.random() * Math.PI * 2,
                     boost: 1
@@ -581,13 +585,14 @@
 
                 el.addEventListener("pointerdown", (e) => {
                     e.stopPropagation();
-                    item.vx = -item.vx * 1.35;
-                    item.vy = (Math.random() > 0.5 ? -1 : 1) * (1.4 + Math.random() * 1.2);
+                    item.vx = -item.vx * 1.25;
+                    item.vy = (Math.random() > 0.5 ? -1 : 1) * (isMobile ? 0.65 : 1.2);
                     item.swayStyle = item.swayStyle === "straight" ? "wavy" : "straight";
-                    item.boost = 1.6;
+                    item.boost = isMobile ? 1.15 : 1.45;
                     setTimeout(() => {
                         item.boost = 1;
-                        if (Math.abs(item.vx) > 2.2) item.vx = (item.vx > 0 ? 1 : -1) * 1.4;
+                        const normSpeed = (0.85 + Math.random() * 0.55) * fishSpeedFactor;
+                        item.vx = (item.vx >= 0 ? 1 : -1) * normSpeed;
                     }, 900);
                 });
             });
@@ -618,8 +623,8 @@
                     el,
                     x: Math.random() * Math.max(160, (stage.clientWidth || window.innerWidth) - 80) + 20,
                     y: 14 + Math.random() * 75,
-                    vx: dir * (0.7 + Math.random() * 0.5),
-                    vy: (Math.random() - 0.5) * 0.4,
+                    vx: dir * (0.55 + Math.random() * 0.35) * fishSpeedFactor,
+                    vy: (Math.random() - 0.5) * 0.25 * fishSpeedFactor,
                     phase: Math.random() * Math.PI * 2,
                     boost: 1
                 };
@@ -627,9 +632,9 @@
 
                 el.addEventListener("pointerdown", (e) => {
                     e.stopPropagation();
-                    jellyItem.vx = -jellyItem.vx * 1.4;
-                    jellyItem.vy = (Math.random() > 0.5 ? -1 : 1) * 1.2;
-                    jellyItem.boost = 1.5;
+                    jellyItem.vx = -jellyItem.vx * 1.25;
+                    jellyItem.vy = (Math.random() > 0.5 ? -1 : 1) * (isMobile ? 0.5 : 1.0);
+                    jellyItem.boost = isMobile ? 1.15 : 1.35;
                     setTimeout(() => { jellyItem.boost = 1; }, 850);
                 });
             });
@@ -638,11 +643,12 @@
                 const w = stage.clientWidth || window.innerWidth;
                 const h = stage.clientHeight || 175;
                 creatures.forEach(c => {
-                    c.phase += 0.06;
+                    c.phase += isMobile ? 0.035 : 0.055;
                     c.x += c.vx * c.boost;
 
                     if (c.type === "fish") {
-                        const waveOffset = c.swayStyle === "wavy" ? Math.sin(c.phase) * 0.85 : 0;
+                        const waveAmp = isMobile ? 0.35 : 0.8;
+                        const waveOffset = c.swayStyle === "wavy" ? Math.sin(c.phase) * waveAmp : 0;
                         c.y += c.vy + waveOffset;
                         if (c.y < 12) { c.y = 12; c.vy = Math.abs(c.vy); }
                         if (c.y > h - 42) { c.y = h - 42; c.vy = -Math.abs(c.vy); }
@@ -650,15 +656,15 @@
                         if (c.x < -60) c.x = w + 20;
 
                         const flipX = c.vx < 0 ? -1 : 1;
-                        const angle = Math.max(-24, Math.min(24, (c.vy + waveOffset) * 12));
+                        const angle = Math.max(-20, Math.min(20, (c.vy + waveOffset) * 10));
                         c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0) scaleX(${flipX}) rotate(${angle}deg)`;
                     } else {
-                        c.y += c.vy + Math.cos(c.phase * 0.8) * 0.45;
+                        c.y += c.vy + Math.cos(c.phase * 0.8) * (isMobile ? 0.22 : 0.42);
                         if (c.y < 10) { c.y = 10; c.vy = Math.abs(c.vy); }
                         if (c.y > h - 56) { c.y = h - 56; c.vy = -Math.abs(c.vy); }
                         if (c.x > w + 25) c.x = -45;
                         if (c.x < -50) c.x = w + 20;
-                        const tilt = Math.sin(c.phase) * 10;
+                        const tilt = Math.sin(c.phase) * 9;
                         c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0) rotate(${tilt}deg)`;
                     }
                 });
