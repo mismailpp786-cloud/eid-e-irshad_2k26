@@ -3,211 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Results & Generator — EID-E IRSHAD 2K26</title>
+    <title>Results & Posters — EID-E IRSHAD 2K26</title>
     <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
-    <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 
     <link rel="stylesheet" href="style.css">
     <style>
-        body:not(.admin-mode) #studioBuilderSection {
-            display: none !important;
-        }
+        body:not(.admin-mode) #studioBuilderSection { display: none !important; }
+        .layout-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; margin-bottom: 12px; }
+        .model-select-btn { border: 2px solid transparent; border-radius: 8px; padding: 7px 6px; font-weight: 800; font-size: 0.68rem; cursor: pointer; color: #fff; }
+        .model-select-btn.active-model { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.55); }
 
-        .layout-picker-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-            gap: 6px;
-            margin-bottom: 12px;
-        }
-        .model-select-btn {
-            border: 2px solid transparent;
-            border-radius: 8px;
-            padding: 7px 6px;
-            font-weight: 800;
-            font-size: 0.68rem;
-            cursor: pointer;
-            color: #fff;
-        }
-        .model-select-btn.active-model {
-            border-color: #fbbf24;
-            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.55);
-        }
-
-        .photo-upload-box {
-            background: rgba(255, 255, 255, 0.6);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 10px 12px;
-            margin-bottom: 12px;
-        }
-        .photo-inputs-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-top: 6px;
-        }
-        @media (max-width: 600px) {
-            .photo-inputs-grid { grid-template-columns: 1fr; }
-        }
-
-        #posterCanvas {
+        #posterCanvas, .saved-poster-box {
             width: 100%;
             max-width: 420px;
             aspect-ratio: 1 / 1;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+            border-radius: 10px;
         }
+        .saved-poster-box { max-width: 100%; }
 
-        .poster-scene {
-            display: none;
-            width: 100%;
-            height: 100%;
-            position: relative;
-            padding: 15px;
-            flex-direction: column;
-            justify-content: space-between;
-        }
+        .poster-scene { display: none; width: 100%; height: 100%; position: relative; padding: 15px; flex-direction: column; justify-content: space-between; }
         .poster-scene.active-scene { display: flex; }
 
-        .eid-mini-logo {
-            display: inline-block;
-            background: #ffffff;
-            color: #0f172a;
-            border: 2px solid #0f172a;
-            border-radius: 7px;
-            padding: 2px 7px;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 0.7rem;
-            line-height: 1.05;
-        }
-        .eid-mini-ribbon {
-            display: block;
-            background: #dc2626;
-            color: #ffffff;
-            font-size: 0.45rem;
-            font-weight: 800;
-            text-align: center;
-            border-radius: 3px;
-            margin-top: 2px;
-            padding: 1px 4px;
-        }
-        .mal-calli-badge { font-family: 'Anek Malayalam', sans-serif; font-weight: 900; font-size: 0.75rem; line-height: 1.05; }
+        .eid-mini-logo { display: inline-block; background: #fff; color: #0f172a; border: 2px solid #0f172a; border-radius: 7px; padding: 2px 7px; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.68rem; line-height: 1.05; }
+        .eid-mini-ribbon { display: block; background: #dc2626; color: #fff; font-size: 0.44rem; font-weight: 800; text-align: center; border-radius: 3px; margin-top: 2px; padding: 1px 4px; }
+        .mal-calli-badge { font-family: 'Anek Malayalam', sans-serif; font-weight: 900; font-size: 0.72rem; line-height: 1.05; }
 
-        .scene-tree-art { background: linear-gradient(180deg, #faf8f2 0%, #f5f1e6 100%); color: #0f172a; }
-        .scene-tree-art .top-bar { display: flex; justify-content: space-between; align-items: flex-start; }
-        .scene-tree-art .college-head { text-align: center; font-family: 'Montserrat', sans-serif; font-size: 0.54rem; font-weight: 800; color: #1e293b; }
-        .scene-tree-art .res-circle { width: 42px; height: 42px; border-radius: 50%; border: 1.5px dashed #475569; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; line-height: 1; }
-        .scene-tree-art .body-split { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; margin: 6px 0; }
-        .scene-tree-art .info-panel { width: 58%; background: #f0ece1; border-radius: 16px; padding: 11px; }
-        .scene-tree-art .win-line { display: flex; align-items: center; gap: 7px; margin: 5px 0; }
-        .scene-tree-art .rank-num { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.82rem; }
-        .scene-tree-art .win-n { font-size: 0.7rem; font-weight: 900; color: #0f172a; }
-        .scene-tree-art .win-t { font-size: 0.54rem; font-weight: 800; color: #475569; }
-        .scene-tree-art .tree-art-col { width: 42%; display: flex; justify-content: center; align-items: flex-end; }
-        .scene-tree-art .foot-bar { background: #ffffff; padding: 5px 8px; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-size: 0.5rem; font-weight: 800; color: #1e293b; }
-
-        .scene-leaves-pills { background: #f9f7f2; color: #0f172a; }
-        .scene-leaves-pills .top-row { display: flex; justify-content: space-between; align-items: center; }
-        .scene-leaves-pills .res-ring { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #334155; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; line-height: 1.05; }
-        .scene-leaves-pills .mid-area { display: flex; align-items: center; gap: 8px; flex: 1; margin: 6px 0; }
-        .scene-leaves-pills .leaf-side { width: 42%; display: flex; justify-content: center; }
-        .scene-leaves-pills .winners-side { width: 58%; }
-        .scene-leaves-pills .pill-item { background: #ffffff; border-radius: 999px; padding: 6px 10px; display: flex; align-items: center; gap: 8px; margin-top: 6px; }
-        .scene-leaves-pills .num-badge { width: 22px; height: 22px; border-radius: 50%; background: #fde047; color: #0f172a; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.74rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-
-        .scene-orange-medals { background: #fbf8f1; color: #0f172a; padding: 0; }
-        .scene-orange-medals .org-top { background: linear-gradient(90deg, #ea580c 0%, #f97316 100%); color: #ffffff; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; }
-        .scene-orange-medals .org-body { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 8px; padding: 10px 12px; flex: 1; align-items: center; }
-        .scene-orange-medals .medal-strip { padding: 5px 8px; border-radius: 4px; margin-top: 5px; display: flex; align-items: center; gap: 8px; }
-        .scene-orange-medals .m1 { background: #fde047; }
-        .scene-orange-medals .m2 { background: #e2e8f0; }
-        .scene-orange-medals .m3 { background: #fed7aa; }
-        .scene-orange-medals .date-card-right { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 10px; padding: 7px; text-align: center; }
-        .scene-orange-medals .org-foot { background: #ea580c; color: #ffffff; text-align: center; padding: 5px; font-family: 'Montserrat', sans-serif; font-size: 0.5rem; font-weight: 800; }
-
-        .scene-teal-big01 { background: #ffffff; color: #0f172a; }
-        .scene-teal-big01 .top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
-        .scene-teal-big01 .ghost-num { font-family: 'Montserrat', sans-serif; font-size: 3.2rem; font-weight: 900; color: #cbd5e1; line-height: 0.95; }
-        .scene-teal-big01 .teal-box { background: #0f766e; color: #ffffff; height: 105px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1rem; }
-        .scene-teal-big01 .bot-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 8px; align-items: end; }
-
-        .scene-purple-vert { background: #ffffff; color: #0f172a; padding: 0; }
-        .scene-purple-vert .p-main-pad { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
-        .scene-purple-vert .vert-res-label { position: absolute; right: 8px; top: 38%; writing-mode: vertical-rl; font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 300; letter-spacing: 3px; color: #cbd5e1; }
-        .scene-purple-vert .purp-circle { width: 22px; height: 22px; border-radius: 50%; background: #581c87; color: #ffffff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .scene-purple-vert .purp-foot { background: linear-gradient(90deg, #4c1d95, #581c87); color: #ffffff; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-family: 'Montserrat', sans-serif; font-size: 0.5rem; font-weight: 800; }
-
-        .scene-blue-total { background: radial-gradient(circle at 80% 20%, #1d4ed8 0%, #0f172a 75%); color: #ffffff; }
-        .scene-blue-total .glass-score-pill { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
-        .scene-blue-total .num-orb { width: 24px; height: 24px; border-radius: 50%; background: #3b82f6; color: #ffffff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.78rem; display: inline-flex; align-items: center; justify-content: center; margin-right: 8px; }
-
-        .scene-lavender-mosque { background: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 55%, #8b5cf6 100%); color: #0f172a; }
-        .scene-lavender-mosque .top-banner-strip { background: rgba(255, 255, 255, 0.85); border-radius: 999px; padding: 5px 10px; display: flex; justify-content: space-between; align-items: center; }
-        .scene-lavender-mosque .white-sheet { background: #ffffff; border-radius: 18px; padding: 10px 12px; margin-top: 8px; }
-        .scene-lavender-mosque .olive-sq { width: 26px; height: 26px; border-radius: 6px; background: #84995a; color: #ffffff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-
-        .scene-red-nib { background: #c8281e; color: #ffffff; }
-        .scene-red-nib .nib-split { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; flex: 1; }
-        .scene-red-nib .line-win { border-bottom: 1px solid rgba(255, 255, 255, 0.28); padding: 5px 0; }
-
-        .scene-star-photo { background: radial-gradient(circle at 50% 30%, #0f766e 0%, #042f2e 85%); color: #ffffff; }
-        .scene-star-photo .star-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 10px; align-items: center; margin: 6px 0; }
-        .scene-star-photo .star-script { font-family: 'Pacifico', cursive; color: #facc15; font-size: 1.25rem; line-height: 1.05; }
-        .scene-star-photo .single-photo-box { width: 100%; aspect-ratio: 3 / 4; border-radius: 10px; border: 2.5px solid #fde68a; background: #e2e8f0; color: #0f172a; overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.7rem; }
-        .scene-star-photo .single-photo-box img { width: 100%; height: 100%; object-fit: cover; }
-
-        .scene-blue-3photo { background: #f8fafc; color: #0f172a; }
-        .scene-blue-3photo .layout-two { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 8px; height: 100%; align-items: center; }
-        .scene-blue-3photo .left-photos { display: flex; flex-direction: column; gap: 6px; }
-        .scene-blue-3photo .p-slot-row { display: flex; align-items: center; gap: 6px; }
-        .scene-blue-3photo .blue-sq-frame { width: 48px; height: 48px; border-radius: 9px; border: 2px solid #2563eb; background: #e2e8f0; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 0.48rem; font-weight: 800; flex-shrink: 0; }
-        .scene-blue-3photo .blue-sq-frame img { width: 100%; height: 100%; object-fit: cover; }
-
-        .scene-pink-3photo { background: #ffffff; color: #0f172a; }
-        .scene-pink-3photo .row-3-frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
-        .scene-pink-3photo .pink-gold-frame { width: 100%; aspect-ratio: 1 / 1; border-radius: 12px; border: 2px solid #ca8a04; box-shadow: inset 0 0 0 2px #db2777; background: #f1f5f9; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: 800; }
-        .scene-pink-3photo .pink-gold-frame img { width: 100%; height: 100%; object-fit: cover; }
-
-        .scene-trophy-final { background: #f8fafc; color: #0f172a; }
-        .scene-trophy-final .trophy-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 8px; align-items: center; flex: 1; }
-        .scene-trophy-final .score-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1rem; color: #581c87; margin: 6px 0; }
-
-        .scene-dark-3photo { background: #18181b; color: #ffffff; padding: 0; }
-        .scene-dark-3photo .dark-pad { padding: 12px 14px 6px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-        .scene-dark-3photo .dark-3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
-        .scene-dark-3photo .gold-photo-box { width: 100%; aspect-ratio: 3 / 4; border: 2px solid #fbbf24; background: linear-gradient(160deg, #fdba74, #b45309); overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: 900; color: #0f172a; }
-        .scene-dark-3photo .gold-photo-box img { width: 100%; height: 100%; object-fit: cover; }
-        .scene-dark-3photo .red-ornament-strip { height: 22px; background: repeating-linear-gradient(90deg, #dc2626 0px, #dc2626 14px, #991b1b 14px, #991b1b 28px); border-top: 1px solid #fbbf24; }
+        /* Poster themes (used in both Live Preview and Published Poster Cards) */
+        .theme-tree-art { background: linear-gradient(180deg, #faf8f2 0%, #f5f1e6 100%); color: #0f172a; }
+        .theme-leaves-pills { background: #f9f7f2; color: #0f172a; }
+        .theme-orange-medals { background: linear-gradient(180deg, #ea580c 0%, #ea580c 26%, #fbf8f1 26%, #fbf8f1 90%, #ea580c 90%); color: #0f172a; }
+        .theme-teal-big01 { background: #ffffff; color: #0f172a; border: 3px solid #0f766e; }
+        .theme-purple-vert { background: linear-gradient(180deg, #ffffff 0%, #ffffff 80%, #581c87 80%); color: #0f172a; }
+        .theme-blue-total { background: radial-gradient(circle at 80% 20%, #1d4ed8 0%, #0f172a 78%); color: #ffffff; }
+        .theme-lavender-mosque { background: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 55%, #8b5cf6 100%); color: #0f172a; }
+        .theme-red-nib { background: #c8281e; color: #ffffff; }
+        .theme-dark-gold { background: #18181b; color: #ffffff; border: 2px solid #fbbf24; }
+        .theme-pink-white { background: #ffffff; color: #0f172a; border: 3px solid #db2777; }
 
         .pub-poster-card {
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-color);
-            border-radius: 14px;
-            padding: 12px;
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .pub-mini-poster {
-            background: linear-gradient(145deg, #064e3b 0%, #022c22 100%);
-            color: #ffffff;
-            border: 2px solid #fbbf24;
-            border-radius: 12px;
-            padding: 12px;
+            background: var(--card-bg); border: 1.5px solid var(--border-color);
+            border-radius: 14px; padding: 12px; box-shadow: var(--shadow-sm);
+            display: flex; flex-direction: column; gap: 8px;
         }
         .pub-card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
         .btn-save-status {
-            flex: 1; background: #059669; color: #ffffff; border: none;
-            border-radius: 8px; padding: 8px 10px; font-weight: 800; font-size: 0.74rem; cursor: pointer;
+            flex: 1; background: #059669; color: #fff; border: none;
+            border-radius: 8px; padding: 8px 10px; font-weight: 800; font-size: 0.72rem; cursor: pointer;
+        }
+        .btn-wa-share {
+            flex: 1; background: #16a34a; color: #fff; border: none;
+            border-radius: 8px; padding: 8px 10px; font-weight: 800; font-size: 0.72rem; cursor: pointer;
         }
     </style>
 </head>
@@ -232,8 +86,9 @@
 
     <div class="container">
         <h1 class="page-title">പ്രസിദ്ധീകരിച്ച ഫലങ്ങൾ & പോസ്റ്ററുകൾ</h1>
-        <p class="page-subtitle">പോസ്റ്ററുകൾ കണ്ട് സേവ് ചെയ്ത് സ്റ്റാറ്റസ് വെക്കാം</p>
+        <p class="page-subtitle">പോസ്റ്ററുകൾ നേരിട്ട് സേവ് ചെയ്യാം, വാട്സാപ്പ് സ്റ്റാറ്റസ്/ഷെയർ ചെയ്യാം</p>
 
+        <!-- Admin Only Builder -->
         <div class="builder-section" id="studioBuilderSection">
             <h3 style="margin: 0 0 12px; font-family:'Montserrat',sans-serif; font-size:1.05rem; font-weight:900; color:var(--accent-gold);">
                 🛠️ Poster Design & Result Publisher
@@ -244,29 +99,22 @@
                     <div class="form-group">
                         <label>പോസ്റ്റർ മോഡൽ തിരഞ്ഞെടുക്കുക:</label>
                         <div class="layout-picker-grid">
-                            <button type="button" class="model-select-btn active-model" style="background:#5c3a21;" onclick="switchPosterScene('scene-tree-art', this)">1. Tree & Art</button>
-                            <button type="button" class="model-select-btn" style="background:#15803d;" onclick="switchPosterScene('scene-leaves-pills', this)">2. Leaves & Pills</button>
-                            <button type="button" class="model-select-btn" style="background:#ea580c;" onclick="switchPosterScene('scene-orange-medals', this)">3. Orange Medals</button>
-                            <button type="button" class="model-select-btn" style="background:#0f766e;" onclick="switchPosterScene('scene-teal-big01', this)">4. Teal 01</button>
-                            <button type="button" class="model-select-btn" style="background:#581c87;" onclick="switchPosterScene('scene-purple-vert', this)">5. Purple Vertical</button>
-                            <button type="button" class="model-select-btn" style="background:#1d4ed8;" onclick="switchPosterScene('scene-blue-total', this)">6. Total Score</button>
-                            <button type="button" class="model-select-btn" style="background:#7c3aed;" onclick="switchPosterScene('scene-lavender-mosque', this)">7. Lavender Mosque</button>
-                            <button type="button" class="model-select-btn" style="background:#c8281e;" onclick="switchPosterScene('scene-red-nib', this)">8. Red Nib</button>
-                            <button type="button" class="model-select-btn" style="background:#0f766e;" onclick="switchPosterScene('scene-star-photo', this)">9. Star Photo</button>
-                            <button type="button" class="model-select-btn" style="background:#2563eb;" onclick="switchPosterScene('scene-blue-3photo', this)">10. Blue 3-Photo</button>
-                            <button type="button" class="model-select-btn" style="background:#db2777;" onclick="switchPosterScene('scene-pink-3photo', this)">11. Pink 3-Photo</button>
-                            <button type="button" class="model-select-btn" style="background:#854d0e;" onclick="switchPosterScene('scene-trophy-final', this)">12. Final Trophy</button>
-                            <button type="button" class="model-select-btn" style="background:#18181b;" onclick="switchPosterScene('scene-dark-3photo', this)">13. Dark 3-Photo</button>
+                            <button type="button" class="model-select-btn active-model" style="background:#5c3a21;" onclick="switchPosterTheme('theme-tree-art', this)">1. Tree & Art</button>
+                            <button type="button" class="model-select-btn" style="background:#15803d;" onclick="switchPosterTheme('theme-leaves-pills', this)">2. Leaves & Pills</button>
+                            <button type="button" class="model-select-btn" style="background:#ea580c;" onclick="switchPosterTheme('theme-orange-medals', this)">3. Orange Medals</button>
+                            <button type="button" class="model-select-btn" style="background:#0f766e;" onclick="switchPosterTheme('theme-teal-big01', this)">4. Teal 01</button>
+                            <button type="button" class="model-select-btn" style="background:#581c87;" onclick="switchPosterTheme('theme-purple-vert', this)">5. Purple Vertical</button>
+                            <button type="button" class="model-select-btn" style="background:#1d4ed8;" onclick="switchPosterTheme('theme-blue-total', this)">6. Total Score</button>
+                            <button type="button" class="model-select-btn" style="background:#7c3aed;" onclick="switchPosterTheme('theme-lavender-mosque', this)">7. Lavender</button>
+                            <button type="button" class="model-select-btn" style="background:#c8281e;" onclick="switchPosterTheme('theme-red-nib', this)">8. Red Nib</button>
+                            <button type="button" class="model-select-btn" style="background:#18181b;" onclick="switchPosterTheme('theme-dark-gold', this)">9. Dark Gold</button>
+                            <button type="button" class="model-select-btn" style="background:#db2777;" onclick="switchPosterTheme('theme-pink-white', this)">10. Pink Clean</button>
                         </div>
                     </div>
 
                     <div style="display:grid; grid-template-columns: 95px 1fr; gap:8px;">
-                        <div class="form-group">
-                            <label>Result No:</label>
-                            <input type="text" id="resNoInput" class="form-control" style="font-weight:900;" value="01" oninput="updatePosterPreview()">
-                        </div>
-                        <div class="form-group">
-                            <label>Category:</label>
+                        <div class="form-group"><label>Result No:</label><input type="text" id="resNoInput" class="form-control" style="font-weight:900;" value="01" oninput="updatePosterPreview()"></div>
+                        <div class="form-group"><label>Category:</label>
                             <select id="resCatSelect" class="form-control" onchange="onResultCategoryChange(); updatePosterPreview();">
                                 <option value="Senior">Senior</option>
                                 <option value="Junior">Junior</option>
@@ -277,88 +125,42 @@
                     </div>
 
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
-                        <div class="form-group">
-                            <label>Section:</label>
+                        <div class="form-group"><label>Section:</label>
                             <select id="resSectionSelect" class="form-control" onchange="onResultCategoryChange(); updatePosterPreview();">
                                 <option value="onStage">On-Stage</option>
                                 <option value="offStage">Off-Stage</option>
                             </select>
                         </div>
-                        <div class="form-group">
-                            <label>Subtitle:</label>
-                            <input type="text" id="resSubTitleInput" class="form-control" value="SENIOR" oninput="updatePosterPreview()">
-                        </div>
+                        <div class="form-group"><label>Subtitle:</label><input type="text" id="resSubTitleInput" class="form-control" value="SENIOR" oninput="updatePosterPreview()"></div>
                     </div>
 
-                    <div class="form-group">
-                        <label>മത്സര ഇനം (Program List):</label>
-                        <select id="resProgSelect" class="form-control" onchange="onProgramDropdownSelect()">
-                            <option value="">-- പ്രോഗ്രാം തിരഞ്ഞെടുക്കുക --</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>അല്ലെങ്കിൽ പുതിയ പേര്:</label>
-                        <input type="text" id="resProgCustom" class="form-control" placeholder="പുതിയ പ്രോഗ്രാം പേര്" oninput="updatePosterPreview()">
-                    </div>
-
-                    <div class="photo-upload-box">
-                        <h5 style="margin:0 0 4px; font-size:0.8rem; font-weight:900;">📷 ഫോട്ടോ ചേർക്കുക:</h5>
-                        <div class="photo-inputs-grid">
-                            <div>
-                                <label style="font-size:0.68rem; font-weight:800;">1st Photo</label>
-                                <input type="file" accept="image/*" class="form-control" style="padding:4px; font-size:0.7rem;" onchange="handleWinnerPhotoUpload(1, this)">
-                            </div>
-                            <div>
-                                <label style="font-size:0.68rem; font-weight:800;">2nd Photo</label>
-                                <input type="file" accept="image/*" class="form-control" style="padding:4px; font-size:0.7rem;" onchange="handleWinnerPhotoUpload(2, this)">
-                            </div>
-                            <div>
-                                <label style="font-size:0.68rem; font-weight:800;">3rd Photo</label>
-                                <input type="file" accept="image/*" class="form-control" style="padding:4px; font-size:0.7rem;" onchange="handleWinnerPhotoUpload(3, this)">
-                            </div>
-                        </div>
-                    </div>
+                    <div class="form-group"><label>മത്സര ഇനം:</label><select id="resProgSelect" class="form-control" onchange="onProgramDropdownSelect()"><option value="">-- പ്രോഗ്രാം --</option></select></div>
+                    <div class="form-group"><label>അല്ലെങ്കിൽ പുതിയ പേര്:</label><input type="text" id="resProgCustom" class="form-control" placeholder="പുതിയ പ്രോഗ്രാം പേര്" oninput="updatePosterPreview()"></div>
 
                     <div class="winner-input-box">
                         <h5>🥇 ഒന്നാം സ്ഥാനം (First Place)</h5>
-                        <select id="selWinner1" class="form-control" style="font-size:0.78rem; padding:6px; margin-bottom:6px;" onchange="onWinnerStudentSelect(1)">
-                            <option value="">-- വിദ്യാർത്ഥിയെ തിരഞ്ഞെടുക്കുക --</option>
-                        </select>
+                        <select id="selWinner1" class="form-control" style="font-size:0.78rem; padding:6px; margin-bottom:6px;" onchange="onWinnerStudentSelect(1)"></select>
                         <div style="display:grid; grid-template-columns: 1fr 125px; gap:6px;">
                             <input type="text" id="win1Name" class="form-control" placeholder="പേര്" oninput="updatePosterPreview()">
-                            <select id="win1Team" class="form-control" onchange="updatePosterPreview()">
-                                <option value="teamA">🔵 ZELLIJ</option>
-                                <option value="teamB">🟣 IZNIK</option>
-                            </select>
+                            <select id="win1Team" class="form-control" onchange="updatePosterPreview()"><option value="teamA">🔵 ZELLIJ</option><option value="teamB">🟣 IZNIK</option></select>
                         </div>
                     </div>
 
                     <div class="winner-input-box">
                         <h5>🥈 രണ്ടാം സ്ഥാനം (Second Place)</h5>
-                        <select id="selWinner2" class="form-control" style="font-size:0.78rem; padding:6px; margin-bottom:6px;" onchange="onWinnerStudentSelect(2)">
-                            <option value="">-- വിദ്യാർത്ഥിയെ തിരഞ്ഞെടുക്കുക --</option>
-                        </select>
+                        <select id="selWinner2" class="form-control" style="font-size:0.78rem; padding:6px; margin-bottom:6px;" onchange="onWinnerStudentSelect(2)"></select>
                         <div style="display:grid; grid-template-columns: 1fr 125px; gap:6px;">
                             <input type="text" id="win2Name" class="form-control" placeholder="പേര്" oninput="updatePosterPreview()">
-                            <select id="win2Team" class="form-control" onchange="updatePosterPreview()">
-                                <option value="teamB">🟣 IZNIK</option>
-                                <option value="teamA">🔵 ZELLIJ</option>
-                            </select>
+                            <select id="win2Team" class="form-control" onchange="updatePosterPreview()"><option value="teamB">🟣 IZNIK</option><option value="teamA">🔵 ZELLIJ</option></select>
                         </div>
                     </div>
 
                     <div class="winner-input-box">
                         <h5>🥉 മൂന്നാം സ്ഥാനം (Third Place)</h5>
-                        <select id="selWinner3" class="form-control" style="font-size:0.78rem; padding:6px; margin-bottom:6px;" onchange="onWinnerStudentSelect(3)">
-                            <option value="">-- വിദ്യാർത്ഥിയെ തിരഞ്ഞെടുക്കുക --</option>
-                        </select>
+                        <select id="selWinner3" class="form-control" style="font-size:0.78rem; padding:6px; margin-bottom:6px;" onchange="onWinnerStudentSelect(3)"></select>
                         <div style="display:grid; grid-template-columns: 1fr 125px; gap:6px;">
                             <input type="text" id="win3Name" class="form-control" placeholder="പേര്" oninput="updatePosterPreview()">
-                            <select id="win3Team" class="form-control" onchange="updatePosterPreview()">
-                                <option value="teamA">🔵 ZELLIJ</option>
-                                <option value="teamB">🟣 IZNIK</option>
-                            </select>
+                            <select id="win3Team" class="form-control" onchange="updatePosterPreview()"><option value="teamA">🔵 ZELLIJ</option><option value="teamB">🟣 IZNIK</option></select>
                         </div>
                     </div>
 
@@ -369,279 +171,8 @@
                 </div>
 
                 <div class="poster-preview-wrapper">
-                    <span style="font-size:0.7rem; font-weight:800; color:var(--text-muted); margin-bottom:8px; font-family:'Montserrat',sans-serif;">📱 LIVE POSTER PREVIEW (1:1)</span>
-
-                    <div id="posterCanvas">
-                        <div class="poster-scene scene-tree-art active-scene" id="scene-tree-art">
-                            <div>
-                                <div class="college-head">RAHMANIYYA ARABIC COLLEGE<br>IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
-                                <div class="top-bar" style="margin-top:5px;">
-                                    <div style="display:flex; align-items:center; gap:5px;">
-                                        <span class="eid-mini-logo">EID-E<br>IRSHAD<span class="eid-mini-ribbon">Campus Fiesta 2k26</span></span>
-                                        <span class="mal-calli-badge" style="color:#0f766e;">സർഗ്ഗാത്മകത<br>പൂക്കുന്നു</span>
-                                    </div>
-                                    <div class="res-circle"><small style="font-size:0.42rem; font-weight:800;">RESULT</small><strong style="font-size:0.88rem;" class="dyn-resno">01</strong></div>
-                                </div>
-                            </div>
-                            <div class="body-split">
-                                <div class="info-panel">
-                                    <div style="font-size:0.6rem; font-weight:800; color:#334155;" class="dyn-cat">SENIOR</div>
-                                    <div style="font-size:0.88rem; font-weight:900; color:#0f172a; margin-bottom:6px; border-bottom:1px solid #cbd5e1; padding-bottom:3px;" class="dyn-prog">ഖിറാഅത്ത്</div>
-                                    <div class="win-line"><span class="rank-num" style="color:#65a30d;">01<sup style="font-size:0.48rem;">st</sup></span><div><div class="win-n dyn-w1">300. Safwan (C)</div><div class="win-t dyn-t1">ZELLIJ</div></div></div>
-                                    <div class="win-line"><span class="rank-num" style="color:#f59e0b;">02<sup style="font-size:0.48rem;">nd</sup></span><div><div class="win-n dyn-w2">100. Shibili (C)</div><div class="win-t dyn-t2">IZNIK</div></div></div>
-                                    <div class="win-line"><span class="rank-num" style="color:#b45309;">03<sup style="font-size:0.48rem;">rd</sup></span><div><div class="win-n dyn-w3">301. Ramees (Vc)</div><div class="win-t dyn-t3">ZELLIJ</div></div></div>
-                                </div>
-                                <div class="tree-art-col">
-                                    <svg viewBox="0 0 150 180" width="100%" height="140">
-                                        <path d="M72,135 Q68,95 42,72 M74,135 Q76,88 108,65 M73,135 L73,60" stroke="#5c3a21" stroke-width="7" fill="none" stroke-linecap="round"/>
-                                        <ellipse cx="45" cy="58" rx="28" ry="18" fill="#84cc16" opacity="0.85"/>
-                                        <ellipse cx="98" cy="52" rx="30" ry="20" fill="#65a30d" opacity="0.85"/>
-                                        <ellipse cx="72" cy="38" rx="34" ry="22" fill="#a3e635" opacity="0.85"/>
-                                        <rect x="20" y="142" width="110" height="26" rx="6" fill="#fff" stroke="#cbd5e1"/>
-                                    </svg>
-                                </div>
-                            </div>
-                            <div class="foot-bar">IRSHADUNNASIHEEN SAHITHYA SAMAJAM • RAHMANIYYA ARABIC COLLEGE</div>
-                        </div>
-
-                        <div class="poster-scene scene-leaves-pills" id="scene-leaves-pills">
-                            <div>
-                                <div style="text-align:center; font-family:'Montserrat',sans-serif; font-size:0.54rem; font-weight:800;">Rahmaniyya Arabic College</div>
-                                <div class="top-row" style="margin-top:5px;">
-                                    <div style="display:flex; align-items:center; gap:5px;">
-                                        <span class="eid-mini-logo">EID-E IRSHAD</span>
-                                        <span class="mal-calli-badge" style="color:#0f766e;">സർഗ്ഗാത്മകത പൂക്കുന്നു</span>
-                                    </div>
-                                    <div class="res-ring"><span style="font-size:0.42rem; font-weight:700;">Result</span><strong style="font-size:0.86rem;" class="dyn-resno">01</strong></div>
-                                </div>
-                            </div>
-                            <div class="mid-area">
-                                <div class="leaf-side">
-                                    <svg viewBox="0 0 130 170" width="100%" height="140">
-                                        <path d="M65,160 Q60,90 68,20" stroke="#334155" stroke-width="2.5" fill="none"/>
-                                        <ellipse cx="42" cy="60" rx="22" ry="34" transform="rotate(-25 42 60)" fill="#a78bfa" opacity="0.8"/>
-                                        <ellipse cx="88" cy="75" rx="24" ry="38" transform="rotate(22 88 75)" fill="#f59e0b" opacity="0.85"/>
-                                        <ellipse cx="38" cy="118" rx="20" ry="32" transform="rotate(-35 38 118)" fill="#581c87" opacity="0.85"/>
-                                    </svg>
-                                </div>
-                                <div class="winners-side">
-                                    <div style="font-size:0.6rem; font-weight:800; color:#475569;" class="dyn-cat">SENIOR</div>
-                                    <div style="font-size:0.9rem; font-weight:900; margin-bottom:4px;" class="dyn-prog">ഖിറാഅത്ത്</div>
-                                    <div class="pill-item"><span class="num-badge">1</span><div><div class="win-n dyn-w1">300. Safwan (C)</div><div class="win-t dyn-t1">ZELLIJ</div></div></div>
-                                    <div class="pill-item"><span class="num-badge">2</span><div><div class="win-n dyn-w2">100. Shibili (C)</div><div class="win-t dyn-t2">IZNIK</div></div></div>
-                                    <div class="pill-item"><span class="num-badge">3</span><div><div class="win-n dyn-w3">301. Ramees (Vc)</div><div class="win-t dyn-t3">ZELLIJ</div></div></div>
-                                </div>
-                            </div>
-                            <div style="text-align:center; font-family:'Montserrat',sans-serif; font-size:0.5rem; font-weight:800;">IRSHADUNNASIHEEN SAHITHYA SAMAJAM • Rahmaniyya Arabic College</div>
-                        </div>
-
-                        <div class="poster-scene scene-orange-medals" id="scene-orange-medals">
-                            <div class="org-top">
-                                <div style="display:flex; align-items:center; gap:5px;">
-                                    <span class="eid-mini-logo">EID-E IRSHAD</span>
-                                    <span class="mal-calli-badge">സർഗ്ഗാത്മകത പൂക്കുന്നു</span>
-                                </div>
-                                <div style="text-align:right; font-family:'Montserrat',sans-serif; font-size:0.52rem; font-weight:900;">RAHMANIYYA ARABIC COLLEGE</div>
-                            </div>
-                            <div class="org-body">
-                                <div>
-                                    <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
-                                        <div style="border:1.5px solid #ea580c; border-radius:6px; padding:2px 7px; text-align:center; font-family:'Montserrat',sans-serif;"><div style="font-size:0.42rem;">RESULT</div><strong style="font-size:0.9rem;" class="dyn-resno">01</strong></div>
-                                        <div><div style="font-size:0.9rem; font-weight:900;" class="dyn-prog">ഖിറാഅത്ത്</div><span style="background:#dc2626; color:#fff; font-size:0.5rem; font-weight:800; padding:1px 6px; border-radius:3px;" class="dyn-cat">SENIOR</span></div>
-                                    </div>
-                                    <div class="medal-strip m1"><span style="font-weight:900; font-size:0.72rem;">1st</span><div><div class="win-n dyn-w1">300. Safwan (C)</div><div class="win-t dyn-t1">ZELLIJ</div></div></div>
-                                    <div class="medal-strip m2"><span style="font-weight:900; font-size:0.72rem;">2nd</span><div><div class="win-n dyn-w2">100. Shibili (C)</div><div class="win-t dyn-t2">IZNIK</div></div></div>
-                                    <div class="medal-strip m3"><span style="font-weight:900; font-size:0.72rem;">3rd</span><div><div class="win-n dyn-w3">301. Ramees (Vc)</div><div class="win-t dyn-t3">ZELLIJ</div></div></div>
-                                </div>
-                                <div class="date-card-right">
-                                    <div style="background:#dc2626; color:#fff; font-size:0.5rem; font-weight:900; padding:2px; border-radius:4px;">2026 DECEMBER</div>
-                                    <div style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:0.82rem; color:#dc2626; margin:4px 0;">18 | 19 | 20</div>
-                                    <div style="font-size:0.45rem; font-weight:800; color:#78350f;">FRI • SAT • SUN</div>
-                                </div>
-                            </div>
-                            <div class="org-foot">IRSHADUNNASIHEEN SAHITHYA SAMAJAM • RAHMANIYYA ARABIC COLLEGE</div>
-                        </div>
-
-                        <div class="poster-scene scene-teal-big01" id="scene-teal-big01">
-                            <div class="top-grid">
-                                <div>
-                                    <div style="font-family:'Montserrat',sans-serif; font-size:0.52rem; font-weight:800;">2026 DEC <strong>18 19 20</strong></div>
-                                    <div class="ghost-num dyn-resno">01</div>
-                                </div>
-                                <div class="teal-box">RESULT</div>
-                            </div>
-                            <div class="bot-grid">
-                                <div>
-                                    <div class="win-line"><span style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:0.72rem;">1st</span><div><div class="win-n dyn-w1">300. Safwan (C)</div><div class="win-t dyn-t1">ZELLIJ</div></div></div>
-                                    <div class="win-line"><span style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:0.72rem;">2nd</span><div><div class="win-n dyn-w2">100. Shibili (C)</div><div class="win-t dyn-t2">IZNIK</div></div></div>
-                                    <div class="win-line"><span style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:0.72rem;">3rd</span><div><div class="win-n dyn-w3">301. Ramees (Vc)</div><div class="win-t dyn-t3">ZELLIJ</div></div></div>
-                                </div>
-                                <div>
-                                    <div style="font-family:'Pacifico',cursive; font-size:0.8rem;" class="dyn-cat">Senior</div>
-                                    <div style="font-size:0.9rem; font-weight:900; color:#0f766e;" class="dyn-prog">ഖിറാഅത്ത്</div>
-                                </div>
-                            </div>
-                            <div style="font-family:'Montserrat',sans-serif; font-size:0.5rem; font-weight:800;">RAHMANIYYA ARABIC COLLEGE • IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
-                        </div>
-
-                        <div class="poster-scene scene-purple-vert" id="scene-purple-vert">
-                            <div class="p-main-pad">
-                                <div class="vert-res-label">RESULTS</div>
-                                <div style="font-family:'Montserrat',sans-serif; font-size:0.52rem; font-weight:800;">RAHMANIYYA ARABIC COLLEGE • 2026 DEC 18 | 19 | 20</div>
-                                <div style="display:flex; align-items:center; gap:8px; margin:6px 0;">
-                                    <span style="font-family:'Montserrat',sans-serif; font-size:1.75rem; font-weight:300; color:#581c87;" class="dyn-resno">01</span>
-                                    <div><div style="font-size:0.6rem; font-weight:800; color:#581c87;" class="dyn-cat">SENIOR</div><div style="font-size:1rem; font-weight:900; color:#4c1d95;" class="dyn-prog">ഖിറാഅത്ത്</div></div>
-                                </div>
-                                <div>
-                                    <div class="win-line"><span class="purp-circle">1</span><div><div class="win-n dyn-w1">300. Safwan (C)</div><div class="win-t dyn-t1">ZELLIJ</div></div></div>
-                                    <div class="win-line"><span class="purp-circle">2</span><div><div class="win-n dyn-w2">100. Shibili (C)</div><div class="win-t dyn-t2">IZNIK</div></div></div>
-                                    <div class="win-line"><span class="purp-circle">3</span><div><div class="win-n dyn-w3">301. Ramees (Vc)</div><div class="win-t dyn-t3">ZELLIJ</div></div></div>
-                                </div>
-                            </div>
-                            <div class="purp-foot">
-                                <div>RAHMANIYYA ARABIC COLLEGE • IRSHADUNNASIHEEN</div>
-                                <span class="eid-mini-logo">EID-E IRSHAD</span>
-                            </div>
-                        </div>
-
-                        <div class="poster-scene scene-blue-total" id="scene-blue-total">
-                            <div><span class="eid-mini-logo">EID-E IRSHAD</span></div>
-                            <div>
-                                <div style="font-family:'Pacifico',cursive; font-size:1.25rem;">total</div>
-                                <div style="font-family:'Montserrat',sans-serif; font-size:1.5rem; font-weight:900;">score</div>
-                                <div class="glass-score-pill"><div style="display:flex; align-items:center;"><span class="num-orb">1</span><span>IZNIK</span></div><span style="font-size:1.1rem; color:#fde047;" class="dyn-tot-iznik">0</span></div>
-                                <div class="glass-score-pill"><div style="display:flex; align-items:center;"><span class="num-orb">2</span><span>ZELLIJ</span></div><span style="font-size:1.1rem; color:#93c5fd;" class="dyn-tot-zellij">0</span></div>
-                            </div>
-                            <div style="font-family:'Montserrat',sans-serif; font-size:0.5rem; font-weight:800;">IRSHADUNNASIHEEN SAHITHYA SAMAJAM • 2026 DEC 18 | 19 | 20</div>
-                        </div>
-
-                        <div class="poster-scene scene-lavender-mosque" id="scene-lavender-mosque">
-                            <div class="top-banner-strip">
-                                <span style="font-size:0.52rem; font-weight:900;">RAHMANIYYA ARABIC COLLEGE</span>
-                                <span class="eid-mini-logo" style="transform:scale(0.85);">EID-E IRSHAD</span>
-                            </div>
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin:6px 0; color:#fff;">
-                                <div style="display:flex; align-items:center; gap:6px;">
-                                    <div style="background:#3b0764; padding:3px 8px; border-radius:7px; font-weight:900;" class="dyn-resno">01</div>
-                                    <div><span style="background:#581c87; padding:1px 5px; font-size:0.54rem; font-weight:900;" class="dyn-cat">SENIOR</span><div style="font-size:0.75rem; font-weight:900;" class="dyn-prog">ഖിറാഅത്ത്</div></div>
-                                </div>
-                                <div style="font-size:0.5rem; font-weight:800; text-align:right;">2026 DEC<br><strong>18 | 19 | 20</strong></div>
-                            </div>
-                            <div class="white-sheet">
-                                <div class="win-line"><span class="olive-sq">01</span><div><div class="win-n dyn-w1">300. Safwan (C)</div><div class="win-t dyn-t1">ZELLIJ</div></div></div>
-                                <div class="win-line"><span class="olive-sq">02</span><div><div class="win-n dyn-w2">100. Shibili (C)</div><div class="win-t dyn-t2">IZNIK</div></div></div>
-                                <div class="win-line" style="border:none;"><span class="olive-sq">03</span><div><div class="win-n dyn-w3">301. Ramees (Vc)</div><div class="win-t dyn-t3">ZELLIJ</div></div></div>
-                            </div>
-                        </div>
-
-                        <div class="poster-scene scene-red-nib" id="scene-red-nib">
-                            <div class="nib-split">
-                                <div>
-                                    <div style="font-size:0.55rem; font-weight:900; color:#facc15;">RESULT <span class="dyn-resno">01</span></div>
-                                    <div style="font-size:0.7rem; font-weight:800;" class="dyn-cat">SENIOR</div>
-                                    <div style="font-size:0.95rem; font-weight:900; margin-bottom:6px;" class="dyn-prog">ഖിറാഅത്ത്</div>
-                                    <div class="line-win"><div class="win-n dyn-w1">300. Safwan (C)</div><div class="win-t dyn-t1" style="color:#fde68a;">ZELLIJ</div></div>
-                                    <div class="line-win"><div class="win-n dyn-w2">100. Shibili (C)</div><div class="win-t dyn-t2" style="color:#fde68a;">IZNIK</div></div>
-                                    <div class="line-win" style="border:none;"><div class="win-n dyn-w3">301. Ramees (Vc)</div><div class="win-t dyn-t3" style="color:#fde68a;">ZELLIJ</div></div>
-                                </div>
-                                <div style="display:flex; justify-content:center; align-items:flex-end; height:100%;">
-                                    <svg viewBox="0 0 130 190" width="105" height="160">
-                                        <ellipse cx="65" cy="40" rx="14" ry="24" fill="#facc15"/>
-                                        <path d="M54,84 L76,84 L68,125 L68,190 L62,190 L62,125 Z" fill="#090d16"/>
-                                    </svg>
-                                </div>
-                            </div>
-                            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.5rem; font-weight:800;">
-                                <span>IRSHADUNNASIHEEN SAHITHYA SAMAJAM</span>
-                                <span class="eid-mini-logo">EID-E IRSHAD</span>
-                            </div>
-                        </div>
-
-                        <div class="poster-scene scene-star-photo" id="scene-star-photo">
-                            <div style="text-align:center;"><span class="eid-mini-logo">EID-E IRSHAD</span></div>
-                            <div class="star-grid">
-                                <div>
-                                    <div class="star-script">Star<br>of the<br>FEST</div>
-                                    <div style="margin-top:8px; font-weight:900; font-size:0.8rem; color:#fde047;" class="dyn-w1">300. Safwan (C)</div>
-                                    <div style="font-weight:800; font-size:0.68rem;" class="dyn-t1">ZELLIJ</div>
-                                </div>
-                                <div class="single-photo-box" id="starPhotoFrame">PHOTO</div>
-                            </div>
-                            <div style="text-align:center; font-size:0.5rem; font-weight:800; color:#fde68a;">2026 DEC 18 | 19 | 20</div>
-                        </div>
-
-                        <div class="poster-scene scene-blue-3photo" id="scene-blue-3photo">
-                            <div class="layout-two">
-                                <div class="left-photos">
-                                    <div class="p-slot-row"><div class="blue-sq-frame" id="bFrame1">1st</div><div><div class="win-n dyn-w1">300. Safwan (C)</div><div class="win-t dyn-t1">ZELLIJ</div></div></div>
-                                    <div class="p-slot-row"><div class="blue-sq-frame" id="bFrame2">2nd</div><div><div class="win-n dyn-w2">100. Shibili (C)</div><div class="win-t dyn-t2">IZNIK</div></div></div>
-                                    <div class="p-slot-row"><div class="blue-sq-frame" id="bFrame3">3rd</div><div><div class="win-n dyn-w3">301. Ramees (Vc)</div><div class="win-t dyn-t3">ZELLIJ</div></div></div>
-                                </div>
-                                <div style="text-align:right;">
-                                    <span style="background:#2563eb; color:#fff; font-size:0.54rem; font-weight:900; padding:2px 6px; border-radius:4px;">RESULT <span class="dyn-resno">01</span></span>
-                                    <div style="font-size:0.8rem; font-weight:800; margin-top:6px;" class="dyn-cat">SENIOR</div>
-                                    <div style="font-size:1.05rem; font-weight:900; color:#2563eb;" class="dyn-prog">ഖിറാഅത്ത്</div>
-                                    <div style="font-size:0.52rem; font-weight:800; margin-top:8px;">2026 DEC 18 • 19 • 20</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="poster-scene scene-pink-3photo" id="scene-pink-3photo">
-                            <div style="display:flex; justify-content:space-between; align-items:center;">
-                                <span class="eid-mini-logo">EID-E IRSHAD</span>
-                                <div style="text-align:right;">
-                                    <span style="background:#db2777; color:#fff; font-size:0.52rem; font-weight:900; padding:1px 6px; border-radius:4px;">RESULT <span class="dyn-resno">01</span></span>
-                                    <div style="font-size:0.85rem; font-weight:900;" class="dyn-prog">ഖിറാഅത്ത്</div>
-                                </div>
-                            </div>
-                            <div class="row-3-frames">
-                                <div style="text-align:center;"><div class="pink-gold-frame" id="pFrame1">1st</div><div class="win-n dyn-w1">300. Safwan (C)</div><div class="win-t dyn-t1">ZELLIJ</div></div>
-                                <div style="text-align:center;"><div class="pink-gold-frame" id="pFrame2">2nd</div><div class="win-n dyn-w2">100. Shibili (C)</div><div class="win-t dyn-t2">IZNIK</div></div>
-                                <div style="text-align:center;"><div class="pink-gold-frame" id="pFrame3">3rd</div><div class="win-n dyn-w3">301. Ramees (Vc)</div><div class="win-t dyn-t3">ZELLIJ</div></div>
-                            </div>
-                            <div style="text-align:center; font-size:0.52rem; font-weight:900;">2026 DEC 18 • 19 • 20 • RAHMANIYYA</div>
-                        </div>
-
-                        <div class="poster-scene scene-trophy-final" id="scene-trophy-final">
-                            <div style="display:flex; justify-content:space-between; align-items:center;">
-                                <span style="font-size:0.52rem; font-weight:900;">RAHMANIYYA ARABIC COLLEGE</span>
-                                <span class="eid-mini-logo">EID-E IRSHAD</span>
-                            </div>
-                            <div class="trophy-grid">
-                                <div>
-                                    <div class="score-pair">
-                                        <div><div style="font-size:0.7rem;">IZNIK</div><div class="dyn-tot-iznik">0</div></div>
-                                        <div><div style="font-size:0.7rem;">ZELLIJ</div><div class="dyn-tot-zellij">0</div></div>
-                                    </div>
-                                    <div style="font-size:0.85rem; font-weight:900;">FINAL POINT STATUS</div>
-                                </div>
-                                <div style="display:flex; justify-content:center;">
-                                    <svg viewBox="0 0 110 150" width="90" height="125">
-                                        <path d="M28,25 L82,25 L74,78 Q55,95 36,78 Z" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
-                                        <rect x="49" y="88" width="12" height="24" fill="#d97706"/>
-                                        <rect x="34" y="112" width="42" height="14" rx="2" fill="#451a03"/>
-                                    </svg>
-                                </div>
-                            </div>
-                            <div style="font-size:0.52rem; font-weight:900; text-align:right;">2026 DEC 18 • 19 • 20</div>
-                        </div>
-
-                        <div class="poster-scene scene-dark-3photo" id="scene-dark-3photo">
-                            <div class="dark-pad">
-                                <div style="text-align:center;">
-                                    <span class="eid-mini-logo">EID-E IRSHAD</span>
-                                    <div style="font-size:0.75rem; font-weight:900; color:#fbbf24; margin-top:4px;"><span class="dyn-cat">SENIOR</span> • <span class="dyn-prog">ഖിറാഅത്ത്</span></div>
-                                </div>
-                                <div class="dark-3-grid">
-                                    <div style="text-align:center;"><div class="gold-photo-box" id="dFrame1">1st</div><div class="win-n dyn-w1">300. Safwan (C)</div><div class="win-t dyn-t1">ZELLIJ</div></div>
-                                    <div style="text-align:center;"><div class="gold-photo-box" id="dFrame2">2nd</div><div class="win-n dyn-w2">100. Shibili (C)</div><div class="win-t dyn-t2">IZNIK</div></div>
-                                    <div style="text-align:center;"><div class="gold-photo-box" id="dFrame3">3rd</div><div class="win-n dyn-w3">301. Ramees (Vc)</div><div class="win-t dyn-t3">ZELLIJ</div></div>
-                                </div>
-                                <div style="text-align:center; font-size:0.5rem; font-weight:800;">IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
-                            </div>
-                            <div class="red-ornament-strip"></div>
-                        </div>
-                    </div>
+                    <span style="font-size:0.7rem; font-weight:800; color:var(--text-muted); margin-bottom:8px;">📱 LIVE POSTER PREVIEW (1:1)</span>
+                    <div id="posterCanvas" class="theme-tree-art"></div>
                 </div>
             </div>
         </div>
@@ -655,10 +186,8 @@
             <span class="close-btn" onclick="closeAdminLoginModal()">&times;</span>
             <h3 style="margin: 0 0 12px; font-weight: 900; color: var(--accent-gold);">🔐 Admin Login</h3>
             <div class="form-group">
-                <label>Admin Email:</label>
-                <input type="email" id="adminEmailInput" class="form-control" placeholder="admin@irshad.com" style="margin-bottom:10px;">
-                <label>Password:</label>
-                <input type="password" id="adminPassInput" class="form-control" placeholder="പാസ്‌വേഡ് നൽകുക">
+                <label>Admin Email:</label><input type="email" id="adminEmailInput" class="form-control" placeholder="admin@irshad.com" style="margin-bottom:10px;">
+                <label>Password:</label><input type="password" id="adminPassInput" class="form-control" placeholder="പാസ്‌വേഡ് നൽകുക">
             </div>
             <button class="btn-submit" onclick="submitAdminLogin()">Login</button>
         </div>
@@ -667,6 +196,8 @@
     <footer>&copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM</footer>
     <script src="app.js"></script>
     <script>
+        let selectedThemeClass = "theme-tree-art";
+
         const EXACT_CATEGORY_PROGRAMS = {
             senior: {
                 onStage: ["ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "അറബിക് പ്രസംഗം", "മധുരമലയാളം", "ഖുർആൻ പ്രഭാഷണം", "അനൗൺസ്മെന്റ്", "മലയാള ഗാനം", "അറബി ഗാനം", "നിമിഷ പ്രസംഗം", "സംഘഗാനം"],
@@ -686,21 +217,54 @@
             }
         };
 
-        const EXACT_TEAM_ROSTERS = {
-            teamA: {
-                senior: ["300. Safwan (C)", "301. Ramees (Vc)", "302. Fayiz (Vc)", "303. Thangal", "304. Asaf", "305. Thasnif", "306. Thwahir", "307. Irfan"],
-                junior: ["308. Qasim", "309. Sinan MT", "310. Ashiq", "311. Saeed"],
-                subjunior: ["312. Shahin", "313. Muhsin", "314. Razi", "315. Anshid"]
-            },
-            teamB: {
-                senior: ["100. Shibili (C)", "101. Ismail (Vc)", "102. Abdul Vahab (Vc)", "103. Sinan P.K", "104. Adhil", "105. Rahees", "106. Amir", "107. Afsal"],
-                junior: ["108. Sinan Edayoor", "109. Sinan Cherushola", "110. Aslam", "111. Hijaz", "112. Jazeel"],
-                subjunior: ["113. Nijad", "114. Farhan", "115. Nusaif"]
-            }
-        };
+        // Shared HTML renderer so Published Posters look identical to the chosen Poster Model
+        function buildStyledPosterMarkup(res) {
+            const isDark = ["theme-blue-total", "theme-red-nib", "theme-dark-gold"].includes(res.themeClass);
+            const rowBg = isDark ? "rgba(255,255,255,0.12)" : "rgba(15,23,42,0.06)";
+            const borderCol = isDark ? "rgba(255,255,255,0.22)" : "rgba(15,23,42,0.14)";
+            const t1 = resolveTeamKey(res.win1Team || res.team1) === "teamB" ? "IZNIK" : "ZELLIJ";
+            const t2 = resolveTeamKey(res.win2Team || res.team2) === "teamB" ? "IZNIK" : "ZELLIJ";
+            const t3 = resolveTeamKey(res.win3Team || res.team3) === "teamB" ? "IZNIK" : "ZELLIJ";
 
-        let activeSceneId = "scene-tree-art";
-        const uploadedWinnerPhotos = { 1: "", 2: "", 3: "" };
+            return `
+                <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%; padding:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid ${borderCol}; padding-bottom:8px;">
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <span class="eid-mini-logo">EID-E<br>IRSHAD<span class="eid-mini-ribbon">Campus Fiesta 2k26</span></span>
+                            <span class="mal-calli-badge">സർഗ്ഗാത്മകത<br>പൂക്കുന്നു</span>
+                        </div>
+                        <div style="text-align:right;">
+                            <span style="background:#dc2626; color:#fff; font-family:'Montserrat',sans-serif; font-size:0.65rem; font-weight:900; padding:3px 8px; border-radius:6px;">RESULT ${res.resNo || "01"}</span>
+                        </div>
+                    </div>
+
+                    <div style="margin:10px 0;">
+                        <div style="font-size:0.68rem; font-weight:800; opacity:0.85; font-family:'Montserrat',sans-serif;">${res.category || "SENIOR"}</div>
+                        <div style="font-size:1.18rem; font-weight:900; line-height:1.15; margin-top:2px;">${res.program || "ഖിറാഅത്ത്"}</div>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:7px; flex:1; justify-content:center;">
+                        ${res.win1Name ? `<div style="display:flex; justify-content:space-between; align-items:center; background:${rowBg}; padding:8px 10px; border-radius:8px; border-left:4px solid #eab308;">
+                            <span style="font-weight:900; font-size:0.84rem;">🥇 ${res.win1Name}</span>
+                            <span style="font-size:0.68rem; font-weight:900; font-family:'Montserrat',sans-serif;">${t1}</span>
+                        </div>` : ""}
+                        ${res.win2Name ? `<div style="display:flex; justify-content:space-between; align-items:center; background:${rowBg}; padding:8px 10px; border-radius:8px; border-left:4px solid #94a3b8;">
+                            <span style="font-weight:900; font-size:0.84rem;">🥈 ${res.win2Name}</span>
+                            <span style="font-size:0.68rem; font-weight:900; font-family:'Montserrat',sans-serif;">${t2}</span>
+                        </div>` : ""}
+                        ${res.win3Name ? `<div style="display:flex; justify-content:space-between; align-items:center; background:${rowBg}; padding:8px 10px; border-radius:8px; border-left:4px solid #d97706;">
+                            <span style="font-weight:900; font-size:0.84rem;">🥉 ${res.win3Name}</span>
+                            <span style="font-size:0.68rem; font-weight:900; font-family:'Montserrat',sans-serif;">${t3}</span>
+                        </div>` : ""}
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid ${borderCol}; padding-top:7px; font-family:'Montserrat',sans-serif; font-size:0.54rem; font-weight:800; opacity:0.9;">
+                        <span>RAHMANIYYA ARABIC COLLEGE</span>
+                        <span>2026 DEC 18 • 19 • 20</span>
+                    </div>
+                </div>
+            `;
+        }
 
         window.addEventListener("DOMContentLoaded", () => {
             syncAdminBuilderAccess();
@@ -710,37 +274,21 @@
 
         function syncAdminBuilderAccess() {
             const studioSection = document.getElementById("studioBuilderSection");
-            if (studioSection) {
-                studioSection.style.display = isAdmin ? "block" : "none";
-            }
+            if (studioSection) studioSection.style.display = isAdmin ? "block" : "none";
         }
 
-        function switchPosterScene(sceneId, btnEl) {
+        function switchPosterTheme(themeClass, btnEl) {
             if (!isAdmin) return;
-            activeSceneId = sceneId;
-            document.querySelectorAll(".poster-scene").forEach(sc => sc.classList.remove("active-scene"));
-            const target = document.getElementById(sceneId);
-            if (target) target.classList.add("active-scene");
+            selectedThemeClass = themeClass;
+            const canvas = document.getElementById("posterCanvas");
+            if (canvas) canvas.className = themeClass;
             document.querySelectorAll(".model-select-btn").forEach(b => b.classList.remove("active-model"));
             if (btnEl) btnEl.classList.add("active-model");
             updatePosterPreview();
         }
 
-        function handleWinnerPhotoUpload(rank, inputEl) {
-            if (!isAdmin) return;
-            const file = inputEl.files && inputEl.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                uploadedWinnerPhotos[rank] = ev.target.result;
-                updatePosterPreview();
-            };
-            reader.readAsDataURL(file);
-        }
-
         function onProgramDropdownSelect() {
-            const drop = document.getElementById("resProgSelect");
-            const custom = document.getElementById("resProgCustom");
+            const drop = document.getElementById("resProgSelect"), custom = document.getElementById("resProgCustom");
             if (drop && custom && drop.value) custom.value = drop.value;
             updatePosterPreview();
         }
@@ -754,184 +302,92 @@
             return String((appData.results || []).length + 1).padStart(2, "0");
         }
 
-        function getStudentsForSelectedCategory(cKey) {
-            const teams = normalizeTeamsData(appData.teams);
-            const getList = (tKey, cat) => {
-                const arr = (teams[tKey] && Array.isArray(teams[tKey][cat]) && teams[tKey][cat].length > 0)
-                    ? teams[tKey][cat]
-                    : (EXACT_TEAM_ROSTERS[tKey]?.[cat] || []);
-                return arr.map(s => String(s).trim()).filter(Boolean);
-            };
-
-            const buildEntries = (cat) => [
-                ...getList("teamA", cat).map(name => ({ name, team: "teamA", label: `🔵 ${name} (ZELLIJ)` })),
-                ...getList("teamB", cat).map(name => ({ name, team: "teamB", label: `🟣 ${name} (IZNIK)` }))
-            ];
-
-            if (cKey === "general") {
-                return [...buildEntries("senior"), ...buildEntries("junior"), ...buildEntries("subjunior")];
-            }
-            return buildEntries(cKey);
-        }
-
         function updatePosterPreview() {
-            const resInput = document.getElementById("resNoInput");
-            const resNo = (resInput && resInput.value) ? resInput.value : getNextAutoResultNo();
-            const subTitle = (document.getElementById("resSubTitleInput")?.value || "SENIOR").trim();
-            const progCustom = (document.getElementById("resProgCustom")?.value || "").trim();
-            const progDrop = document.getElementById("resProgSelect")?.value || "";
-            const progName = progCustom || progDrop || "ഖിറാഅത്ത്";
-
-            const w1Name = (document.getElementById("win1Name")?.value || "").trim() || "300. Safwan (C)";
-            const w1Team = resolveTeamKey(document.getElementById("win1Team")?.value || "teamA") === "teamB" ? "IZNIK" : "ZELLIJ";
-
-            const w2Name = (document.getElementById("win2Name")?.value || "").trim() || "100. Shibili (C)";
-            const w2Team = resolveTeamKey(document.getElementById("win2Team")?.value || "teamB") === "teamB" ? "IZNIK" : "ZELLIJ";
-
-            const w3Name = (document.getElementById("win3Name")?.value || "").trim() || "301. Ramees (Vc)";
-            const w3Team = resolveTeamKey(document.getElementById("win3Team")?.value || "teamA") === "teamB" ? "IZNIK" : "ZELLIJ";
-
-            document.querySelectorAll(".dyn-resno").forEach(el => el.textContent = resNo);
-            document.querySelectorAll(".dyn-cat").forEach(el => el.textContent = subTitle);
-            document.querySelectorAll(".dyn-prog").forEach(el => el.textContent = progName);
-
-            document.querySelectorAll(".dyn-w1").forEach(el => el.textContent = w1Name);
-            document.querySelectorAll(".dyn-t1").forEach(el => el.textContent = w1Team);
-
-            document.querySelectorAll(".dyn-w2").forEach(el => el.textContent = w2Name);
-            document.querySelectorAll(".dyn-t2").forEach(el => el.textContent = w2Team);
-
-            document.querySelectorAll(".dyn-w3").forEach(el => el.textContent = w3Name);
-            document.querySelectorAll(".dyn-t3").forEach(el => el.textContent = w3Team);
-
-            document.querySelectorAll(".dyn-tot-iznik").forEach(el => el.textContent = computedGrandTotals.teamB);
-            document.querySelectorAll(".dyn-tot-zellij").forEach(el => el.textContent = computedGrandTotals.teamA);
-
-            const starFrame = document.getElementById("starPhotoFrame");
-            if (starFrame) {
-                starFrame.innerHTML = uploadedWinnerPhotos[1] ? `<img src="${uploadedWinnerPhotos[1]}" alt="1st">` : `PHOTO`;
-            }
-
-            [1, 2, 3].forEach(idx => {
-                const imgHtml = uploadedWinnerPhotos[idx] ? `<img src="${uploadedWinnerPhotos[idx]}" alt="${idx}">` : `${idx}`;
-                ["bFrame", "pFrame", "dFrame"].forEach(prefix => {
-                    const fEl = document.getElementById(`${prefix}${idx}`);
-                    if (fEl) fEl.innerHTML = imgHtml;
-                });
+            const canvas = document.getElementById("posterCanvas");
+            if (!canvas) return;
+            canvas.className = selectedThemeClass;
+            canvas.innerHTML = buildStyledPosterMarkup({
+                themeClass: selectedThemeClass,
+                resNo: document.getElementById("resNoInput")?.value || getNextAutoResultNo(),
+                category: document.getElementById("resSubTitleInput")?.value || "SENIOR",
+                program: (document.getElementById("resProgCustom")?.value || document.getElementById("resProgSelect")?.value || "ഖിറാഅത്ത്").trim(),
+                win1Name: document.getElementById("win1Name")?.value || "300. Safwan (C)",
+                win1Team: document.getElementById("win1Team")?.value || "teamA",
+                win2Name: document.getElementById("win2Name")?.value || "100. Shibili (C)",
+                win2Team: document.getElementById("win2Team")?.value || "teamB",
+                win3Name: document.getElementById("win3Name")?.value || "301. Ramees (Vc)",
+                win3Team: document.getElementById("win3Team")?.value || "teamA"
             });
         }
 
         function onResultCategoryChange() {
-            const catSelect = document.getElementById("resCatSelect");
-            const secSelect = document.getElementById("resSectionSelect");
-            const progSelect = document.getElementById("resProgSelect");
-            const progCustom = document.getElementById("resProgCustom");
-            if (!catSelect || !secSelect || !progSelect) return;
-
-            const catVal = catSelect.value || "Senior";
-            const secVal = secSelect.value || "onStage";
+            const catVal = document.getElementById("resCatSelect")?.value || "Senior";
+            const secVal = document.getElementById("resSectionSelect")?.value || "onStage";
             const cKey = normalizeCategoryKey(catVal);
+            const sectionProgs = EXACT_CATEGORY_PROGRAMS[cKey]?.[secVal] || [];
 
-            let sectionProgs = EXACT_CATEGORY_PROGRAMS[cKey]?.[secVal] || [];
-            if (cKey === "general" && appData.programs?.general?.onStage?.length) {
-                sectionProgs = appData.programs.general.onStage;
-            }
-
-            progSelect.innerHTML = "<option value=''>-- പ്രോഗ്രാം തിരഞ്ഞെടുക്കുക --</option>";
-            sectionProgs.forEach((p) => {
-                const opt = document.createElement("option");
-                opt.value = p;
-                opt.textContent = p;
-                progSelect.appendChild(opt);
-            });
-
-            if (sectionProgs.length > 0) {
-                progSelect.value = sectionProgs[0];
-                if (progCustom && !document.getElementById("editingResultId")?.value) {
-                    progCustom.value = sectionProgs[0];
+            const progSelect = document.getElementById("resProgSelect");
+            if (progSelect) {
+                progSelect.innerHTML = "<option value=''>-- പ്രോഗ്രാം തിരഞ്ഞെടുക്കുക --</option>";
+                sectionProgs.forEach(p => {
+                    const o = document.createElement("option");
+                    o.value = p; o.textContent = p; progSelect.appendChild(o);
+                });
+                if (sectionProgs.length) {
+                    progSelect.value = sectionProgs[0];
+                    if (!document.getElementById("editingResultId")?.value) document.getElementById("resProgCustom").value = sectionProgs[0];
                 }
             }
 
-            const rosterEntries = getStudentsForSelectedCategory(cKey);
+            const teams = normalizeTeamsData(appData.teams);
+            const cats = cKey === "general" ? ["senior", "junior", "subjunior"] : [cKey];
+            const rosterEntries = [];
+            cats.forEach(cat => {
+                (teams.teamA?.[cat] || []).forEach(name => rosterEntries.push({ name, team: "teamA", label: `🔵 ${name} (ZELLIJ)` }));
+                (teams.teamB?.[cat] || []).forEach(name => rosterEntries.push({ name, team: "teamB", label: `🟣 ${name} (IZNIK)` }));
+            });
+
             [1, 2, 3].forEach(rank => {
                 const sel = document.getElementById(`selWinner${rank}`);
                 if (sel) {
                     sel.innerHTML = "<option value=''>-- വിദ്യാർത്ഥിയെ തിരഞ്ഞെടുക്കുക --</option>";
                     rosterEntries.forEach(st => {
-                        const winOpt = document.createElement("option");
-                        winOpt.value = `${st.name}|${st.team}`;
-                        winOpt.textContent = st.label;
-                        sel.appendChild(winOpt);
+                        const o = document.createElement("option");
+                        o.value = `${st.name}|${st.team}`; o.textContent = st.label; sel.appendChild(o);
                     });
                 }
             });
 
-            const subTitleInput = document.getElementById("resSubTitleInput");
-            if (subTitleInput) {
-                subTitleInput.value = `${catVal.toUpperCase()} • ${secVal === "onStage" ? "ON STAGE" : "OFF STAGE"}`;
-            }
-
-            const resInput = document.getElementById("resNoInput");
-            if (resInput && !document.getElementById("editingResultId")?.value) {
-                resInput.value = getNextAutoResultNo();
-            }
-
+            document.getElementById("resSubTitleInput").value = `${catVal.toUpperCase()} • ${secVal === "onStage" ? "ON STAGE" : "OFF STAGE"}`;
+            if (!document.getElementById("editingResultId")?.value) document.getElementById("resNoInput").value = getNextAutoResultNo();
             updatePosterPreview();
         }
 
         function onWinnerStudentSelect(rank) {
-            const sel = document.getElementById(`selWinner${rank}`);
-            if (!sel || !sel.value) return;
-            const [name, teamKey] = sel.value.split("|");
-            const nameInput = document.getElementById(`win${rank}Name`);
-            const teamSelect = document.getElementById(`win${rank}Team`);
-            if (nameInput) nameInput.value = name;
-            if (teamSelect) teamSelect.value = teamKey;
+            const val = document.getElementById(`selWinner${rank}`)?.value;
+            if (!val) return;
+            const [name, teamKey] = val.split("|");
+            document.getElementById(`win${rank}Name`).value = name;
+            document.getElementById(`win${rank}Team`).value = teamKey;
             updatePosterPreview();
         }
 
         function publishResultToSite() {
-            if (!isAdmin && !auth.currentUser) {
-                alert("ഫലം പ്രസിദ്ധീകരിക്കാൻ അഡ്മിൻ ലോഗിൻ ആവശ്യമാണ്!");
-                openAdminLoginModal();
-                return;
-            }
+            if (!isAdmin && !auth.currentUser) { openAdminLoginModal(); return; }
             const editingId = document.getElementById("editingResultId")?.value;
             const resNo = document.getElementById("resNoInput")?.value || getNextAutoResultNo();
             const category = document.getElementById("resCatSelect")?.value || "Senior";
             const prog = (document.getElementById("resProgCustom")?.value || document.getElementById("resProgSelect")?.value || "").trim();
             const w1Name = (document.getElementById("win1Name")?.value || "").trim();
-            const w2Name = (document.getElementById("win2Name")?.value || "").trim();
-            const w3Name = (document.getElementById("win3Name")?.value || "").trim();
-
-            if (!prog || !w1Name) {
-                alert("പ്രോഗ്രാമിന്റെ പേരും ഒന്നാം സ്ഥാനക്കാരന്റെ പേരും നൽകണം!");
-                return;
-            }
-
-            const existingList = Array.isArray(appData.results) ? appData.results : [];
-            const isDuplicate = existingList.some(r => {
-                if (editingId && r.id === editingId) return false;
-                return normalizeCategoryKey(r.category) === normalizeCategoryKey(category) &&
-                       String(r.program).trim().toLowerCase() === String(prog).trim().toLowerCase();
-            });
-
-            if (isDuplicate) {
-                alert("ഈ മത്സരത്തിന്റെ ഫലം ഇതിനകം പ്രസിദ്ധീകരിച്ചിട്ടുണ്ട്!");
-                return;
-            }
-
-            const t1 = document.getElementById("win1Team")?.value || "teamA";
-            const t2 = document.getElementById("win2Team")?.value || "teamB";
-            const t3 = document.getElementById("win3Team")?.value || "teamA";
+            if (!prog || !w1Name) { alert("പ്രോഗ്രാമിന്റെ പേരും ഒന്നാം സ്ഥാനക്കാരന്റെ പേരും നൽകണം!"); return; }
 
             const newResult = {
-                id: editingId ? editingId : ("res_" + Date.now()),
+                id: editingId || ("res_" + Date.now()),
                 resNo, category, program: prog,
-                sceneId: activeSceneId,
-                win1Name: w1Name, win1Team: t1, team1: t1,
-                win2Name: w2Name, win2Team: t2, team2: t2,
-                win3Name: w3Name, win3Team: t3, team3: t3,
+                themeClass: selectedThemeClass,
+                win1Name: w1Name, win1Team: document.getElementById("win1Team")?.value || "teamA",
+                win2Name: (document.getElementById("win2Name")?.value || "").trim(), win2Team: document.getElementById("win2Team")?.value || "teamB",
+                win3Name: (document.getElementById("win3Name")?.value || "").trim(), win3Team: document.getElementById("win3Team")?.value || "teamA",
                 timestamp: Date.now()
             };
 
@@ -940,14 +396,10 @@
             if (editingId) clonedData.results = clonedData.results.filter(r => r.id !== editingId);
             clonedData.results.unshift(newResult);
 
-            const cKey = buildCellKey(normalizeCategoryKey(category), prog);
-            if (clonedData.matrixScores && clonedData.matrixScores[cKey]) delete clonedData.matrixScores[cKey];
-
             document.getElementById("editingResultId").value = "";
             saveAppData(false, clonedData, () => {
-                alert("ഫലം പ്രസിദ്ധീകരിച്ചു, ലൈവ് സ്കോർ അപ്‌ഡേറ്റ് ചെയ്തു!");
+                alert("ഫലം ഉടൻ പ്രസിദ്ധീകരിച്ചു!");
                 if (typeof confetti === "function") confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
-                document.getElementById("resProgCustom").value = "";
                 document.getElementById("win1Name").value = "";
                 document.getElementById("win2Name").value = "";
                 document.getElementById("win3Name").value = "";
@@ -960,73 +412,52 @@
             if (!isAdmin) return;
             const found = (appData.results || []).find(r => r.id === resultId);
             if (!found) return;
-
             document.getElementById("editingResultId").value = found.id;
             document.getElementById("resNoInput").value = found.resNo || "01";
             if (found.category) document.getElementById("resCatSelect").value = found.category;
             document.getElementById("resProgCustom").value = found.program || "";
+            selectedThemeClass = found.themeClass || "theme-tree-art";
             document.getElementById("win1Name").value = found.win1Name || "";
-            document.getElementById("win1Team").value = resolveTeamKey(found.win1Team || found.team1);
+            document.getElementById("win1Team").value = resolveTeamKey(found.win1Team);
             document.getElementById("win2Name").value = found.win2Name || "";
-            document.getElementById("win2Team").value = resolveTeamKey(found.win2Team || found.team2);
+            document.getElementById("win2Team").value = resolveTeamKey(found.win2Team);
             document.getElementById("win3Name").value = found.win3Name || "";
-            document.getElementById("win3Team").value = resolveTeamKey(found.win3Team || found.team3);
-
+            document.getElementById("win3Team").value = resolveTeamKey(found.win3Team);
             updatePosterPreview();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function deleteResult(resultId) {
-            if (!isAdmin) { alert("അഡ്മിൻ അനുമതി ആവശ്യമാണ്!"); return; }
-            if (confirm("ഈ ഫലം നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?")) {
-                let clonedData = JSON.parse(JSON.stringify(appData));
-                clonedData.results = (clonedData.results || []).filter(r => r.id !== resultId);
-                saveAppData(false, clonedData, () => {
-                    alert("ഫലം നീക്കം ചെയ്തു!");
-                    renderPublishedResults();
-                });
-            }
+            if (!isAdmin || !confirm("ഈ ഫലം നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?")) return;
+            let cloned = JSON.parse(JSON.stringify(appData));
+            cloned.results = (cloned.results || []).filter(r => r.id !== resultId);
+            saveAppData(false, cloned, () => renderPublishedResults());
         }
 
         function renderPublishedResults() {
             const container = document.getElementById("publishedResultsContainer");
             if (!container) return;
             const list = Array.isArray(appData.results) ? appData.results : [];
-            if (list.length === 0) {
-                container.innerHTML = "<div style='grid-column: 1/-1; text-align:center; padding:24px; color:var(--text-muted); background:var(--card-bg); border-radius:12px; border:1px solid var(--border-color);'>ഇതുവരെ ഫലങ്ങളൊന്നും പ്രസിദ്ധീകരിച്ചിട്ടില്ല.</div>";
+            if (!list.length) {
+                container.innerHTML = "<div style='grid-column:1/-1; text-align:center; padding:24px; color:var(--text-muted); background:var(--card-bg); border-radius:12px; border:1px solid var(--border-color);'>ഇതുവരെ ഫലങ്ങളൊന്നും പ്രസിദ്ധീകരിച്ചിട്ടില്ല.</div>";
                 return;
             }
             container.innerHTML = "";
             list.forEach((res, idx) => {
-                const t1 = resolveTeamKey(res.win1Team || res.team1);
-                const t2 = resolveTeamKey(res.win2Team || res.team2);
-                const t3 = resolveTeamKey(res.win3Team || res.team3);
                 const rNo = res.resNo || String(idx + 1).padStart(2, "0");
-                const posterDomId = `pubPosterShot_${res.id || idx}`;
+                const posterDomId = `pubPoster_${res.id || idx}`;
+                const themeCls = res.themeClass || "theme-tree-art";
+                const shareTxt = `🏆 EID-E IRSHAD 2K26 — RESULT ${rNo}\n${res.category} • ${res.program}\n🥇 ${res.win1Name || "-"} (${formatTeamDisplayName(res.win1Team)})\n${res.win2Name ? `🥈 ${res.win2Name} (${formatTeamDisplayName(res.win2Team)})\n` : ""}${res.win3Name ? `🥉 ${res.win3Name} (${formatTeamDisplayName(res.win3Team)})` : ""}`;
 
                 const card = document.createElement("div");
                 card.className = "pub-poster-card";
                 card.innerHTML = `
-                    <div class="pub-mini-poster" id="${posterDomId}">
-                        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(251,191,36,0.35); padding-bottom:5px; margin-bottom:6px;">
-                            <span style="font-size:0.62rem; font-weight:900; color:#fde047; font-family:'Montserrat',sans-serif;">EID-E IRSHAD 2K26</span>
-                            <span style="background:#dc2626; color:#fff; padding:2px 6px; border-radius:4px; font-size:0.62rem; font-weight:900;">RESULT ${rNo}</span>
-                        </div>
-                        <div style="font-size:0.64rem; font-weight:800; color:#fde68a;">${res.category || "SENIOR"}</div>
-                        <div style="font-size:0.98rem; font-weight:900; margin:2px 0 8px; color:#ffffff;">${res.program}</div>
-
-                        ${res.win1Name ? `<div class="winner-row" style="color:#fff; border-bottom:1px dashed rgba(255,255,255,0.16);"><span>🥇 ${res.win1Name}</span><span class="team-badge-a">${formatTeamDisplayName(t1)}</span></div>` : ""}
-                        ${res.win2Name ? `<div class="winner-row" style="color:#fff; border-bottom:1px dashed rgba(255,255,255,0.16);"><span>🥈 ${res.win2Name}</span><span class="team-badge-b">${formatTeamDisplayName(t2)}</span></div>` : ""}
-                        ${res.win3Name ? `<div class="winner-row" style="color:#fff;"><span>🥉 ${res.win3Name}</span><span class="team-badge-a">${formatTeamDisplayName(t3)}</span></div>` : ""}
-
-                        <div style="margin-top:8px; padding-top:5px; border-top:1px solid rgba(255,255,255,0.18); font-size:0.52rem; font-weight:800; color:#fde68a; display:flex; justify-content:space-between;">
-                            <span>2026 DEC 18 • 19 • 20</span>
-                            <span>RAHMANIYYA</span>
-                        </div>
+                    <div class="saved-poster-box ${themeCls}" id="${posterDomId}">
+                        ${buildStyledPosterMarkup(Object.assign({}, res, { themeClass: themeCls, resNo: rNo }))}
                     </div>
-
                     <div class="pub-card-actions">
-                        <button type="button" class="btn-save-status" onclick="downloadElementAsPng('${posterDomId}', 'Result-${rNo}-${res.program}')">📥 Save Poster (Status)</button>
+                        <button type="button" class="btn-save-status" onclick="downloadElementAsPng('${posterDomId}', 'Result-${rNo}-${res.program}')">📥 Save Poster</button>
+                        <button type="button" class="btn-wa-share" onclick="sharePosterToWhatsApp('${posterDomId}', 'Result-${rNo}', ${JSON.stringify(shareTxt)})">📲 WhatsApp Share</button>
                         ${isAdmin ? `<button type="button" class="btn-action-sm" style="background:#2563eb; color:#fff;" onclick="editResult('${res.id}')">✏️</button>` : ""}
                         ${isAdmin ? `<button type="button" class="btn-action-sm" style="background:#dc2626; color:#fff;" onclick="deleteResult('${res.id}')">🗑️</button>` : ""}
                     </div>
