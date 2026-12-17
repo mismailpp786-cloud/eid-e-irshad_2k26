@@ -55,7 +55,6 @@
             height: 205px;
         }
 
-        /* Keep trees small and at outer corners on mobile so center stays clear */
         @media (max-width: 640px) {
             .tree-branch-left {
                 top: -6px;
@@ -395,6 +394,23 @@
         </div>
     </div>
 
+    <!-- Fish Catching Mini-Game Bar (Just above the Sea) -->
+    <div class="fish-game-bar">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="fish-you-btn" onclick="openFishPlayerModal()" id="fishYouBtn">
+                👤 YOU
+            </button>
+            <span class="fish-player-score-pill" id="currentPlayerScorePill" style="display:none;">
+                <span id="activePlayerLabel">Player</span>: <strong id="activePlayerScore">0</strong> pts
+            </span>
+        </div>
+
+        <button type="button" class="fish-top-score-card" onclick="openFishLeaderboardModal()" id="fishTopScoreBtn">
+            🏆 Top Catcher: <span id="topCatcherNameText">No scores yet</span>
+        </button>
+    </div>
+
+    <!-- Sea & Interactive Fish / Jellyfish Stage -->
     <div class="sea-ocean-stage" id="seaFishStage" aria-hidden="false">
         <div class="sea-wave-track-back">
             <svg viewBox="0 0 1200 75" width="50%" height="100%" preserveAspectRatio="none">
@@ -414,6 +430,35 @@
         </div>
     </div>
 
+    <!-- Modal: Select Player ("YOU") -->
+    <div id="fishPlayerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeFishPlayerModal()">&times;</span>
+            <h3 style="margin: 0 0 8px; font-weight: 900; color: var(--accent-gold);">🎣 നിങ്ങളുടെ പേര് തിരഞ്ഞെടുക്കുക</h3>
+            <p style="font-size:0.75rem; color:var(--text-muted); margin:0 0 12px;">
+                മീനിനെ തൊട്ടാൽ <strong>+1</strong> സ്കോർ • നീരാളിയെ (Jellyfish) തൊട്ടാൽ <strong>-1</strong> കുറയും!
+            </p>
+            <div class="form-group">
+                <label>പങ്കെടുക്കുന്നവർ (All Participants):</label>
+                <select id="fishPlayerSelect" class="form-control">
+                    <option value="">-- പേര് തിരഞ്ഞെടുക്കുക --</option>
+                </select>
+            </div>
+            <button type="button" class="btn-submit" onclick="confirmFishPlayer()">Start Catching 🐟</button>
+        </div>
+    </div>
+
+    <!-- Modal: Mini Game Scoreboard -->
+    <div id="fishLeaderboardModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeFishLeaderboardModal()">&times;</span>
+            <h3 style="margin: 0 0 10px; font-weight: 900; color: var(--accent-gold);">🏆 Game Scoreboard</h3>
+            <p style="font-size:0.75rem; color:var(--text-muted); margin:0 0 10px;">ഇന്ന് ഏറ്റവും കൂടുതൽ മീനിനെ പിടിച്ചവർ</p>
+            <div id="fishLeaderboardList"></div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
     <div id="adminLoginModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeAdminLoginModal()">&times;</span>
@@ -434,6 +479,194 @@
 
     <script src="app.js"></script>
     <script>
+        const FISH_GAME_STORAGE_KEY = "eid_irshad_fish_game_scores_v1";
+        let activeFishPlayer = localStorage.getItem("eid_irshad_active_fish_player") || "";
+        let fishGameScores = {};
+
+        function getTodayKey() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        }
+
+        function loadFishScores() {
+            try {
+                const raw = localStorage.getItem(FISH_GAME_STORAGE_KEY);
+                fishGameScores = raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                fishGameScores = {};
+            }
+            updateFishGameUI();
+
+            if (typeof db !== "undefined") {
+                db.collection("fiesta2k26").doc("fishGameScores").onSnapshot((doc) => {
+                    if (doc.exists && doc.data()) {
+                        const cloud = doc.data();
+                        if (cloud.date === getTodayKey() && cloud.scores) {
+                            fishGameScores = cloud.scores;
+                            localStorage.setItem(FISH_GAME_STORAGE_KEY, JSON.stringify(fishGameScores));
+                            updateFishGameUI();
+                        }
+                    }
+                }, () => {});
+            }
+        }
+
+        function saveFishScores() {
+            localStorage.setItem(FISH_GAME_STORAGE_KEY, JSON.stringify(fishGameScores));
+            if (typeof db !== "undefined") {
+                db.collection("fiesta2k26").doc("fishGameScores").set({
+                    date: getTodayKey(),
+                    scores: fishGameScores,
+                    updatedAt: Date.now()
+                }, { merge: true }).catch(() => {});
+            }
+        }
+
+        function populateFishPlayerDropdown() {
+            const sel = document.getElementById("fishPlayerSelect");
+            if (!sel) return;
+            const teams = typeof normalizeTeamsData === "function" ? normalizeTeamsData(appData.teams) : { teamA: {}, teamB: {} };
+            const allNames = [];
+
+            ["teamA", "teamB"].forEach(tKey => {
+                const tLabel = tKey === "teamA" ? "ZELLIJ" : "IZNIK";
+                ["senior", "junior", "subjunior"].forEach(cat => {
+                    (teams[tKey]?.[cat] || []).forEach(n => {
+                        allNames.push({ name: n, label: `${n} (${tLabel})` });
+                    });
+                });
+            });
+
+            sel.innerHTML = `<option value="">-- പേര് തിരഞ്ഞെടുക്കുക --</option>`;
+            allNames.forEach(item => {
+                const opt = document.createElement("option");
+                opt.value = item.name;
+                opt.textContent = item.label;
+                if (item.name === activeFishPlayer) opt.selected = true;
+                sel.appendChild(opt);
+            });
+        }
+
+        function openFishPlayerModal() {
+            populateFishPlayerDropdown();
+            const m = document.getElementById("fishPlayerModal");
+            if (m) m.style.display = "flex";
+        }
+
+        function closeFishPlayerModal() {
+            const m = document.getElementById("fishPlayerModal");
+            if (m) m.style.display = "none";
+        }
+
+        function confirmFishPlayer() {
+            const sel = document.getElementById("fishPlayerSelect");
+            if (!sel || !sel.value) {
+                alert("ദയവായി നിങ്ങളുടെ പേര് തിരഞ്ഞെടുക്കുക!");
+                return;
+            }
+            activeFishPlayer = sel.value;
+            localStorage.setItem("eid_irshad_active_fish_player", activeFishPlayer);
+            if (typeof fishGameScores[activeFishPlayer] !== "number") {
+                fishGameScores[activeFishPlayer] = 0;
+            }
+            saveFishScores();
+            updateFishGameUI();
+            closeFishPlayerModal();
+        }
+
+        function openFishLeaderboardModal() {
+            renderFishLeaderboard();
+            const m = document.getElementById("fishLeaderboardModal");
+            if (m) m.style.display = "flex";
+        }
+
+        function closeFishLeaderboardModal() {
+            const m = document.getElementById("fishLeaderboardModal");
+            if (m) m.style.display = "none";
+        }
+
+        function getSortedFishLeaders() {
+            return Object.entries(fishGameScores)
+                .map(([name, score]) => ({ name, score: Number(score) || 0 }))
+                .sort((a, b) => b.score - a.score);
+        }
+
+        function updateFishGameUI() {
+            const pill = document.getElementById("currentPlayerScorePill");
+            const pLabel = document.getElementById("activePlayerLabel");
+            const pScore = document.getElementById("activePlayerScore");
+            const youBtn = document.getElementById("fishYouBtn");
+            const topText = document.getElementById("topCatcherNameText");
+
+            if (activeFishPlayer) {
+                if (pill) pill.style.display = "inline-block";
+                if (pLabel) pLabel.textContent = activeFishPlayer;
+                if (pScore) pScore.textContent = fishGameScores[activeFishPlayer] || 0;
+                if (youBtn) youBtn.textContent = "👤 Change";
+            } else {
+                if (pill) pill.style.display = "none";
+                if (youBtn) youBtn.textContent = "👤 YOU";
+            }
+
+            const leaders = getSortedFishLeaders();
+            if (topText) {
+                if (leaders.length > 0 && leaders[0].score > 0) {
+                    topText.textContent = `${leaders[0].name} (${leaders[0].score})`;
+                } else {
+                    topText.textContent = "No scores yet";
+                }
+            }
+            renderFishLeaderboard();
+        }
+
+        function renderFishLeaderboard() {
+            const listEl = document.getElementById("fishLeaderboardList");
+            if (!listEl) return;
+            const leaders = getSortedFishLeaders().slice(0, 8);
+            if (leaders.length === 0) {
+                listEl.innerHTML = `<p style="text-align:center; font-size:0.8rem; color:var(--text-muted);">ഇതുവരെ ആരും മീനിനെ പിടിച്ചിട്ടില്ല!</p>`;
+                return;
+            }
+            listEl.innerHTML = leaders.map((item, idx) => {
+                const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+                return `
+                    <div class="fish-lb-row">
+                        <span>${medal} ${item.name}</span>
+                        <span style="color:#059669;">${item.score} pts</span>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function showFloatingDelta(x, y, text, color) {
+            const pop = document.createElement("div");
+            pop.className = "floating-score-pop";
+            pop.style.left = `${x}px`;
+            pop.style.top = `${y}px`;
+            pop.style.color = color;
+            pop.textContent = text;
+            document.body.appendChild(pop);
+            setTimeout(() => pop.remove(), 860);
+        }
+
+        function recordFishTouch(isJellyfish, clientX, clientY) {
+            if (!activeFishPlayer) {
+                openFishPlayerModal();
+                return;
+            }
+            const current = Number(fishGameScores[activeFishPlayer]) || 0;
+            const next = isJellyfish ? Math.max(0, current - 1) : current + 1;
+            fishGameScores[activeFishPlayer] = next;
+            saveFishScores();
+            updateFishGameUI();
+
+            if (isJellyfish) {
+                showFloatingDelta(clientX, clientY, "-1", "#dc2626");
+            } else {
+                showFloatingDelta(clientX, clientY, "+1", "#16a34a");
+            }
+        }
+
         (function spawnFallingLeaves() {
             const hero = document.getElementById("mainHeroSection");
             if (!hero) return;
@@ -570,6 +803,7 @@
 
                 el.addEventListener("pointerdown", (e) => {
                     e.stopPropagation();
+                    recordFishTouch(false, e.clientX, e.clientY);
                     item.vx = -item.vx * 1.15;
                     item.vy = (Math.random() > 0.5 ? -1 : 1) * (isMobile ? 0.35 : 1.0);
                     item.swayStyle = item.swayStyle === "straight" ? "wavy" : "straight";
@@ -616,6 +850,7 @@
 
                 el.addEventListener("pointerdown", (e) => {
                     e.stopPropagation();
+                    recordFishTouch(true, e.clientX, e.clientY);
                     jellyItem.vx = -jellyItem.vx * 1.15;
                     jellyItem.vy = (Math.random() > 0.5 ? -1 : 1) * (isMobile ? 0.3 : 0.85);
                     jellyItem.boost = isMobile ? 1.05 : 1.25;
@@ -690,6 +925,10 @@
             document.addEventListener("click", tryPlay, { once: true });
             document.addEventListener("touchstart", tryPlay, { once: true });
         })();
+
+        window.addEventListener("DOMContentLoaded", () => {
+            loadFishScores();
+        });
     </script>
 </body>
 </html>
