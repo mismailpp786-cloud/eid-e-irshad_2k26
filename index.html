@@ -53,6 +53,23 @@
         @keyframes cloudDriftSlow { 0% { transform: translateX(-8%); } 50% { transform: translateX(8%); } 100% { transform: translateX(-8%); } }
         .sky-cloud-puff { position: absolute; animation: cloudDriftSlow 20s ease-in-out infinite; opacity: 0.88; }
         .nav-card.upcoming-highlight { border-color: #dc2626; }
+
+        .sky-roam-bird {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: auto;
+            cursor: pointer;
+            z-index: 36;
+            user-select: none;
+            touch-action: manipulation;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.24));
+            will-change: transform;
+        }
+        .sky-roam-bird.perched .bird-wing-anim {
+            animation: none;
+            transform: rotate(-4deg);
+        }
     </style>
 </head>
 <body>
@@ -136,7 +153,7 @@
                 <div id="calligraphyFallbackText" class="calligraphy-fallback" style="display: none;">സർഗ്ഗാത്മകത പൂക്കുന്നു</div>
             </div>
             <div class="malayalam-tagline">“ഇനി കല കതിരിടും കാലം”</div>
-            <h1 class="main-title-poster">Eid-E Irshad</h1>
+            <h1 class="main-title-poster" id="mainHeroTitleEl">Eid-E Irshad</h1>
             <div class="sub-title-fiesta">Campus Fiesta 2k26</div>
             <div class="samajam-badge">IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
             <div>
@@ -212,6 +229,8 @@
 
     <script src="app.js"></script>
     <script>
+        const leapingFishRegistry = [];
+
         (function spawnFallingLeaves() {
             const hero = document.getElementById("mainHeroSection");
             if (!hero) return;
@@ -227,147 +246,14 @@
             }
         })();
 
-        // 9 Birds: fly between trees, perch on tree branches, and dive to catch a tiny fish from the water
-        (function initFullBirdEcosystem() {
-            const hero = document.getElementById("mainHeroSection");
-            if (!hero) return;
-
-            const isMobile = window.innerWidth <= 640;
-            const speedScale = isMobile ? 0.65 : 1.0;
-
-            const birdDesigns = [
-                `<svg width="44" height="30" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#ef4444" stroke="#0f172a" stroke-width="1"/><path d="M26,14 L29,9 L33,14 Z" fill="#dc2626" stroke="#0f172a" stroke-width="0.9"/><circle cx="33" cy="16" r="4.2" fill="#ef4444" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#38bdf8" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#1e293b"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#334155" stroke="#0f172a" stroke-width="0.7"/></g><g class="bird-caught-fish" style="display:none;"><path d="M43,17 Q48,14 52,17 Q48,20 43,17 Z" fill="#fb923c" stroke="#0f172a" stroke-width="0.6"/></g></svg>`,
-                `<svg width="44" height="30" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#facc15" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#38bdf8" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#334155"/><circle cx="34.2" cy="15.2" r="1.2" fill="#fff"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#475569" stroke="#0f172a" stroke-width="0.7"/></g><g class="bird-caught-fish" style="display:none;"><path d="M43,17 Q48,14 52,17 Q48,20 43,17 Z" fill="#fb923c" stroke="#0f172a" stroke-width="0.6"/></g></svg>`,
-                `<svg width="44" height="30" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#f472b6" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.2" fill="#2563eb" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#a855f7" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#1d4ed8"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#1e40af" stroke="#0f172a" stroke-width="0.7"/></g><g class="bird-caught-fish" style="display:none;"><path d="M43,17 Q48,14 52,17 Q48,20 43,17 Z" fill="#fb923c" stroke="#0f172a" stroke-width="0.6"/></g></svg>`,
-                `<svg width="44" height="30" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#fb923c" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.2" fill="#f97316" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#475569" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#7c2d12"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#9a3412" stroke="#0f172a" stroke-width="0.7"/></g><g class="bird-caught-fish" style="display:none;"><path d="M43,17 Q48,14 52,17 Q48,20 43,17 Z" fill="#fb923c" stroke="#0f172a" stroke-width="0.6"/></g></svg>`,
-                `<svg width="44" height="30" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#60a5fa" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.2" fill="#4ade80" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#fb923c" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#0284c7"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#2563eb" stroke="#0f172a" stroke-width="0.7"/></g><g class="bird-caught-fish" style="display:none;"><path d="M43,17 Q48,14 52,17 Q48,20 43,17 Z" fill="#fb923c" stroke="#0f172a" stroke-width="0.6"/></g></svg>`
-            ];
-
-            function spawnPeckSplash(screenX, screenY) {
-                const ring = document.createElement("div");
-                ring.className = "water-peck-ring";
-                ring.style.left = `${screenX}px`;
-                ring.style.top = `${screenY}px`;
-                document.body.appendChild(ring);
-                setTimeout(() => ring.remove(), 680);
-            }
-
-            const birds = [];
-            for (let i = 0; i < 9; i++) {
-                const el = document.createElement("div");
-                el.className = "scene-flying-bird";
-                el.innerHTML = birdDesigns[i % birdDesigns.length];
-                hero.appendChild(el);
-
-                const heroW = hero.clientWidth || window.innerWidth;
-                const heroH = hero.clientHeight || 340;
-
-                const bObj = {
-                    el,
-                    fishEl: el.querySelector(".bird-caught-fish"),
-                    x: Math.random() * Math.max(160, heroW - 80) + 20,
-                    y: 22 + Math.random() * Math.min(125, heroH * 0.38),
-                    vx: (i % 2 === 0 ? 1 : -1) * (1.15 + Math.random() * 0.65) * speedScale,
-                    vy: 0,
-                    state: "branch_fly", // branch_fly | perching | diving_fish | lifting_fish
-                    timer: 130 + i * 55,
-                    phase: Math.random() * Math.PI * 2
-                };
-                birds.push(bObj);
-
-                el.addEventListener("pointerdown", (e) => {
-                    e.stopPropagation();
-                    el.classList.remove("perched");
-                    bObj.fishEl.style.display = "none";
-                    bObj.state = "branch_fly";
-                    bObj.vx = -bObj.vx * 1.2;
-                    bObj.timer = 180;
-                });
-            }
-
-            function stepBirds() {
-                const w = hero.clientWidth || window.innerWidth;
-                const h = hero.clientHeight || 340;
-                const perchY = isMobile ? 48 : 82;
-                const leftPerchX = isMobile ? 38 : 110;
-                const rightPerchX = w - (isMobile ? 82 : 160);
-                const diveBottomY = h - 26;
-
-                birds.forEach((b, idx) => {
-                    b.phase += 0.05;
-                    b.timer--;
-
-                    if (b.state === "perching") {
-                        b.el.classList.add("perched");
-                        if (b.timer <= 0) {
-                            b.el.classList.remove("perched");
-                            b.state = "branch_fly";
-                            b.vx = (b.x < w / 2 ? 1 : -1) * (1.4 * speedScale);
-                            b.timer = 190 + idx * 35;
-                        }
-                    } else if (b.state === "branch_fly") {
-                        const targetX = idx % 2 === 0 ? rightPerchX : leftPerchX;
-                        b.vx += Math.sign(targetX - b.x) * 0.025 * speedScale;
-                        const maxVx = 1.8 * speedScale;
-                        b.vx = Math.max(-maxVx, Math.min(maxVx, b.vx));
-                        b.vy = Math.sin(b.phase) * 0.4 * speedScale;
-
-                        b.x += b.vx;
-                        b.y += b.vy;
-                        if (b.y < 14) b.y = 14;
-                        if (b.y > Math.max(90, h * 0.44)) b.y = Math.max(90, h * 0.44);
-
-                        if (b.timer <= 0) {
-                            if (idx % 3 === 0) {
-                                b.state = "diving_fish";
-                                b.timer = 130;
-                            } else {
-                                b.state = "perching";
-                                b.x = idx % 2 === 0 ? rightPerchX : leftPerchX;
-                                b.y = perchY + (idx % 2 === 0 ? 4 : -4);
-                                b.timer = 115;
-                            }
-                        }
-                    } else if (b.state === "diving_fish") {
-                        b.x += b.vx * 0.75;
-                        b.y += 2.2 * speedScale;
-                        if (b.y >= diveBottomY) {
-                            b.y = diveBottomY;
-                            b.fishEl.style.display = "block";
-                            const rect = b.el.getBoundingClientRect();
-                            spawnPeckSplash(rect.left + 32, rect.top + 22);
-                            b.state = "lifting_fish";
-                            b.timer = 135;
-                        }
-                    } else if (b.state === "lifting_fish") {
-                        b.x += b.vx;
-                        b.y -= 1.8 * speedScale;
-                        if (b.y <= 28 || b.timer <= 0) {
-                            b.fishEl.style.display = "none";
-                            b.state = "branch_fly";
-                            b.timer = 210 + idx * 30;
-                        }
-                    }
-
-                    if (b.x > w + 25) b.x = -50;
-                    if (b.x < -55) b.x = w + 20;
-
-                    const angle = b.state === "perching" ? 0 : (b.state === "diving_fish" ? 28 : (b.state === "lifting_fish" ? -24 : Math.max(-16, Math.min(16, b.vy * 8))));
-                    b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) scaleX(${b.vx < 0 ? -1 : 1}) rotate(${angle}deg)`;
-                });
-
-                requestAnimationFrame(stepBirds);
-            }
-            requestAnimationFrame(stepBirds);
-        })();
-
+        // Fish stay underwater; leaping jumpers arc into the air and can be pecked by a diving bird
         (function initUnderwaterAndLeapingFish() {
             const waterClip = document.getElementById("seaWaterClip");
             const stage = document.getElementById("seaFishStage");
             if (!waterClip || !stage) return;
 
             const isMobile = window.innerWidth <= 640;
-            const speedFactor = isMobile ? 0.28 : 0.85;
+            const speedFactor = isMobile ? 0.45 : 0.85;
             const swimmers = [];
 
             const fishDesigns = [
@@ -392,18 +278,19 @@
                     el,
                     jumper: cfg.jumper,
                     x: Math.random() * Math.max(150, (stage.clientWidth || window.innerWidth) - 70) + 10,
-                    y: cfg.jumper ? 42 : (46 + Math.random() * 68),
+                    y: cfg.jumper ? 58 : (48 + Math.random() * 68),
                     vx: dir * (0.85 + Math.random() * 0.45) * speedFactor,
-                    jumpTimer: 160 + idx * 110,
+                    jumpTimer: 110 + idx * 85,
                     jumping: false,
                     jumpPhase: 0,
                     phase: Math.random() * Math.PI * 2
                 };
                 swimmers.push(item);
+                if (cfg.jumper) leapingFishRegistry.push(item);
 
                 el.addEventListener("pointerdown", (e) => {
                     e.stopPropagation();
-                    item.vx = -item.vx * 1.25;
+                    item.vx = -item.vx * 1.2;
                 });
             });
 
@@ -413,18 +300,25 @@
                 const waterBottom = 140;
 
                 swimmers.forEach(s => {
-                    s.phase += isMobile ? 0.025 : 0.05;
+                    s.phase += isMobile ? 0.03 : 0.05;
                     s.x += s.vx;
 
                     if (s.jumper) {
                         if (!s.jumping) {
-                            s.y = 58 + Math.sin(s.phase) * 10;
+                            s.y = 58 + Math.sin(s.phase) * 8;
                             s.jumpTimer--;
-                            if (s.jumpTimer <= 0) { s.jumping = true; s.jumpPhase = 0; }
+                            if (s.jumpTimer <= 0) {
+                                s.jumping = true;
+                                s.jumpPhase = 0;
+                            }
                         } else {
-                            s.jumpPhase += 0.045;
-                            s.y = 34 - Math.sin(s.jumpPhase * Math.PI) * 56;
-                            if (s.jumpPhase >= 1) { s.jumping = false; s.y = 58; s.jumpTimer = 240 + Math.random() * 140; }
+                            s.jumpPhase += 0.038;
+                            s.y = 32 - Math.sin(s.jumpPhase * Math.PI) * 58;
+                            if (s.jumpPhase >= 1) {
+                                s.jumping = false;
+                                s.y = 58;
+                                s.jumpTimer = 170 + Math.random() * 110;
+                            }
                         }
                     } else {
                         s.y += Math.sin(s.phase) * 0.35 * speedFactor;
@@ -442,6 +336,150 @@
                 requestAnimationFrame(stepSwimmers);
             }
             requestAnimationFrame(stepSwimmers);
+        })();
+
+        // Birds: balanced mobile speed/count, some dive to catch leaping fish, some peck near "Eid-E Irshad"
+        (function initSmartBirds() {
+            const isMobile = window.innerWidth <= 640;
+            const birdCount = isMobile ? 4 : 7;
+            const speedScale = isMobile ? 0.52 : 0.95;
+
+            const birdDesigns = [
+                `<svg width="44" height="30" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#ef4444" stroke="#0f172a" stroke-width="1"/><path d="M26,14 L29,9 L33,14 Z" fill="#dc2626" stroke="#0f172a" stroke-width="0.9"/><circle cx="33" cy="16" r="4.2" fill="#ef4444" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#38bdf8" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#1e293b"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#334155" stroke="#0f172a" stroke-width="0.7"/></g><g class="bird-caught-fish" style="display:none;"><path d="M43,17 Q48,14 52,17 Q48,20 43,17 Z" fill="#facc15" stroke="#0f172a" stroke-width="0.6"/></g></svg>`,
+                `<svg width="44" height="30" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#facc15" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#38bdf8" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#334155"/><circle cx="34.2" cy="15.2" r="1.2" fill="#fff"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#475569" stroke="#0f172a" stroke-width="0.7"/></g><g class="bird-caught-fish" style="display:none;"><path d="M43,17 Q48,14 52,17 Q48,20 43,17 Z" fill="#fb7185" stroke="#0f172a" stroke-width="0.6"/></g></svg>`,
+                `<svg width="44" height="30" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#f472b6" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.2" fill="#2563eb" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#a855f7" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#1d4ed8"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#1e40af" stroke="#0f172a" stroke-width="0.7"/></g></svg>`,
+                `<svg width="44" height="30" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#fb923c" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.2" fill="#f97316" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#475569" stroke="#0f172a" stroke-width="0.7"/><polygon points="13,20 4,15 7,22" fill="#7c2d12"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#9a3412" stroke="#0f172a" stroke-width="0.7"/></g></svg>`
+            ];
+
+            function spawnSplash(x, y) {
+                const ring = document.createElement("div");
+                ring.className = "water-peck-ring";
+                ring.style.left = `${x}px`;
+                ring.style.top = `${y}px`;
+                document.body.appendChild(ring);
+                setTimeout(() => ring.remove(), 650);
+            }
+
+            const birds = [];
+            for (let i = 0; i < birdCount; i++) {
+                const el = document.createElement("div");
+                el.className = "sky-roam-bird";
+                el.innerHTML = birdDesigns[i % birdDesigns.length];
+                document.body.appendChild(el);
+
+                const role = i === 0 ? "fish_hunter" : (i === 1 ? "title_pecker" : "glider");
+                const bObj = {
+                    el,
+                    role,
+                    fishEl: el.querySelector(".bird-caught-fish"),
+                    x: Math.random() * Math.max(160, window.innerWidth - 90) + 20,
+                    y: 45 + Math.random() * 120,
+                    vx: (i % 2 === 0 ? 1 : -1) * (1.15 + Math.random() * 0.5) * speedScale,
+                    vy: 0,
+                    state: "roam", // roam | dive_jumping_fish | carry_fish | peck_title
+                    timer: 140 + i * 70,
+                    phase: Math.random() * Math.PI * 2
+                };
+                birds.push(bObj);
+
+                el.addEventListener("pointerdown", (e) => {
+                    e.stopPropagation();
+                    if (bObj.fishEl) bObj.fishEl.style.display = "none";
+                    bObj.state = "roam";
+                    bObj.vx = -bObj.vx;
+                    bObj.timer = 180;
+                });
+            }
+
+            function stepBirds() {
+                const w = window.innerWidth;
+                const titleEl = document.getElementById("mainHeroTitleEl");
+                const titleRect = titleEl ? titleEl.getBoundingClientRect() : null;
+                const seaEl = document.getElementById("seaFishStage");
+                const seaRect = seaEl ? seaEl.getBoundingClientRect() : null;
+
+                birds.forEach((b, idx) => {
+                    b.phase += 0.045;
+                    b.timer--;
+
+                    if (b.state === "roam") {
+                        b.x += b.vx;
+                        b.y += b.vy + Math.sin(b.phase) * 0.35 * speedScale;
+                        if (b.y < 38) { b.y = 38; b.vy = Math.abs(b.vy) * 0.4; }
+                        if (b.y > 220) { b.y = 220; b.vy = -Math.abs(b.vy) * 0.4; }
+
+                        if (b.timer <= 0) {
+                            if (b.role === "fish_hunter" && seaRect && seaRect.top < window.innerHeight) {
+                                b.state = "dive_jumping_fish";
+                                b.timer = 180;
+                            } else if (b.role === "title_pecker" && titleRect && titleRect.top > 0) {
+                                b.state = "peck_title";
+                                b.timer = 90;
+                            } else {
+                                b.timer = 220 + idx * 40;
+                            }
+                        }
+                    } else if (b.state === "dive_jumping_fish") {
+                        // Target a real leaping fish above the water surface
+                        const activeJumper = leapingFishRegistry.find(f => f.jumping) || leapingFishRegistry[0];
+                        if (activeJumper && seaRect) {
+                            const targetScreenX = seaRect.left + activeJumper.x;
+                            const targetScreenY = seaRect.top + activeJumper.y - 6;
+                            const dx = targetScreenX - b.x;
+                            const dy = targetScreenY - b.y;
+                            b.vx = Math.sign(dx || 1) * 2.1 * speedScale;
+                            b.x += dx * 0.05;
+                            b.y += dy * 0.06;
+
+                            if (Math.abs(dx) < 26 && Math.abs(dy) < 22) {
+                                if (b.fishEl) b.fishEl.style.display = "block";
+                                spawnSplash(b.x + 24, b.y + 16);
+                                b.state = "carry_fish";
+                                b.timer = 110;
+                            }
+                        } else {
+                            b.state = "roam";
+                            b.timer = 180;
+                        }
+                        if (b.timer <= 0) { b.state = "roam"; b.timer = 200; }
+                    } else if (b.state === "carry_fish") {
+                        b.x += b.vx * 0.9;
+                        b.y -= 1.6 * speedScale;
+                        if (b.y <= 45 || b.timer <= 0) {
+                            if (b.fishEl) b.fishEl.style.display = "none";
+                            b.state = "roam";
+                            b.timer = 240;
+                        }
+                    } else if (b.state === "peck_title") {
+                        // Fly gently to peck near "Eid-E Irshad" title
+                        if (titleRect) {
+                            const tx = titleRect.left + titleRect.width * 0.52;
+                            const ty = titleRect.top - 8;
+                            b.vx = Math.sign(tx - b.x || 1) * 1.3 * speedScale;
+                            b.x += (tx - b.x) * 0.05;
+                            b.y += (ty - b.y) * 0.06;
+                            if (Math.abs(tx - b.x) < 18 && Math.abs(ty - b.y) < 16) {
+                                spawnSplash(b.x + 22, b.y + 14);
+                                b.state = "roam";
+                                b.vy = -1.1 * speedScale;
+                                b.timer = 250;
+                            }
+                        } else {
+                            b.state = "roam";
+                        }
+                        if (b.timer <= 0) { b.state = "roam"; b.timer = 220; }
+                    }
+
+                    if (b.x > w + 25) b.x = -48;
+                    if (b.x < -55) b.x = w + 20;
+
+                    const angle = b.state === "dive_jumping_fish" ? 24 : (b.state === "carry_fish" ? -22 : Math.max(-15, Math.min(15, b.vy * 8)));
+                    b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) scaleX(${b.vx < 0 ? -1 : 1}) rotate(${angle}deg)`;
+                });
+
+                requestAnimationFrame(stepBirds);
+            }
+            requestAnimationFrame(stepBirds);
         })();
 
         (function initScreenBubbleTouch() {
