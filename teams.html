@@ -13,13 +13,13 @@
 
     <link rel="stylesheet" href="style.css">
     <style>
-        .roster-grid-box { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 10px; margin-bottom: 20px; }
-        .student-roster-badge { background: rgba(255, 255, 255, 0.65); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow-sm); }
-        [data-theme="dark"] .student-roster-badge { background: rgba(2, 19, 14, 0.5); }
-        .student-info-main { font-family: 'Montserrat', 'Anek Malayalam', sans-serif; font-weight: 800; font-size: 0.88rem; }
-        .student-pts-pill { background: rgba(234, 179, 8, 0.18); color: #92400e; border: 1px solid #eab308; padding: 2px 8px; border-radius: 20px; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 900; }
+        .roster-grid-box { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 8px; margin-top: 8px; margin-bottom: 16px; }
+        .student-roster-badge { background: rgba(255, 255, 255, 0.72); border: 1px solid var(--border-color); border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; }
+        [data-theme="dark"] .student-roster-badge { background: rgba(2, 19, 14, 0.55); }
+        .student-info-main { font-family: 'Montserrat', 'Anek Malayalam', sans-serif; font-weight: 800; font-size: 0.84rem; }
+        .student-pts-pill { background: rgba(234, 179, 8, 0.22); color: #92400e; border: 1px solid #eab308; padding: 2px 8px; border-radius: 20px; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 900; }
         [data-theme="dark"] .student-pts-pill { color: #fde047; }
-        .team-box-card { background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: 16px; padding: 22px; margin-bottom: 26px; box-shadow: var(--shadow-md); }
+        .team-box-card { background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: 14px; padding: 16px; margin-bottom: 18px; box-shadow: var(--shadow-sm); }
         .team-box-card.zellij { border-top: 5px solid #2563eb; }
         .team-box-card.iznik { border-top: 5px solid #7e22ce; }
     </style>
@@ -35,17 +35,17 @@
     </div>
 
     <div class="top-nav-bar">
-        <button class="back-home-btn" onclick="location.href='index.html'">⬅️ Back to Home</button>
-        <span class="nav-page-title">👥 FESTIVAL TEAMS & ROSTERS</span>
-        <div style="display:flex; gap:8px;">
+        <button class="back-home-btn" onclick="location.href='index.html'">⬅️ Back</button>
+        <span class="nav-page-title">👥 TEAMS & POINTS</span>
+        <div style="display:flex; gap:6px;">
             <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">🌙 Dark</button>
             <button class="admin-top-btn" onclick="openAdminLoginModal()" id="adminLoginBtn">🔐 Admin</button>
         </div>
     </div>
 
-    <div class="container" style="max-width: 1080px; margin: 25px auto;">
-        <h1 class="page-title">ടീമുകളും അംഗങ്ങളും & വ്യക്തിഗത സ്കോറുകളും</h1>
-        <p class="page-subtitle">Team ZELLIJ, Team IZNIK എന്നിവയിലെ അംഗങ്ങളും അവർക്ക് മത്സരങ്ങളിൽ ലഭിച്ച പോയിന്റുകളും</p>
+    <div class="container">
+        <h1 class="page-title">ടീമുകളും അംഗങ്ങളും & പോയിന്റുകളും</h1>
+        <p class="page-subtitle">Team ZELLIJ, Team IZNIK അംഗങ്ങളുടെ വ്യക്തിഗത പോയിന്റുകൾ</p>
         <div id="teamsRosterContainer"></div>
     </div>
 
@@ -70,19 +70,29 @@
             renderTeamsRosterWithPoints();
         });
 
+        function stripChessAndRole(rawName) {
+            return String(rawName || "")
+                .replace(/^\d+\.\s*/, "")
+                .replace(/(\(C\)|\(Vc\)|\(VC\)|\(c\)|\(vc\))/g, "")
+                .trim()
+                .toLowerCase();
+        }
+
         function calculateStudentPointsAndMedals(studentFullName) {
-            const cleanTargetName = studentFullName.replace(/(\(C\)|\(Vc\))/g, "").trim().toLowerCase();
+            const cleanTargetName = stripChessAndRole(studentFullName);
             let totalPts = 0, goldCount = 0, silverCount = 0, bronzeCount = 0;
             const results = Array.isArray(appData.results) ? appData.results : [];
+
             results.forEach(res => {
-                const w1 = (res.win1Name || "").replace(/(\(C\)|\(Vc\))/g, "").trim().toLowerCase();
-                const w2 = (res.win2Name || "").replace(/(\(C\)|\(Vc\))/g, "").trim().toLowerCase();
-                const w3 = (res.win3Name || "").replace(/(\(C\)|\(Vc\))/g, "").trim().toLowerCase();
+                const w1 = stripChessAndRole(res.win1Name);
+                const w2 = stripChessAndRole(res.win2Name);
+                const w3 = stripChessAndRole(res.win3Name);
                 const ptsMap = getPointsMapForProgram(res.program);
-                if (w1 === cleanTargetName) { totalPts += ptsMap[1]; goldCount++; }
-                if (w2 === cleanTargetName) { totalPts += ptsMap[2]; silverCount++; }
-                if (w3 === cleanTargetName) { totalPts += ptsMap[3]; bronzeCount++; }
+                if (cleanTargetName && w1 === cleanTargetName) { totalPts += ptsMap[1]; goldCount++; }
+                if (cleanTargetName && w2 === cleanTargetName) { totalPts += ptsMap[2]; silverCount++; }
+                if (cleanTargetName && w3 === cleanTargetName) { totalPts += ptsMap[3]; bronzeCount++; }
             });
+
             return { totalPts, goldCount, silverCount, bronzeCount };
         }
 
@@ -92,12 +102,11 @@
             const teams = normalizeTeamsData(appData.teams);
 
             const renderTeamSection = (teamKey, teamTitle, teamColorClass, accentColor) => {
-                const teamObj = teams[teamKey] || { name: teamTitle, senior: [], junior: [], subjunior: [], general: [] };
+                const teamObj = teams[teamKey] || { name: teamTitle, senior: [], junior: [], subjunior: [] };
                 const cats = [
-                    { key: "senior", label: "Senior Roster" },
-                    { key: "junior", label: "Junior Roster" },
-                    { key: "subjunior", label: "Sub Junior Roster" },
-                    { key: "general", label: "General Roster" }
+                    { key: "senior", label: "Senior" },
+                    { key: "junior", label: "Junior" },
+                    { key: "subjunior", label: "Sub Junior" }
                 ];
                 let catsHtml = "";
                 cats.forEach(c => {
@@ -113,16 +122,16 @@
                             badgesHtml += `
                                 <div class="student-roster-badge">
                                     <span class="student-info-main">${stName}</span>
-                                    <div style="display:flex; align-items:center; gap:6px;">
-                                        ${medalStr ? `<span style="font-size:0.7rem; font-weight:800;">${medalStr}</span>` : ""}
-                                        <span class="student-pts-pill" title="Total Points">${stats.totalPts} Pts</span>
+                                    <div style="display:flex; align-items:center; gap:5px;">
+                                        ${medalStr ? `<span style="font-size:0.68rem; font-weight:800;">${medalStr}</span>` : ""}
+                                        <span class="student-pts-pill">${stats.totalPts} Pts</span>
                                     </div>
                                 </div>
                             `;
                         });
                         catsHtml += `
-                            <div style="margin-bottom: 14px;">
-                                <h4 style="font-family:'Montserrat',sans-serif; font-size:0.85rem; font-weight:900; color:${accentColor}; margin: 0 0 6px;">${c.label}</h4>
+                            <div style="margin-bottom: 12px;">
+                                <h4 style="font-family:'Montserrat',sans-serif; font-size:0.82rem; font-weight:900; color:${accentColor}; margin: 0 0 6px;">${c.label}</h4>
                                 <div class="roster-grid-box">${badgesHtml}</div>
                             </div>
                         `;
@@ -130,9 +139,8 @@
                 });
                 return `
                     <div class="team-box-card ${teamColorClass}">
-                        <h2 style="font-family:'Montserrat',sans-serif; font-size:1.4rem; font-weight:900; color:${accentColor}; margin: 0 0 4px;">${teamTitle}</h2>
-                        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:16px;">Short Name: <strong>${teamKey === 'teamA' ? 'ZELLIJ' : 'IZNIK'}</strong></p>
-                        ${catsHtml || "<p style='color:var(--text-muted);'>അംഗങ്ങളാരും ചേർക്കപ്പെട്ടിട്ടില്ല.</p>"}
+                        <h2 style="font-family:'Montserrat',sans-serif; font-size:1.25rem; font-weight:900; color:${accentColor}; margin: 0 0 10px;">${teamTitle}</h2>
+                        ${catsHtml}
                     </div>
                 `;
             };
