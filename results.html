@@ -7,7 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    
+
     <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
@@ -15,70 +15,169 @@
 
     <link rel="stylesheet" href="style.css">
     <style>
+        .layout-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        @media (max-width: 520px) {
+            .layout-picker-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .model-select-btn {
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-weight: 800;
+            font-size: 0.76rem;
+            cursor: pointer;
+            color: #fff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .model-select-btn.active-model {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45);
+            transform: translateY(-2px);
+        }
+
         #posterCanvas {
             width: 100%;
             max-width: 420px;
             aspect-ratio: 1 / 1;
             border-radius: 16px;
-            padding: 22px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
             text-align: left;
-            box-sizing: border-box;
         }
-        #posterCanvas.layout-model-1 {
-            background: linear-gradient(135deg, #047857 0%, #065f46 60%, #022c22 100%);
+
+        /* Model 1: Royal Purple (Sahityotsav inspired) */
+        #posterCanvas.poster-model-1 {
+            background: radial-gradient(circle at 85% 20%, #701a75 0%, #3b0764 55%, #1e062c 100%);
+            color: #ffffff;
+            border: 3px solid #facc15;
+        }
+        #posterCanvas.poster-model-1 .p-num-big { font-size: 2.3rem; font-weight: 900; color: #ffffff; line-height: 1; }
+        #posterCanvas.poster-model-1 .p-cat-pill { background: #facc15; color: #0f172a; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
+        #posterCanvas.poster-model-1 .p-prog-title { font-size: 1.15rem; font-weight: 900; color: #fde047; margin-top: 3px; }
+        #posterCanvas.poster-model-1 .p-win-item { background: rgba(255, 255, 255, 0.1); border-left: 4px solid #facc15; padding: 7px 10px; border-radius: 6px; }
+
+        /* Model 2: Emerald Green (Calligraphy inspired) */
+        #posterCanvas.poster-model-2 {
+            background: linear-gradient(145deg, #15803d 0%, #166534 55%, #052e16 100%);
+            color: #ffffff;
+            border: 3px solid #86efac;
+        }
+        #posterCanvas.poster-model-2 .p-num-big { font-size: 2.4rem; font-weight: 900; color: #ffffff; line-height: 1; }
+        #posterCanvas.poster-model-2 .p-cat-pill { background: #fde047; color: #052e16; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
+        #posterCanvas.poster-model-2 .p-prog-title { font-size: 1.15rem; font-weight: 900; color: #ffffff; margin-top: 3px; }
+        #posterCanvas.poster-model-2 .p-win-item { background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.22); padding: 7px 10px; border-radius: 8px; }
+
+        /* Model 3: Sunset Maroon (Noorul Huda inspired) */
+        #posterCanvas.poster-model-3 {
+            background: linear-gradient(180deg, #7f1d1d 0%, #991b1b 45%, #450a0a 100%);
+            color: #ffffff;
+            border: 3px solid #fb923c;
+        }
+        #posterCanvas.poster-model-3::before {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fde047 0%, #f97316 70%, transparent 100%);
+            top: 48px;
+            right: -35px;
+            opacity: 0.45;
+            pointer-events: none;
+        }
+        #posterCanvas.poster-model-3 .p-num-big { font-size: 2.2rem; font-weight: 900; color: #fde047; line-height: 1; }
+        #posterCanvas.poster-model-3 .p-cat-pill { background: #fb923c; color: #0f172a; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
+        #posterCanvas.poster-model-3 .p-prog-title { font-size: 1.12rem; font-weight: 900; color: #ffffff; margin-top: 3px; }
+        #posterCanvas.poster-model-3 .p-win-item { background: rgba(0, 0, 0, 0.42); border-left: 4px solid #fb923c; padding: 7px 10px; border-radius: 8px; }
+
+        /* Model 4: Minimal Clean Light (Eid-e Irshad inspired) */
+        #posterCanvas.poster-model-4 {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            color: #0f172a;
+            border: 3px solid #064e3b;
+        }
+        #posterCanvas.poster-model-4 .p-top-line { border-bottom-color: rgba(15, 23, 42, 0.14); }
+        #posterCanvas.poster-model-4 .p-sub-brand { color: #475569; }
+        #posterCanvas.poster-model-4 .p-num-big { font-size: 2.1rem; font-weight: 900; color: #0f172a; line-height: 1; }
+        #posterCanvas.poster-model-4 .p-cat-pill { background: #fef3c7; color: #991b1b; border: 1px solid #f59e0b; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
+        #posterCanvas.poster-model-4 .p-prog-title { font-size: 1.15rem; font-weight: 900; color: #064e3b; margin-top: 3px; }
+        #posterCanvas.poster-model-4 .p-win-item { background: #f1f5f9; border-left: 4px solid #059669; padding: 7px 10px; border-radius: 8px; color: #0f172a; }
+        #posterCanvas.poster-model-4 .p-foot-line { border-top-color: rgba(15, 23, 42, 0.14); color: #334155; }
+
+        /* Model 5: Classic Brown & Gold */
+        #posterCanvas.poster-model-5 {
+            background: linear-gradient(135deg, #451a03 0%, #78350f 55%, #290f02 100%);
             color: #ffffff;
             border: 3px solid #fbbf24;
         }
-        #posterCanvas.layout-model-1 .ref-result-num-box { background: #022c22; border: 2px solid #fbbf24; }
-        #posterCanvas.layout-model-1 .ref-win-card { background: rgba(0, 0, 0, 0.45); border-left: 4px solid #fbbf24; }
+        #posterCanvas.poster-model-5 .p-num-big { font-size: 2.2rem; font-weight: 900; color: #fbbf24; line-height: 1; }
+        #posterCanvas.poster-model-5 .p-cat-pill { background: #fbbf24; color: #290f02; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
+        #posterCanvas.poster-model-5 .p-prog-title { font-size: 1.12rem; font-weight: 900; color: #fef08a; margin-top: 3px; }
+        #posterCanvas.poster-model-5 .p-win-item { background: #ffffff; color: #0f172a; border-radius: 8px; padding: 7px 10px; }
 
-        #posterCanvas.layout-model-2 {
-            background: linear-gradient(135deg, #581c87 0%, #3b0764 60%, #1e1b4b 100%);
+        /* Model 6: Deep Forest Card */
+        #posterCanvas.poster-model-6 {
+            background: linear-gradient(150deg, #16a34a 0%, #14532d 65%, #052e16 100%);
             color: #ffffff;
-            border: 3px solid #f43f5e;
+            border: 3px solid #fde047;
         }
-        #posterCanvas.layout-model-2 .ref-result-num-box { background: #1e1b4b; border: 2px solid #f43f5e; }
-        #posterCanvas.layout-model-2 .ref-win-card { background: rgba(0, 0, 0, 0.5); border-radius: 20px; border: 1px solid rgba(244, 63, 94, 0.4); }
-        #posterCanvas.layout-model-2 .ref-rank-badge { background: #f43f5e; color: #ffffff; }
+        #posterCanvas.poster-model-6 .p-num-big { font-size: 2.3rem; font-weight: 900; color: #fde047; line-height: 1; }
+        #posterCanvas.poster-model-6 .p-cat-pill { background: rgba(0, 0, 0, 0.35); color: #fde047; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
+        #posterCanvas.poster-model-6 .p-prog-title { font-size: 1.12rem; font-weight: 900; color: #ffffff; margin-top: 3px; }
+        #posterCanvas.poster-model-6 .p-win-item { background: rgba(5, 46, 22, 0.78); border: 1px solid rgba(253, 224, 71, 0.45); padding: 7px 10px; border-radius: 8px; }
 
-        #posterCanvas.layout-model-3 {
-            background: linear-gradient(135deg, #78350f 0%, #451a03 60%, #1c0f03 100%);
-            color: #ffffff;
-            border: 3px solid #d97706;
+        .p-top-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+            padding-bottom: 7px;
+            position: relative;
+            z-index: 2;
         }
-        #posterCanvas.layout-model-3 .ref-result-num-box { background: #1c0f03; border: 2px solid #d97706; }
-        #posterCanvas.layout-model-3 .ref-win-card { background: #ffffff; color: #0f172a; border-radius: 8px; }
-        #posterCanvas.layout-model-3 .ref-win-name { color: #0f172a; }
-        #posterCanvas.layout-model-3 .ref-win-sub { color: #b45309; }
-        #posterCanvas.layout-model-3 .ref-rank-badge { background: #d97706; color: #ffffff; }
-
-        .ref-top-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 8px; }
-        .ref-brand-txt { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.82rem; color: #fbbf24; }
-        .ref-sub-brand { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.55rem; opacity: 0.8; text-align: right; }
-
-        .ref-center-banner { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
-        .ref-result-num-box { padding: 6px 10px; border-radius: 10px; text-align: center; flex-shrink: 0; min-width: 65px; }
-        .ref-result-hash { display: block; font-family: 'Montserrat', sans-serif; font-size: 0.52rem; font-weight: 800; opacity: 0.85; color: #fbbf24; }
-        .ref-result-digits { font-family: 'Montserrat', sans-serif; font-size: 1.6rem; font-weight: 900; color: #ffffff; line-height: 1; }
-
-        .ref-prog-meta { flex: 1; }
-        .ref-cat-title { font-family: 'Montserrat', sans-serif; font-size: 0.6rem; font-weight: 900; background: #fbbf24; color: #0f172a; display: inline-block; padding: 2px 7px; border-radius: 4px; margin-bottom: 3px; }
-        .ref-prog-title { font-family: 'Anek Malayalam', 'Montserrat', sans-serif; font-size: 1.05rem; font-weight: 900; line-height: 1.2; }
-
-        .ref-winners-container { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }
-        .ref-win-card { padding: 7px 10px; display: flex; align-items: center; gap: 10px; }
-        .ref-rank-badge { width: 22px; height: 22px; background: #fbbf24; color: #0f172a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.7rem; flex-shrink: 0; }
-        .ref-win-details { flex: 1; }
-        .ref-win-name { font-family: 'Montserrat', 'Anek Malayalam', sans-serif; font-weight: 900; font-size: 0.88rem; line-height: 1.2; }
-        .ref-win-sub { font-family: 'Montserrat', sans-serif; font-size: 0.64rem; font-weight: 700; opacity: 0.9; color: #fbbf24; }
-
-        .ref-footer-bar { font-family: 'Montserrat', sans-serif; font-size: 0.58rem; opacity: 0.8; border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 5px; display: flex; justify-content: space-between; }
+        .p-brand-name { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.82rem; color: #fbbf24; }
+        .p-sub-brand { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.56rem; opacity: 0.85; }
+        .p-mid-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 8px 0;
+            position: relative;
+            z-index: 2;
+        }
+        .p-winners-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+            z-index: 2;
+        }
+        .p-win-flex { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .p-win-title { font-family: 'Montserrat', 'Anek Malayalam', sans-serif; font-weight: 900; font-size: 0.88rem; }
+        .p-win-team-tag { font-family: 'Montserrat', sans-serif; font-size: 0.64rem; font-weight: 800; opacity: 0.9; }
+        .p-foot-line {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.58rem;
+            opacity: 0.85;
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            padding-top: 6px;
+            position: relative;
+            z-index: 2;
+        }
     </style>
 </head>
 <body>
@@ -100,11 +199,10 @@
         </div>
     </div>
 
-    <div class="container" style="max-width: 1050px; margin: 25px auto;">
+    <div class="container" style="max-width: 1080px; margin: 25px auto;">
         <h1 class="page-title">ഫല പ്രഖ്യാപന സ്റ്റുഡിയോ</h1>
         <p class="page-subtitle">മത്സര ഫലങ്ങൾ പ്രസിദ്ധീകരിക്കാനും പോസ്റ്ററുകൾ നിർമ്മിക്കാനുമുള്ള സംവിധാനം</p>
 
-        <!-- Poster Studio Builder -->
         <div class="builder-section">
             <h3 style="margin: 0 0 15px; font-family:'Montserrat',sans-serif; font-size:1.15rem; font-weight:900; color:var(--accent-gold);">
                 🛠️ Poster Design & Result Publisher
@@ -113,18 +211,21 @@
             <div class="builder-grid">
                 <div>
                     <div class="form-group">
-                        <label>ഡിസൈൻ ശൈലി (Layout Model):</label>
-                        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom: 10px;">
-                            <button type="button" id="modelBtn1" class="btn-action-sm" style="background:#065f46; color:#fff; padding:8px 12px; font-weight:800;" onclick="setPosterLayout('layout-model-1')">Model 1 (Green)</button>
-                            <button type="button" id="modelBtn2" class="btn-action-sm" style="background:#581c87; color:#fff; padding:8px 12px; font-weight:800;" onclick="setPosterLayout('layout-model-2')">Model 2 (Maroon)</button>
-                            <button type="button" id="modelBtn3" class="btn-action-sm" style="background:#78350f; color:#fff; padding:8px 12px; font-weight:800;" onclick="setPosterLayout('layout-model-3')">Model 3 (Brown)</button>
+                        <label>പോസ്റ്റർ ഡിസൈൻ മോഡൽ തിരഞ്ഞെടുക്കുക:</label>
+                        <div class="layout-picker-grid">
+                            <button type="button" id="mBtn1" class="model-select-btn active-model" style="background:#581c87;" onclick="setPosterLayout('poster-model-1', this)">1. Royal Purple</button>
+                            <button type="button" id="mBtn2" class="model-select-btn" style="background:#15803d;" onclick="setPosterLayout('poster-model-2', this)">2. Emerald Green</button>
+                            <button type="button" id="mBtn3" class="model-select-btn" style="background:#991b1b;" onclick="setPosterLayout('poster-model-3', this)">3. Sunset Maroon</button>
+                            <button type="button" id="mBtn4" class="model-select-btn" style="background:#0f172a;" onclick="setPosterLayout('poster-model-4', this)">4. Minimal Light</button>
+                            <button type="button" id="mBtn5" class="model-select-btn" style="background:#78350f;" onclick="setPosterLayout('poster-model-5', this)">5. Classic Brown</button>
+                            <button type="button" id="mBtn6" class="model-select-btn" style="background:#14532d;" onclick="setPosterLayout('poster-model-6', this)">6. Forest Card</button>
                         </div>
                     </div>
 
                     <div style="display:grid; grid-template-columns: 100px 1fr; gap:10px;">
                         <div class="form-group">
                             <label>Result No:</label>
-                            <input type="text" id="resNoInput" class="form-control" style="font-weight:900; color:var(--accent-gold);" value="01" oninput="updatePosterPreview()">
+                            <input type="text" id="resNoInput" class="form-control" style="font-weight:900;" value="01" oninput="updatePosterPreview()">
                         </div>
                         <div class="form-group">
                             <label>Category:</label>
@@ -143,7 +244,6 @@
                             <select id="resSectionSelect" class="form-control" onchange="onResultCategoryChange(); updatePosterPreview();">
                                 <option value="onStage">On-Stage</option>
                                 <option value="offStage">Off-Stage</option>
-                                <option value="sports">Sports</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -164,47 +264,44 @@
                         <input type="text" id="resProgCustom" class="form-control" placeholder="ഉദാ: ARABIC CALLIGRAPHY" oninput="updatePosterPreview()">
                     </div>
 
-                    <!-- Winner 1 -->
                     <div class="winner-input-box">
                         <h5>🥇 ഒന്നാം സ്ഥാനം (First Place)</h5>
                         <select id="selWinner1" class="form-control" style="font-size:0.8rem; padding:6px; margin-bottom:6px;" onchange="onWinnerStudentSelect(1)">
                             <option value="">-- വിദ്യാർത്ഥിയെ തിരഞ്ഞെടുക്കുക --</option>
                         </select>
-                        <div style="display:grid; grid-template-columns: 1fr 130px; gap:8px; margin-bottom:6px;">
+                        <div style="display:grid; grid-template-columns: 1fr 135px; gap:8px;">
                             <input type="text" id="win1Name" class="form-control" placeholder="വിദ്യാർത്ഥിയുടെ പേര്" oninput="updatePosterPreview()">
                             <select id="win1Team" class="form-control" onchange="updatePosterPreview()">
-                                <option value="teamA">🔴 ZELLIJ</option>
-                                <option value="teamB">🔵 IZNIK</option>
+                                <option value="teamA">🔵 ZELLIJ</option>
+                                <option value="teamB">🟣 IZNIK</option>
                             </select>
                         </div>
                     </div>
 
-                    <!-- Winner 2 -->
                     <div class="winner-input-box">
                         <h5>🥈 രണ്ടാം സ്ഥാനം (Second Place)</h5>
                         <select id="selWinner2" class="form-control" style="font-size:0.8rem; padding:6px; margin-bottom:6px;" onchange="onWinnerStudentSelect(2)">
                             <option value="">-- വിദ്യാർത്ഥിയെ തിരഞ്ഞെടുക്കുക --</option>
                         </select>
-                        <div style="display:grid; grid-template-columns: 1fr 130px; gap:8px; margin-bottom:6px;">
+                        <div style="display:grid; grid-template-columns: 1fr 135px; gap:8px;">
                             <input type="text" id="win2Name" class="form-control" placeholder="വിദ്യാർത്ഥിയുടെ പേര്" oninput="updatePosterPreview()">
                             <select id="win2Team" class="form-control" onchange="updatePosterPreview()">
-                                <option value="teamB">🔵 IZNIK</option>
-                                <option value="teamA">🔴 ZELLIJ</option>
+                                <option value="teamB">🟣 IZNIK</option>
+                                <option value="teamA">🔵 ZELLIJ</option>
                             </select>
                         </div>
                     </div>
 
-                    <!-- Winner 3 -->
                     <div class="winner-input-box">
                         <h5>🥉 മൂന്നാം സ്ഥാനം (Third Place)</h5>
                         <select id="selWinner3" class="form-control" style="font-size:0.8rem; padding:6px; margin-bottom:6px;" onchange="onWinnerStudentSelect(3)">
                             <option value="">-- വിദ്യാർത്ഥിയെ തിരഞ്ഞെടുക്കുക --</option>
                         </select>
-                        <div style="display:grid; grid-template-columns: 1fr 130px; gap:8px; margin-bottom:6px;">
+                        <div style="display:grid; grid-template-columns: 1fr 135px; gap:8px;">
                             <input type="text" id="win3Name" class="form-control" placeholder="വിദ്യാർത്ഥിയുടെ പേര്" oninput="updatePosterPreview()">
                             <select id="win3Team" class="form-control" onchange="updatePosterPreview()">
-                                <option value="teamA">🔴 ZELLIJ</option>
-                                <option value="teamB">🔵 IZNIK</option>
+                                <option value="teamA">🔵 ZELLIJ</option>
+                                <option value="teamB">🟣 IZNIK</option>
                             </select>
                         </div>
                     </div>
@@ -215,55 +312,49 @@
                     </div>
                 </div>
 
-                <!-- Live Poster Preview Box -->
                 <div class="poster-preview-wrapper">
                     <span style="font-size:0.75rem; font-weight:800; color:var(--text-muted); margin-bottom:8px; font-family:'Montserrat',sans-serif;">📱 LIVE POSTER PREVIEW (1:1)</span>
-                    
-                    <div id="posterCanvas" class="layout-model-1">
-                        <div class="ref-top-header">
-                            <div class="ref-brand-txt">EID-E IRSHAD 2K26</div>
-                            <div class="ref-sub-brand">RAHMANIYYA ARABIC COLLEGE</div>
+
+                    <div id="posterCanvas" class="poster-model-1">
+                        <div class="p-top-line">
+                            <div class="p-brand-name">EID-E IRSHAD 2K26</div>
+                            <div class="p-sub-brand">RAHMANIYYA ARABIC COLLEGE</div>
                         </div>
 
-                        <div class="ref-center-banner">
-                            <div class="ref-result-num-box">
-                                <span class="ref-result-hash">#RESULT</span>
-                                <span class="ref-result-digits" id="previewResNo">01</span>
+                        <div class="p-mid-row">
+                            <div style="min-width:68px; text-align:center;">
+                                <div style="font-size:0.55rem; font-weight:800; opacity:0.85;">#RESULT</div>
+                                <div class="p-num-big" id="previewResNo">01</div>
                             </div>
-                            <div class="ref-prog-meta">
-                                <div class="ref-cat-title" id="previewCat">SENIOR - ON STAGE</div>
-                                <div class="ref-prog-title" id="previewProg">മത്സരത്തിന്റെ പേര്</div>
+                            <div style="flex:1;">
+                                <span class="p-cat-pill" id="previewCat">SENIOR - ON STAGE</span>
+                                <div class="p-prog-title" id="previewProg">മത്സരത്തിന്റെ പേര്</div>
                             </div>
                         </div>
 
-                        <div class="ref-winners-container">
-                            <div class="ref-win-card">
-                                <div class="ref-rank-badge">1</div>
-                                <div class="ref-win-details">
-                                    <div class="ref-win-name" id="previewWin1Name">-</div>
-                                    <div class="ref-win-sub" id="previewWin1Sub">Team ZELLIJ</div>
+                        <div class="p-winners-list">
+                            <div class="p-win-item">
+                                <div class="p-win-flex">
+                                    <span class="p-win-title" id="previewWin1Name">🥇 -</span>
+                                    <span class="p-win-team-tag" id="previewWin1Sub">Team ZELLIJ</span>
                                 </div>
                             </div>
-
-                            <div class="ref-win-card">
-                                <div class="ref-rank-badge">2</div>
-                                <div class="ref-win-details">
-                                    <div class="ref-win-name" id="previewWin2Name">-</div>
-                                    <div class="ref-win-sub" id="previewWin2Sub">Team IZNIK</div>
+                            <div class="p-win-item">
+                                <div class="p-win-flex">
+                                    <span class="p-win-title" id="previewWin2Name">🥈 -</span>
+                                    <span class="p-win-team-tag" id="previewWin2Sub">Team IZNIK</span>
                                 </div>
                             </div>
-
-                            <div class="ref-win-card" id="previewWin3Card">
-                                <div class="ref-rank-badge">3</div>
-                                <div class="ref-win-details">
-                                    <div class="ref-win-name" id="previewWin3Name">-</div>
-                                    <div class="ref-win-sub" id="previewWin3Sub">Team ZELLIJ</div>
+                            <div class="p-win-item" id="previewWin3Card">
+                                <div class="p-win-flex">
+                                    <span class="p-win-title" id="previewWin3Name">🥉 -</span>
+                                    <span class="p-win-team-tag" id="previewWin3Sub">Team ZELLIJ</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="ref-footer-bar">
-                            <span>EID-E IRSHAD CAMPUS FEST 2K26</span>
+                        <div class="p-foot-line">
+                            <span>2026 DEC 18 • 19 • 20</span>
                             <span>IRSHADUNNASIHEEN</span>
                         </div>
                     </div>
@@ -273,6 +364,20 @@
 
         <h2 style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:1.2rem; margin: 30px 0 15px;">🏆 Published Results (പ്രസിദ്ധീകരിച്ച ഫലങ്ങൾ)</h2>
         <div class="results-grid" id="publishedResultsContainer"></div>
+    </div>
+
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAdminLoginModal()">&times;</span>
+            <h3 style="margin: 0 0 12px; font-weight: 900; color: var(--accent-gold);">🔐 Admin Login</h3>
+            <div class="form-group">
+                <label>Admin Email:</label>
+                <input type="email" id="adminEmailInput" class="form-control" placeholder="admin@irshad.com" style="margin-bottom:10px;">
+                <label>Password:</label>
+                <input type="password" id="adminPassInput" class="form-control" placeholder="പാസ്‌വേഡ് നൽകുക">
+            </div>
+            <button class="btn-submit" onclick="submitAdminLogin()">Login</button>
+        </div>
     </div>
 
     <footer>&copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM</footer>
@@ -285,20 +390,18 @@
             }, 300);
         });
 
-        function setPosterLayout(layoutClass) {
+        function setPosterLayout(layoutClass, btnEl) {
             currentPosterLayout = layoutClass;
             const canvas = document.getElementById("posterCanvas");
-            if (canvas) {
-                canvas.className = layoutClass;
-            }
+            if (canvas) canvas.className = layoutClass;
+            document.querySelectorAll(".model-select-btn").forEach(b => b.classList.remove("active-model"));
+            if (btnEl) btnEl.classList.add("active-model");
         }
 
         function onProgramDropdownSelect() {
             const drop = document.getElementById("resProgSelect");
             const custom = document.getElementById("resProgCustom");
-            if (drop && custom && drop.value) {
-                custom.value = drop.value;
-            }
+            if (drop && custom && drop.value) custom.value = drop.value;
             updatePosterPreview();
         }
 
@@ -315,41 +418,35 @@
         function updatePosterPreview() {
             const resInput = document.getElementById("resNoInput");
             const resNo = (resInput && resInput.value) ? resInput.value : getNextAutoResultNo();
-
             const subTitle = (document.getElementById("resSubTitleInput")?.value || "SENIOR - ON STAGE").trim();
             const progCustom = (document.getElementById("resProgCustom")?.value || "").trim();
             const progDrop = document.getElementById("resProgSelect")?.value || "";
             const progName = progCustom || progDrop || "മത്സരത്തിന്റെ പേര്";
 
             const w1Name = (document.getElementById("win1Name")?.value || "").trim();
-            const w1TeamKey = document.getElementById("win1Team")?.value || "teamA";
-            const w1TeamName = formatTeamDisplayName(w1TeamKey);
+            const w1TeamName = formatTeamDisplayName(document.getElementById("win1Team")?.value || "teamA");
 
             const w2Name = (document.getElementById("win2Name")?.value || "").trim();
-            const w2TeamKey = document.getElementById("win2Team")?.value || "teamB";
-            const w2TeamName = formatTeamDisplayName(w2TeamKey);
+            const w2TeamName = formatTeamDisplayName(document.getElementById("win2Team")?.value || "teamB");
 
             const w3Name = (document.getElementById("win3Name")?.value || "").trim();
-            const w3TeamKey = document.getElementById("win3Team")?.value || "teamA";
-            const w3TeamName = formatTeamDisplayName(w3TeamKey);
+            const w3TeamName = formatTeamDisplayName(document.getElementById("win3Team")?.value || "teamA");
 
             if (document.getElementById("previewResNo")) document.getElementById("previewResNo").textContent = resNo;
             if (document.getElementById("previewCat")) document.getElementById("previewCat").textContent = subTitle.toUpperCase();
             if (document.getElementById("previewProg")) document.getElementById("previewProg").textContent = progName.toUpperCase();
 
-            if (document.getElementById("previewWin1Name")) document.getElementById("previewWin1Name").textContent = w1Name || "-";
+            if (document.getElementById("previewWin1Name")) document.getElementById("previewWin1Name").textContent = w1Name ? `🥇 ${w1Name}` : "🥇 -";
             if (document.getElementById("previewWin1Sub")) document.getElementById("previewWin1Sub").textContent = w1TeamName;
 
-            if (document.getElementById("previewWin2Name")) document.getElementById("previewWin2Name").textContent = w2Name || "-";
+            if (document.getElementById("previewWin2Name")) document.getElementById("previewWin2Name").textContent = w2Name ? `🥈 ${w2Name}` : "🥈 -";
             if (document.getElementById("previewWin2Sub")) document.getElementById("previewWin2Sub").textContent = w2TeamName;
 
-            if (document.getElementById("previewWin3Name")) document.getElementById("previewWin3Name").textContent = w3Name || "-";
+            if (document.getElementById("previewWin3Name")) document.getElementById("previewWin3Name").textContent = w3Name ? `🥉 ${w3Name}` : "🥉 -";
             if (document.getElementById("previewWin3Sub")) document.getElementById("previewWin3Sub").textContent = w3TeamName;
-            
+
             const w3Card = document.getElementById("previewWin3Card");
-            if (w3Card) {
-                w3Card.style.display = w3Name ? "flex" : "none";
-            }
+            if (w3Card) w3Card.style.display = w3Name ? "block" : "none";
         }
 
         function onResultCategoryChange() {
@@ -363,8 +460,7 @@
             const cKey = normalizeCategoryKey(catVal);
 
             const progs = normalizeProgramsData(appData.programs);
-            const catPrograms = progs[cKey] || { onStage: [], offStage: [], sports: [] };
-            const sectionProgs = catPrograms[secVal] || [];
+            const sectionProgs = (progs[cKey] && progs[cKey][secVal]) ? progs[cKey][secVal] : [];
 
             progSelect.innerHTML = "<option value=''>-- പ്രോഗ്രാം തിരഞ്ഞെടുക്കുക --</option>";
             sectionProgs.forEach(p => {
@@ -377,8 +473,8 @@
             const teams = normalizeTeamsData(appData.teams);
             const rosterKey = cKey === "general" ? "senior" : cKey;
             const combined = [
-                ...(teams.teamA[rosterKey] || []).map(s => ({ name: s.replace(/(\(C\)|\(Vc\))/g, "").trim(), team: "teamA", label: `🔴 ${s} (ZELLIJ)` })),
-                ...(teams.teamB[rosterKey] || []).map(s => ({ name: s.replace(/(\(C\)|\(Vc\))/g, "").trim(), team: "teamB", label: `🔵 ${s} (IZNIK)` }))
+                ...(teams.teamA[rosterKey] || []).map(s => ({ name: s.replace(/(\(C\)|\(Vc\))/g, "").trim(), team: "teamA", label: `🔵 ${s} (ZELLIJ)` })),
+                ...(teams.teamB[rosterKey] || []).map(s => ({ name: s.replace(/(\(C\)|\(Vc\))/g, "").trim(), team: "teamB", label: `🟣 ${s} (IZNIK)` }))
             ];
 
             [1, 2, 3].forEach(rank => {
@@ -396,7 +492,7 @@
 
             const subTitleInput = document.getElementById("resSubTitleInput");
             if (subTitleInput) {
-                subTitleInput.value = `${catVal.toUpperCase()} - ${secVal === 'onStage' ? 'ON STAGE' : secVal === 'offStage' ? 'OFF STAGE' : 'SPORTS'}`;
+                subTitleInput.value = `${catVal.toUpperCase()} - ${secVal === 'onStage' ? 'ON STAGE' : 'OFF STAGE'}`;
             }
             const resInput = document.getElementById("resNoInput");
             if (resInput && !document.getElementById("editingResultId")?.value) {
@@ -412,10 +508,8 @@
             const [name, teamKey] = sel.value.split("|");
             const nameInput = document.getElementById(`win${rank}Name`);
             const teamSelect = document.getElementById(`win${rank}Team`);
-            
             if (nameInput) nameInput.value = name;
             if (teamSelect) teamSelect.value = teamKey;
-
             updatePosterPreview();
         }
 
@@ -441,7 +535,7 @@
             const existingList = appData.results || [];
             const isDuplicate = existingList.some(r => {
                 if (editingId && r.id === editingId) return false;
-                return normalizeCategoryKey(r.category) === normalizeCategoryKey(category) && 
+                return normalizeCategoryKey(r.category) === normalizeCategoryKey(category) &&
                        String(r.program).trim().toLowerCase() === String(prog).trim().toLowerCase();
             });
 
@@ -456,9 +550,7 @@
 
             const newResult = {
                 id: editingId ? editingId : ("res_" + Date.now()),
-                resNo,
-                category,
-                program: prog,
+                resNo, category, program: prog,
                 win1Name: w1Name, win1Team: t1, team1: t1,
                 win2Name: w2Name, win2Team: t2, team2: t2,
                 win3Name: w3Name, win3Team: t3, team3: t3,
@@ -467,22 +559,16 @@
 
             let clonedData = JSON.parse(JSON.stringify(appData));
             if (!Array.isArray(clonedData.results)) clonedData.results = [];
-            if (editingId) {
-                clonedData.results = clonedData.results.filter(r => r.id !== editingId);
-            }
+            if (editingId) clonedData.results = clonedData.results.filter(r => r.id !== editingId);
             clonedData.results.unshift(newResult);
 
             const cKey = buildCellKey(normalizeCategoryKey(category), prog);
-            if (clonedData.matrixScores && clonedData.matrixScores[cKey]) {
-                delete clonedData.matrixScores[cKey];
-            }
+            if (clonedData.matrixScores && clonedData.matrixScores[cKey]) delete clonedData.matrixScores[cKey];
 
             document.getElementById("editingResultId").value = "";
             saveAppData(false, clonedData, () => {
-                alert("ഫലം വിജയകരമായി പ്രസിദ്ധീകരിച്ചു! സ്കോർബോർഡിൽ പോയിന്റ് തനിയെ ആഡ് ആയിട്ടുണ്ട്.");
-                if (typeof confetti === "function") {
-                    confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
-                }
+                alert("ഫലം വിജയകരമായി പ്രസിദ്ധീകരിച്ചു!");
+                if (typeof confetti === "function") confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
                 document.getElementById("resProgCustom").value = "";
                 document.getElementById("win1Name").value = "";
                 document.getElementById("win2Name").value = "";
@@ -499,9 +585,7 @@
 
             document.getElementById("editingResultId").value = found.id;
             document.getElementById("resNoInput").value = found.resNo || "01";
-            if (found.category) {
-                document.getElementById("resCatSelect").value = found.category;
-            }
+            if (found.category) document.getElementById("resCatSelect").value = found.category;
             document.getElementById("resProgCustom").value = found.program || "";
             document.getElementById("win1Name").value = found.win1Name || "";
             document.getElementById("win1Team").value = resolveTeamKey(found.win1Team || found.team1);
@@ -515,10 +599,7 @@
         }
 
         function deleteResult(resultId) {
-            if (!isAdmin) {
-                alert("അഡ്മിൻ അനുമതി ആവശ്യമാണ്!");
-                return;
-            }
+            if (!isAdmin) { alert("അഡ്മിൻ അനുമതി ആവശ്യമാണ്!"); return; }
             if (confirm("ഈ ഫലം നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?")) {
                 let clonedData = JSON.parse(JSON.stringify(appData));
                 clonedData.results = (clonedData.results || []).filter(r => r.id !== resultId);
