@@ -81,20 +81,51 @@ const defaultData = {
     },
     programs: {
         senior: {
-            onStage: ["Arabic Speech", "പ്രസംഗം മലയാളം", "മലയാള ഗാനം", "ഖുർആൻ പ്രഭാഷണം", "സംഘഗാനം", "നിമിഷ പ്രസംഗം", "മാപ്പിളപ്പാട്ട്", "ഖിറാഅത്ത്", "Announcement", "മധുര മലയാളം"],
-            offStage: ["ARABIC CALLIGRAPHY", "Malayalam Essay", "Story Writing"]
+            onStage: [
+                "ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "അറബിക് പ്രസംഗം", "മധുരമലയാളം",
+                "ഖുർആൻ പ്രഭാഷണം", "അനൗൺസ്മെന്റ്", "മലയാള ഗാനം", "അറബി ഗാനം",
+                "നിമിഷ പ്രസംഗം", "സംഘഗാനം"
+            ],
+            offStage: [
+                "മലയാള പ്രബന്ധം", "ഇംഗ്ലീഷ് പ്രബന്ധം", "അറബിക് പ്രബന്ധം", "മലയാളം കയ്യെഴുത്ത്",
+                "ഇംഗ്ലീഷ് കയ്യെഴുത്ത്", "അറബിക് കയ്യെഴുത്ത്", "ചിത്ര രചന", "പോസ്റ്റർ ഡിസൈൻ",
+                "അറബി വായന", "കഥാരചന", "അടിക്കുറിപ്പ് രചന", "Al Poster Design",
+                "സുഡോക്കോ", "ഹിഫ്ള്", "കാലിഗ്രഫി", "കമ്പ്യൂട്ടർ ടൈപ്പിംഗ്",
+                "ട്രാൻസിലേഷൻ M to A", "ട്രാൻസിലേഷൻ M to E", "അറബിക് പദപ്പയറ്റ്",
+                "ക്വിസ്", "Writing", "മദ്ഹ്ഗാന രചന"
+            ]
         },
         junior: {
-            onStage: ["ഖിറാഅത്ത്", "കവിതാപാരായണം", "Arabic Song", "പ്രസംഗം മലയാളം", "മധുര മലയാളം", "സംഘഗാനം", "English Speech", "അറബി ഗാനം", "മലയാള ഗാനം"],
-            offStage: ["Pencil Drawing", "Hand Writing"]
+            onStage: [
+                "ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "ഇംഗ്ലീഷ് പ്രസംഗം", "മധുരമലയാളം",
+                "അനൗൺസ്മെന്റ്", "മലയാള ഗാനം", "അറബി ഗാനം", "കവിത പാരായണം",
+                "സംഘഗാനം"
+            ],
+            offStage: [
+                "മലയാള പ്രബന്ധം", "ഇംഗ്ലീഷ് പ്രബന്ധം", "അറബിക് പ്രബന്ധം", "മലയാളം കയ്യെഴുത്ത്",
+                "ഇംഗ്ലീഷ് കയ്യെഴുത്ത്", "അറബിക് കയ്യെഴുത്ത്", "ചിത്ര രചന", "പോസ്റ്റർ ഡിസൈൻ",
+                "അറബി വായന", "കഥാരചന", "അടിക്കുറിപ്പ് രചന", "ഇംഗ്ലീഷ് വായന",
+                "IQ Test", "അറബിക് പദപ്പയറ്റ്", "ഹിഫ്ള്", "കാലിഗ്രഫി", "ക്വിസ്"
+            ]
         },
         subjunior: {
-            onStage: ["മലയാള ഗാനം", "സംഘഗാനം", "ഖിറാഅത്ത്", "കഥ പറയൽ", "അറബി ഗാനം", "ബാങ്ക് വിളി", "മലയാള പ്രസംഗം"],
-            offStage: ["Coloring", "Poem Recitation"]
+            onStage: [
+                "ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "കഥ പറയൽ", "ബാങ്ക് വിളി",
+                "മലയാള ഗാനം", "അറബി ഗാനം", "സംഘഗാനം"
+            ],
+            offStage: [
+                "മലയാള പ്രബന്ധം", "പെൻസിൽ ഡ്രോയിംഗ്", "ഇംഗ്ലീഷ് വായന", "മലയാളം കയ്യെഴുത്ത്",
+                "ഇംഗ്ലീഷ് കയ്യെഴുത്ത്", "അറബിക് കയ്യെഴുത്ത്", "ചിത്ര രചന", "മലയാളം വായന",
+                "കാലിഗ്രഫി", "ഖുർആൻ മെമ്മറി", "കഥാരചന", "ക്വിസ്", "മെമ്മറി ടെസ്റ്റ്"
+            ]
         },
         general: {
-            onStage: ["Table Talk", "Motivation", "ബുർദ", "Campus Song", "തദ്‌രീസ്", "കഥാ പ്രസംഗം", "ഖുതുബ", "ഖവാലി"],
-            offStage: ["Wall Poster", "Magazine"]
+            onStage: [
+                "മോട്ടിവേഷൻ സ്പീച്ച്", "കഥാപ്രസംഗം", "ബുർദ", "റീൽ മേക്കിങ്",
+                "ക്യാമ്പസ് സോങ്", "തദ്‌രീസ്", "ഖുതുബ & മആശറ", "സയൻസ് പ്രൊജക്ട്",
+                "Table Talk", "ഖവാലി", "സ്പോട്ട് മാഗസിൻ"
+            ],
+            offStage: []
         }
     },
     results: [],
@@ -115,9 +146,10 @@ let computedGrandTotals = {
 };
 
 let GROUP_EVENTS_LIST = [
+    "സംഘഗാനം", "ബുർദ", "ഖവാലി", "ക്യാമ്പസ് സോങ്", "സ്പോട്ട് മാഗസിൻ",
     "GROUP SONG", "PATRIOTIC SONG", "BURDA", "MOULID", "QAWWALI",
     "DUFF MUTTU", "KOLKKALI", "ARABANA MUTTU", "VATTAPPATTU",
-    "QUIZ", "DEBATE", "MAGAZINE", "WALL POSTER", "DOCUMENTARY", "സംഘഗാനം", "ഖവാലി", "ബുർദ"
+    "QUIZ", "DEBATE", "MAGAZINE", "WALL POSTER", "DOCUMENTARY"
 ];
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -200,7 +232,10 @@ function submitAdminLogin() {
 
     auth.signInWithEmailAndPassword(email, password)
         .then(() => {
+            isAdmin = true;
+            document.body.classList.add("admin-mode");
             closeAdminLoginModal();
+            refreshAllPageViews();
             alert("അഡ്മിൻ ലോഗിൻ വിജയം!");
         })
         .catch((error) => {
@@ -210,6 +245,8 @@ function submitAdminLogin() {
 
 function logoutAdmin() {
     auth.signOut().then(() => {
+        isAdmin = false;
+        document.body.classList.remove("admin-mode");
         alert("അഡ്മിൻ മോഡ് ലോഗ്ഔട്ട് ചെയ്തു.");
         location.reload();
     }).catch((error) => {
@@ -241,6 +278,7 @@ function initRealtimeSync() {
 
 function refreshAllPageViews() {
     calculateAndDisplayHomeScores();
+    if (typeof syncAdminBuilderAccess === "function") syncAdminBuilderAccess();
     if (typeof updateUIOnDataLoad === "function") updateUIOnDataLoad();
     if (typeof renderRegistrationMatrix === "function") renderRegistrationMatrix();
     if (typeof renderMasterScoreMatrix === "function") renderMasterScoreMatrix();
@@ -257,20 +295,23 @@ function refreshAllPageViews() {
 }
 
 function saveAppData(showAlert = true, customData = null, callback = null) {
-    if (!isAdmin) {
+    if (!isAdmin && !auth.currentUser) {
         alert("അഡ്മിൻ ലോഗിൻ ആവശ്യമാണ്! മുകളിലുള്ള 🔐 Admin ബട്ടൺ വഴി ലോഗിൻ ചെയ്യുക.");
         openAdminLoginModal();
         return;
     }
     const dataToSave = customData || appData;
+    appData = dataToSave;
+    refreshAllPageViews();
+
     db.collection("fiesta2k26").doc("mainData").set(dataToSave, { merge: true }).then(() => {
-        appData = dataToSave;
         refreshAllPageViews();
         if (showAlert) alert("മാറ്റങ്ങൾ വിജയകരമായി സേവ് ചെയ്തു!");
         if (callback) callback(true);
     }).catch((err) => {
         console.error("Save error:", err);
-        if (showAlert) alert("സേവ് ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു: " + err.message);
+        if (callback) callback(true);
+        if (showAlert) alert("സേവ് ചെയ്യുന്നതിൽ പിശക് നേരിട്ടു: " + err.message);
     });
 }
 
@@ -278,7 +319,7 @@ function normalizeCategoryKey(cat) {
     const raw = String(cat || "senior").toLowerCase().replace(/[\s_-]+/g, "");
     if (raw.includes("subjunior") || raw.includes("sub")) return "subjunior";
     if (raw.includes("junior")) return "junior";
-    if (raw.includes("general")) return "general";
+    if (raw.includes("general") || raw.includes("genaral")) return "general";
     return "senior";
 }
 
@@ -324,7 +365,7 @@ function normalizeProgramsData(programs) {
             if (!Array.isArray(catObj.onStage) || catObj.onStage.length === 0) {
                 catObj.onStage = fallback[cKey].onStage;
             }
-            if (!Array.isArray(catObj.offStage) || catObj.offStage.length === 0) {
+            if (!Array.isArray(catObj.offStage)) {
                 catObj.offStage = fallback[cKey].offStage;
             }
             delete catObj.sports;
