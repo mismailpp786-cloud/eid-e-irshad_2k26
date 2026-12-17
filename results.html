@@ -15,18 +15,7 @@
 
     <link rel="stylesheet" href="style.css">
     <style>
-        .admin-lock-banner {
-            background: rgba(153, 27, 27, 0.12);
-            border: 1.5px solid #dc2626;
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 16px;
-            text-align: center;
-        }
-        body.admin-mode .admin-lock-banner {
-            display: none !important;
-        }
-        body:not(.admin-mode) #studioControlsWrap {
+        body:not(.admin-mode) #studioBuilderSection {
             display: none !important;
         }
 
@@ -221,6 +210,42 @@
         .scene-dark-3photo .gold-photo-box { width: 100%; aspect-ratio: 3 / 4; border: 2px solid #fbbf24; background: linear-gradient(160deg, #fdba74, #b45309); overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: 900; color: #0f172a; }
         .scene-dark-3photo .gold-photo-box img { width: 100%; height: 100%; object-fit: cover; }
         .scene-dark-3photo .red-ornament-strip { height: 24px; background: repeating-linear-gradient(90deg, #dc2626 0px, #dc2626 14px, #991b1b 14px, #991b1b 28px); border-top: 1px solid #fbbf24; }
+
+        /* Published Poster Card for Everyone (Status & Save ready) */
+        .pub-poster-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .pub-mini-poster {
+            background: linear-gradient(145deg, #064e3b 0%, #022c22 100%);
+            color: #ffffff;
+            border: 2px solid #fbbf24;
+            border-radius: 12px;
+            padding: 14px;
+        }
+        .pub-card-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn-save-status {
+            flex: 1;
+            background: #059669;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-weight: 800;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -243,18 +268,11 @@
     </div>
 
     <div class="container" style="max-width: 1080px; margin: 25px auto;">
-        <h1 class="page-title">ഫല പ്രഖ്യാപന സ്റ്റുഡിയോ</h1>
-        <p class="page-subtitle">അഡ്മിന് മാത്രം ഫലങ്ങൾ പ്രസിദ്ധീകരിക്കാനും പോസ്റ്ററുകൾ നിർമ്മിക്കാനുമുള്ള സംവിധാനം</p>
+        <h1 class="page-title">പ്രസിദ്ധീകരിച്ച ഫലങ്ങൾ & പോസ്റ്ററുകൾ</h1>
+        <p class="page-subtitle">പോസ്റ്ററുകൾ കാണാനും സേവ് ചെയ്ത് സ്റ്റാറ്റസ് വെക്കാനുമുള്ള പേജ്</p>
 
-        <!-- Non-Admin Lock Notice -->
-        <div class="admin-lock-banner" id="nonAdminLockNotice">
-            <h3 style="margin:0 0 6px; color:#dc2626; font-weight:900;">🔒 അഡ്മിൻ ലോഗിൻ ആവശ്യമാണ്</h3>
-            <p style="margin:0 0 12px; font-size:0.86rem; color:var(--text-muted);">റിസൾട്ട് ഉണ്ടാക്കാനും പോസ്റ്റർ ജനറേറ്റ് ചെയ്യാനും അഡ്മിൻ ലോഗിൻ ചെയ്യുക. താഴെ പ്രസിദ്ധീകരിച്ച ഫലങ്ങൾ കാണാം.</p>
-            <button type="button" class="btn-submit" style="max-width:220px; margin:0 auto;" onclick="openAdminLoginModal()">🔐 Admin Login</button>
-        </div>
-
-        <!-- Admin-Only Builder Section -->
-        <div class="builder-section" id="studioControlsWrap">
+        <!-- Admin-Only Builder Section (Hidden for non-admins) -->
+        <div class="builder-section" id="studioBuilderSection">
             <h3 style="margin: 0 0 15px; font-family:'Montserrat',sans-serif; font-size:1.15rem; font-weight:900; color:var(--accent-gold);">
                 🛠️ Poster Design & Result Publisher (Admin Only)
             </h3>
@@ -728,7 +746,7 @@
             </div>
         </div>
 
-        <h2 style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:1.2rem; margin: 30px 0 15px;">🏆 Published Results (പ്രസിദ്ധീകരിച്ച ഫലങ്ങൾ)</h2>
+        <h2 style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:1.2rem; margin: 20px 0 15px;">🏆 Published Posters & Results (പ്രസിദ്ധീകരിച്ച ഫലങ്ങൾ)</h2>
         <div class="results-grid" id="publishedResultsContainer"></div>
     </div>
 
@@ -840,15 +858,9 @@
         });
 
         function syncAdminBuilderAccess() {
-            const studioWrap = document.getElementById("studioControlsWrap");
-            const lockNotice = document.getElementById("nonAdminLockNotice");
-            if (isAdmin) {
-                if (studioWrap) studioWrap.style.display = "block";
-                if (lockNotice) lockNotice.style.display = "none";
-            } else {
-                if (studioWrap) studioWrap.style.display = "none";
-                if (lockNotice) lockNotice.style.display = "block";
-            }
+            const studioSection = document.getElementById("studioBuilderSection");
+            if (!studioSection) return;
+            studioSection.style.display = isAdmin ? "block" : "none";
         }
 
         function switchPosterScene(sceneId, btnEl) {
@@ -1071,6 +1083,7 @@
             const newResult = {
                 id: editingId ? editingId : ("res_" + Date.now()),
                 resNo, category, program: prog,
+                sceneId: activeSceneId,
                 win1Name: w1Name, win1Team: t1, team1: t1,
                 win2Name: w2Name, win2Team: t2, team2: t2,
                 win3Name: w3Name, win3Team: t3, team3: t3,
@@ -1143,23 +1156,35 @@
                 const t1 = resolveTeamKey(res.win1Team || res.team1);
                 const t2 = resolveTeamKey(res.win2Team || res.team2);
                 const t3 = resolveTeamKey(res.win3Team || res.team3);
+                const rNo = res.resNo || String(idx + 1).padStart(2, "0");
+                const posterDomId = `pubPosterShot_${res.id || idx}`;
 
                 const card = document.createElement("div");
-                card.className = "result-card";
+                card.className = "pub-poster-card";
                 card.innerHTML = `
-                    <div class="result-card-head">
-                        <div>
-                            <span style="font-size:0.75rem; background:#fbbf24; color:#0f172a; padding:2px 8px; border-radius:4px; font-weight:800;">RESULT #${res.resNo || (idx + 1)} • ${res.category || ''}</span>
-                            <h3 style="margin:6px 0 0; font-size:1.05rem;">${res.program}</h3>
+                    <div class="pub-mini-poster" id="${posterDomId}">
+                        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(251,191,36,0.35); padding-bottom:6px; margin-bottom:8px;">
+                            <span style="font-size:0.65rem; font-weight:900; color:#fde047; font-family:'Montserrat',sans-serif;">EID-E IRSHAD 2K26</span>
+                            <span style="background:#dc2626; color:#fff; padding:2px 7px; border-radius:4px; font-size:0.65rem; font-weight:900;">RESULT ${rNo}</span>
                         </div>
-                        <div style="display:flex; gap:6px;">
-                            ${isAdmin ? `<button class="btn-action-sm" style="background:#2563eb; color:#fff;" onclick="editResult('${res.id}')">✏️ Edit</button>` : ""}
-                            ${isAdmin ? `<button class="btn-action-sm" style="background:#dc2626; color:#fff;" onclick="deleteResult('${res.id}')">🗑️ Delete</button>` : ""}
+                        <div style="font-size:0.68rem; font-weight:800; color:#fde68a;">${res.category || "SENIOR"}</div>
+                        <div style="font-size:1.05rem; font-weight:900; margin:2px 0 10px; color:#ffffff;">${res.program}</div>
+
+                        ${res.win1Name ? `<div class="winner-row" style="color:#fff; border-bottom:1px dashed rgba(255,255,255,0.16);"><span>🥇 ${res.win1Name}</span><span class="team-badge-a">${formatTeamDisplayName(t1)}</span></div>` : ""}
+                        ${res.win2Name ? `<div class="winner-row" style="color:#fff; border-bottom:1px dashed rgba(255,255,255,0.16);"><span>🥈 ${res.win2Name}</span><span class="team-badge-b">${formatTeamDisplayName(t2)}</span></div>` : ""}
+                        ${res.win3Name ? `<div class="winner-row" style="color:#fff;"><span>🥉 ${res.win3Name}</span><span class="team-badge-a">${formatTeamDisplayName(t3)}</span></div>` : ""}
+
+                        <div style="margin-top:10px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.18); font-size:0.56rem; font-weight:800; color:#fde68a; display:flex; justify-content:space-between;">
+                            <span>2026 DEC 18 • 19 • 20</span>
+                            <span>RAHMANIYYA</span>
                         </div>
                     </div>
-                    ${res.win1Name ? `<div class="winner-row"><span>🥇 ${res.win1Name}</span><span class="${t1 === 'teamA' ? 'team-badge-a' : 'team-badge-b'}">${formatTeamDisplayName(t1)}</span></div>` : ""}
-                    ${res.win2Name ? `<div class="winner-row"><span>🥈 ${res.win2Name}</span><span class="${t2 === 'teamA' ? 'team-badge-a' : 'team-badge-b'}">${formatTeamDisplayName(t2)}</span></div>` : ""}
-                    ${res.win3Name ? `<div class="winner-row"><span>🥉 ${res.win3Name}</span><span class="${t3 === 'teamA' ? 'team-badge-a' : 'team-badge-b'}">${formatTeamDisplayName(t3)}</span></div>` : ""}
+
+                    <div class="pub-card-actions">
+                        <button type="button" class="btn-save-status" onclick="downloadElementAsPng('${posterDomId}', 'Result-${rNo}-${res.program}')">📥 Save Poster (Status)</button>
+                        ${isAdmin ? `<button type="button" class="btn-action-sm" style="background:#2563eb; color:#fff;" onclick="editResult('${res.id}')">✏️</button>` : ""}
+                        ${isAdmin ? `<button type="button" class="btn-action-sm" style="background:#dc2626; color:#fff;" onclick="deleteResult('${res.id}')">🗑️</button>` : ""}
+                    </div>
                 `;
                 container.appendChild(card);
             });
