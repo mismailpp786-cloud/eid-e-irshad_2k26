@@ -438,13 +438,16 @@
             <p style="font-size:0.75rem; color:var(--text-muted); margin:0 0 12px;">
                 മീനിനെ തൊട്ടാൽ <strong>+1</strong> സ്കോർ • നീരാളിയെ (Jellyfish) തൊട്ടാൽ <strong>-1</strong> കുറയും!
             </p>
+            <div id="playerLockNote" style="display:none; background:rgba(234,179,8,0.16); border:1px solid #eab308; padding:8px 10px; border-radius:8px; font-size:0.74rem; font-weight:800; margin-bottom:10px;">
+                🔒 ഈ അക്കൗണ്ടിൽ/ഡിവൈസിൽ പേര് ലോക്ക് ചെയ്തിട്ടുണ്ട്. മാറ്റാൻ കഴിയില്ല.
+            </div>
             <div class="form-group">
                 <label>പങ്കെടുക്കുന്നവർ (All Participants):</label>
                 <select id="fishPlayerSelect" class="form-control">
                     <option value="">-- പേര് തിരഞ്ഞെടുക്കുക --</option>
                 </select>
             </div>
-            <button type="button" class="btn-submit" onclick="confirmFishPlayer()">Start Catching 🐟</button>
+            <button type="button" class="btn-submit" id="confirmFishPlayerBtn" onclick="confirmFishPlayer()">Start Catching 🐟</button>
         </div>
     </div>
 
@@ -453,7 +456,7 @@
         <div class="modal-content">
             <span class="close-btn" onclick="closeFishLeaderboardModal()">&times;</span>
             <h3 style="margin: 0 0 10px; font-weight: 900; color: var(--accent-gold);">🏆 Game Scoreboard</h3>
-            <p style="font-size:0.75rem; color:var(--text-muted); margin:0 0 10px;">ഇന്ന് ഏറ്റവും കൂടുതൽ മീനിനെ പിടിച്ചവർ</p>
+            <p style="font-size:0.75rem; color:var(--text-muted); margin:0 0 10px;">ഇന്ന് ഏറ്റവും കൂടുതൽ മീനിനെ പിടിച്ചവർ (All Devices Live)</p>
             <div id="fishLeaderboardList"></div>
         </div>
     </div>
@@ -479,13 +482,38 @@
 
     <script src="app.js"></script>
     <script>
-        const FISH_GAME_STORAGE_KEY = "eid_irshad_fish_game_scores_v1";
-        let activeFishPlayer = localStorage.getItem("eid_irshad_active_fish_player") || "";
+        const FISH_GAME_STORAGE_KEY = "eid_irshad_fish_game_scores_v2";
+        const FISH_LOCKED_PLAYER_KEY = "eid_irshad_locked_fish_player_v2";
+        const FISH_DEVICE_ID_KEY = "eid_irshad_device_uid_v1";
+
+        function getDeviceSlotKey() {
+            let uid = localStorage.getItem(FISH_DEVICE_ID_KEY);
+            if (!uid) {
+                uid = "dev_" + Math.random().toString(36).slice(2, 10);
+                localStorage.setItem(FISH_DEVICE_ID_KEY, uid);
+            }
+            return uid;
+        }
+
+        let activeFishPlayer = localStorage.getItem(FISH_LOCKED_PLAYER_KEY) || "";
         let fishGameScores = {};
 
         function getTodayKey() {
             const d = new Date();
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        }
+
+        function speakPlayerNameOnCatch(fullName) {
+            if (!("speechSynthesis" in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const spokenName = String(fullName || "").replace(/^\d+\.\s*/, "").replace(/\(.*?\)/g, "").trim();
+                if (!spokenName) return;
+                const utter = new SpeechSynthesisUtterance(spokenName);
+                utter.lang = "en-IN";
+                utter.rate = 1.05;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
         }
 
         function loadFishScores() {
@@ -501,8 +529,14 @@
                 db.collection("fiesta2k26").doc("fishGameScores").onSnapshot((doc) => {
                     if (doc.exists && doc.data()) {
                         const cloud = doc.data();
-                        if (cloud.date === getTodayKey() && cloud.scores) {
-                            fishGameScores = cloud.scores;
+                        if (cloud.date === getTodayKey() && cloud.scores && typeof cloud.scores === "object") {
+                            const merged = Object.assign({}, fishGameScores);
+                            Object.keys(cloud.scores).forEach(k => {
+                                const cVal = Number(cloud.scores[k]) || 0;
+                                const lVal = Number(merged[k]) || 0;
+                                merged[k] = Math.max(cVal, lVal);
+                            });
+                            fishGameScores = merged;
                             localStorage.setItem(FISH_GAME_STORAGE_KEY, JSON.stringify(fishGameScores));
                             updateFishGameUI();
                         }
@@ -524,7 +558,10 @@
 
         function populateFishPlayerDropdown() {
             const sel = document.getElementById("fishPlayerSelect");
+            const lockNote = document.getElementById("playerLockNote");
+            const confirmBtn = document.getElementById("confirmFishPlayerBtn");
             if (!sel) return;
+
             const teams = typeof normalizeTeamsData === "function" ? normalizeTeamsData(appData.teams) : { teamA: {}, teamB: {} };
             const allNames = [];
 
@@ -545,6 +582,16 @@
                 if (item.name === activeFishPlayer) opt.selected = true;
                 sel.appendChild(opt);
             });
+
+            if (activeFishPlayer) {
+                sel.disabled = true;
+                if (lockNote) lockNote.style.display = "block";
+                if (confirmBtn) confirmBtn.textContent = "Continue Catching 🐟";
+            } else {
+                sel.disabled = false;
+                if (lockNote) lockNote.style.display = "none";
+                if (confirmBtn) confirmBtn.textContent = "Start Catching 🐟";
+            }
         }
 
         function openFishPlayerModal() {
@@ -560,12 +607,15 @@
 
         function confirmFishPlayer() {
             const sel = document.getElementById("fishPlayerSelect");
-            if (!sel || !sel.value) {
-                alert("ദയവായി നിങ്ങളുടെ പേര് തിരഞ്ഞെടുക്കുക!");
-                return;
+            if (!activeFishPlayer) {
+                if (!sel || !sel.value) {
+                    alert("ദയവായി നിങ്ങളുടെ പേര് തിരഞ്ഞെടുക്കുക!");
+                    return;
+                }
+                activeFishPlayer = sel.value;
+                localStorage.setItem(FISH_LOCKED_PLAYER_KEY, activeFishPlayer);
+                localStorage.setItem(FISH_DEVICE_ID_KEY, getDeviceSlotKey());
             }
-            activeFishPlayer = sel.value;
-            localStorage.setItem("eid_irshad_active_fish_player", activeFishPlayer);
             if (typeof fishGameScores[activeFishPlayer] !== "number") {
                 fishGameScores[activeFishPlayer] = 0;
             }
@@ -602,10 +652,16 @@
                 if (pill) pill.style.display = "inline-block";
                 if (pLabel) pLabel.textContent = activeFishPlayer;
                 if (pScore) pScore.textContent = fishGameScores[activeFishPlayer] || 0;
-                if (youBtn) youBtn.textContent = "👤 Change";
+                if (youBtn) {
+                    youBtn.textContent = "🔒 YOU";
+                    youBtn.classList.add("locked-name");
+                }
             } else {
                 if (pill) pill.style.display = "none";
-                if (youBtn) youBtn.textContent = "👤 YOU";
+                if (youBtn) {
+                    youBtn.textContent = "👤 YOU";
+                    youBtn.classList.remove("locked-name");
+                }
             }
 
             const leaders = getSortedFishLeaders();
@@ -622,16 +678,16 @@
         function renderFishLeaderboard() {
             const listEl = document.getElementById("fishLeaderboardList");
             if (!listEl) return;
-            const leaders = getSortedFishLeaders().slice(0, 8);
+            const leaders = getSortedFishLeaders();
             if (leaders.length === 0) {
                 listEl.innerHTML = `<p style="text-align:center; font-size:0.8rem; color:var(--text-muted);">ഇതുവരെ ആരും മീനിനെ പിടിച്ചിട്ടില്ല!</p>`;
                 return;
             }
             listEl.innerHTML = leaders.map((item, idx) => {
-                const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+                const rankBadge = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `#${idx + 1}`;
                 return `
                     <div class="fish-lb-row">
-                        <span>${medal} ${item.name}</span>
+                        <span>${rankBadge}. ${item.name}</span>
                         <span style="color:#059669;">${item.score} pts</span>
                     </div>
                 `;
@@ -652,7 +708,7 @@
         function recordFishTouch(isJellyfish, clientX, clientY) {
             if (!activeFishPlayer) {
                 openFishPlayerModal();
-                return;
+                return false;
             }
             const current = Number(fishGameScores[activeFishPlayer]) || 0;
             const next = isJellyfish ? Math.max(0, current - 1) : current + 1;
@@ -664,7 +720,9 @@
                 showFloatingDelta(clientX, clientY, "-1", "#dc2626");
             } else {
                 showFloatingDelta(clientX, clientY, "+1", "#16a34a");
+                speakPlayerNameOnCatch(activeFishPlayer);
             }
+            return true;
         }
 
         (function spawnFallingLeaves() {
@@ -753,6 +811,7 @@
             requestAnimationFrame(stepBirds);
         })();
 
+        // Fish & Jellyfish: Disappear on single click, respawn after delay
         (function initInteractiveFishAndJellyfish() {
             const stage = document.getElementById("seaFishStage");
             if (!stage) return;
@@ -769,6 +828,35 @@
                 { main: "#22c55e", stripe: "#bbf7d0", fin: "#15803d", style: "wavy" },
                 { main: "#8b5cf6", stripe: "#ddd6fe", fin: "#6d28d9", style: "straight" }
             ];
+
+            function respawnCreature(item) {
+                const w = stage.clientWidth || window.innerWidth;
+                const h = stage.clientHeight || 160;
+                item.x = Math.random() * Math.max(120, w - 70) + 10;
+                item.y = 18 + Math.random() * Math.max(40, h - 55);
+                const dir = Math.random() > 0.5 ? 1 : -1;
+                const spd = (0.75 + Math.random() * 0.45) * fishSpeedFactor;
+                item.vx = dir * spd;
+                item.vy = (Math.random() - 0.5) * 0.25 * fishSpeedFactor;
+                item.caught = false;
+                item.el.style.opacity = "1";
+                item.el.style.pointerEvents = "auto";
+            }
+
+            function handleCreatureCaught(item, isJelly, e) {
+                e.stopPropagation();
+                if (item.caught) return;
+                const counted = recordFishTouch(isJelly, e.clientX, e.clientY);
+                if (!counted) return;
+
+                item.caught = true;
+                item.el.style.opacity = "0";
+                item.el.style.pointerEvents = "none";
+
+                setTimeout(() => {
+                    respawnCreature(item);
+                }, 2000);
+            }
 
             fishDesigns.forEach((cfg, i) => {
                 const el = document.createElement("div");
@@ -791,29 +879,17 @@
                 const item = {
                     type: "fish",
                     el,
+                    caught: false,
                     x: Math.random() * Math.max(150, (stage.clientWidth || window.innerWidth) - 70) + 10,
                     y: 22 + Math.random() * 88,
                     vx: dir * baseSpeed,
                     vy: (Math.random() - 0.5) * 0.25 * fishSpeedFactor,
                     swayStyle: cfg.style,
-                    phase: Math.random() * Math.PI * 2,
-                    boost: 1
+                    phase: Math.random() * Math.PI * 2
                 };
                 creatures.push(item);
 
-                el.addEventListener("pointerdown", (e) => {
-                    e.stopPropagation();
-                    recordFishTouch(false, e.clientX, e.clientY);
-                    item.vx = -item.vx * 1.15;
-                    item.vy = (Math.random() > 0.5 ? -1 : 1) * (isMobile ? 0.35 : 1.0);
-                    item.swayStyle = item.swayStyle === "straight" ? "wavy" : "straight";
-                    item.boost = isMobile ? 1.05 : 1.35;
-                    setTimeout(() => {
-                        item.boost = 1;
-                        const normSpeed = (0.75 + Math.random() * 0.45) * fishSpeedFactor;
-                        item.vx = (item.vx >= 0 ? 1 : -1) * normSpeed;
-                    }, 800);
-                });
+                el.addEventListener("pointerdown", (e) => handleCreatureCaught(item, false, e));
             });
 
             const jellyColors = [
@@ -839,31 +915,25 @@
                 const jellyItem = {
                     type: "jelly",
                     el,
+                    caught: false,
                     x: Math.random() * Math.max(150, (stage.clientWidth || window.innerWidth) - 70) + 20,
                     y: 14 + Math.random() * 70,
                     vx: dir * (0.5 + Math.random() * 0.3) * fishSpeedFactor,
                     vy: (Math.random() - 0.5) * 0.2 * fishSpeedFactor,
-                    phase: Math.random() * Math.PI * 2,
-                    boost: 1
+                    phase: Math.random() * Math.PI * 2
                 };
                 creatures.push(jellyItem);
 
-                el.addEventListener("pointerdown", (e) => {
-                    e.stopPropagation();
-                    recordFishTouch(true, e.clientX, e.clientY);
-                    jellyItem.vx = -jellyItem.vx * 1.15;
-                    jellyItem.vy = (Math.random() > 0.5 ? -1 : 1) * (isMobile ? 0.3 : 0.85);
-                    jellyItem.boost = isMobile ? 1.05 : 1.25;
-                    setTimeout(() => { jellyItem.boost = 1; }, 800);
-                });
+                el.addEventListener("pointerdown", (e) => handleCreatureCaught(jellyItem, true, e));
             });
 
             function stepCreatures() {
                 const w = stage.clientWidth || window.innerWidth;
-                const h = stage.clientHeight || 155;
+                const h = stage.clientHeight || 160;
                 creatures.forEach(c => {
+                    if (c.caught) return;
                     c.phase += isMobile ? 0.025 : 0.05;
-                    c.x += c.vx * c.boost;
+                    c.x += c.vx;
 
                     if (c.type === "fish") {
                         const waveAmp = isMobile ? 0.22 : 0.75;
