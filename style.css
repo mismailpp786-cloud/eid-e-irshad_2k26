@@ -369,7 +369,7 @@ body.admin-mode .admin-only {
     height: 155px;
     overflow: hidden;
     background: linear-gradient(180deg, rgba(186, 230, 253, 0.14) 0%, rgba(14, 165, 233, 0.38) 38%, rgba(3, 105, 161, 0.95) 100%);
-    margin-top: 16px;
+    margin-top: 10px;
     z-index: 8;
 }
 
@@ -417,6 +417,101 @@ body.admin-mode .admin-only {
     background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92), rgba(125, 211, 252, 0.45) 55%, rgba(14, 165, 233, 0.18) 100%);
     border: 1.5px solid rgba(255, 255, 255, 0.85);
     animation: touchBubbleRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Fish Catching Mini-Game Bar & Leaderboard */
+.fish-game-bar {
+    max-width: 1080px;
+    margin: 10px auto -2px;
+    padding: 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 20;
+}
+
+.fish-you-btn {
+    background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+    color: #fde047;
+    border: 2px solid #fbbf24;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: 'Montserrat', 'Anek Malayalam', sans-serif;
+    font-weight: 900;
+    font-size: 0.78rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(6, 78, 59, 0.25);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fish-player-score-pill {
+    background: rgba(255, 255, 255, 0.94);
+    color: #0f172a;
+    border: 1.5px solid #2563eb;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-family: 'Montserrat', 'Anek Malayalam', sans-serif;
+    font-weight: 800;
+    font-size: 0.74rem;
+}
+
+[data-theme="dark"] .fish-player-score-pill {
+    background: rgba(15, 23, 42, 0.92);
+    color: #f8fafc;
+}
+
+.fish-top-score-card {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    color: #78350f;
+    border: 2px solid #d97706;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-family: 'Montserrat', 'Anek Malayalam', sans-serif;
+    font-weight: 900;
+    font-size: 0.74rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.22);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.floating-score-pop {
+    position: fixed;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.25rem;
+    pointer-events: none;
+    z-index: 1500;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    animation: scoreFloatUp 0.85s ease-out forwards;
+}
+
+@keyframes scoreFloatUp {
+    0% { transform: translate(-50%, -20%) scale(0.8); opacity: 1; }
+    100% { transform: translate(-50%, -75px) scale(1.25); opacity: 0; }
+}
+
+.fish-lb-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid var(--border-color);
+    margin-bottom: 6px;
+    font-weight: 800;
+    font-size: 0.82rem;
+}
+
+[data-theme="dark"] .fish-lb-row {
+    background: rgba(2, 19, 14, 0.55);
 }
 
 .builder-section {
