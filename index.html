@@ -1,661 +1,620 @@
-:root {
-    --bg-color: #f4f8e8;
-    --card-bg: rgba(255, 255, 255, 0.9);
-    --text-color: #0f172a;
-    --text-muted: #475569;
-    --border-color: #d4af37;
-    --accent-gold: #eab308;
-    --zellij-blue: #2563eb;
-    --iznik-purple: #7e22ce;
-    --header-bg: #064e3b;
-    --shadow-sm: 0 4px 12px rgba(6, 78, 59, 0.08);
-    --shadow-md: 0 10px 25px rgba(6, 78, 59, 0.14);
-}
-
-[data-theme="dark"] {
-    --bg-color: #062019;
-    --card-bg: rgba(15, 45, 36, 0.9);
-    --text-color: #f8fafc;
-    --text-muted: #cbd5e1;
-    --border-color: #eab308;
-    --accent-gold: #fbbf24;
-    --zellij-blue: #3b82f6;
-    --iznik-purple: #a855f7;
-    --header-bg: #02130e;
-    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
-    --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.4);
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: 'Anek Malayalam', 'Montserrat', sans-serif;
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
-    transition: background 0.35s ease, color 0.35s ease;
-}
-
-.admin-bar {
-    display: none;
-    background: #991b1b;
-    color: #fff;
-    padding: 8px 15px;
-    font-weight: 800;
-    font-size: 0.85rem;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 1200;
-}
-
-.admin-actions {
-    display: flex;
-    gap: 8px;
-}
-
-.admin-actions button {
-    background: rgba(0, 0, 0, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 700;
-}
-
-.admin-only {
-    display: none !important;
-}
-
-body.admin-mode .admin-only {
-    display: block !important;
-}
-
-.top-nav-bar {
-    background: linear-gradient(90deg, #064e3b 0%, #047857 50%, #064e3b 100%);
-    color: #ffffff;
-    padding: 12px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 3px solid var(--accent-gold);
-    flex-wrap: wrap;
-    gap: 10px;
-    position: relative;
-    z-index: 20;
-}
-
-.nav-page-title {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 900;
-    font-size: 1rem;
-    color: #fde047;
-    letter-spacing: 0.5px;
-}
-
-.back-home-btn {
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    padding: 6px 14px;
-    border-radius: 8px;
-    font-weight: 800;
-    font-size: 0.8rem;
-    cursor: pointer;
-    transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.back-home-btn:hover {
-    transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.24);
-}
-
-.page-title {
-    font-family: 'Anek Malayalam', 'Montserrat', sans-serif;
-    font-size: 1.6rem;
-    font-weight: 900;
-    margin: 0 0 6px;
-}
-
-.page-subtitle {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    margin: 0 0 20px;
-}
-
-.hero-top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1080px;
-    margin: 0 auto 14px;
-    padding: 0 10px;
-    position: relative;
-    z-index: 15;
-}
-
-.brand-pill {
-    background: rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(8px);
-    border: 1.5px solid #fde047;
-    color: #fde047;
-    padding: 5px 14px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 900;
-    font-family: 'Montserrat', sans-serif;
-}
-
-.top-controls {
-    display: flex;
-    gap: 8px;
-}
-
-.theme-toggle-btn, .admin-top-btn {
-    background: rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    color: #fff;
-    padding: 6px 13px;
-    border-radius: 999px;
-    font-weight: 800;
-    font-size: 0.78rem;
-    cursor: pointer;
-    transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.theme-toggle-btn:hover, .admin-top-btn:hover {
-    transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.28);
-}
-
-.container {
-    max-width: 1080px;
-    margin: 18px auto;
-    padding: 0 15px;
-    position: relative;
-    z-index: 10;
-}
-
-/* Live Score & Tight Navigation Hub */
-.battle-nav-hub {
-    background: var(--card-bg);
-    backdrop-filter: blur(12px);
-    border: 2px solid var(--border-color);
-    border-radius: 18px;
-    padding: 16px;
-    margin-bottom: 24px;
-    box-shadow: var(--shadow-md);
-    animation: fadeUpCard 0.7s ease both;
-}
-
-.progress-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    font-weight: 900;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.86rem;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-}
-
-.progress-bar-container {
-    display: flex;
-    height: 14px;
-    background: rgba(148, 163, 184, 0.25);
-    border-radius: 999px;
-    overflow: hidden;
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
-}
-
-.progress-zellij {
-    background: linear-gradient(90deg, #1d4ed8, #3b82f6);
-    height: 100%;
-    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    box-shadow: 0 0 14px rgba(59, 130, 246, 0.65);
-}
-
-.progress-iznik {
-    background: linear-gradient(90deg, #7e22ce, #a855f7);
-    height: 100%;
-    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    box-shadow: 0 0 14px rgba(168, 85, 247, 0.65);
-}
-
-.home-nav-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-top: 14px;
-}
-
-@media (max-width: 820px) {
-    .home-nav-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
-}
-
-.nav-card {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(240, 253, 244, 0.88));
-    color: #0f172a;
-    border: 1.5px solid rgba(212, 175, 55, 0.72);
-    border-radius: 14px;
-    padding: 14px 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-[data-theme="dark"] .nav-card {
-    background: linear-gradient(145deg, rgba(6, 78, 59, 0.78), rgba(15, 23, 42, 0.88));
-    color: #f8fafc;
-}
-
-.nav-card:hover {
-    transform: translateY(-4px) scale(1.01);
-    border-color: var(--accent-gold);
-    box-shadow: 0 12px 24px rgba(234, 179, 8, 0.22);
-}
-
-.nav-card-info h3 {
-    margin: 0 0 3px;
-    font-size: 0.92rem;
-    font-weight: 900;
-    font-family: 'Montserrat', sans-serif;
-}
-
-.nav-card-info p {
-    margin: 0;
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    line-height: 1.3;
-}
-
-.nav-card-arrow {
-    margin-left: auto;
-    font-size: 1.1rem;
-    font-weight: 900;
-    color: var(--accent-gold);
-    transition: transform 0.25s ease;
-}
-
-.nav-card:hover .nav-card-arrow {
-    transform: translateX(4px);
-}
-
-/* Realistic Nature Animations */
-@keyframes treeSwayLeft {
-    0%, 100% { transform: rotate(-3.2deg) translateY(0); }
-    50% { transform: rotate(3.8deg) translateY(2px); }
-}
-
-@keyframes treeSwayRight {
-    0%, 100% { transform: rotate(3.2deg) translateY(0); }
-    50% { transform: rotate(-3.8deg) translateY(2px); }
-}
-
-@keyframes buntingSway {
-    0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
-    50% { transform: rotate(1.5deg) translateY(3px); }
-}
-
-@keyframes realisticLeafFall {
-    0% {
-        transform: translate3d(0, -45px, 0) rotate(0deg) scale(0.95);
-        opacity: 0;
-    }
-    15% { opacity: 0.95; }
-    50% {
-        transform: translate3d(44px, 240px, 0) rotate(155deg) scale(1);
-        opacity: 0.92;
-    }
-    85% { opacity: 0.85; }
-    100% {
-        transform: translate3d(-32px, 540px, 0) rotate(320deg) scale(0.92);
-        opacity: 0;
-    }
-}
-
-@keyframes birdGlideAcross {
-    0% {
-        transform: translateX(-14vw) translateY(6px);
-        opacity: 0;
-    }
-    12% { opacity: 0.95; }
-    50% {
-        transform: translateX(50vw) translateY(-18px);
-        opacity: 0.95;
-    }
-    88% { opacity: 0.95; }
-    100% {
-        transform: translateX(114vw) translateY(4px);
-        opacity: 0;
-    }
-}
-
-@keyframes realisticWingBeat {
-    0%, 100% { transform: rotateX(0deg) scaleY(1); }
-    50% { transform: rotateX(65deg) scaleY(0.45); }
-}
-
-@keyframes waveMoveBack {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
-
-@keyframes waveMoveFront {
-    0% { transform: translateX(-50%); }
-    100% { transform: translateX(0); }
-}
-
-@keyframes gameFishJump {
-    0%, 100% {
-        transform: translate(0, 12px) rotate(22deg) scale(0.96);
-        opacity: 0;
-    }
-    18% {
-        opacity: 1;
-        transform: translate(10px, -4px) rotate(6deg) scale(1);
-    }
-    50% {
-        opacity: 1;
-        transform: translate(32px, -28px) rotate(-24deg) scale(1.04);
-    }
-    82% {
-        opacity: 0.95;
-        transform: translate(56px, 4px) rotate(36deg) scale(0.98);
-    }
-}
-
-@keyframes fadeUpCard {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.tree-branch-left {
-    transform-origin: top left;
-    animation: treeSwayLeft 5.2s ease-in-out infinite;
-}
-
-.tree-branch-right {
-    transform-origin: top right;
-    animation: treeSwayRight 5.8s ease-in-out infinite;
-}
-
-.bunting-sway {
-    transform-origin: top center;
-    animation: buntingSway 4.2s ease-in-out infinite;
-}
-
-.falling-leaf {
-    position: absolute;
-    top: -35px;
-    pointer-events: none;
-    z-index: 6;
-    animation: realisticLeafFall linear infinite;
-    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.16));
-}
-
-.flying-bird-wrap {
-    position: absolute;
-    pointer-events: none;
-    z-index: 7;
-    animation: birdGlideAcross linear infinite;
-    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
-}
-
-.bird-wing-top {
-    transform-origin: 18px 14px;
-    animation: realisticWingBeat 0.38s ease-in-out infinite;
-}
-
-.sea-ocean-stage {
-    position: relative;
-    width: 100%;
-    height: 122px;
-    overflow: hidden;
-    background: linear-gradient(180deg, rgba(224, 242, 254, 0) 0%, rgba(14, 165, 233, 0.28) 42%, rgba(3, 105, 161, 0.92) 100%);
-    margin-top: 22px;
-    z-index: 5;
-}
-
-.sea-wave-track-back {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 200%;
-    height: 70px;
-    display: flex;
-    animation: waveMoveBack 8.5s linear infinite;
-}
-
-.sea-wave-track-front {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 200%;
-    height: 56px;
-    display: flex;
-    animation: waveMoveFront 6s linear infinite;
-}
-
-.game-fish-actor {
-    position: absolute;
-    bottom: 22px;
-    pointer-events: none;
-    z-index: 8;
-    animation: gameFishJump 4.4s ease-in-out infinite;
-    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.28));
-}
-
-/* Poster Builder & Results Studio Styles */
-.builder-section {
-    background: var(--card-bg);
-    border: 2px solid var(--accent-gold);
-    border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 30px;
-    box-shadow: var(--shadow-md);
-}
-
-.builder-grid {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 24px;
-    align-items: start;
-}
-
-@media (max-width: 820px) {
-    .builder-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.winner-input-box {
-    background: rgba(255, 255, 255, 0.55);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 10px;
-}
-
-[data-theme="dark"] .winner-input-box {
-    background: rgba(2, 19, 14, 0.45);
-}
-
-.winner-input-box h5 {
-    margin: 0 0 8px;
-    font-size: 0.85rem;
-    font-weight: 900;
-}
-
-.poster-preview-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.45);
-    border: 1.5px dashed var(--border-color);
-    border-radius: 14px;
-    padding: 16px;
-}
-
-.results-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 16px;
-}
-
-.result-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    padding: 16px;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.2s ease;
-}
-
-.result-card:hover {
-    transform: translateY(-3px);
-}
-
-.result-card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 10px;
-    margin-bottom: 10px;
-}
-
-.winner-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 6px 0;
-    font-weight: 800;
-    font-size: 0.88rem;
-}
-
-.team-badge-a {
-    background: rgba(37, 99, 235, 0.14);
-    color: var(--zellij-blue);
-    padding: 2px 9px;
-    border-radius: 12px;
-    font-size: 0.72rem;
-    font-weight: 900;
-}
-
-.team-badge-b {
-    background: rgba(126, 34, 206, 0.14);
-    color: var(--iznik-purple);
-    padding: 2px 9px;
-    border-radius: 12px;
-    font-size: 0.72rem;
-    font-weight: 900;
-}
-
-.btn-action-sm, .prog-add-btn {
-    border: none;
-    border-radius: 6px;
-    padding: 6px 12px;
-    font-weight: 800;
-    cursor: pointer;
-}
-
-.modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.65);
-    justify-content: center;
-    align-items: center;
-    z-index: 2000;
-}
-
-.modal-content {
-    background: var(--card-bg);
-    color: var(--text-color);
-    border: 2px solid var(--accent-gold);
-    border-radius: 16px;
-    padding: 24px;
-    width: 90%;
-    max-width: 380px;
-    position: relative;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-}
-
-.close-btn {
-    position: absolute;
-    top: 12px;
-    right: 15px;
-    font-size: 1.4rem;
-    cursor: pointer;
-    font-weight: 900;
-}
-
-.form-group {
-    margin-bottom: 14px;
-}
-
-.form-group label {
-    display: block;
-    font-size: 0.8rem;
-    font-weight: 800;
-    margin-bottom: 5px;
-}
-
-.form-control {
-    width: 100%;
-    padding: 9px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    background: rgba(255, 255, 255, 0.85);
-    color: #0f172a;
-    font-weight: 700;
-}
-
-[data-theme="dark"] .form-control {
-    background: rgba(2, 19, 14, 0.75);
-    color: #f8fafc;
-}
-
-.btn-submit {
-    width: 100%;
-    background: var(--accent-gold);
-    color: #0f172a;
-    border: none;
-    padding: 10px;
-    border-radius: 8px;
-    font-weight: 900;
-    cursor: pointer;
-    font-family: 'Montserrat', sans-serif;
-}
-
-footer {
-    text-align: center;
-    padding: 16px 20px;
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: #ecfdf5;
-    background: #064e3b;
-    border-top: 3px solid var(--accent-gold);
-    font-family: 'Montserrat', 'Anek Malayalam', sans-serif;
-    position: relative;
-    z-index: 10;
-}
+<!DOCTYPE html>
+<html lang="ml" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EID-E IRSHAD — Campus Fiesta 2k26</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero {
+            background:
+                radial-gradient(circle at 50% 25%, rgba(254, 249, 195, 0.94) 0%, rgba(217, 249, 157, 0.88) 48%, rgba(134, 239, 172, 0.9) 100%),
+                linear-gradient(180deg, #dcfce7 0%, #fef9c3 65%, #bbf7d0 100%);
+            color: #0f172a;
+            padding: 24px 15px 46px;
+            text-align: center;
+            border-bottom: 4px solid #d4af37;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(6, 78, 59, 0.16);
+        }
+
+        .hero-trees-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .hero-bunting-layer {
+            position: absolute;
+            top: 42px;
+            left: 0;
+            width: 100%;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 9;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .college-top-label {
+            font-family: 'Montserrat', 'Anek Malayalam', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #064e3b;
+            margin-bottom: 6px;
+            letter-spacing: 0.4px;
+        }
+
+        .hero-calligraphy-img {
+            max-height: 76px !important;
+            width: auto !important;
+            max-width: 92% !important;
+            object-fit: contain;
+            margin: 4px auto 4px;
+            display: block;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
+        }
+
+        .calligraphy-fallback {
+            font-family: 'Anek Malayalam', sans-serif;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #991b1b;
+            margin-bottom: 6px;
+        }
+
+        .malayalam-tagline {
+            font-family: 'Anek Malayalam', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #065f46;
+            margin: 2px 0 6px;
+        }
+
+        .main-title-poster {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.2rem, 6vw, 3.6rem);
+            font-weight: 900;
+            line-height: 1.02;
+            margin: 4px 0;
+            color: #991b1b;
+            text-shadow: 0 3px 0 #fde047, 0 8px 18px rgba(153, 27, 27, 0.25);
+            letter-spacing: 0.5px;
+        }
+
+        .sub-title-fiesta {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.05rem, 2.8vw, 1.45rem);
+            font-weight: 900;
+            color: #78350f;
+            margin: 2px 0 8px;
+        }
+
+        .samajam-badge {
+            background: #991b1b;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 5px 16px;
+            border-radius: 6px;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(153, 27, 27, 0.25);
+        }
+
+        .dec-date-card {
+            display: inline-block;
+            margin-top: 14px;
+            background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+            border: 2px solid #fbbf24;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(127, 29, 29, 0.28);
+            min-width: 235px;
+        }
+
+        .dec-month-bar {
+            background: #991b1b;
+            color: #fef08a;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+        }
+
+        .dec-days-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            color: #ffffff;
+            padding: 7px 6px;
+        }
+
+        .dec-day-col {
+            padding: 0 10px;
+            border-right: 1px solid rgba(255, 255, 255, 0.28);
+        }
+
+        .dec-day-col:last-child {
+            border-right: none;
+        }
+
+        .dec-day-col .num {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 900;
+            line-height: 1.1;
+            color: #ffffff;
+        }
+
+        .dec-day-col .day {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #fde68a;
+        }
+
+        .college-address-text {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-top: 10px;
+            line-height: 1.45;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Music Autoplay Audio (Put bg-music.mp3 in your repo) -->
+    <audio id="bgMusicPlayer" src="bg-music.mp3" loop autoplay preload="auto"></audio>
+
+    <div id="adminBar" class="admin-bar">
+        <span>⚙️ Admin Mode Active</span>
+        <div class="admin-actions">
+            <button class="btn-backup" onclick="exportBackupJSON()">📥 Backup JSON</button>
+            <button class="btn-logout" onclick="logoutAdmin()">🚪 Logout</button>
+        </div>
+    </div>
+
+    <!-- Hero Header with Swaying Trees, Falling Leaves & Ribbons -->
+    <div class="hero" id="mainHeroSection">
+        <div class="hero-trees-layer" aria-hidden="true">
+            <svg class="tree-branch-left" style="position:absolute; top:-12px; left:-18px; width:235px; height:210px;" viewBox="0 0 240 215">
+                <defs>
+                    <linearGradient id="barkGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#6b4423"/>
+                        <stop offset="100%" stop-color="#3e2410"/>
+                    </linearGradient>
+                    <linearGradient id="leafGradA" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4ade80"/>
+                        <stop offset="55%" stop-color="#16a34a"/>
+                        <stop offset="100%" stop-color="#14532d"/>
+                    </linearGradient>
+                </defs>
+                <path d="M-5,8 Q72,34 168,112" stroke="url(#barkGradL)" stroke-width="10" fill="none" stroke-linecap="round"/>
+                <path d="M58,34 Q90,12 128,10" stroke="url(#barkGradL)" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <path d="M106,65 Q144,44 182,54" stroke="url(#barkGradL)" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <path d="M132,86 Q146,122 132,152" stroke="url(#barkGradL)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M36,12 C52,2 72,8 78,20 C62,28 42,24 36,12 Z" fill="url(#leafGradA)"/>
+                <path d="M84,6 C102,-2 122,4 126,16 C108,24 88,18 84,6 Z" fill="url(#leafGradA)"/>
+                <path d="M126,12 C144,6 160,16 158,28 C140,32 126,24 126,12 Z" fill="#22c55e"/>
+                <path d="M92,46 C112,38 128,48 124,62 C106,66 90,58 92,46 Z" fill="url(#leafGradA)"/>
+                <path d="M148,44 C168,36 186,46 182,60 C164,64 148,56 148,44 Z" fill="#15803d"/>
+                <path d="M174,88 C194,84 208,98 200,112 C182,112 170,102 174,88 Z" fill="url(#leafGradA)"/>
+                <path d="M122,126 C138,132 146,150 134,162 C118,156 114,138 122,126 Z" fill="#22c55e"/>
+            </svg>
+
+            <svg class="tree-branch-right" style="position:absolute; top:-12px; right:-18px; width:235px; height:210px;" viewBox="0 0 240 215">
+                <defs>
+                    <linearGradient id="barkGradR" x1="100%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#6b4423"/>
+                        <stop offset="100%" stop-color="#3e2410"/>
+                    </linearGradient>
+                    <linearGradient id="leafGradB" x1="100%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#4ade80"/>
+                        <stop offset="55%" stop-color="#16a34a"/>
+                        <stop offset="100%" stop-color="#14532d"/>
+                    </linearGradient>
+                </defs>
+                <path d="M245,8 Q168,34 72,112" stroke="url(#barkGradR)" stroke-width="10" fill="none" stroke-linecap="round"/>
+                <path d="M182,34 Q150,12 112,10" stroke="url(#barkGradR)" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <path d="M134,65 Q96,44 58,54" stroke="url(#barkGradR)" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <path d="M108,86 Q94,122 108,152" stroke="url(#barkGradR)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M204,12 C188,2 168,8 162,20 C178,28 198,24 204,12 Z" fill="url(#leafGradB)"/>
+                <path d="M156,6 C138,-2 118,4 114,16 C132,24 152,18 156,6 Z" fill="url(#leafGradB)"/>
+                <path d="M114,12 C96,6 80,16 82,28 C100,32 114,24 114,12 Z" fill="#22c55e"/>
+                <path d="M148,46 C128,38 112,48 116,62 C134,66 150,58 148,46 Z" fill="url(#leafGradB)"/>
+                <path d="M92,44 C72,36 54,46 58,60 C76,64 92,56 92,44 Z" fill="#15803d"/>
+                <path d="M66,88 C46,84 32,98 40,112 C58,112 70,102 66,88 Z" fill="url(#leafGradB)"/>
+                <path d="M118,126 C102,132 94,150 106,162 C122,156 126,138 118,126 Z" fill="#22c55e"/>
+            </svg>
+        </div>
+
+        <div class="hero-bunting-layer bunting-sway" aria-hidden="true">
+            <svg viewBox="0 0 1000 75" width="100%" height="58" preserveAspectRatio="none">
+                <path d="M0,5 Q250,48 500,14 Q750,48 1000,5" stroke="#78350f" stroke-width="2.5" fill="none"/>
+                <polygon points="65,15 83,17 74,40" fill="#ef4444"/>
+                <polygon points="145,25 163,26 154,49" fill="#f59e0b"/>
+                <polygon points="225,31 243,31 234,54" fill="#10b981"/>
+                <polygon points="305,30 323,29 314,52" fill="#3b82f6"/>
+                <polygon points="385,25 403,23 394,46" fill="#ec4899"/>
+                <polygon points="465,17 483,15 474,38" fill="#f97316"/>
+                <polygon points="545,17 563,19 554,42" fill="#8b5cf6"/>
+                <polygon points="625,25 643,27 634,50" fill="#ef4444"/>
+                <polygon points="705,30 723,31 714,54" fill="#10b981"/>
+                <polygon points="785,29 803,28 794,51" fill="#f59e0b"/>
+                <polygon points="865,22 883,19 874,42" fill="#3b82f6"/>
+                <polygon points="935,12 953,9 944,32" fill="#ec4899"/>
+            </svg>
+        </div>
+
+        <div class="hero-top-bar">
+            <span class="brand-pill">EID-E IRSHAD 2K26</span>
+            <div class="top-controls">
+                <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">🌙 Dark</button>
+                <button class="admin-top-btn" onclick="openAdminLoginModal()" id="adminLoginBtn">🔐 Admin</button>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <div class="college-top-label">Rahmaniyya Arabic College</div>
+
+            <div class="calligraphy-box">
+                <img src="calligraphy.png" alt="സർഗ്ഗാത്മകത പൂക്കുന്നു" class="hero-calligraphy-img" onerror="this.style.display='none'; document.getElementById('calligraphyFallbackText').style.display='block';">
+                <div id="calligraphyFallbackText" class="calligraphy-fallback" style="display: none;">സർഗ്ഗാത്മകത പൂക്കുന്നു</div>
+            </div>
+
+            <div class="malayalam-tagline">“ഇനി കല കതിരിടും കാലം”</div>
+            <h1 class="main-title-poster">Eid-E Irshad</h1>
+            <div class="sub-title-fiesta">Campus Fiesta 2k26</div>
+            <div class="samajam-badge">IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
+
+            <div>
+                <div class="dec-date-card">
+                    <div class="dec-month-bar">2026 December</div>
+                    <div class="dec-days-row">
+                        <div class="dec-day-col"><span class="num">18</span><span class="day">Friday</span></div>
+                        <div class="dec-day-col"><span class="num">19</span><span class="day">Saturday</span></div>
+                        <div class="dec-day-col"><span class="num">20</span><span class="day">Sunday</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="college-address-text">
+                Attassery, Po Trikkadeeri, Palakkad Dt, Kerala - 679502
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="battle-nav-hub">
+            <div class="progress-header">
+                <span style="color:var(--zellij-blue);">🔵 TEAM ZELLIJ: <strong id="homePtsA">0</strong> Pts</span>
+                <span style="color:var(--text-muted); font-size:0.74rem;">LIVE POINTS BATTLE</span>
+                <span style="color:var(--iznik-purple);">TEAM IZNIK: <strong id="homePtsB">0</strong> Pts 🟣</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-zellij" id="homeBarA" style="width: 50%;"></div>
+                <div class="progress-iznik" id="homeBarB" style="width: 50%;"></div>
+            </div>
+
+            <div class="home-nav-grid">
+                <div class="nav-card" onclick="location.href='points.html'">
+                    <div style="font-size: 1.5rem;">📊</div>
+                    <div class="nav-card-info">
+                        <h3>Live Scoreboard</h3>
+                        <p>തത്സമയ മാസ്റ്റർ സ്കോർബോർഡ് & ടിവി മോഡ്</p>
+                    </div>
+                    <div class="nav-card-arrow">&rarr;</div>
+                </div>
+
+                <div class="nav-card" onclick="location.href='results.html'">
+                    <div style="font-size: 1.5rem;">🏆</div>
+                    <div class="nav-card-info">
+                        <h3>Results Studio</h3>
+                        <p>ഫല പ്രഖ്യാപനവും പോസ്റ്റർ നിർമ്മാണവും</p>
+                    </div>
+                    <div class="nav-card-arrow">&rarr;</div>
+                </div>
+
+                <div class="nav-card" onclick="location.href='register.html'">
+                    <div style="font-size: 1.5rem;">📝</div>
+                    <div class="nav-card-info">
+                        <h3>Event Register</h3>
+                        <p>ടീം തിരിച്ചുള്ള പ്രോഗ്രാം ടിക്ക് മാട്രിക്സ് & PDF</p>
+                    </div>
+                    <div class="nav-card-arrow">&rarr;</div>
+                </div>
+
+                <div class="nav-card" onclick="location.href='teams.html'">
+                    <div style="font-size: 1.5rem;">👥</div>
+                    <div class="nav-card-info">
+                        <h3>Teams Roster</h3>
+                        <p>ടീം അംഗങ്ങളുടെയും വിദ്യാർത്ഥികളുടെയും ലിസ്റ്റ്</p>
+                    </div>
+                    <div class="nav-card-arrow">&rarr;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Sea & Interactive Colorful Fish Stage -->
+    <div class="sea-ocean-stage" id="seaFishStage" aria-hidden="false">
+        <div class="sea-wave-track-back">
+            <svg viewBox="0 0 1200 75" width="50%" height="100%" preserveAspectRatio="none">
+                <path d="M0,25 Q150,5 300,25 T600,25 T900,25 T1200,25 L1200,75 L0,75 Z" fill="#0369a1" opacity="0.75"/>
+            </svg>
+            <svg viewBox="0 0 1200 75" width="50%" height="100%" preserveAspectRatio="none">
+                <path d="M0,25 Q150,5 300,25 T600,25 T900,25 T1200,25 L1200,75 L0,75 Z" fill="#0369a1" opacity="0.75"/>
+            </svg>
+        </div>
+
+        <div class="sea-wave-track-front">
+            <svg viewBox="0 0 1200 58" width="50%" height="100%" preserveAspectRatio="none">
+                <path d="M0,18 Q150,36 300,18 T600,18 T900,18 T1200,18 L1200,58 L0,58 Z" fill="#0284c7" opacity="0.94"/>
+            </svg>
+            <svg viewBox="0 0 1200 58" width="50%" height="100%" preserveAspectRatio="none">
+                <path d="M0,18 Q150,36 300,18 T600,18 T900,18 T1200,18 L1200,58 L0,58 Z" fill="#0284c7" opacity="0.94"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAdminLoginModal()">&times;</span>
+            <h3 style="margin: 0 0 12px; font-weight: 900; color: var(--accent-gold);">🔐 Admin Login</h3>
+            <div class="form-group">
+                <label>Admin Email:</label>
+                <input type="email" id="adminEmailInput" class="form-control" placeholder="admin@irshad.com" style="margin-bottom:10px;">
+                <label>Password:</label>
+                <input type="password" id="adminPassInput" class="form-control" placeholder="പാസ്‌വേഡ് നൽകുക">
+            </div>
+            <button class="btn-submit" onclick="submitAdminLogin()">Login</button>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM &bull; Rahmaniyya Arabic College
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        (function spawnFallingLeaves() {
+            const hero = document.getElementById("mainHeroSection");
+            if (!hero) return;
+            const leafColors = ["#15803d", "#16a34a", "#22c55e", "#65a30d"];
+            for (let i = 0; i < 14; i++) {
+                const leaf = document.createElement("div");
+                leaf.className = "falling-leaf";
+                leaf.style.left = `${Math.random() * 94 + 2}%`;
+                leaf.style.animationDuration = `${6.8 + Math.random() * 5}s`;
+                leaf.style.animationDelay = `${Math.random() * 6}s`;
+                const color = leafColors[i % leafColors.length];
+                leaf.innerHTML = `
+                    <svg width="22" height="15" viewBox="0 0 24 16">
+                        <path d="M2,8 C7,1 17,1 22,8 C17,15 7,15 2,8 Z" fill="${color}" stroke="#14532d" stroke-width="0.9"/>
+                        <path d="M2,8 L22,8" stroke="#dcfce7" stroke-width="0.9" opacity="0.75"/>
+                    </svg>
+                `;
+                hero.appendChild(leaf);
+            }
+        })();
+
+        // Interactive Flying Birds (Evade / change path when touched/clicked)
+        (function initInteractiveBirds() {
+            const birdPalette = [
+                { body: "#f97316", wing: "#ea580c", belly: "#fff7ed" },
+                { body: "#0284c7", wing: "#0369a1", belly: "#f0f9ff" },
+                { body: "#dc2626", wing: "#991b1b", belly: "#fef2f2" },
+                { body: "#16a34a", wing: "#15803d", belly: "#f0fdf4" }
+            ];
+
+            const birds = [];
+            for (let i = 0; i < 6; i++) {
+                const pal = birdPalette[i % birdPalette.length];
+                const el = document.createElement("div");
+                el.className = "interactive-bird";
+                el.innerHTML = `
+                    <svg width="42" height="28" viewBox="0 0 44 30">
+                        <ellipse cx="22" cy="17" rx="10" ry="5.5" fill="${pal.body}"/>
+                        <ellipse cx="24" cy="19" rx="6" ry="3" fill="${pal.belly}"/>
+                        <circle cx="31" cy="14" r="4" fill="${pal.body}"/>
+                        <polygon points="35,13.5 40,14.5 35,16" fill="#f59e0b"/>
+                        <polygon points="12,17 5,13 7,18" fill="${pal.wing}"/>
+                        <circle cx="32.2" cy="13.3" r="1" fill="#0f172a"/>
+                        <g class="bird-wing-anim">
+                            <path d="M21,15 C15,3 6,2 3,9 C10,11 16,14 21,16 Z" fill="${pal.wing}"/>
+                        </g>
+                    </svg>
+                `;
+                document.body.appendChild(el);
+
+                const dir = i % 2 === 0 ? 1 : -1;
+                birds.push({
+                    el,
+                    x: Math.random() * (window.innerWidth - 60) + 20,
+                    y: 45 + Math.random() * 170,
+                    vx: dir * (1.35 + Math.random() * 0.9),
+                    vy: (Math.random() - 0.5) * 0.7,
+                    phase: Math.random() * Math.PI * 2
+                });
+
+                const scatterBird = (e) => {
+                    e.stopPropagation();
+                    const b = birds[i];
+                    const newAngle = (Math.random() * 140 - 70) * (Math.PI / 180);
+                    const speed = 3.2 + Math.random() * 1.4;
+                    const newDir = b.vx >= 0 ? -1 : 1;
+                    b.vx = newDir * Math.cos(newAngle) * speed;
+                    b.vy = (Math.random() > 0.5 ? -1 : 1) * (1.6 + Math.random() * 1.6);
+                };
+                el.addEventListener("pointerdown", scatterBird);
+            }
+
+            function stepBirds() {
+                const maxW = window.innerWidth;
+                birds.forEach(b => {
+                    b.phase += 0.05;
+                    b.x += b.vx;
+                    b.y += b.vy + Math.sin(b.phase) * 0.35;
+
+                    if (b.y < 24) { b.y = 24; b.vy = Math.abs(b.vy); }
+                    if (b.y > 245) { b.y = 245; b.vy = -Math.abs(b.vy); }
+
+                    if (b.x > maxW + 30) b.x = -45;
+                    if (b.x < -55) b.x = maxW + 25;
+
+                    const flipX = b.vx < 0 ? -1 : 1;
+                    const tilt = Math.max(-22, Math.min(22, b.vy * 8));
+                    b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) scaleX(${flipX}) rotate(${tilt}deg)`;
+                });
+                requestAnimationFrame(stepBirds);
+            }
+            requestAnimationFrame(stepBirds);
+        })();
+
+        // Interactive Colorful Fish (Straight & Wavy swimmers, change path on touch/click)
+        (function initInteractiveFish() {
+            const stage = document.getElementById("seaFishStage");
+            if (!stage) return;
+
+            const fishDesigns = [
+                { main: "#f97316", stripe: "#fef08a", fin: "#ea580c", style: "straight" },
+                { main: "#06b6d4", stripe: "#fde047", fin: "#0284c7", style: "wavy" },
+                { main: "#ec4899", stripe: "#fbcfe8", fin: "#be185d", style: "wavy" },
+                { main: "#eab308", stripe: "#f97316", fin: "#ca8a04", style: "straight" },
+                { main: "#22c55e", stripe: "#bbf7d0", fin: "#15803d", style: "wavy" },
+                { main: "#8b5cf6", stripe: "#ddd6fe", fin: "#6d28d9", style: "straight" }
+            ];
+
+            const fishes = [];
+            for (let i = 0; i < 6; i++) {
+                const cfg = fishDesigns[i];
+                const el = document.createElement("div");
+                el.className = "interactive-fish";
+                el.innerHTML = `
+                    <svg width="52" height="30" viewBox="0 0 54 32">
+                        <path d="M10,16 C18,4 38,5 48,16 C38,27 18,28 10,16 Z" fill="${cfg.main}" stroke="#0f172a" stroke-width="1.1"/>
+                        <path d="M23,7 Q26,16 23,25" stroke="${cfg.stripe}" stroke-width="2.4" fill="none"/>
+                        <path d="M31,8 Q34,16 31,24" stroke="${cfg.stripe}" stroke-width="2.2" fill="none"/>
+                        <polygon points="10,16 2,7 5,16 2,25" fill="${cfg.fin}" stroke="#0f172a" stroke-width="1"/>
+                        <polygon points="24,7 30,2 33,8" fill="${cfg.fin}"/>
+                        <circle cx="40" cy="13" r="2.8" fill="#ffffff"/>
+                        <circle cx="41" cy="13" r="1.4" fill="#0f172a"/>
+                    </svg>
+                `;
+                stage.appendChild(el);
+
+                const dir = i % 2 === 0 ? 1 : -1;
+                fishes.push({
+                    el,
+                    x: Math.random() * (stage.clientWidth - 70) + 10,
+                    y: 26 + Math.random() * 72,
+                    vx: dir * (1.05 + Math.random() * 0.85),
+                    vy: (Math.random() - 0.5) * 0.45,
+                    swayStyle: cfg.style,
+                    phase: Math.random() * Math.PI * 2,
+                    boost: 1
+                });
+
+                el.addEventListener("pointerdown", (e) => {
+                    e.stopPropagation();
+                    const f = fishes[i];
+                    f.vx = -f.vx * 1.35;
+                    f.vy = (Math.random() > 0.5 ? -1 : 1) * (1.4 + Math.random() * 1.2);
+                    f.swayStyle = f.swayStyle === "straight" ? "wavy" : "straight";
+                    f.boost = 1.6;
+                    setTimeout(() => {
+                        f.boost = 1;
+                        if (Math.abs(f.vx) > 2.2) f.vx = (f.vx > 0 ? 1 : -1) * 1.4;
+                    }, 900);
+                });
+            }
+
+            function stepFish() {
+                const w = stage.clientWidth || window.innerWidth;
+                const h = stage.clientHeight || 155;
+                fishes.forEach(f => {
+                    f.phase += 0.065;
+                    f.x += f.vx * f.boost;
+
+                    let waveOffset = 0;
+                    if (f.swayStyle === "wavy") {
+                        waveOffset = Math.sin(f.phase) * 0.85;
+                    }
+                    f.y += f.vy + waveOffset;
+
+                    if (f.y < 14) { f.y = 14; f.vy = Math.abs(f.vy); }
+                    if (f.y > h - 38) { f.y = h - 38; f.vy = -Math.abs(f.vy); }
+
+                    if (f.x > w + 25) f.x = -55;
+                    if (f.x < -60) f.x = w + 20;
+
+                    // SVG faces right by default; flipX = -1 when moving left
+                    const flipX = f.vx < 0 ? -1 : 1;
+                    const angle = Math.max(-24, Math.min(24, (f.vy + waveOffset) * 12));
+                    f.el.style.transform = `translate3d(${f.x}px, ${f.y}px, 0) scaleX(${flipX}) rotate(${angle}deg)`;
+                });
+                requestAnimationFrame(stepFish);
+            }
+            requestAnimationFrame(stepFish);
+        })();
+
+        // Screen-Full Interactive Bubble Touch
+        (function initScreenBubbleTouch() {
+            const spawnBubblesAt = (clientX, clientY) => {
+                const count = 4;
+                for (let i = 0; i < count; i++) {
+                    const bubble = document.createElement("span");
+                    bubble.className = "touch-bubble-pop";
+                    const size = 12 + Math.random() * 18;
+                    const offsetX = (Math.random() - 0.5) * 34;
+                    const offsetY = (Math.random() - 0.5) * 24;
+                    const driftX = (Math.random() - 0.5) * 56;
+                    bubble.style.width = `${size}px`;
+                    bubble.style.height = `${size}px`;
+                    bubble.style.left = `${clientX + offsetX}px`;
+                    bubble.style.top = `${clientY + offsetY}px`;
+                    bubble.style.setProperty("--drift-x", `${driftX}px`);
+                    document.body.appendChild(bubble);
+                    setTimeout(() => bubble.remove(), 880);
+                }
+            };
+
+            document.addEventListener("pointerdown", (e) => {
+                spawnBubblesAt(e.clientX, e.clientY);
+            }, { passive: true });
+        })();
+
+        (function initAutoplayMusic() {
+            const audio = document.getElementById("bgMusicPlayer");
+            if (!audio) return;
+            audio.volume = 0.45;
+            const tryPlay = () => {
+                audio.play().catch(() => {});
+            };
+            tryPlay();
+            window.addEventListener("DOMContentLoaded", tryPlay);
+            document.addEventListener("click", tryPlay, { once: true });
+            document.addEventListener("touchstart", tryPlay, { once: true });
+        })();
+    </script>
+</body>
+</html>
