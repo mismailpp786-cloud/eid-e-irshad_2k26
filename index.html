@@ -17,7 +17,7 @@
             background:
                 linear-gradient(180deg, #bae6fd 0%, #e0f2fe 32%, #fef9c3 68%, #bbf7d0 100%);
             color: #0f172a;
-            padding: 24px 15px 46px;
+            padding: 20px 14px 40px;
             text-align: center;
             border-bottom: 4px solid #d4af37;
             position: relative;
@@ -39,9 +39,41 @@
             z-index: 4;
         }
 
+        .tree-branch-left {
+            position: absolute;
+            top: -8px;
+            left: -14px;
+            width: 230px;
+            height: 205px;
+        }
+
+        .tree-branch-right {
+            position: absolute;
+            top: -8px;
+            right: -14px;
+            width: 230px;
+            height: 205px;
+        }
+
+        /* Keep trees small and at outer corners on mobile so center stays clear */
+        @media (max-width: 640px) {
+            .tree-branch-left {
+                top: -6px;
+                left: -24px;
+                width: 118px;
+                height: 105px;
+            }
+            .tree-branch-right {
+                top: -6px;
+                right: -24px;
+                width: 118px;
+                height: 105px;
+            }
+        }
+
         .hero-bunting-layer {
             position: absolute;
-            top: 42px;
+            top: 40px;
             left: 0;
             width: 100%;
             pointer-events: none;
@@ -57,34 +89,33 @@
 
         .college-top-label {
             font-family: 'Montserrat', 'Anek Malayalam', sans-serif;
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             font-weight: 800;
             color: #064e3b;
-            margin-bottom: 6px;
-            letter-spacing: 0.4px;
+            margin-bottom: 4px;
         }
 
         .hero-calligraphy-img {
-            max-height: 78px !important;
+            max-height: 72px !important;
             width: auto !important;
-            max-width: 92% !important;
+            max-width: 82% !important;
             object-fit: contain;
-            margin: 4px auto 4px;
+            margin: 4px auto;
             display: block;
-            filter: brightness(0) saturate(100%) drop-shadow(0 2px 4px rgba(255, 255, 255, 0.65));
+            filter: brightness(0) saturate(100%);
         }
 
         .calligraphy-fallback {
             font-family: 'Anek Malayalam', sans-serif;
-            font-size: 1.55rem;
+            font-size: 1.45rem;
             font-weight: 900;
             color: #0f172a;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .malayalam-tagline {
             font-family: 'Anek Malayalam', sans-serif;
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 800;
             color: #065f46;
             margin: 2px 0 6px;
@@ -92,18 +123,17 @@
 
         .main-title-poster {
             font-family: 'Montserrat', sans-serif;
-            font-size: clamp(2.2rem, 6vw, 3.6rem);
+            font-size: clamp(2.1rem, 6.2vw, 3.5rem);
             font-weight: 900;
             line-height: 1.02;
             margin: 4px 0;
             color: #991b1b;
             text-shadow: 0 3px 0 #fde047, 0 8px 18px rgba(153, 27, 27, 0.25);
-            letter-spacing: 0.5px;
         }
 
         .sub-title-fiesta {
             font-family: 'Montserrat', sans-serif;
-            font-size: clamp(1.05rem, 2.8vw, 1.45rem);
+            font-size: clamp(1rem, 2.8vw, 1.4rem);
             font-weight: 900;
             color: #78350f;
             margin: 2px 0 8px;
@@ -113,33 +143,30 @@
             background: #991b1b;
             color: #fff;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.76rem;
+            font-size: 0.72rem;
             font-weight: 800;
-            padding: 5px 16px;
+            padding: 5px 14px;
             border-radius: 6px;
             display: inline-block;
-            letter-spacing: 0.5px;
-            box-shadow: 0 4px 10px rgba(153, 27, 27, 0.25);
         }
 
         .dec-date-card {
             display: inline-block;
-            margin-top: 14px;
+            margin-top: 12px;
             background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
             border: 2px solid #fbbf24;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 8px 18px rgba(127, 29, 29, 0.28);
-            min-width: 235px;
+            min-width: 220px;
         }
 
         .dec-month-bar {
             background: #991b1b;
             color: #fef08a;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 900;
-            padding: 4px 12px;
+            padding: 4px 10px;
             border-bottom: 1px solid rgba(251, 191, 36, 0.45);
         }
 
@@ -147,41 +174,37 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             color: #ffffff;
-            padding: 7px 6px;
+            padding: 6px;
         }
 
         .dec-day-col {
-            padding: 0 10px;
+            padding: 0 8px;
             border-right: 1px solid rgba(255, 255, 255, 0.28);
         }
 
-        .dec-day-col:last-child {
-            border-right: none;
-        }
+        .dec-day-col:last-child { border-right: none; }
 
         .dec-day-col .num {
             display: block;
             font-family: 'Montserrat', sans-serif;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 900;
             line-height: 1.1;
-            color: #ffffff;
         }
 
         .dec-day-col .day {
             display: block;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.68rem;
+            font-size: 0.65rem;
             font-weight: 700;
             color: #fde68a;
         }
 
         .college-address-text {
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             font-weight: 700;
             color: #1e293b;
-            margin-top: 10px;
-            line-height: 1.45;
+            margin-top: 8px;
         }
 
         @keyframes cloudDriftSlow {
@@ -192,13 +215,11 @@
 
         .sky-cloud-puff {
             position: absolute;
-            animation: cloudDriftSlow 18s ease-in-out infinite;
+            animation: cloudDriftSlow 20s ease-in-out infinite;
             opacity: 0.88;
         }
 
-        .nav-card.upcoming-highlight {
-            border-color: #dc2626;
-        }
+        .nav-card.upcoming-highlight { border-color: #dc2626; }
     </style>
 </head>
 <body>
@@ -215,84 +236,63 @@
 
     <div class="hero" id="mainHeroSection">
         <div class="hero-sky-clouds-layer" aria-hidden="true">
-            <svg class="sky-cloud-puff" style="top: 16px; left: 12%; width: 130px; height: 56px; animation-duration: 20s;" viewBox="0 0 140 60">
+            <svg class="sky-cloud-puff" style="top: 14px; left: 10%; width: 120px; height: 50px;" viewBox="0 0 140 60">
                 <path d="M25,48 H115 A14,14 0 0,0 116,20 A22,22 0 0,0 74,14 A20,20 0 0,0 36,22 A13,13 0 0,0 25,48 Z" fill="#ffffff"/>
             </svg>
-            <svg class="sky-cloud-puff" style="top: 38px; right: 16%; width: 150px; height: 62px; animation-duration: 24s;" viewBox="0 0 140 60">
+            <svg class="sky-cloud-puff" style="top: 34px; right: 12%; width: 135px; height: 56px; animation-duration: 24s;" viewBox="0 0 140 60">
                 <path d="M25,48 H115 A14,14 0 0,0 116,20 A22,22 0 0,0 74,14 A20,20 0 0,0 36,22 A13,13 0 0,0 25,48 Z" fill="#ffffff"/>
-            </svg>
-            <svg class="sky-cloud-puff" style="top: 86px; left: 32%; width: 115px; height: 48px; animation-duration: 22s;" viewBox="0 0 140 60">
-                <path d="M25,48 H115 A14,14 0 0,0 116,20 A22,22 0 0,0 74,14 A20,20 0 0,0 36,22 A13,13 0 0,0 25,48 Z" fill="#f8fafc"/>
             </svg>
         </div>
 
         <div class="hero-trees-layer" id="heroTreesLayer" aria-hidden="true">
-            <svg class="tree-branch-left" style="position:absolute; top:-8px; left:-14px; width:240px; height:215px;" viewBox="0 0 240 215">
+            <svg class="tree-branch-left" viewBox="0 0 240 215">
                 <defs>
                     <linearGradient id="barkGradL" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#6b4423"/>
-                        <stop offset="100%" stop-color="#3e2410"/>
+                        <stop offset="0%" stop-color="#6b4423"/><stop offset="100%" stop-color="#3e2410"/>
                     </linearGradient>
                     <linearGradient id="leafGradA" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#4ade80"/>
-                        <stop offset="55%" stop-color="#16a34a"/>
-                        <stop offset="100%" stop-color="#14532d"/>
+                        <stop offset="0%" stop-color="#4ade80"/><stop offset="55%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/>
                     </linearGradient>
                 </defs>
                 <path d="M-5,8 Q72,34 168,112" stroke="url(#barkGradL)" stroke-width="10" fill="none" stroke-linecap="round"/>
                 <path d="M58,34 Q90,12 128,10" stroke="url(#barkGradL)" stroke-width="6" fill="none" stroke-linecap="round"/>
                 <path d="M106,65 Q144,44 182,54" stroke="url(#barkGradL)" stroke-width="5" fill="none" stroke-linecap="round"/>
-                <path d="M132,86 Q146,122 132,152" stroke="url(#barkGradL)" stroke-width="4" fill="none" stroke-linecap="round"/>
                 <path d="M36,12 C52,2 72,8 78,20 C62,28 42,24 36,12 Z" fill="url(#leafGradA)"/>
                 <path d="M84,6 C102,-2 122,4 126,16 C108,24 88,18 84,6 Z" fill="url(#leafGradA)"/>
                 <path d="M126,12 C144,6 160,16 158,28 C140,32 126,24 126,12 Z" fill="#22c55e"/>
                 <path d="M92,46 C112,38 128,48 124,62 C106,66 90,58 92,46 Z" fill="url(#leafGradA)"/>
                 <path d="M148,44 C168,36 186,46 182,60 C164,64 148,56 148,44 Z" fill="#15803d"/>
-                <path d="M174,88 C194,84 208,98 200,112 C182,112 170,102 174,88 Z" fill="url(#leafGradA)"/>
-                <path d="M122,126 C138,132 146,150 134,162 C118,156 114,138 122,126 Z" fill="#22c55e"/>
             </svg>
 
-            <svg class="tree-branch-right" style="position:absolute; top:-8px; right:-14px; width:240px; height:215px;" viewBox="0 0 240 215">
+            <svg class="tree-branch-right" viewBox="0 0 240 215">
                 <defs>
                     <linearGradient id="barkGradR" x1="100%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#6b4423"/>
-                        <stop offset="100%" stop-color="#3e2410"/>
+                        <stop offset="0%" stop-color="#6b4423"/><stop offset="100%" stop-color="#3e2410"/>
                     </linearGradient>
                     <linearGradient id="leafGradB" x1="100%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#4ade80"/>
-                        <stop offset="55%" stop-color="#16a34a"/>
-                        <stop offset="100%" stop-color="#14532d"/>
+                        <stop offset="0%" stop-color="#4ade80"/><stop offset="55%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/>
                     </linearGradient>
                 </defs>
                 <path d="M245,8 Q168,34 72,112" stroke="url(#barkGradR)" stroke-width="10" fill="none" stroke-linecap="round"/>
                 <path d="M182,34 Q150,12 112,10" stroke="url(#barkGradR)" stroke-width="6" fill="none" stroke-linecap="round"/>
                 <path d="M134,65 Q96,44 58,54" stroke="url(#barkGradR)" stroke-width="5" fill="none" stroke-linecap="round"/>
-                <path d="M108,86 Q94,122 108,152" stroke="url(#barkGradR)" stroke-width="4" fill="none" stroke-linecap="round"/>
                 <path d="M204,12 C188,2 168,8 162,20 C178,28 198,24 204,12 Z" fill="url(#leafGradB)"/>
                 <path d="M156,6 C138,-2 118,4 114,16 C132,24 152,18 156,6 Z" fill="url(#leafGradB)"/>
                 <path d="M114,12 C96,6 80,16 82,28 C100,32 114,24 114,12 Z" fill="#22c55e"/>
                 <path d="M148,46 C128,38 112,48 116,62 C134,66 150,58 148,46 Z" fill="url(#leafGradB)"/>
                 <path d="M92,44 C72,36 54,46 58,60 C76,64 92,56 92,44 Z" fill="#15803d"/>
-                <path d="M66,88 C46,84 32,98 40,112 C58,112 70,102 66,88 Z" fill="url(#leafGradB)"/>
-                <path d="M118,126 C102,132 94,150 106,162 C122,156 126,138 118,126 Z" fill="#22c55e"/>
             </svg>
         </div>
 
         <div class="hero-bunting-layer bunting-sway" aria-hidden="true">
-            <svg viewBox="0 0 1000 75" width="100%" height="58" preserveAspectRatio="none">
+            <svg viewBox="0 0 1000 75" width="100%" height="54" preserveAspectRatio="none">
                 <path d="M0,5 Q250,48 500,14 Q750,48 1000,5" stroke="#78350f" stroke-width="2.5" fill="none"/>
-                <polygon points="65,15 83,17 74,40" fill="#ef4444"/>
-                <polygon points="145,25 163,26 154,49" fill="#f59e0b"/>
-                <polygon points="225,31 243,31 234,54" fill="#10b981"/>
-                <polygon points="305,30 323,29 314,52" fill="#3b82f6"/>
-                <polygon points="385,25 403,23 394,46" fill="#ec4899"/>
-                <polygon points="465,17 483,15 474,38" fill="#f97316"/>
-                <polygon points="545,17 563,19 554,42" fill="#8b5cf6"/>
-                <polygon points="625,25 643,27 634,50" fill="#ef4444"/>
-                <polygon points="705,30 723,31 714,54" fill="#10b981"/>
-                <polygon points="785,29 803,28 794,51" fill="#f59e0b"/>
-                <polygon points="865,22 883,19 874,42" fill="#3b82f6"/>
-                <polygon points="935,12 953,9 944,32" fill="#ec4899"/>
+                <polygon points="65,15 83,17 74,40" fill="#ef4444"/><polygon points="145,25 163,26 154,49" fill="#f59e0b"/>
+                <polygon points="225,31 243,31 234,54" fill="#10b981"/><polygon points="305,30 323,29 314,52" fill="#3b82f6"/>
+                <polygon points="385,25 403,23 394,46" fill="#ec4899"/><polygon points="465,17 483,15 474,38" fill="#f97316"/>
+                <polygon points="545,17 563,19 554,42" fill="#8b5cf6"/><polygon points="625,25 643,27 634,50" fill="#ef4444"/>
+                <polygon points="705,30 723,31 714,54" fill="#10b981"/><polygon points="785,29 803,28 794,51" fill="#f59e0b"/>
+                <polygon points="865,22 883,19 874,42" fill="#3b82f6"/><polygon points="935,12 953,9 944,32" fill="#ec4899"/>
             </svg>
         </div>
 
@@ -338,7 +338,7 @@
         <div class="battle-nav-hub">
             <div class="progress-header">
                 <span style="color:var(--zellij-blue);">🔵 TEAM ZELLIJ: <strong id="homePtsA">0</strong> Pts</span>
-                <span style="color:var(--text-muted); font-size:0.74rem;">LIVE POINTS BATTLE</span>
+                <span style="color:var(--text-muted); font-size:0.72rem;">LIVE POINTS BATTLE</span>
                 <span style="color:var(--iznik-purple);">TEAM IZNIK: <strong id="homePtsB">0</strong> Pts 🟣</span>
             </div>
             <div class="progress-bar-container">
@@ -348,46 +348,46 @@
 
             <div class="home-nav-grid">
                 <div class="nav-card" onclick="location.href='points.html'">
-                    <div style="font-size: 1.5rem;">📊</div>
+                    <div style="font-size: 1.35rem;">📊</div>
                     <div class="nav-card-info">
                         <h3>Live Scoreboard</h3>
-                        <p>തത്സമയ മാസ്റ്റർ സ്കോർബോർഡ് & ടിവി മോഡ്</p>
+                        <p>തത്സമയ മാസ്റ്റർ സ്കോർബോർഡ്</p>
                     </div>
                     <div class="nav-card-arrow">&rarr;</div>
                 </div>
 
                 <div class="nav-card" onclick="location.href='results.html'">
-                    <div style="font-size: 1.5rem;">🏆</div>
+                    <div style="font-size: 1.35rem;">🏆</div>
                     <div class="nav-card-info">
                         <h3>Results Studio</h3>
-                        <p>ഫല പ്രഖ്യാപനവും പോസ്റ്റർ നിർമ്മാണവും</p>
+                        <p>ഫലങ്ങളും പോസ്റ്ററുകളും</p>
                     </div>
                     <div class="nav-card-arrow">&rarr;</div>
                 </div>
 
                 <div class="nav-card" onclick="location.href='register.html'">
-                    <div style="font-size: 1.5rem;">📝</div>
+                    <div style="font-size: 1.35rem;">📝</div>
                     <div class="nav-card-info">
                         <h3>Event Register</h3>
-                        <p>ടീം തിരിച്ചുള്ള പ്രോഗ്രാം ടിക്ക് മാട്രിക്സ് & PDF</p>
+                        <p>ടീം പ്രോഗ്രാം മാട്രിക്സ്</p>
                     </div>
                     <div class="nav-card-arrow">&rarr;</div>
                 </div>
 
                 <div class="nav-card" onclick="location.href='teams.html'">
-                    <div style="font-size: 1.5rem;">👥</div>
+                    <div style="font-size: 1.35rem;">👥</div>
                     <div class="nav-card-info">
                         <h3>Teams Roster</h3>
-                        <p>ടീം അംഗങ്ങളുടെയും വിദ്യാർത്ഥികളുടെയും ലിസ്റ്റ്</p>
+                        <p>ടീം അംഗങ്ങളും പോയിന്റും</p>
                     </div>
                     <div class="nav-card-arrow">&rarr;</div>
                 </div>
 
                 <div class="nav-card upcoming-highlight" onclick="location.href='schedule.html'">
-                    <div style="font-size: 1.5rem;">🗓️</div>
+                    <div style="font-size: 1.35rem;">🗓️</div>
                     <div class="nav-card-info">
                         <h3 style="color:#dc2626;">Upcoming Program</h3>
-                        <p>വരാനിരിക്കുന്ന പ്രോഗ്രാമുകളും കൗണ്ട്ഡൗണും</p>
+                        <p>വരാനിരിക്കുന്ന പ്രോഗ്രാമുകൾ</p>
                     </div>
                     <div class="nav-card-arrow" style="color:#dc2626;">&rarr;</div>
                 </div>
@@ -404,7 +404,6 @@
                 <path d="M0,25 Q150,5 300,25 T600,25 T900,25 T1200,25 L1200,75 L0,75 Z" fill="#0369a1" opacity="0.75"/>
             </svg>
         </div>
-
         <div class="sea-wave-track-front">
             <svg viewBox="0 0 1200 58" width="50%" height="100%" preserveAspectRatio="none">
                 <path d="M0,18 Q150,36 300,18 T600,18 T900,18 T1200,18 L1200,58 L0,58 Z" fill="#0284c7" opacity="0.94"/>
@@ -439,24 +438,18 @@
             const hero = document.getElementById("mainHeroSection");
             if (!hero) return;
             const leafColors = ["#15803d", "#16a34a", "#22c55e", "#65a30d"];
-            for (let i = 0; i < 14; i++) {
+            for (let i = 0; i < 12; i++) {
                 const leaf = document.createElement("div");
                 leaf.className = "falling-leaf";
                 leaf.style.left = `${Math.random() * 94 + 2}%`;
-                leaf.style.animationDuration = `${6.8 + Math.random() * 5}s`;
+                leaf.style.animationDuration = `${7 + Math.random() * 5}s`;
                 leaf.style.animationDelay = `${Math.random() * 6}s`;
                 const color = leafColors[i % leafColors.length];
-                leaf.innerHTML = `
-                    <svg width="22" height="15" viewBox="0 0 24 16">
-                        <path d="M2,8 C7,1 17,1 22,8 C17,15 7,15 2,8 Z" fill="${color}" stroke="#14532d" stroke-width="0.9"/>
-                        <path d="M2,8 L22,8" stroke="#dcfce7" stroke-width="0.9" opacity="0.75"/>
-                    </svg>
-                `;
+                leaf.innerHTML = `<svg width="20" height="14" viewBox="0 0 24 16"><path d="M2,8 C7,1 17,1 22,8 C17,15 7,15 2,8 Z" fill="${color}" stroke="#14532d" stroke-width="0.9"/></svg>`;
                 hero.appendChild(leaf);
             }
         })();
 
-        // Flying Birds across the sky
         (function initInteractiveBirds() {
             const birdPalette = [
                 { body: "#f97316", wing: "#ea580c", belly: "#fff7ed" },
@@ -465,17 +458,16 @@
                 { body: "#16a34a", wing: "#15803d", belly: "#f0fdf4" },
                 { body: "#eab308", wing: "#ca8a04", belly: "#fefce8" }
             ];
-
             const isMobile = window.innerWidth <= 640;
-            const birdSpeedScale = isMobile ? 0.65 : 1.0;
+            const speedScale = isMobile ? 0.55 : 1.0;
 
             const birds = [];
-            for (let i = 0; i < 8; i++) {
+            for (let i = 0; i < 6; i++) {
                 const pal = birdPalette[i % birdPalette.length];
                 const el = document.createElement("div");
                 el.className = "interactive-bird";
                 el.innerHTML = `
-                    <svg width="50" height="36" viewBox="0 0 50 36">
+                    <svg width="46" height="32" viewBox="0 0 50 36">
                         <ellipse cx="25" cy="20" rx="11.5" ry="6.2" fill="${pal.body}" stroke="#0f172a" stroke-width="0.8"/>
                         <ellipse cx="27" cy="22" rx="6.8" ry="3.2" fill="${pal.belly}"/>
                         <circle cx="35" cy="17" r="4.4" fill="${pal.body}" stroke="#0f172a" stroke-width="0.8"/>
@@ -492,20 +484,19 @@
                 const dir = i % 2 === 0 ? 1 : -1;
                 const bObj = {
                     el,
-                    x: Math.random() * Math.max(220, window.innerWidth - 100) + 20,
-                    y: 36 + Math.random() * 210,
-                    vx: dir * (1.35 + Math.random() * 0.8) * birdSpeedScale,
-                    vy: (Math.random() - 0.5) * 0.65 * birdSpeedScale,
+                    x: Math.random() * Math.max(200, window.innerWidth - 90) + 20,
+                    y: 36 + Math.random() * 195,
+                    vx: dir * (1.25 + Math.random() * 0.7) * speedScale,
+                    vy: (Math.random() - 0.5) * 0.6 * speedScale,
                     phase: Math.random() * Math.PI * 2
                 };
                 birds.push(bObj);
 
                 el.addEventListener("pointerdown", (e) => {
                     e.stopPropagation();
-                    const speed = (isMobile ? 2.1 : 3.2) + Math.random() * 0.9;
-                    const newDir = bObj.vx >= 0 ? -1 : 1;
-                    bObj.vx = newDir * speed;
-                    bObj.vy = (Math.random() > 0.5 ? -1 : 1) * (1.2 + Math.random() * 1.0);
+                    const spd = (isMobile ? 1.5 : 3.0) + Math.random() * 0.7;
+                    bObj.vx = (bObj.vx >= 0 ? -1 : 1) * spd;
+                    bObj.vy = (Math.random() > 0.5 ? -1 : 1) * (isMobile ? 0.7 : 1.4);
                 });
             }
 
@@ -515,15 +506,13 @@
                     b.phase += 0.045;
                     b.x += b.vx;
                     b.y += b.vy + Math.sin(b.phase) * 0.3;
-
                     if (b.y < 18) { b.y = 18; b.vy = Math.abs(b.vy); }
-                    if (b.y > 275) { b.y = 275; b.vy = -Math.abs(b.vy); }
-
+                    if (b.y > 265) { b.y = 265; b.vy = -Math.abs(b.vy); }
                     if (b.x > maxW + 30) b.x = -50;
                     if (b.x < -60) b.x = maxW + 25;
 
                     const flipX = b.vx < 0 ? -1 : 1;
-                    const tilt = Math.max(-22, Math.min(22, b.vy * 8));
+                    const tilt = Math.max(-20, Math.min(20, b.vy * 8));
                     b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) scaleX(${flipX}) rotate(${tilt}deg)`;
                 });
                 requestAnimationFrame(stepBirds);
@@ -531,32 +520,28 @@
             requestAnimationFrame(stepBirds);
         })();
 
-        // Colorful Fish & Jellyfish (Slow & smooth on mobile)
         (function initInteractiveFishAndJellyfish() {
             const stage = document.getElementById("seaFishStage");
             if (!stage) return;
 
             const isMobile = window.innerWidth <= 640;
-            const fishSpeedFactor = isMobile ? 0.36 : 0.95;
+            const fishSpeedFactor = isMobile ? 0.24 : 0.9;
 
             const creatures = [];
-
             const fishDesigns = [
                 { main: "#f97316", stripe: "#fef08a", fin: "#ea580c", style: "straight" },
                 { main: "#06b6d4", stripe: "#fde047", fin: "#0284c7", style: "wavy" },
                 { main: "#ec4899", stripe: "#fbcfe8", fin: "#be185d", style: "wavy" },
                 { main: "#eab308", stripe: "#f97316", fin: "#ca8a04", style: "straight" },
                 { main: "#22c55e", stripe: "#bbf7d0", fin: "#15803d", style: "wavy" },
-                { main: "#8b5cf6", stripe: "#ddd6fe", fin: "#6d28d9", style: "straight" },
-                { main: "#ef4444", stripe: "#fecaca", fin: "#b91c1c", style: "wavy" },
-                { main: "#14b8a6", stripe: "#fef08a", fin: "#0f766e", style: "straight" }
+                { main: "#8b5cf6", stripe: "#ddd6fe", fin: "#6d28d9", style: "straight" }
             ];
 
             fishDesigns.forEach((cfg, i) => {
                 const el = document.createElement("div");
                 el.className = "interactive-fish";
                 el.innerHTML = `
-                    <svg width="52" height="30" viewBox="0 0 54 32">
+                    <svg width="48" height="28" viewBox="0 0 54 32">
                         <path d="M10,16 C18,4 38,5 48,16 C38,27 18,28 10,16 Z" fill="${cfg.main}" stroke="#0f172a" stroke-width="1.1"/>
                         <path d="M23,7 Q26,16 23,25" stroke="${cfg.stripe}" stroke-width="2.4" fill="none"/>
                         <path d="M31,8 Q34,16 31,24" stroke="${cfg.stripe}" stroke-width="2.2" fill="none"/>
@@ -569,14 +554,14 @@
                 stage.appendChild(el);
 
                 const dir = i % 2 === 0 ? 1 : -1;
-                const baseSpeed = (0.85 + Math.random() * 0.65) * fishSpeedFactor;
+                const baseSpeed = (0.8 + Math.random() * 0.5) * fishSpeedFactor;
                 const item = {
                     type: "fish",
                     el,
-                    x: Math.random() * Math.max(160, (stage.clientWidth || window.innerWidth) - 80) + 10,
-                    y: 22 + Math.random() * 98,
+                    x: Math.random() * Math.max(150, (stage.clientWidth || window.innerWidth) - 70) + 10,
+                    y: 22 + Math.random() * 88,
                     vx: dir * baseSpeed,
-                    vy: (Math.random() - 0.5) * 0.35 * fishSpeedFactor,
+                    vy: (Math.random() - 0.5) * 0.25 * fishSpeedFactor,
                     swayStyle: cfg.style,
                     phase: Math.random() * Math.PI * 2,
                     boost: 1
@@ -585,30 +570,29 @@
 
                 el.addEventListener("pointerdown", (e) => {
                     e.stopPropagation();
-                    item.vx = -item.vx * 1.25;
-                    item.vy = (Math.random() > 0.5 ? -1 : 1) * (isMobile ? 0.65 : 1.2);
+                    item.vx = -item.vx * 1.15;
+                    item.vy = (Math.random() > 0.5 ? -1 : 1) * (isMobile ? 0.35 : 1.0);
                     item.swayStyle = item.swayStyle === "straight" ? "wavy" : "straight";
-                    item.boost = isMobile ? 1.15 : 1.45;
+                    item.boost = isMobile ? 1.05 : 1.35;
                     setTimeout(() => {
                         item.boost = 1;
-                        const normSpeed = (0.85 + Math.random() * 0.55) * fishSpeedFactor;
+                        const normSpeed = (0.75 + Math.random() * 0.45) * fishSpeedFactor;
                         item.vx = (item.vx >= 0 ? 1 : -1) * normSpeed;
-                    }, 900);
+                    }, 800);
                 });
             });
 
             const jellyColors = [
                 { bell: "#38bdf8", tentacle: "#bae6fd" },
                 { bell: "#f472b6", tentacle: "#fbcfe8" },
-                { bell: "#a78bfa", tentacle: "#ddd6fe" },
-                { bell: "#4ade80", tentacle: "#bbf7d0" }
+                { bell: "#a78bfa", tentacle: "#ddd6fe" }
             ];
 
             jellyColors.forEach((jc, idx) => {
                 const el = document.createElement("div");
                 el.className = "interactive-fish";
                 el.innerHTML = `
-                    <svg width="42" height="50" viewBox="0 0 44 52" class="jellyfish-bell">
+                    <svg width="38" height="46" viewBox="0 0 44 52" class="jellyfish-bell">
                         <path d="M6,22 C6,7 38,7 38,22 Z" fill="${jc.bell}" stroke="#0f172a" stroke-width="1"/>
                         <path d="M13,22 Q10,36 14,48" stroke="${jc.tentacle}" stroke-width="2" fill="none" stroke-linecap="round"/>
                         <path d="M22,22 Q25,38 22,50" stroke="${jc.tentacle}" stroke-width="2" fill="none" stroke-linecap="round"/>
@@ -621,10 +605,10 @@
                 const jellyItem = {
                     type: "jelly",
                     el,
-                    x: Math.random() * Math.max(160, (stage.clientWidth || window.innerWidth) - 80) + 20,
-                    y: 14 + Math.random() * 75,
-                    vx: dir * (0.55 + Math.random() * 0.35) * fishSpeedFactor,
-                    vy: (Math.random() - 0.5) * 0.25 * fishSpeedFactor,
+                    x: Math.random() * Math.max(150, (stage.clientWidth || window.innerWidth) - 70) + 20,
+                    y: 14 + Math.random() * 70,
+                    vx: dir * (0.5 + Math.random() * 0.3) * fishSpeedFactor,
+                    vy: (Math.random() - 0.5) * 0.2 * fishSpeedFactor,
                     phase: Math.random() * Math.PI * 2,
                     boost: 1
                 };
@@ -632,39 +616,39 @@
 
                 el.addEventListener("pointerdown", (e) => {
                     e.stopPropagation();
-                    jellyItem.vx = -jellyItem.vx * 1.25;
-                    jellyItem.vy = (Math.random() > 0.5 ? -1 : 1) * (isMobile ? 0.5 : 1.0);
-                    jellyItem.boost = isMobile ? 1.15 : 1.35;
-                    setTimeout(() => { jellyItem.boost = 1; }, 850);
+                    jellyItem.vx = -jellyItem.vx * 1.15;
+                    jellyItem.vy = (Math.random() > 0.5 ? -1 : 1) * (isMobile ? 0.3 : 0.85);
+                    jellyItem.boost = isMobile ? 1.05 : 1.25;
+                    setTimeout(() => { jellyItem.boost = 1; }, 800);
                 });
             });
 
             function stepCreatures() {
                 const w = stage.clientWidth || window.innerWidth;
-                const h = stage.clientHeight || 175;
+                const h = stage.clientHeight || 155;
                 creatures.forEach(c => {
-                    c.phase += isMobile ? 0.035 : 0.055;
+                    c.phase += isMobile ? 0.025 : 0.05;
                     c.x += c.vx * c.boost;
 
                     if (c.type === "fish") {
-                        const waveAmp = isMobile ? 0.35 : 0.8;
+                        const waveAmp = isMobile ? 0.22 : 0.75;
                         const waveOffset = c.swayStyle === "wavy" ? Math.sin(c.phase) * waveAmp : 0;
                         c.y += c.vy + waveOffset;
                         if (c.y < 12) { c.y = 12; c.vy = Math.abs(c.vy); }
-                        if (c.y > h - 42) { c.y = h - 42; c.vy = -Math.abs(c.vy); }
-                        if (c.x > w + 25) c.x = -55;
-                        if (c.x < -60) c.x = w + 20;
+                        if (c.y > h - 38) { c.y = h - 38; c.vy = -Math.abs(c.vy); }
+                        if (c.x > w + 25) c.x = -50;
+                        if (c.x < -55) c.x = w + 20;
 
                         const flipX = c.vx < 0 ? -1 : 1;
-                        const angle = Math.max(-20, Math.min(20, (c.vy + waveOffset) * 10));
+                        const angle = Math.max(-18, Math.min(18, (c.vy + waveOffset) * 9));
                         c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0) scaleX(${flipX}) rotate(${angle}deg)`;
                     } else {
-                        c.y += c.vy + Math.cos(c.phase * 0.8) * (isMobile ? 0.22 : 0.42);
+                        c.y += c.vy + Math.cos(c.phase * 0.8) * (isMobile ? 0.16 : 0.38);
                         if (c.y < 10) { c.y = 10; c.vy = Math.abs(c.vy); }
-                        if (c.y > h - 56) { c.y = h - 56; c.vy = -Math.abs(c.vy); }
+                        if (c.y > h - 52) { c.y = h - 52; c.vy = -Math.abs(c.vy); }
                         if (c.x > w + 25) c.x = -45;
                         if (c.x < -50) c.x = w + 20;
-                        const tilt = Math.sin(c.phase) * 9;
+                        const tilt = Math.sin(c.phase) * 8;
                         c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0) rotate(${tilt}deg)`;
                     }
                 });
@@ -675,14 +659,13 @@
 
         (function initScreenBubbleTouch() {
             const spawnBubblesAt = (clientX, clientY) => {
-                const count = 4;
-                for (let i = 0; i < count; i++) {
+                for (let i = 0; i < 4; i++) {
                     const bubble = document.createElement("span");
                     bubble.className = "touch-bubble-pop";
-                    const size = 12 + Math.random() * 18;
-                    const offsetX = (Math.random() - 0.5) * 34;
-                    const offsetY = (Math.random() - 0.5) * 24;
-                    const driftX = (Math.random() - 0.5) * 56;
+                    const size = 12 + Math.random() * 16;
+                    const offsetX = (Math.random() - 0.5) * 32;
+                    const offsetY = (Math.random() - 0.5) * 22;
+                    const driftX = (Math.random() - 0.5) * 50;
                     bubble.style.width = `${size}px`;
                     bubble.style.height = `${size}px`;
                     bubble.style.left = `${clientX + offsetX}px`;
@@ -692,7 +675,6 @@
                     setTimeout(() => bubble.remove(), 880);
                 }
             };
-
             document.addEventListener("pointerdown", (e) => {
                 spawnBubblesAt(e.clientX, e.clientY);
             }, { passive: true });
@@ -702,9 +684,7 @@
             const audio = document.getElementById("bgMusicPlayer");
             if (!audio) return;
             audio.volume = 0.45;
-            const tryPlay = () => {
-                audio.play().catch(() => {});
-            };
+            const tryPlay = () => { audio.play().catch(() => {}); };
             tryPlay();
             window.addEventListener("DOMContentLoaded", tryPlay);
             document.addEventListener("click", tryPlay, { once: true });
