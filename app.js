@@ -1,4 +1,4 @@
-// Firebase Configuration & Initialization (Exact match from Firebase Console)
+// Firebase Configuration & Initialization
 const firebaseConfig = {
     apiKey: "AIzaSyBJ7gw3JRcvYIft5vA-4nxhE1AVPrpTDmw",
     authDomain: "eid-e-irshad-2k26.firebaseapp.com",
@@ -20,10 +20,10 @@ const defaultData = {
         teamB: { name: "IZNIK", senior: [], junior: [], subjunior: [], general: [] }
     },
     programs: {
-        senior: { onStage: [], offStage: [], sports: [] },
-        junior: { onStage: [], offStage: [], sports: [] },
-        subjunior: { onStage: [], offStage: [], sports: [] },
-        general: { onStage: [], offStage: [], sports: [] }
+        senior: { onStage: [], offStage: [] },
+        junior: { onStage: [], offStage: [] },
+        subjunior: { onStage: [], offStage: [] },
+        general: { onStage: [], offStage: [] }
     },
     results: [],
     registrations: {},
@@ -34,7 +34,7 @@ const defaultData = {
 
 let appData = JSON.parse(JSON.stringify(defaultData));
 let isAdmin = false;
-let currentPosterLayout = "layout-model-1";
+let currentPosterLayout = "poster-model-1";
 let computedGrandTotals = {
     teamA: 0,
     teamB: 0,
@@ -45,8 +45,7 @@ let computedGrandTotals = {
 let GROUP_EVENTS_LIST = [
     "GROUP SONG", "PATRIOTIC SONG", "BURDA", "MOULID", "QAWWALI",
     "DUFF MUTTU", "KOLKKALI", "ARABANA MUTTU", "VATTAPPATTU",
-    "QUIZ", "DEBATE", "MAGAZINE", "WALL POSTER", "DOCUMENTARY",
-    "FOOTBALL", "CRICKET", "VOLLEYBALL", "TUG OF WAR", "RELAY", "KABBADI", "SHUTTLE DOUBLES"
+    "QUIZ", "DEBATE", "MAGAZINE", "WALL POSTER", "DOCUMENTARY"
 ];
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -203,7 +202,6 @@ function saveAppData(showAlert = true, customData = null, callback = null) {
     });
 }
 
-// Helper & Normalization Functions
 function normalizeCategoryKey(cat) {
     const raw = String(cat || "senior").toLowerCase().replace(/[\s_-]+/g, "");
     if (raw.includes("subjunior") || raw.includes("sub")) return "subjunior";
@@ -249,13 +247,12 @@ function normalizeProgramsData(programs) {
         if (!catObj || typeof catObj !== "object" || Array.isArray(catObj)) {
             programs[cKey] = {
                 onStage: Array.isArray(catObj) ? catObj : [],
-                offStage: [],
-                sports: []
+                offStage: []
             };
         } else {
             if (!Array.isArray(catObj.onStage)) catObj.onStage = [];
             if (!Array.isArray(catObj.offStage)) catObj.offStage = [];
-            if (!Array.isArray(catObj.sports)) catObj.sports = [];
+            delete catObj.sports;
         }
     });
     return programs;
@@ -367,7 +364,6 @@ function calculateAndDisplayHomeScores() {
     computedGrandTotals = { teamA: ptsA, teamB: ptsB, medalsA, medalsB };
     updateIndexScoreboard(ptsA, ptsB);
 
-    // Update points.html elements if present
     const bigPtsA = document.getElementById("bigPtsA");
     const bigPtsB = document.getElementById("bigPtsB");
     const medalsAEl = document.getElementById("medalsA");
@@ -424,7 +420,6 @@ function updateIndexScoreboard(ptsA, ptsB) {
     if (elBarB) elBarB.style.width = pctB + "%";
 }
 
-// Scoreboard Matrix Cell Editing & Controls (points.html)
 function openCellScoreModal(catKey, progName) {
     if (!isAdmin) return;
     const cellKey = buildCellKey(catKey, progName);
@@ -502,16 +497,6 @@ function saveManualScoreFromUI() {
     saveAppData(true, cloned);
 }
 
-function toggleTvFullscreenMode() {
-    document.body.classList.toggle("tv-live-mode");
-    const isTv = document.body.classList.contains("tv-live-mode");
-    const btn = document.getElementById("tvModeBtn");
-    if (btn) {
-        btn.textContent = isTv ? "❌ Exit TV" : "📺 TV Mode";
-    }
-}
-
-// Poster PNG Download Function (results.html)
 function downloadResultPoster() {
     const posterEl = document.getElementById("posterCanvas");
     if (!posterEl) return;
