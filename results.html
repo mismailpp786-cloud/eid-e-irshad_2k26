@@ -17,139 +17,239 @@
     <style>
         .layout-picker-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
             gap: 8px;
-            margin-bottom: 12px;
-        }
-        @media (max-width: 520px) {
-            .layout-picker-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            margin-bottom: 14px;
         }
         .model-select-btn {
             border: 2px solid transparent;
             border-radius: 8px;
-            padding: 8px 10px;
+            padding: 8px 6px;
             font-weight: 800;
-            font-size: 0.76rem;
+            font-size: 0.72rem;
             cursor: pointer;
             color: #fff;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         .model-select-btn.active-model {
             border-color: #fbbf24;
-            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45);
+            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.5);
             transform: translateY(-2px);
+        }
+
+        .photo-upload-box {
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+        [data-theme="dark"] .photo-upload-box {
+            background: rgba(2, 19, 14, 0.45);
+        }
+        .photo-inputs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 6px;
+        }
+        @media (max-width: 600px) {
+            .photo-inputs-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         #posterCanvas {
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
             aspect-ratio: 1 / 1;
-            border-radius: 14px;
-            padding: 20px;
+            border-radius: 12px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
             text-align: left;
-        }
-
-        #posterCanvas.poster-model-1 {
-            background: linear-gradient(145deg, #4c1d95 0%, #2e1065 100%);
-            color: #ffffff;
-            border: 2.5px solid #facc15;
-        }
-        #posterCanvas.poster-model-1 .p-num-big { font-size: 2.2rem; font-weight: 900; color: #facc15; line-height: 1; }
-        #posterCanvas.poster-model-1 .p-cat-pill { background: #facc15; color: #0f172a; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
-        #posterCanvas.poster-model-1 .p-prog-title { font-size: 1.12rem; font-weight: 900; color: #ffffff; margin-top: 3px; }
-        #posterCanvas.poster-model-1 .p-win-item { background: rgba(255, 255, 255, 0.1); border-left: 4px solid #facc15; padding: 7px 10px; border-radius: 6px; }
-
-        #posterCanvas.poster-model-2 {
-            background: linear-gradient(145deg, #065f46 0%, #022c22 100%);
-            color: #ffffff;
-            border: 2.5px solid #34d399;
-        }
-        #posterCanvas.poster-model-2 .p-num-big { font-size: 2.2rem; font-weight: 900; color: #fde047; line-height: 1; }
-        #posterCanvas.poster-model-2 .p-cat-pill { background: #fde047; color: #022c22; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
-        #posterCanvas.poster-model-2 .p-prog-title { font-size: 1.12rem; font-weight: 900; color: #ffffff; margin-top: 3px; }
-        #posterCanvas.poster-model-2 .p-win-item { background: rgba(0, 0, 0, 0.25); border-left: 4px solid #34d399; padding: 7px 10px; border-radius: 6px; }
-
-        #posterCanvas.poster-model-3 {
-            background: linear-gradient(145deg, #881337 0%, #4c0519 100%);
-            color: #ffffff;
-            border: 2.5px solid #fda4af;
-        }
-        #posterCanvas.poster-model-3 .p-num-big { font-size: 2.2rem; font-weight: 900; color: #fde047; line-height: 1; }
-        #posterCanvas.poster-model-3 .p-cat-pill { background: #fda4af; color: #4c0519; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
-        #posterCanvas.poster-model-3 .p-prog-title { font-size: 1.12rem; font-weight: 900; color: #ffffff; margin-top: 3px; }
-        #posterCanvas.poster-model-3 .p-win-item { background: rgba(0, 0, 0, 0.28); border-left: 4px solid #fda4af; padding: 7px 10px; border-radius: 6px; }
-
-        #posterCanvas.poster-model-4 {
             background: #ffffff;
             color: #0f172a;
-            border: 2.5px solid #064e3b;
         }
-        #posterCanvas.poster-model-4 .p-top-line { border-bottom-color: rgba(15, 23, 42, 0.14); }
-        #posterCanvas.poster-model-4 .p-sub-brand { color: #475569; }
-        #posterCanvas.poster-model-4 .p-num-big { font-size: 2.1rem; font-weight: 900; color: #064e3b; line-height: 1; }
-        #posterCanvas.poster-model-4 .p-cat-pill { background: #fef3c7; color: #991b1b; border: 1px solid #f59e0b; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
-        #posterCanvas.poster-model-4 .p-prog-title { font-size: 1.12rem; font-weight: 900; color: #0f172a; margin-top: 3px; }
-        #posterCanvas.poster-model-4 .p-win-item { background: #f8fafc; border-left: 4px solid #059669; padding: 7px 10px; border-radius: 6px; color: #0f172a; }
-        #posterCanvas.poster-model-4 .p-foot-line { border-top-color: rgba(15, 23, 42, 0.14); color: #334155; }
 
-        #posterCanvas.poster-model-5 {
-            background: linear-gradient(145deg, #78350f 0%, #290f02 100%);
-            color: #ffffff;
-            border: 2.5px solid #fbbf24;
-        }
-        #posterCanvas.poster-model-5 .p-num-big { font-size: 2.2rem; font-weight: 900; color: #fbbf24; line-height: 1; }
-        #posterCanvas.poster-model-5 .p-cat-pill { background: #fbbf24; color: #290f02; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
-        #posterCanvas.poster-model-5 .p-prog-title { font-size: 1.12rem; font-weight: 900; color: #fef08a; margin-top: 3px; }
-        #posterCanvas.poster-model-5 .p-win-item { background: #ffffff; color: #0f172a; border-radius: 6px; padding: 7px 10px; }
-
-        #posterCanvas.poster-model-6 {
-            background: linear-gradient(145deg, #1e3a8a 0%, #0f172a 100%);
-            color: #ffffff;
-            border: 2.5px solid #93c5fd;
-        }
-        #posterCanvas.poster-model-6 .p-num-big { font-size: 2.2rem; font-weight: 900; color: #fde047; line-height: 1; }
-        #posterCanvas.poster-model-6 .p-cat-pill { background: #93c5fd; color: #0f172a; padding: 2px 8px; border-radius: 4px; font-size: 0.62rem; font-weight: 900; display: inline-block; }
-        #posterCanvas.poster-model-6 .p-prog-title { font-size: 1.12rem; font-weight: 900; color: #ffffff; margin-top: 3px; }
-        #posterCanvas.poster-model-6 .p-win-item { background: rgba(255, 255, 255, 0.1); border-left: 4px solid #93c5fd; padding: 7px 10px; border-radius: 6px; }
-
-        .p-top-line {
+        .p-header-strip {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+            gap: 8px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.14);
             padding-bottom: 7px;
         }
-        .p-brand-name { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.82rem; color: #fbbf24; }
-        .p-sub-brand { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.56rem; opacity: 0.85; }
-        .p-mid-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        .p-brand-bold {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 0.78rem;
+            line-height: 1.1;
+        }
+        .p-sub-small {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.52rem;
+            opacity: 0.8;
+        }
+        .p-res-pill {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 0.65rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: #0f172a;
+            color: #fbbf24;
+            white-space: nowrap;
+        }
+
+        .p-meta-block {
             margin: 8px 0;
         }
-        .p-winners-list {
+        .p-cat-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 4px;
+            background: #fef3c7;
+            color: #991b1b;
+        }
+        .p-prog-name {
+            font-family: 'Montserrat', 'Anek Malayalam', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 900;
+            margin-top: 3px;
+            line-height: 1.15;
+        }
+
+        .p-winners-box {
             display: flex;
             flex-direction: column;
             gap: 6px;
         }
-        .p-win-flex { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .p-win-title { font-family: 'Montserrat', 'Anek Malayalam', sans-serif; font-weight: 900; font-size: 0.88rem; }
-        .p-win-team-tag { font-family: 'Montserrat', sans-serif; font-size: 0.64rem; font-weight: 800; opacity: 0.9; }
-        .p-foot-line {
+        .p-win-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border-left: 4px solid #059669;
+        }
+        .p-win-main {
+            font-family: 'Montserrat', 'Anek Malayalam', sans-serif;
+            font-weight: 900;
+            font-size: 0.85rem;
+        }
+        .p-win-team {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.66rem;
+        }
+
+        /* Photo slots in photo-frame models */
+        .p-photo-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 6px 0;
+        }
+        .p-photo-card {
+            text-align: center;
+        }
+        .p-photo-frame {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 10px;
+            border: 2px solid #cbd5e1;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 0.55rem;
+            font-weight: 800;
+            color: #64748b;
+        }
+        .p-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .p-photo-caption {
+            font-family: 'Montserrat', 'Anek Malayalam', sans-serif;
+            font-size: 0.64rem;
+            font-weight: 900;
+            margin-top: 3px;
+            line-height: 1.15;
+        }
+        .p-photo-sub {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.54rem;
+            font-weight: 800;
+            opacity: 0.85;
+        }
+
+        /* Total / Final Score Box */
+        .p-total-box {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            margin: 8px 0;
+        }
+        .p-total-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+        }
+        .p-total-pts {
+            font-size: 1.25rem;
+        }
+
+        /* Model Specific Themes */
+        #posterCanvas.m-classic-light { background: #ffffff; color: #0f172a; border: 2px solid #0f172a; }
+        #posterCanvas.m-purple-fest { background: linear-gradient(145deg, #3b0764, #1e062c); color: #fff; border: 2px solid #facc15; }
+        #posterCanvas.m-purple-fest .p-header-strip, #posterCanvas.m-purple-fest .p-footer-strip { border-color: rgba(255,255,255,0.2); }
+        #posterCanvas.m-purple-fest .p-win-row { background: rgba(255,255,255,0.1); border-left-color: #facc15; }
+
+        #posterCanvas.m-green-fest { background: linear-gradient(145deg, #065f46, #022c22); color: #fff; border: 2px solid #34d399; }
+        #posterCanvas.m-green-fest .p-header-strip, #posterCanvas.m-green-fest .p-footer-strip { border-color: rgba(255,255,255,0.2); }
+        #posterCanvas.m-green-fest .p-win-row { background: rgba(0,0,0,0.25); border-left-color: #fde047; }
+
+        #posterCanvas.m-orange-fest { background: linear-gradient(145deg, #c2410c, #431407); color: #fff; border: 2px solid #fde047; }
+        #posterCanvas.m-orange-fest .p-header-strip, #posterCanvas.m-orange-fest .p-footer-strip { border-color: rgba(255,255,255,0.22); }
+        #posterCanvas.m-orange-fest .p-win-row { background: rgba(0,0,0,0.25); border-left-color: #fde047; }
+
+        #posterCanvas.m-pink-photo { background: #ffffff; color: #0f172a; border: 2px solid #db2777; }
+        #posterCanvas.m-pink-photo .p-photo-frame { border-color: #db2777; }
+        #posterCanvas.m-pink-photo .p-res-pill { background: #db2777; color: #ffffff; }
+
+        #posterCanvas.m-dark-photo { background: linear-gradient(160deg, #1f2937, #090d16); color: #ffffff; border: 2px solid #f59e0b; }
+        #posterCanvas.m-dark-photo .p-header-strip, #posterCanvas.m-dark-photo .p-footer-strip { border-color: rgba(255,255,255,0.18); }
+        #posterCanvas.m-dark-photo .p-photo-frame { border-color: #f59e0b; background: #111827; color: #fbbf24; }
+        #posterCanvas.m-dark-photo .p-res-pill { background: #f59e0b; color: #0f172a; }
+
+        #posterCanvas.m-final-score { background: linear-gradient(145deg, #fffbeb, #fef3c7); color: #0f172a; border: 2.5px solid #b45309; }
+
+        .p-footer-strip {
             display: flex;
             justify-content: space-between;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.58rem;
+            font-size: 0.56rem;
+            font-weight: 800;
             opacity: 0.85;
-            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            border-top: 1px solid rgba(15, 23, 42, 0.14);
             padding-top: 6px;
         }
     </style>
@@ -185,14 +285,15 @@
             <div class="builder-grid">
                 <div>
                     <div class="form-group">
-                        <label>പോസ്റ്റർ ഡിസൈൻ മോഡൽ തിരഞ്ഞെടുക്കുക:</label>
+                        <label>പോസ്റ്റർ മോഡൽ തിരഞ്ഞെടുക്കുക:</label>
                         <div class="layout-picker-grid">
-                            <button type="button" id="mBtn1" class="model-select-btn active-model" style="background:#4c1d95;" onclick="setPosterLayout('poster-model-1', this)">Model 1</button>
-                            <button type="button" id="mBtn2" class="model-select-btn" style="background:#065f46;" onclick="setPosterLayout('poster-model-2', this)">Model 2</button>
-                            <button type="button" id="mBtn3" class="model-select-btn" style="background:#881337;" onclick="setPosterLayout('poster-model-3', this)">Model 3</button>
-                            <button type="button" id="mBtn4" class="model-select-btn" style="background:#064e3b;" onclick="setPosterLayout('poster-model-4', this)">Model 4</button>
-                            <button type="button" id="mBtn5" class="model-select-btn" style="background:#78350f;" onclick="setPosterLayout('poster-model-5', this)">Model 5</button>
-                            <button type="button" id="mBtn6" class="model-select-btn" style="background:#1e3a8a;" onclick="setPosterLayout('poster-model-6', this)">Model 6</button>
+                            <button type="button" class="model-select-btn active-model" style="background:#0f172a;" onclick="setPosterMode('standard', 'm-classic-light', this)">1. Classic Light</button>
+                            <button type="button" class="model-select-btn" style="background:#3b0764;" onclick="setPosterMode('standard', 'm-purple-fest', this)">2. Purple Fest</button>
+                            <button type="button" class="model-select-btn" style="background:#065f46;" onclick="setPosterMode('standard', 'm-green-fest', this)">3. Green Fest</button>
+                            <button type="button" class="model-select-btn" style="background:#c2410c;" onclick="setPosterMode('standard', 'm-orange-fest', this)">4. Orange Fest</button>
+                            <button type="button" class="model-select-btn" style="background:#db2777;" onclick="setPosterMode('photo', 'm-pink-photo', this)">5. Photo Light</button>
+                            <button type="button" class="model-select-btn" style="background:#1f2937;" onclick="setPosterMode('photo', 'm-dark-photo', this)">6. Photo Dark</button>
+                            <button type="button" class="model-select-btn" style="background:#b45309;" onclick="setPosterMode('total', 'm-final-score', this)">7. Final Score</button>
                         </div>
                     </div>
 
@@ -235,7 +336,26 @@
 
                     <div class="form-group">
                         <label>അല്ലെങ്കിൽ പുതിയ പേര് ടൈപ്പ് ചെയ്യുക:</label>
-                        <input type="text" id="resProgCustom" class="form-control" placeholder="ഉദാ: ARABIC CALLIGRAPHY" oninput="updatePosterPreview()">
+                        <input type="text" id="resProgCustom" class="form-control" placeholder="ഉദാ: QIRA'ATH" oninput="updatePosterPreview()">
+                    </div>
+
+                    <!-- Photo Upload Inputs for Photo Frame Models -->
+                    <div class="photo-upload-box">
+                        <h5 style="margin:0 0 4px; font-size:0.84rem; font-weight:900;">📷 ഫോട്ടോ ഫ്രെയിമിലേക്ക് ഫോട്ടോ ചേർക്കുക:</h5>
+                        <div class="photo-inputs-grid">
+                            <div>
+                                <label style="font-size:0.7rem; font-weight:800;">1st Photo</label>
+                                <input type="file" accept="image/*" class="form-control" style="padding:5px; font-size:0.72rem;" onchange="handleWinnerPhotoUpload(1, this)">
+                            </div>
+                            <div>
+                                <label style="font-size:0.7rem; font-weight:800;">2nd Photo</label>
+                                <input type="file" accept="image/*" class="form-control" style="padding:5px; font-size:0.72rem;" onchange="handleWinnerPhotoUpload(2, this)">
+                            </div>
+                            <div>
+                                <label style="font-size:0.7rem; font-weight:800;">3rd Photo</label>
+                                <input type="file" accept="image/*" class="form-control" style="padding:5px; font-size:0.72rem;" onchange="handleWinnerPhotoUpload(3, this)">
+                            </div>
+                        </div>
                     </div>
 
                     <div class="winner-input-box">
@@ -286,50 +406,76 @@
                     </div>
                 </div>
 
+                <!-- Fixed Frame Poster Preview Box -->
                 <div class="poster-preview-wrapper">
                     <span style="font-size:0.75rem; font-weight:800; color:var(--text-muted); margin-bottom:8px; font-family:'Montserrat',sans-serif;">📱 LIVE POSTER PREVIEW (1:1)</span>
 
-                    <div id="posterCanvas" class="poster-model-1">
-                        <div class="p-top-line">
-                            <div class="p-brand-name">EID-E IRSHAD 2K26</div>
-                            <div class="p-sub-brand">RAHMANIYYA ARABIC COLLEGE</div>
-                        </div>
+                    <div id="posterCanvas" class="m-classic-light">
+                        <div>
+                            <div class="p-header-strip">
+                                <div>
+                                    <div class="p-brand-bold">EID-E IRSHAD • CAMPUS FIESTA 2K26</div>
+                                    <div class="p-sub-small">RAHMANIYYA ARABIC COLLEGE • IRSHADUNNASIHEEN</div>
+                                </div>
+                                <span class="p-res-pill" id="previewResBadge">RESULT 01</span>
+                            </div>
 
-                        <div class="p-mid-row">
-                            <div style="min-width:68px; text-align:center;">
-                                <div style="font-size:0.55rem; font-weight:800; opacity:0.85;">#RESULT</div>
-                                <div class="p-num-big" id="previewResNo">01</div>
-                            </div>
-                            <div style="flex:1;">
-                                <span class="p-cat-pill" id="previewCat">SENIOR - ON STAGE</span>
-                                <div class="p-prog-title" id="previewProg">മത്സരത്തിന്റെ പേര്</div>
-                            </div>
-                        </div>
-
-                        <div class="p-winners-list">
-                            <div class="p-win-item">
-                                <div class="p-win-flex">
-                                    <span class="p-win-title" id="previewWin1Name">🥇 -</span>
-                                    <span class="p-win-team-tag" id="previewWin1Sub">Team ZELLIJ</span>
-                                </div>
-                            </div>
-                            <div class="p-win-item">
-                                <div class="p-win-flex">
-                                    <span class="p-win-title" id="previewWin2Name">🥈 -</span>
-                                    <span class="p-win-team-tag" id="previewWin2Sub">Team IZNIK</span>
-                                </div>
-                            </div>
-                            <div class="p-win-item" id="previewWin3Card">
-                                <div class="p-win-flex">
-                                    <span class="p-win-title" id="previewWin3Name">🥉 -</span>
-                                    <span class="p-win-team-tag" id="previewWin3Sub">Team ZELLIJ</span>
-                                </div>
+                            <div class="p-meta-block">
+                                <span class="p-cat-tag" id="previewCat">SENIOR - ON STAGE</span>
+                                <div class="p-prog-name" id="previewProg">QIRA'ATH</div>
                             </div>
                         </div>
 
-                        <div class="p-foot-line">
-                            <span>2026 DEC 18 • 19 • 20</span>
-                            <span>IRSHADUNNASIHEEN</span>
+                        <!-- Standard 1st / 2nd / 3rd List -->
+                        <div class="p-winners-box" id="standardWinnersBox">
+                            <div class="p-win-row">
+                                <span class="p-win-main" id="previewWin1Name">01st • -</span>
+                                <span class="p-win-team" id="previewWin1Sub">ZELLIJ</span>
+                            </div>
+                            <div class="p-win-row">
+                                <span class="p-win-main" id="previewWin2Name">02nd • -</span>
+                                <span class="p-win-team" id="previewWin2Sub">IZNIK</span>
+                            </div>
+                            <div class="p-win-row" id="previewWin3Card">
+                                <span class="p-win-main" id="previewWin3Name">03rd • -</span>
+                                <span class="p-win-team" id="previewWin3Sub">ZELLIJ</span>
+                            </div>
+                        </div>
+
+                        <!-- 3-Photo Frame Box -->
+                        <div class="p-photo-strip" id="photoWinnersBox" style="display:none;">
+                            <div class="p-photo-card">
+                                <div class="p-photo-frame" id="photoFrame1">1st PHOTO</div>
+                                <div class="p-photo-caption" id="photoCap1">1st PLACE • -</div>
+                                <div class="p-photo-sub" id="photoSub1">ZELLIJ</div>
+                            </div>
+                            <div class="p-photo-card">
+                                <div class="p-photo-frame" id="photoFrame2">2nd PHOTO</div>
+                                <div class="p-photo-caption" id="photoCap2">2nd PLACE • -</div>
+                                <div class="p-photo-sub" id="photoSub2">IZNIK</div>
+                            </div>
+                            <div class="p-photo-card">
+                                <div class="p-photo-frame" id="photoFrame3">3rd PHOTO</div>
+                                <div class="p-photo-caption" id="photoCap3">3rd PLACE • -</div>
+                                <div class="p-photo-sub" id="photoSub3">ZELLIJ</div>
+                            </div>
+                        </div>
+
+                        <!-- Final / Total Team Score Box -->
+                        <div class="p-total-box" id="totalScoreBox">
+                            <div class="p-total-card" style="background:rgba(37,99,235,0.12); border-left:5px solid #2563eb; color:#1e3a8a;">
+                                <span>TEAM ZELLIJ</span>
+                                <span class="p-total-pts" id="posterTotalA">0</span>
+                            </div>
+                            <div class="p-total-card" style="background:rgba(126,34,206,0.12); border-left:5px solid #7e22ce; color:#4c1d95;">
+                                <span>TEAM IZNIK</span>
+                                <span class="p-total-pts" id="posterTotalB">0</span>
+                            </div>
+                        </div>
+
+                        <div class="p-footer-strip">
+                            <span>2026 DECEMBER 18 • 19 • 20</span>
+                            <span>FRI • SAT • SUN</span>
                         </div>
                     </div>
                 </div>
@@ -357,6 +503,9 @@
     <footer>&copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM</footer>
     <script src="app.js"></script>
     <script>
+        let posterModeType = "standard";
+        const uploadedWinnerPhotos = { 1: "", 2: "", 3: "" };
+
         window.addEventListener("DOMContentLoaded", () => {
             setTimeout(() => {
                 onResultCategoryChange();
@@ -364,12 +513,35 @@
             }, 300);
         });
 
-        function setPosterLayout(layoutClass, btnEl) {
-            currentPosterLayout = layoutClass;
+        function setPosterMode(mode, themeClass, btnEl) {
+            posterModeType = mode;
+            currentPosterLayout = themeClass;
             const canvas = document.getElementById("posterCanvas");
-            if (canvas) canvas.className = layoutClass;
+            if (canvas) canvas.className = themeClass;
+
             document.querySelectorAll(".model-select-btn").forEach(b => b.classList.remove("active-model"));
             if (btnEl) btnEl.classList.add("active-model");
+
+            const stdBox = document.getElementById("standardWinnersBox");
+            const photoBox = document.getElementById("photoWinnersBox");
+            const totBox = document.getElementById("totalScoreBox");
+
+            if (stdBox) stdBox.style.display = mode === "standard" ? "flex" : "none";
+            if (photoBox) photoBox.style.display = mode === "photo" ? "grid" : "none";
+            if (totBox) totBox.style.display = mode === "total" ? "flex" : "none";
+
+            updatePosterPreview();
+        }
+
+        function handleWinnerPhotoUpload(rank, inputEl) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                uploadedWinnerPhotos[rank] = ev.target.result;
+                updatePosterPreview();
+            };
+            reader.readAsDataURL(file);
         }
 
         function onProgramDropdownSelect() {
@@ -395,32 +567,63 @@
             const subTitle = (document.getElementById("resSubTitleInput")?.value || "SENIOR - ON STAGE").trim();
             const progCustom = (document.getElementById("resProgCustom")?.value || "").trim();
             const progDrop = document.getElementById("resProgSelect")?.value || "";
-            const progName = progCustom || progDrop || "മത്സരത്തിന്റെ പേര്";
+            const progName = posterModeType === "total"
+                ? (progCustom || "FINAL POINT STATUS")
+                : (progCustom || progDrop || "QIRA'ATH");
 
             const w1Name = (document.getElementById("win1Name")?.value || "").trim();
-            const w1TeamName = formatTeamDisplayName(document.getElementById("win1Team")?.value || "teamA");
+            const w1TeamShort = resolveTeamKey(document.getElementById("win1Team")?.value || "teamA") === "teamB" ? "IZNIK" : "ZELLIJ";
 
             const w2Name = (document.getElementById("win2Name")?.value || "").trim();
-            const w2TeamName = formatTeamDisplayName(document.getElementById("win2Team")?.value || "teamB");
+            const w2TeamShort = resolveTeamKey(document.getElementById("win2Team")?.value || "teamB") === "teamB" ? "IZNIK" : "ZELLIJ";
 
             const w3Name = (document.getElementById("win3Name")?.value || "").trim();
-            const w3TeamName = formatTeamDisplayName(document.getElementById("win3Team")?.value || "teamA");
+            const w3TeamShort = resolveTeamKey(document.getElementById("win3Team")?.value || "teamA") === "teamB" ? "IZNIK" : "ZELLIJ";
 
-            if (document.getElementById("previewResNo")) document.getElementById("previewResNo").textContent = resNo;
-            if (document.getElementById("previewCat")) document.getElementById("previewCat").textContent = subTitle.toUpperCase();
-            if (document.getElementById("previewProg")) document.getElementById("previewProg").textContent = progName.toUpperCase();
+            if (document.getElementById("previewResBadge")) {
+                document.getElementById("previewResBadge").textContent = posterModeType === "total" ? "TOTAL" : `RESULT ${resNo}`;
+            }
+            if (document.getElementById("previewCat")) {
+                document.getElementById("previewCat").textContent = posterModeType === "total" ? "POINT STATUS" : subTitle.toUpperCase();
+            }
+            if (document.getElementById("previewProg")) {
+                document.getElementById("previewProg").textContent = progName.toUpperCase();
+            }
 
-            if (document.getElementById("previewWin1Name")) document.getElementById("previewWin1Name").textContent = w1Name ? `🥇 ${w1Name}` : "🥇 -";
-            if (document.getElementById("previewWin1Sub")) document.getElementById("previewWin1Sub").textContent = w1TeamName;
+            if (document.getElementById("previewWin1Name")) document.getElementById("previewWin1Name").textContent = `01st • ${w1Name || "-"}`;
+            if (document.getElementById("previewWin1Sub")) document.getElementById("previewWin1Sub").textContent = w1TeamShort;
 
-            if (document.getElementById("previewWin2Name")) document.getElementById("previewWin2Name").textContent = w2Name ? `🥈 ${w2Name}` : "🥈 -";
-            if (document.getElementById("previewWin2Sub")) document.getElementById("previewWin2Sub").textContent = w2TeamName;
+            if (document.getElementById("previewWin2Name")) document.getElementById("previewWin2Name").textContent = `02nd • ${w2Name || "-"}`;
+            if (document.getElementById("previewWin2Sub")) document.getElementById("previewWin2Sub").textContent = w2TeamShort;
 
-            if (document.getElementById("previewWin3Name")) document.getElementById("previewWin3Name").textContent = w3Name ? `🥉 ${w3Name}` : "🥉 -";
-            if (document.getElementById("previewWin3Sub")) document.getElementById("previewWin3Sub").textContent = w3TeamName;
+            if (document.getElementById("previewWin3Name")) document.getElementById("previewWin3Name").textContent = `03rd • ${w3Name || "-"}`;
+            if (document.getElementById("previewWin3Sub")) document.getElementById("previewWin3Sub").textContent = w3TeamShort;
 
             const w3Card = document.getElementById("previewWin3Card");
-            if (w3Card) w3Card.style.display = w3Name ? "block" : "none";
+            if (w3Card) w3Card.style.display = w3Name ? "flex" : "none";
+
+            const photoEntries = [
+                { idx: 1, name: w1Name, team: w1TeamShort, label: "1st PLACE" },
+                { idx: 2, name: w2Name, team: w2TeamShort, label: "2nd PLACE" },
+                { idx: 3, name: w3Name, team: w3TeamShort, label: "3rd PLACE" }
+            ];
+            photoEntries.forEach(p => {
+                const frameEl = document.getElementById(`photoFrame${p.idx}`);
+                const capEl = document.getElementById(`photoCap${p.idx}`);
+                const subEl = document.getElementById(`photoSub${p.idx}`);
+                if (frameEl) {
+                    if (uploadedWinnerPhotos[p.idx]) {
+                        frameEl.innerHTML = `<img src="${uploadedWinnerPhotos[p.idx]}" alt="Winner ${p.idx}">`;
+                    } else {
+                        frameEl.textContent = `${p.label}`;
+                    }
+                }
+                if (capEl) capEl.textContent = p.name || "-";
+                if (subEl) subEl.textContent = p.team;
+            });
+
+            if (document.getElementById("posterTotalA")) document.getElementById("posterTotalA").textContent = computedGrandTotals.teamA;
+            if (document.getElementById("posterTotalB")) document.getElementById("posterTotalB").textContent = computedGrandTotals.teamB;
         }
 
         function onResultCategoryChange() {
