@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .roster-grid-box { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 10px; margin-bottom: 20px; }
-        .student-roster-badge { background: rgba(255, 255, 255, 0.6); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow-sm); }
+        .student-roster-badge { background: rgba(255, 255, 255, 0.65); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow-sm); }
         [data-theme="dark"] .student-roster-badge { background: rgba(2, 19, 14, 0.5); }
         .student-info-main { font-family: 'Montserrat', 'Anek Malayalam', sans-serif; font-weight: 800; font-size: 0.88rem; }
         .student-pts-pill { background: rgba(234, 179, 8, 0.18); color: #92400e; border: 1px solid #eab308; padding: 2px 8px; border-radius: 20px; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 900; }
@@ -67,7 +67,7 @@
     <script src="app.js"></script>
     <script>
         window.addEventListener("DOMContentLoaded", () => {
-            setTimeout(() => { renderTeamsRosterWithPoints(); }, 300);
+            renderTeamsRosterWithPoints();
         });
 
         function calculateStudentPointsAndMedals(studentFullName) {
