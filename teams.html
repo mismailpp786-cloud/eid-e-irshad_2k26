@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teams & Student Rosters — EID-E IRSHAD 2K26</title>
     <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
-    
+
     <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
@@ -14,12 +14,14 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .roster-grid-box { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 10px; margin-bottom: 20px; }
-        .student-roster-badge { background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow-sm); }
+        .student-roster-badge { background: rgba(255, 255, 255, 0.6); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow-sm); }
+        [data-theme="dark"] .student-roster-badge { background: rgba(2, 19, 14, 0.5); }
         .student-info-main { font-family: 'Montserrat', 'Anek Malayalam', sans-serif; font-weight: 800; font-size: 0.88rem; }
-        .student-pts-pill { background: rgba(251, 191, 36, 0.15); color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 2px 8px; border-radius: 20px; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 900; }
-        .team-box-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 22px; margin-bottom: 30px; box-shadow: var(--shadow-md); }
-        .team-box-card.zellij { border-top: 5px solid #ef4444; }
-        .team-box-card.iznik { border-top: 5px solid #3b82f6; }
+        .student-pts-pill { background: rgba(234, 179, 8, 0.18); color: #92400e; border: 1px solid #eab308; padding: 2px 8px; border-radius: 20px; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 900; }
+        [data-theme="dark"] .student-pts-pill { color: #fde047; }
+        .team-box-card { background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: 16px; padding: 22px; margin-bottom: 26px; box-shadow: var(--shadow-md); }
+        .team-box-card.zellij { border-top: 5px solid #2563eb; }
+        .team-box-card.iznik { border-top: 5px solid #7e22ce; }
     </style>
 </head>
 <body>
@@ -41,10 +43,24 @@
         </div>
     </div>
 
-    <div class="container" style="max-width: 1050px; margin: 25px auto;">
+    <div class="container" style="max-width: 1080px; margin: 25px auto;">
         <h1 class="page-title">ടീമുകളും അംഗങ്ങളും & വ്യക്തിഗത സ്കോറുകളും</h1>
-        <p class="page-subtitle">Team ZELLIJ, Team Iznik എന്നിവയിലെ അംഗങ്ങളും അവർക്ക് മത്സരങ്ങളിൽ ലഭിച്ച പോയിന്റുകളും</p>
+        <p class="page-subtitle">Team ZELLIJ, Team IZNIK എന്നിവയിലെ അംഗങ്ങളും അവർക്ക് മത്സരങ്ങളിൽ ലഭിച്ച പോയിന്റുകളും</p>
         <div id="teamsRosterContainer"></div>
+    </div>
+
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAdminLoginModal()">&times;</span>
+            <h3 style="margin: 0 0 12px; font-weight: 900; color: var(--accent-gold);">🔐 Admin Login</h3>
+            <div class="form-group">
+                <label>Admin Email:</label>
+                <input type="email" id="adminEmailInput" class="form-control" placeholder="admin@irshad.com" style="margin-bottom:10px;">
+                <label>Password:</label>
+                <input type="password" id="adminPassInput" class="form-control" placeholder="പാസ്‌വേഡ് നൽകുക">
+            </div>
+            <button class="btn-submit" onclick="submitAdminLogin()">Login</button>
+        </div>
     </div>
 
     <footer>&copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM</footer>
@@ -74,7 +90,7 @@
             const container = document.getElementById("teamsRosterContainer");
             if (!container) return;
             const teams = normalizeTeamsData(appData.teams);
-            
+
             const renderTeamSection = (teamKey, teamTitle, teamColorClass, accentColor) => {
                 const teamObj = teams[teamKey] || { name: teamTitle, senior: [], junior: [], subjunior: [], general: [] };
                 const cats = [
@@ -120,8 +136,8 @@
                     </div>
                 `;
             };
-            container.innerHTML = renderTeamSection("teamA", "🔴 Team ZELLIJ", "zellij", "#ef4444") +
-                                  renderTeamSection("teamB", "🔵 Team IZNIK", "iznik", "#3b82f6");
+            container.innerHTML = renderTeamSection("teamA", "🔵 Team ZELLIJ", "zellij", "#2563eb") +
+                                  renderTeamSection("teamB", "🟣 Team IZNIK", "iznik", "#7e22ce");
         }
     </script>
 </body>
