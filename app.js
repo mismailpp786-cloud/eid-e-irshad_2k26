@@ -14,6 +14,8 @@ if (!firebase.apps.length) {
 const db = firebase.firestore();
 const auth = firebase.auth();
 
+const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v1";
+
 const defaultData = {
     teams: {
         teamA: {
@@ -135,7 +137,30 @@ const defaultData = {
     manualScoreOverride: { enabled: false, teamA: 0, teamB: 0 }
 };
 
-let appData = JSON.parse(JSON.stringify(defaultData));
+function loadCachedData() {
+    try {
+        const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+                return Object.assign({}, JSON.parse(JSON.stringify(defaultData)), parsed);
+            }
+        }
+    } catch (e) {
+        console.warn("Cache read error:", e);
+    }
+    return JSON.parse(JSON.stringify(defaultData));
+}
+
+function writeCachedData(dataObj) {
+    try {
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(dataObj));
+    } catch (e) {
+        console.warn("Cache write error:", e);
+    }
+}
+
+let appData = loadCachedData();
 let isAdmin = false;
 let currentPosterLayout = "scene-tree-art";
 let computedGrandTotals = {
@@ -154,6 +179,7 @@ let GROUP_EVENTS_LIST = [
 
 window.addEventListener("DOMContentLoaded", () => {
     ensureAdminModalExists();
+    refreshAllPageViews();
 
     auth.onAuthStateChanged((user) => {
         if (user) {
@@ -172,6 +198,13 @@ window.addEventListener("DOMContentLoaded", () => {
             if (loginBtn) loginBtn.textContent = "🔐 Admin";
         }
         refreshAllPageViews();
+    });
+
+    window.addEventListener("storage", (e) => {
+        if (e.key === LOCAL_CACHE_KEY && e.newValue) {
+            appData = loadCachedData();
+            refreshAllPageViews();
+        }
     });
 
     initRealtimeSync();
@@ -269,10 +302,12 @@ function initRealtimeSync() {
             if (!appData.manualScoreOverride) {
                 appData.manualScoreOverride = { enabled: false, teamA: 0, teamB: 0 };
             }
+            writeCachedData(appData);
         }
         refreshAllPageViews();
     }, (err) => {
         console.error("Realtime sync error:", err);
+        refreshAllPageViews();
     });
 }
 
@@ -302,9 +337,11 @@ function saveAppData(showAlert = true, customData = null, callback = null) {
     }
     const dataToSave = customData || appData;
     appData = dataToSave;
+    writeCachedData(dataToSave);
     refreshAllPageViews();
 
     db.collection("fiesta2k26").doc("mainData").set(dataToSave, { merge: true }).then(() => {
+        writeCachedData(dataToSave);
         refreshAllPageViews();
         if (showAlert) alert("മാറ്റങ്ങൾ വിജയകരമായി സേവ് ചെയ്തു!");
         if (callback) callback(true);
@@ -613,8 +650,8 @@ function saveManualScoreFromUI() {
     saveAppData(true, cloned);
 }
 
-function downloadResultPoster() {
-    const posterEl = document.getElementById("posterCanvas");
+function downloadElementAsPng(elementId, fileNamePrefix = "EID-E-IRSHAD-Poster") {
+    const posterEl = document.getElementById(elementId);
     if (!posterEl) return;
     if (typeof html2canvas !== "function") {
         alert("Poster generator library ലോഡ് ആയിട്ടില്ല. ദയവായി പേജ് റീഫ്രഷ് ചെയ്യുക.");
@@ -626,14 +663,18 @@ function downloadResultPoster() {
         backgroundColor: null
     }).then((canvas) => {
         const link = document.createElement("a");
-        const resNo = document.getElementById("resNoInput")?.value || "01";
-        link.download = `EID-E-IRSHAD-Result-${resNo}.png`;
+        link.download = `${fileNamePrefix}.png`;
         link.href = canvas.toDataURL("image/png");
         link.click();
     }).catch((err) => {
         console.error("Poster download error:", err);
-        alert("പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുന്നതിൽ പിശക് നേരിട്ടു.");
+        alert("പോസ്റ്റർ സേവ് ചെയ്യുന്നതിൽ പിശക് നേരിട്ടു.");
     });
+}
+
+function downloadResultPoster() {
+    const resNo = document.getElementById("resNoInput")?.value || "01";
+    downloadElementAsPng("posterCanvas", `EID-E-IRSHAD-Result-${resNo}`);
 }
 
 function exportBackupJSON() {
