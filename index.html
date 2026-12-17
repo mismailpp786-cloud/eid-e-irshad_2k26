@@ -30,7 +30,7 @@
             position: absolute;
             inset: 0;
             pointer-events: none;
-            z-index: 2;
+            z-index: 3;
         }
 
         .hero-bunting-layer {
@@ -177,11 +177,14 @@
             margin-top: 10px;
             line-height: 1.45;
         }
+
+        .nav-card.upcoming-highlight {
+            border-color: #dc2626;
+        }
     </style>
 </head>
 <body>
 
-    <!-- Background Music Autoplay Audio (Put bg-music.mp3 in your repo) -->
     <audio id="bgMusicPlayer" src="bg-music.mp3" loop autoplay preload="auto"></audio>
 
     <div id="adminBar" class="admin-bar">
@@ -192,10 +195,9 @@
         </div>
     </div>
 
-    <!-- Hero Header with Swaying Trees, Falling Leaves & Ribbons -->
     <div class="hero" id="mainHeroSection">
-        <div class="hero-trees-layer" aria-hidden="true">
-            <svg class="tree-branch-left" style="position:absolute; top:-12px; left:-18px; width:235px; height:210px;" viewBox="0 0 240 215">
+        <div class="hero-trees-layer" id="heroTreesLayer" aria-hidden="true">
+            <svg class="tree-branch-left" style="position:absolute; top:-8px; left:-14px; width:240px; height:215px;" viewBox="0 0 240 215">
                 <defs>
                     <linearGradient id="barkGradL" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#6b4423"/>
@@ -220,7 +222,7 @@
                 <path d="M122,126 C138,132 146,150 134,162 C118,156 114,138 122,126 Z" fill="#22c55e"/>
             </svg>
 
-            <svg class="tree-branch-right" style="position:absolute; top:-12px; right:-18px; width:235px; height:210px;" viewBox="0 0 240 215">
+            <svg class="tree-branch-right" style="position:absolute; top:-8px; right:-14px; width:240px; height:215px;" viewBox="0 0 240 215">
                 <defs>
                     <linearGradient id="barkGradR" x1="100%" y1="0%" x2="0%" y2="100%">
                         <stop offset="0%" stop-color="#6b4423"/>
@@ -350,11 +352,19 @@
                     </div>
                     <div class="nav-card-arrow">&rarr;</div>
                 </div>
+
+                <div class="nav-card upcoming-highlight" onclick="location.href='schedule.html'">
+                    <div style="font-size: 1.5rem;">🗓️</div>
+                    <div class="nav-card-info">
+                        <h3 style="color:#dc2626;">Upcoming Program</h3>
+                        <p>വരാനിരിക്കുന്ന പ്രോഗ്രാമുകളും കൗണ്ട്ഡൗണും</p>
+                    </div>
+                    <div class="nav-card-arrow" style="color:#dc2626;">&rarr;</div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Bottom Sea & Interactive Colorful Fish Stage -->
     <div class="sea-ocean-stage" id="seaFishStage" aria-hidden="false">
         <div class="sea-wave-track-back">
             <svg viewBox="0 0 1200 75" width="50%" height="100%" preserveAspectRatio="none">
@@ -375,7 +385,6 @@
         </div>
     </div>
 
-    <!-- Admin Login Modal -->
     <div id="adminLoginModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeAdminLoginModal()">&times;</span>
@@ -417,13 +426,14 @@
             }
         })();
 
-        // Interactive Flying Birds (Evade / change path when touched/clicked)
+        // Flying Birds (Change direction when touched/clicked)
         (function initInteractiveBirds() {
             const birdPalette = [
                 { body: "#f97316", wing: "#ea580c", belly: "#fff7ed" },
                 { body: "#0284c7", wing: "#0369a1", belly: "#f0f9ff" },
                 { body: "#dc2626", wing: "#991b1b", belly: "#fef2f2" },
-                { body: "#16a34a", wing: "#15803d", belly: "#f0fdf4" }
+                { body: "#16a34a", wing: "#15803d", belly: "#f0fdf4" },
+                { body: "#eab308", wing: "#ca8a04", belly: "#fefce8" }
             ];
 
             const birds = [];
@@ -432,15 +442,15 @@
                 const el = document.createElement("div");
                 el.className = "interactive-bird";
                 el.innerHTML = `
-                    <svg width="42" height="28" viewBox="0 0 44 30">
-                        <ellipse cx="22" cy="17" rx="10" ry="5.5" fill="${pal.body}"/>
-                        <ellipse cx="24" cy="19" rx="6" ry="3" fill="${pal.belly}"/>
-                        <circle cx="31" cy="14" r="4" fill="${pal.body}"/>
-                        <polygon points="35,13.5 40,14.5 35,16" fill="#f59e0b"/>
-                        <polygon points="12,17 5,13 7,18" fill="${pal.wing}"/>
-                        <circle cx="32.2" cy="13.3" r="1" fill="#0f172a"/>
+                    <svg width="46" height="32" viewBox="0 0 46 32">
+                        <ellipse cx="23" cy="18" rx="11" ry="6" fill="${pal.body}"/>
+                        <ellipse cx="25" cy="20" rx="6.5" ry="3.2" fill="${pal.belly}"/>
+                        <circle cx="33" cy="15" r="4.2" fill="${pal.body}"/>
+                        <polygon points="37,14.5 43,15.5 37,17" fill="#f59e0b"/>
+                        <polygon points="12,18 4,14 6,19" fill="${pal.wing}"/>
+                        <circle cx="34.2" cy="14.2" r="1.1" fill="#0f172a"/>
                         <g class="bird-wing-anim">
-                            <path d="M21,15 C15,3 6,2 3,9 C10,11 16,14 21,16 Z" fill="${pal.wing}"/>
+                            <path d="M22,16 C15,3 6,2 3,10 C10,12 16,15 22,17 Z" fill="${pal.wing}"/>
                         </g>
                     </svg>
                 `;
@@ -449,20 +459,19 @@
                 const dir = i % 2 === 0 ? 1 : -1;
                 birds.push({
                     el,
-                    x: Math.random() * (window.innerWidth - 60) + 20,
-                    y: 45 + Math.random() * 170,
-                    vx: dir * (1.35 + Math.random() * 0.9),
-                    vy: (Math.random() - 0.5) * 0.7,
+                    x: Math.random() * Math.max(200, window.innerWidth - 80) + 20,
+                    y: 48 + Math.random() * 175,
+                    vx: dir * (1.4 + Math.random() * 0.9),
+                    vy: (Math.random() - 0.5) * 0.75,
                     phase: Math.random() * Math.PI * 2
                 });
 
                 const scatterBird = (e) => {
                     e.stopPropagation();
                     const b = birds[i];
-                    const newAngle = (Math.random() * 140 - 70) * (Math.PI / 180);
                     const speed = 3.2 + Math.random() * 1.4;
                     const newDir = b.vx >= 0 ? -1 : 1;
-                    b.vx = newDir * Math.cos(newAngle) * speed;
+                    b.vx = newDir * speed;
                     b.vy = (Math.random() > 0.5 ? -1 : 1) * (1.6 + Math.random() * 1.6);
                 };
                 el.addEventListener("pointerdown", scatterBird);
@@ -476,7 +485,7 @@
                     b.y += b.vy + Math.sin(b.phase) * 0.35;
 
                     if (b.y < 24) { b.y = 24; b.vy = Math.abs(b.vy); }
-                    if (b.y > 245) { b.y = 245; b.vy = -Math.abs(b.vy); }
+                    if (b.y > 250) { b.y = 250; b.vy = -Math.abs(b.vy); }
 
                     if (b.x > maxW + 30) b.x = -45;
                     if (b.x < -55) b.x = maxW + 25;
@@ -490,27 +499,26 @@
             requestAnimationFrame(stepBirds);
         })();
 
-        // Interactive Colorful Fish (Straight & Wavy swimmers, change path on touch/click)
-        (function initInteractiveFish() {
+        // Colorful Fish & Jellyfish (Change direction when touched/clicked)
+        (function initInteractiveFishAndJellyfish() {
             const stage = document.getElementById("seaFishStage");
             if (!stage) return;
+
+            const creatures = [];
 
             const fishDesigns = [
                 { main: "#f97316", stripe: "#fef08a", fin: "#ea580c", style: "straight" },
                 { main: "#06b6d4", stripe: "#fde047", fin: "#0284c7", style: "wavy" },
                 { main: "#ec4899", stripe: "#fbcfe8", fin: "#be185d", style: "wavy" },
                 { main: "#eab308", stripe: "#f97316", fin: "#ca8a04", style: "straight" },
-                { main: "#22c55e", stripe: "#bbf7d0", fin: "#15803d", style: "wavy" },
-                { main: "#8b5cf6", stripe: "#ddd6fe", fin: "#6d28d9", style: "straight" }
+                { main: "#22c55e", stripe: "#bbf7d0", fin: "#15803d", style: "wavy" }
             ];
 
-            const fishes = [];
-            for (let i = 0; i < 6; i++) {
-                const cfg = fishDesigns[i];
+            fishDesigns.forEach((cfg, i) => {
                 const el = document.createElement("div");
                 el.className = "interactive-fish";
                 el.innerHTML = `
-                    <svg width="52" height="30" viewBox="0 0 54 32">
+                    <svg width="54" height="32" viewBox="0 0 54 32">
                         <path d="M10,16 C18,4 38,5 48,16 C38,27 18,28 10,16 Z" fill="${cfg.main}" stroke="#0f172a" stroke-width="1.1"/>
                         <path d="M23,7 Q26,16 23,25" stroke="${cfg.stripe}" stroke-width="2.4" fill="none"/>
                         <path d="M31,8 Q34,16 31,24" stroke="${cfg.stripe}" stroke-width="2.2" fill="none"/>
@@ -523,61 +531,106 @@
                 stage.appendChild(el);
 
                 const dir = i % 2 === 0 ? 1 : -1;
-                fishes.push({
+                const item = {
+                    type: "fish",
                     el,
-                    x: Math.random() * (stage.clientWidth - 70) + 10,
-                    y: 26 + Math.random() * 72,
-                    vx: dir * (1.05 + Math.random() * 0.85),
+                    x: Math.random() * Math.max(160, (stage.clientWidth || window.innerWidth) - 80) + 10,
+                    y: 28 + Math.random() * 82,
+                    vx: dir * (1.1 + Math.random() * 0.85),
                     vy: (Math.random() - 0.5) * 0.45,
                     swayStyle: cfg.style,
                     phase: Math.random() * Math.PI * 2,
                     boost: 1
-                });
+                };
+                creatures.push(item);
 
                 el.addEventListener("pointerdown", (e) => {
                     e.stopPropagation();
-                    const f = fishes[i];
-                    f.vx = -f.vx * 1.35;
-                    f.vy = (Math.random() > 0.5 ? -1 : 1) * (1.4 + Math.random() * 1.2);
-                    f.swayStyle = f.swayStyle === "straight" ? "wavy" : "straight";
-                    f.boost = 1.6;
+                    item.vx = -item.vx * 1.35;
+                    item.vy = (Math.random() > 0.5 ? -1 : 1) * (1.4 + Math.random() * 1.2);
+                    item.swayStyle = item.swayStyle === "straight" ? "wavy" : "straight";
+                    item.boost = 1.6;
                     setTimeout(() => {
-                        f.boost = 1;
-                        if (Math.abs(f.vx) > 2.2) f.vx = (f.vx > 0 ? 1 : -1) * 1.4;
+                        item.boost = 1;
+                        if (Math.abs(item.vx) > 2.2) item.vx = (item.vx > 0 ? 1 : -1) * 1.4;
                     }, 900);
                 });
-            }
+            });
 
-            function stepFish() {
-                const w = stage.clientWidth || window.innerWidth;
-                const h = stage.clientHeight || 155;
-                fishes.forEach(f => {
-                    f.phase += 0.065;
-                    f.x += f.vx * f.boost;
+            const jellyColors = [
+                { bell: "#38bdf8", tentacle: "#bae6fd" },
+                { bell: "#f472b6", tentacle: "#fbcfe8" },
+                { bell: "#a78bfa", tentacle: "#ddd6fe" }
+            ];
 
-                    let waveOffset = 0;
-                    if (f.swayStyle === "wavy") {
-                        waveOffset = Math.sin(f.phase) * 0.85;
-                    }
-                    f.y += f.vy + waveOffset;
+            jellyColors.forEach((jc, idx) => {
+                const el = document.createElement("div");
+                el.className = "interactive-fish";
+                el.innerHTML = `
+                    <svg width="42" height="50" viewBox="0 0 44 52" class="jellyfish-bell">
+                        <path d="M6,22 C6,7 38,7 38,22 Z" fill="${jc.bell}" stroke="#0f172a" stroke-width="1"/>
+                        <path d="M13,22 Q10,36 14,48" stroke="${jc.tentacle}" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path d="M22,22 Q25,38 22,50" stroke="${jc.tentacle}" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path d="M31,22 Q34,36 30,48" stroke="${jc.tentacle}" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                `;
+                stage.appendChild(el);
 
-                    if (f.y < 14) { f.y = 14; f.vy = Math.abs(f.vy); }
-                    if (f.y > h - 38) { f.y = h - 38; f.vy = -Math.abs(f.vy); }
+                const dir = idx % 2 === 0 ? 1 : -1;
+                const jellyItem = {
+                    type: "jelly",
+                    el,
+                    x: Math.random() * Math.max(160, (stage.clientWidth || window.innerWidth) - 80) + 20,
+                    y: 16 + Math.random() * 65,
+                    vx: dir * (0.65 + Math.random() * 0.45),
+                    vy: (Math.random() - 0.5) * 0.35,
+                    phase: Math.random() * Math.PI * 2,
+                    boost: 1
+                };
+                creatures.push(jellyItem);
 
-                    if (f.x > w + 25) f.x = -55;
-                    if (f.x < -60) f.x = w + 20;
-
-                    // SVG faces right by default; flipX = -1 when moving left
-                    const flipX = f.vx < 0 ? -1 : 1;
-                    const angle = Math.max(-24, Math.min(24, (f.vy + waveOffset) * 12));
-                    f.el.style.transform = `translate3d(${f.x}px, ${f.y}px, 0) scaleX(${flipX}) rotate(${angle}deg)`;
+                el.addEventListener("pointerdown", (e) => {
+                    e.stopPropagation();
+                    jellyItem.vx = -jellyItem.vx * 1.4;
+                    jellyItem.vy = (Math.random() > 0.5 ? -1 : 1) * 1.2;
+                    jellyItem.boost = 1.5;
+                    setTimeout(() => { jellyItem.boost = 1; }, 850);
                 });
-                requestAnimationFrame(stepFish);
+            });
+
+            function stepCreatures() {
+                const w = stage.clientWidth || window.innerWidth;
+                const h = stage.clientHeight || 175;
+                creatures.forEach(c => {
+                    c.phase += 0.06;
+                    c.x += c.vx * c.boost;
+
+                    if (c.type === "fish") {
+                        const waveOffset = c.swayStyle === "wavy" ? Math.sin(c.phase) * 0.85 : 0;
+                        c.y += c.vy + waveOffset;
+                        if (c.y < 14) { c.y = 14; c.vy = Math.abs(c.vy); }
+                        if (c.y > h - 42) { c.y = h - 42; c.vy = -Math.abs(c.vy); }
+                        if (c.x > w + 25) c.x = -55;
+                        if (c.x < -60) c.x = w + 20;
+
+                        const flipX = c.vx < 0 ? -1 : 1;
+                        const angle = Math.max(-24, Math.min(24, (c.vy + waveOffset) * 12));
+                        c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0) scaleX(${flipX}) rotate(${angle}deg)`;
+                    } else {
+                        c.y += c.vy + Math.cos(c.phase * 0.8) * 0.45;
+                        if (c.y < 10) { c.y = 10; c.vy = Math.abs(c.vy); }
+                        if (c.y > h - 56) { c.y = h - 56; c.vy = -Math.abs(c.vy); }
+                        if (c.x > w + 25) c.x = -45;
+                        if (c.x < -50) c.x = w + 20;
+                        const tilt = Math.sin(c.phase) * 10;
+                        c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0) rotate(${tilt}deg)`;
+                    }
+                });
+                requestAnimationFrame(stepCreatures);
             }
-            requestAnimationFrame(stepFish);
+            requestAnimationFrame(stepCreatures);
         })();
 
-        // Screen-Full Interactive Bubble Touch
         (function initScreenBubbleTouch() {
             const spawnBubblesAt = (clientX, clientY) => {
                 const count = 4;
