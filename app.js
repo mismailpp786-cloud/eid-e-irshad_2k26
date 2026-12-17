@@ -18,30 +18,78 @@ const defaultData = {
     teams: {
         teamA: {
             name: "ZELLIJ",
-            senior: ["SAFWAN (C)", "MUHAMMED RAMEES", "MUHAMMED ANAS", "SHAHAL"],
-            junior: ["ZUHAIR CK", "MUHAMMED SINAN", "ADIL KM"],
-            subjunior: ["RASHID KP", "FAIZAL MP", "NASIM VT"],
-            general: ["SAFWAN (C)", "MUHAMMED RAMEES", "ZUHAIR CK", "RASHID KP"]
+            senior: [
+                "300. Safwan (C)",
+                "301. Ramees (Vc)",
+                "302. fayiz (Vc)",
+                "303. Thangal",
+                "304. Asaf",
+                "305. Thasnif",
+                "306. Thwahir",
+                "307. Irfan"
+            ],
+            junior: [
+                "308. Qasim",
+                "309. Sinan MT",
+                "310. Ashiq",
+                "311. Saeed"
+            ],
+            subjunior: [
+                "312. Shahin",
+                "313. Muhsin",
+                "314. Razi",
+                "315. Anshid"
+            ],
+            general: [
+                "300. Safwan (C)",
+                "301. Ramees (Vc)",
+                "308. Qasim",
+                "312. Shahin"
+            ]
         },
         teamB: {
             name: "IZNIK",
-            senior: ["SHIBILI (C)", "MUHAMMED ISMAIL", "MUHAMMED ADHIL", "ISMAIL"],
-            junior: ["JUNAID", "YASEEN MK", "IRFAN TP"],
-            subjunior: ["ANWAR SHAH", "SALMAN PK", "NIHAL KT"],
-            general: ["SHIBILI (C)", "MUHAMMED ISMAIL", "JUNAID", "ANWAR SHAH"]
+            senior: [
+                "100. Shibili (C)",
+                "101. Ismail (Vc)",
+                "102. Abdul vahab (Vc)",
+                "103. Sinan P.k",
+                "104. Adhil",
+                "105. Rahees",
+                "106. Amir",
+                "107. Afsal"
+            ],
+            junior: [
+                "108. Sinan edayoor",
+                "109. Sinan cherushola",
+                "110. Aslam",
+                "111. Hijaz",
+                "112. Jazeel"
+            ],
+            subjunior: [
+                "113. Nijad",
+                "114. Farhan",
+                "115. Nusaif"
+            ],
+            general: [
+                "100. Shibili (C)",
+                "101. Ismail (Vc)",
+                "108. Sinan edayoor",
+                "113. Nijad"
+            ]
         }
     },
     programs: {
         senior: {
-            onStage: ["QIRA'ATH", "പ്രസംഗം മലയാളം", "Arabic Speech", "മലയാള ഗാനം", "നിമിഷ പ്രസംഗം", "മാപ്പിളപ്പാട്ട്", "ഖുർആൻ പ്രഭാഷണം", "മധുര മലയാളം", "സംഘഗാനം"],
+            onStage: ["Arabic Speech", "പ്രസംഗം മലയാളം", "മലയാള ഗാനം", "ഖുർആൻ പ്രഭാഷണം", "സംഘഗാനം", "നിമിഷ പ്രസംഗം", "മാപ്പിളപ്പാട്ട്", "ഖിറാഅത്ത്", "Announcement", "മധുര മലയാളം"],
             offStage: ["ARABIC CALLIGRAPHY", "Malayalam Essay", "Story Writing"]
         },
         junior: {
-            onStage: ["ഖിറാഅത്ത്", "കവിതാപാരായണം", "Arabic Song", "പ്രസംഗം മലയാളം", "മധുര മലയാളം", "സംഘഗാനം", "English Speech", "മലയാള ഗാനം"],
+            onStage: ["ഖിറാഅത്ത്", "കവിതാപാരായണം", "Arabic Song", "പ്രസംഗം മലയാളം", "മധുര മലയാളം", "സംഘഗാനം", "English Speech", "അറബി ഗാനം", "മലയാള ഗാനം"],
             offStage: ["Pencil Drawing", "Hand Writing"]
         },
         subjunior: {
-            onStage: ["മലയാള ഗാനം", "സംഘഗാനം", "ഖിറാഅത്ത്", "കഥ പറയൽ", "ബാങ്ക് വിളി", "മലയാള പ്രസംഗം"],
+            onStage: ["മലയാള ഗാനം", "സംഘഗാനം", "ഖിറാഅത്ത്", "കഥ പറയൽ", "അറബി ഗാനം", "ബാങ്ക് വിളി", "മലയാള പ്രസംഗം"],
             offStage: ["Coloring", "Poem Recitation"]
         },
         general: {
@@ -58,7 +106,7 @@ const defaultData = {
 
 let appData = JSON.parse(JSON.stringify(defaultData));
 let isAdmin = false;
-let currentPosterLayout = "m-classic-light";
+let currentPosterLayout = "scene-tree-art";
 let computedGrandTotals = {
     teamA: 0,
     teamB: 0,
