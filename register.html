@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Event Register & Matrix — EID-E IRSHAD 2K26</title>
     <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
-    
+
     <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
@@ -13,9 +13,8 @@
 
     <link rel="stylesheet" href="style.css">
     <style>
-        body { background: #f8fafc; color: #0f172a; font-family: 'Anek Malayalam', 'Montserrat', sans-serif; }
         .reg-header-bar {
-            background: #065f46;
+            background: linear-gradient(90deg, #064e3b, #047857);
             color: #fff;
             padding: 15px 20px;
             display: flex;
@@ -32,34 +31,36 @@
             margin: 15px 0 20px;
         }
         .stat-card {
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
             border-radius: 12px;
             padding: 14px;
             text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            box-shadow: var(--shadow-sm);
         }
-        .stat-card .num { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 900; color: #065f46; }
-        .stat-card .label { font-size: 0.75rem; font-weight: 700; color: #64748b; }
+        .stat-card .num { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 900; color: #059669; }
+        .stat-card .label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
         .table-responsive {
             width: 100%;
             overflow-x: auto;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
             border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            box-shadow: var(--shadow-sm);
             margin-bottom: 25px;
         }
         .matrix-reg-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; white-space: nowrap; }
-        .matrix-reg-table th, .matrix-reg-table td { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: center; }
-        .matrix-reg-table th { background: #f0fdf4; color: #065f46; font-weight: 900; font-family: 'Montserrat', 'Anek Malayalam', sans-serif; position: sticky; top: 0; z-index: 5; }
-        .matrix-reg-table td:nth-child(2) { text-align: left; font-weight: 800; position: sticky; left: 0; background: #ffffff; z-index: 4; border-right: 2px solid #065f46; }
-        .matrix-reg-table th:nth-child(2) { position: sticky; left: 0; background: #f0fdf4; z-index: 6; border-right: 2px solid #065f46; }
+        .matrix-reg-table th, .matrix-reg-table td { border: 1px solid rgba(100, 116, 139, 0.35); padding: 10px 14px; text-align: center; }
+        .matrix-reg-table th { background: rgba(6, 78, 59, 0.12); color: #064e3b; font-weight: 900; font-family: 'Montserrat', 'Anek Malayalam', sans-serif; position: sticky; top: 0; z-index: 5; }
+        [data-theme="dark"] .matrix-reg-table th { color: #fde047; }
+        .matrix-reg-table td:nth-child(2) { text-align: left; font-weight: 800; position: sticky; left: 0; background: var(--card-bg); z-index: 4; border-right: 2px solid #059669; }
+        .matrix-reg-table th:nth-child(2) { position: sticky; left: 0; z-index: 6; border-right: 2px solid #059669; }
         .tick-icon { color: #059669; font-weight: 900; font-size: 1.2rem; }
-        .admin-edit-section { background: #ffffff; border: 2px solid #065f46; border-radius: 14px; padding: 20px; margin-top: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
-        .student-row-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 15px; }
+        .admin-edit-section { background: var(--card-bg); border: 2px solid #059669; border-radius: 14px; padding: 20px; margin-top: 30px; box-shadow: var(--shadow-md); }
+        .student-row-box { background: rgba(255, 255, 255, 0.5); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px; margin-bottom: 15px; }
+        [data-theme="dark"] .student-row-box { background: rgba(2, 19, 14, 0.45); }
         .student-events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-top: 10px; }
-        .student-events-grid label { font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer; background: #ffffff; padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; color: #0f172a; }
+        .student-events-grid label { font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer; background: var(--card-bg); padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-color); }
         @media print {
             @page { size: landscape; margin: 10mm; }
             body { background: #fff !important; color: #000 !important; font-size: 9pt !important; }
@@ -67,7 +68,6 @@
             .table-responsive { overflow: visible !important; box-shadow: none !important; border: none !important; }
             .matrix-reg-table { border: 1px solid #000; width: 100% !important; }
             .matrix-reg-table th, .matrix-reg-table td { border: 1px solid #000; color: #000; padding: 6px !important; }
-            .matrix-reg-table td:nth-child(2), .matrix-reg-table th:nth-child(2) { position: static !important; background: transparent !important; border-right: 1px solid #000 !important; }
         }
     </style>
 </head>
@@ -83,32 +83,32 @@
 
     <div class="reg-header-bar">
         <div>
-            <span style="font-size: 0.7rem; font-weight: 800; color: #fbbf24; font-family: 'Montserrat', sans-serif;" id="headerTeamTitle">TEAM IZNIK - EVENT REGISTER</span>
+            <span style="font-size: 0.7rem; font-weight: 800; color: #fde047; font-family: 'Montserrat', sans-serif;" id="headerTeamTitle">TEAM IZNIK - EVENT REGISTER</span>
             <h2 style="margin: 0; font-weight: 900; font-family: 'Montserrat', sans-serif;">STAGE & OFFSTAGE</h2>
         </div>
-        <div style="display: flex; gap: 8px; align-items: center;">
-            <select id="teamSelectTab" class="form-control" style="padding: 6px 12px; font-weight: 800; background:#fff; color:#0f172a;" onchange="renderRegistrationMatrix()">
-                <option value="teamA">🔴 Team ZELLIJ</option>
-                <option value="teamB" selected>🔵 Team IZNIK</option>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <select id="teamSelectTab" class="form-control" style="padding: 6px 12px; font-weight: 800; width: auto;" onchange="renderRegistrationMatrix()">
+                <option value="teamA">🔵 Team ZELLIJ</option>
+                <option value="teamB" selected>🟣 Team IZNIK</option>
             </select>
-            <button class="back-home-btn" onclick="openAdminLoginModal()" style="background:#fbbf24; color:#0f172a; border:none; padding:8px 14px; border-radius:6px; font-weight:900; cursor:pointer; margin:0;" id="adminLoginBtn">🔐 Admin</button>
-            <button class="back-home-btn" onclick="location.href='index.html'" style="background:#059669; color:#fff; border:none; padding:8px 14px; border-radius:6px; font-weight:900; cursor:pointer; margin:0;">Back</button>
+            <button class="back-home-btn" onclick="openAdminLoginModal()" style="background:#fbbf24; color:#0f172a; border:none; padding:8px 14px; border-radius:6px; font-weight:900; cursor:pointer;" id="adminLoginBtn">🔐 Admin</button>
+            <button class="back-home-btn" onclick="location.href='index.html'" style="background:#059669; color:#fff; border:none; padding:8px 14px; border-radius:6px; font-weight:900; cursor:pointer;">Back</button>
         </div>
     </div>
 
     <div class="container" style="max-width: 1250px; margin: 20px auto;">
-        <div style="font-size: 0.85rem; color: #475569; margin-bottom: 8px;">വിഭാഗം മാറ്റി പേരുകളും ടിക്ക് മാർക്കുകളും കാണാം.</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">വിഭാഗം മാറ്റി പേരുകളും ടിക്ക് മാർക്കുകളും കാണാം.</div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 15px;">
             <div style="flex: 1; min-width: 250px;">
-                <input type="text" id="studentSearchInput" class="form-control" placeholder="പേര് തിരയുക..." style="padding: 10px 14px; font-weight: 700; background:#fff;" oninput="renderRegistrationMatrix()">
+                <input type="text" id="studentSearchInput" class="form-control" placeholder="പേര് തിരയുക..." style="padding: 10px 14px; font-weight: 700;" oninput="renderRegistrationMatrix()">
             </div>
             <button class="prog-add-btn" style="background:#065f46; color:#fff; border:none; padding: 10px 20px; font-weight:900; border-radius:8px; cursor:pointer;" onclick="window.print()">Print / PDF</button>
         </div>
 
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
             <span style="font-weight: 900; font-size: 0.95rem;">ലിസ്റ്റ്:</span>
-            <select id="regListSelectTab" class="form-control" style="font-weight: 800; padding: 8px 14px; max-width: 250px; background:#fff;" onchange="onListDropdownChange()">
+            <select id="regListSelectTab" class="form-control" style="font-weight: 800; padding: 8px 14px; max-width: 260px;" onchange="onListDropdownChange()">
                 <option value="senior_onStage">Senior Stage</option>
                 <option value="senior_offStage">Senior Off-Stage</option>
                 <option value="junior_onStage">Junior Stage</option>
@@ -117,8 +117,6 @@
                 <option value="subjunior_offStage">Sub Junior Off-Stage</option>
                 <option value="general_onStage">General Stage</option>
                 <option value="general_offStage">General Off-Stage</option>
-                <option value="senior_sports">Senior Sports</option>
-                <option value="junior_sports">Junior Sports</option>
             </select>
         </div>
 
@@ -129,7 +127,7 @@
         </div>
 
         <div style="font-weight:900; margin-bottom:4px; font-family:'Montserrat',sans-serif;">മത്സരങ്ങളുടെ ലിസ്റ്റ്</div>
-        <div style="font-size:0.75rem; color:#64748b; margin-bottom:8px;">ലിസ്റ്റ് തയ്യാറാണ്.</div>
+        <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px;">ലിസ്റ്റ് തയ്യാറാണ്.</div>
 
         <div class="table-responsive">
             <table class="matrix-reg-table" id="registrationMatrixTable">
@@ -139,9 +137,9 @@
         </div>
 
         <div class="admin-only admin-edit-section" data-display="block">
-            <h3 style="margin:0 0 6px; font-weight:900; color:#065f46;">Admin Dashboard</h3>
-            <p style="font-size:0.78rem; color:#64748b; margin-bottom:12px;">ലിസ്റ്റ് തിരഞ്ഞെടുക്കുക, പേരുകൾ, മത്സരങ്ങൾ, ടിക്ക് മാർക്കുകൾ എന്നിവ തിരുത്തി Save All Changes അമർത്തുക.</p>
-            
+            <h3 style="margin:0 0 6px; font-weight:900; color:#059669;">Admin Dashboard</h3>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;">ലിസ്റ്റ് തിരഞ്ഞെടുക്കുക, പേരുകൾ, മത്സരങ്ങൾ, ടിക്ക് മാർക്കുകൾ എന്നിവ തിരുത്തി Save All Changes അമർത്തുക.</p>
+
             <div class="form-group" style="max-width:280px; margin-bottom:15px;">
                 <label style="font-weight:800; font-size:0.8rem;">തിരഞ്ഞെടുക്കേണ്ട ലിസ്റ്റ്:</label>
                 <select id="adminListSelectTab" class="form-control" style="font-weight:800;" onchange="syncAdminDropdownToMain()">
@@ -153,8 +151,6 @@
                     <option value="subjunior_offStage">Sub Junior Off-Stage</option>
                     <option value="general_onStage">General Stage</option>
                     <option value="general_offStage">General Off-Stage</option>
-                    <option value="senior_sports">Senior Sports</option>
-                    <option value="junior_sports">Junior Sports</option>
                 </select>
             </div>
 
@@ -177,7 +173,6 @@
         </div>
     </div>
 
-    <!-- Admin Login Modal -->
     <div id="adminLoginModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeAdminLoginModal()">&times;</span>
@@ -199,7 +194,7 @@
             setTimeout(() => {
                 if (!appData.registrations) appData.registrations = {};
                 renderRegistrationMatrix();
-            }, 500);
+            }, 400);
         });
 
         function getActiveFilters() {
@@ -225,7 +220,7 @@
 
         function renderRegistrationMatrix() {
             const { teamKey, catKey, secKey } = getActiveFilters();
-            
+
             if (document.getElementById("headerTeamTitle")) {
                 document.getElementById("headerTeamTitle").textContent = teamKey === 'teamA' ? "TEAM ZELLIJ - EVENT REGISTER" : "TEAM IZNIK - EVENT REGISTER";
             }
@@ -238,7 +233,7 @@
             if (searchVal) students = students.filter(s => s.toLowerCase().includes(searchVal));
 
             const progs = normalizeProgramsData(appData.programs);
-            if (!progs[catKey]) progs[catKey] = { onStage: [], offStage: [], sports: [] };
+            if (!progs[catKey]) progs[catKey] = { onStage: [], offStage: [] };
             const sectionEvents = progs[catKey][secKey] || [];
 
             if (document.getElementById("statStudentsCount")) document.getElementById("statStudentsCount").textContent = students.length;
@@ -261,7 +256,7 @@
             const bodyRow = document.getElementById("matrixBodyRow");
             if (bodyRow) {
                 if (students.length === 0) {
-                    bodyRow.innerHTML = `<tr><td colspan="${sectionEvents.length + 2}" style="padding:25px; color:#64748b;">ഈ വിഭാഗത്തിൽ വിദ്യാർത്ഥികൾ ആരുമില്ല.</td></tr>`;
+                    bodyRow.innerHTML = `<tr><td colspan="${sectionEvents.length + 2}" style="padding:25px; color:var(--text-muted);">ഈ വിഭാഗത്തിൽ വിദ്യാർത്ഥികൾ ആരുമില്ല.</td></tr>`;
                 } else {
                     let bHtml = "";
                     students.forEach((stName, idx) => {
@@ -270,7 +265,7 @@
                         sectionEvents.forEach(ev => {
                             const isChecked = regMap[cleanName] && regMap[cleanName].includes(ev);
                             if (isChecked) totalTicksCount++;
-                            bHtml += `<td>${isChecked ? '<span class="tick-icon">✔</span>' : '<span style="color:#cbd5e1;">—</span>'}</td>`;
+                            bHtml += `<td>${isChecked ? '<span class="tick-icon">✔</span>' : '<span style="opacity:0.4;">—</span>'}</td>`;
                         });
                         bHtml += `</tr>`;
                     });
@@ -285,23 +280,21 @@
         function renderAdminDashboard(students, sectionEvents, regMap, catKey, secKey) {
             const container = document.getElementById("adminStudentEditorContainer");
             const eventsCont = document.getElementById("adminEventsListContainer");
-            if (!container || !eventsCont) return;
-
-            if (!isAdmin) return;
+            if (!container || !eventsCont || !isAdmin) return;
 
             let evHtml = "";
             sectionEvents.forEach((evName, idx) => {
                 evHtml += `
-                    <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:6px 12px; border:1px solid #cbd5e1; border-radius:6px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); padding:6px 12px; border:1px solid var(--border-color); border-radius:6px;">
                         <span>${evName}</span>
-                        <button type="button" class="btn-action-sm" style="background:#dc2626; color:#fff; border:none; padding:3px 8px; border-radius:4px; cursor:pointer;" onclick="removeEventFromSection('${catKey}', '${secKey}', ${idx})">Remove</button>
+                        <button type="button" class="btn-action-sm" style="background:#dc2626; color:#fff;" onclick="removeEventFromSection('${catKey}', '${secKey}', ${idx})">Remove</button>
                     </div>
                 `;
             });
-            eventsCont.innerHTML = evHtml || "<span style='font-size:0.75rem; color:#64748b;'>മത്സരങ്ങളൊന്നും ചേർത്തിട്ടില്ല.</span>";
+            eventsCont.innerHTML = evHtml || "<span style='font-size:0.75rem; color:var(--text-muted);'>മത്സരങ്ങളൊന്നും ചേർത്തിട്ടില്ല.</span>";
 
             if (students.length === 0) {
-                container.innerHTML = "<p style='color:#64748b; font-size:0.8rem;'>ഈ വിഭാഗത്തിൽ വിദ്യാർത്ഥികളില്ല.</p>";
+                container.innerHTML = "<p style='color:var(--text-muted); font-size:0.8rem;'>ഈ വിഭാഗത്തിൽ വിദ്യാർത്ഥികളില്ല.</p>";
                 return;
             }
 
@@ -325,7 +318,7 @@
                     <div class="student-row-box">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                             <strong style="font-family:'Montserrat',sans-serif; font-size:0.88rem;">${idx + 1}. ${stName}</strong>
-                            <button type="button" class="btn-action-sm" style="background:#dc2626; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer;" onclick="removeStudentFromTeam('${cleanName}')">Remove</button>
+                            <button type="button" class="btn-action-sm" style="background:#dc2626; color:#fff;" onclick="removeStudentFromTeam('${cleanName}')">Remove</button>
                         </div>
                         <div class="student-events-grid">${checkboxesHtml}</div>
                     </div>
@@ -344,7 +337,7 @@
             let cloned = JSON.parse(JSON.stringify(appData));
             let progsObj = normalizeProgramsData(cloned.programs);
 
-            if (!progsObj[catKey]) progsObj[catKey] = { onStage: [], offStage: [], sports: [] };
+            if (!progsObj[catKey]) progsObj[catKey] = { onStage: [], offStage: [] };
             if (!progsObj[catKey][secKey]) progsObj[catKey][secKey] = [];
 
             if (!progsObj[catKey][secKey].includes(evName)) {
@@ -404,13 +397,12 @@
             if (!appData.registrations) appData.registrations = {};
             if (!appData.registrations[teamKey]) appData.registrations[teamKey] = {};
             if (!appData.registrations[teamKey][catKey]) appData.registrations[teamKey][catKey] = {};
-            
+
             let existingCatMap = appData.registrations[teamKey][catKey];
 
             students.forEach((stName, idx) => {
                 const cleanName = stName.replace(/(\(C\)|\(Vc\))/g, "").trim();
                 const checkedBoxes = document.querySelectorAll(`.reg_chk_${idx}:checked`);
-                
                 const progs = normalizeProgramsData(appData.programs);
                 const currentSecEvents = progs[catKey][secKey] || [];
 
@@ -425,8 +417,6 @@
             });
 
             let cloned = JSON.parse(JSON.stringify(appData));
-            if (!cloned.registrations) cloned.registrations = {};
-            if (!cloned.registrations[teamKey]) cloned.registrations[teamKey] = {};
             cloned.registrations[teamKey][catKey] = existingCatMap;
 
             saveAppData(false, cloned, () => {
