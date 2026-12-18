@@ -6,7 +6,6 @@
     <title>Teams & Student Rosters — EID-E IRSHAD 2K26</title>
     <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
@@ -43,7 +42,7 @@
         </div>
     </div>
 
-    <div class="container">
+    <div class="container" style="margin-top:14px;">
         <h1 class="page-title">ടീമുകളും അംഗങ്ങളും & പോയിന്റുകളും</h1>
         <p class="page-subtitle">Team ZELLIJ, Team IZNIK അംഗങ്ങളുടെ വ്യക്തിഗത പോയിന്റുകൾ</p>
         <div id="teamsRosterContainer"></div>
@@ -54,10 +53,8 @@
             <span class="close-btn" onclick="closeAdminLoginModal()">&times;</span>
             <h3 style="margin: 0 0 12px; font-weight: 900; color: var(--accent-gold);">🔐 Admin Login</h3>
             <div class="form-group">
-                <label>Admin Email:</label>
-                <input type="email" id="adminEmailInput" class="form-control" placeholder="admin@irshad.com" style="margin-bottom:10px;">
-                <label>Password:</label>
-                <input type="password" id="adminPassInput" class="form-control" placeholder="പാസ്‌വേഡ് നൽകുക">
+                <label>Admin Email:</label><input type="email" id="adminEmailInput" class="form-control" placeholder="admin@irshad.com" style="margin-bottom:10px;">
+                <label>Password:</label><input type="password" id="adminPassInput" class="form-control" placeholder="പാസ്‌വേഡ് നൽകുക">
             </div>
             <button class="btn-submit" onclick="submitAdminLogin()">Login</button>
         </div>
@@ -70,7 +67,7 @@
             renderTeamsRosterWithPoints();
         });
 
-        function stripChessAndRole(rawName) {
+        function normalizeComparableName(rawName) {
             return String(rawName || "")
                 .replace(/^\d+\.\s*/, "")
                 .replace(/(\(C\)|\(Vc\)|\(VC\)|\(c\)|\(vc\))/g, "")
@@ -79,18 +76,20 @@
         }
 
         function calculateStudentPointsAndMedals(studentFullName) {
-            const cleanTargetName = stripChessAndRole(studentFullName);
+            const cleanTargetName = normalizeComparableName(studentFullName);
             let totalPts = 0, goldCount = 0, silverCount = 0, bronzeCount = 0;
             const results = Array.isArray(appData.results) ? appData.results : [];
 
             results.forEach(res => {
-                const w1 = stripChessAndRole(res.win1Name);
-                const w2 = stripChessAndRole(res.win2Name);
-                const w3 = stripChessAndRole(res.win3Name);
+                if (!res || !cleanTargetName) return;
+                const w1 = normalizeComparableName(res.win1Name);
+                const w2 = normalizeComparableName(res.win2Name);
+                const w3 = normalizeComparableName(res.win3Name);
                 const ptsMap = getPointsMapForProgram(res.program);
-                if (cleanTargetName && w1 === cleanTargetName) { totalPts += ptsMap[1]; goldCount++; }
-                if (cleanTargetName && w2 === cleanTargetName) { totalPts += ptsMap[2]; silverCount++; }
-                if (cleanTargetName && w3 === cleanTargetName) { totalPts += ptsMap[3]; bronzeCount++; }
+
+                if (w1 && w1 === cleanTargetName) { totalPts += ptsMap[1]; goldCount++; }
+                if (w2 && w2 === cleanTargetName) { totalPts += ptsMap[2]; silverCount++; }
+                if (w3 && w3 === cleanTargetName && ptsMap[3] > 0) { totalPts += ptsMap[3]; bronzeCount++; }
             });
 
             return { totalPts, goldCount, silverCount, bronzeCount };
