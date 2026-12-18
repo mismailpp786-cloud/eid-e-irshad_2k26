@@ -13,7 +13,7 @@ if (!firebase.apps.length) {
 const db = firebase.firestore();
 const auth = firebase.auth();
 
-const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v6";
+const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v7";
 
 const defaultData = {
     teams: {
@@ -199,10 +199,11 @@ function applyCloudPayload(cloudData) {
     if (!cloudData || typeof cloudData !== "object") return;
     const remoteTs = Number(cloudData.updatedAt) || 0;
     const localTs = Number(appData.updatedAt) || 0;
-    const remoteResults = Array.isArray(cloudData.results) ? cloudData.results : (cloudData.results ? Object.values(cloudData.results) : []);
+    const remoteResults = Array.isArray(cloudData.results)
+        ? cloudData.results
+        : (cloudData.results ? Object.values(cloudData.results) : []);
     const localResults = Array.isArray(appData.results) ? appData.results : [];
 
-    // Avoid regressing newer local edits before Firestore confirms
     if (remoteTs < localTs && Date.now() - lastCloudSyncAt < 15000 && localResults.length >= remoteResults.length) {
         return;
     }
@@ -257,7 +258,6 @@ function refreshAllPageViews() {
     if (typeof renderTeamsRosterWithPoints === "function") renderTeamsRosterWithPoints();
 }
 
-// Recompute matrixScores strictly from published results while preserving manual cells without a result
 function syncMatrixScoresFromResults(dataObj) {
     if (!dataObj || typeof dataObj !== "object") return;
     if (!dataObj.matrixScores || typeof dataObj.matrixScores !== "object") {
@@ -265,11 +265,9 @@ function syncMatrixScoresFromResults(dataObj) {
     }
 
     const results = Array.isArray(dataObj.results) ? dataObj.results : [];
-    const resultCellKeys = new Set();
-
-    // Deduplicate by category + normalized program (newest first)
     const seen = new Set();
     const deduped = [];
+
     results.forEach((res) => {
         if (!res || !res.program) return;
         const cKey = normalizeCategoryKey(res.category);
@@ -281,22 +279,10 @@ function syncMatrixScoresFromResults(dataObj) {
     });
     dataObj.results = deduped;
 
-    // Clear stale auto-synced entries for result cells, then rebuild accurately
-    Object.keys(dataObj.matrixScores).forEach((k) => {
-        const parts = k.split("__");
-        if (parts.length >= 2) {
-            const cKey = normalizeCategoryKey(parts[0]);
-            const pNorm = normalizeProgName(parts.slice(1).join("__"));
-            const hasResult = deduped.some((r) => normalizeCategoryKey(r.category) === cKey && normalizeProgName(r.program) === pNorm);
-            if (hasResult) delete dataObj.matrixScores[k];
-        }
-    });
-
+    const nextMatrix = {};
     deduped.forEach((res) => {
         const cKey = normalizeCategoryKey(res.category);
         const cellKey = buildCellKey(cKey, res.program);
-        resultCellKeys.add(cellKey);
-
         const ptsMap = getPointsMapForProgram(res.program);
         const teamA = [];
         const teamB = [];
@@ -311,8 +297,22 @@ function syncMatrixScoresFromResults(dataObj) {
             (resolveTeamKey(res.win3Team || res.team3) === "teamA" ? teamA : teamB).push(ptsMap[3]);
         }
 
-        dataObj.matrixScores[cellKey] = { teamA, teamB };
+        nextMatrix[cellKey] = { teamA, teamB };
     });
+
+    Object.keys(dataObj.matrixScores).forEach((k) => {
+        if (!nextMatrix[k]) {
+            const entry = dataObj.matrixScores[k];
+            if (entry && (Array.isArray(entry.teamA) || Array.isArray(entry.teamB))) {
+                nextMatrix[k] = {
+                    teamA: Array.isArray(entry.teamA) ? entry.teamA.map(Number).filter(n => Number.isFinite(n) && n > 0) : [],
+                    teamB: Array.isArray(entry.teamB) ? entry.teamB.map(Number).filter(n => Number.isFinite(n) && n > 0) : []
+                };
+            }
+        }
+    });
+
+    dataObj.matrixScores = nextMatrix;
 }
 
 function recalculateLiveScoresFromResults(dataObj) {
@@ -422,6 +422,22 @@ function getPointsMapForProgram(progName) {
 function getProgramScoresForCell(catKey, progName) {
     const cKey = normalizeCategoryKey(catKey);
     const cellKey = buildCellKey(cKey, progName);
+    const results = Array.isArray(appData.results) ? appData.results : [];
+    const targetProg = normalizeProgName(progName);
+
+    const matchingResults = results.filter(
+        res => res && res.program && normalizeCategoryKey(res.category) === cKey && normalizeProgName(res.program) === targetProg
+    );
+
+    if (matchingResults.length > 0) {
+        const res = matchingResults[0];
+        const ptsMap = getPointsMapForProgram(res.program);
+        const teamAScores = [], teamBScores = [];
+        if (res.win1Name && String(res.win1Name).trim()) (resolveTeamKey(res.win1Team || res.team1) === "teamA" ? teamAScores : teamBScores).push(ptsMap[1]);
+        if (res.win2Name && String(res.win2Name).trim()) (resolveTeamKey(res.win2Team || res.team2) === "teamA" ? teamAScores : teamBScores).push(ptsMap[2]);
+        if (res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) (resolveTeamKey(res.win3Team || res.team3) === "teamA" ? teamAScores : teamBScores).push(ptsMap[3]);
+        return { teamA: teamAScores, teamB: teamBScores };
+    }
 
     if (appData.matrixScores && appData.matrixScores[cellKey]) {
         const m = appData.matrixScores[cellKey];
@@ -431,20 +447,7 @@ function getProgramScoresForCell(catKey, progName) {
         };
     }
 
-    const teamAScores = [], teamBScores = [];
-    const results = Array.isArray(appData.results) ? appData.results : [];
-    const targetProg = normalizeProgName(progName);
-
-    results.forEach(res => {
-        if (!res || !res.program) return;
-        if (normalizeCategoryKey(res.category) === cKey && normalizeProgName(res.program) === targetProg) {
-            const ptsMap = getPointsMapForProgram(res.program);
-            if (res.win1Name && String(res.win1Name).trim()) (resolveTeamKey(res.win1Team || res.team1) === "teamA" ? teamAScores : teamBScores).push(ptsMap[1]);
-            if (res.win2Name && String(res.win2Name).trim()) (resolveTeamKey(res.win2Team || res.team2) === "teamA" ? teamAScores : teamBScores).push(ptsMap[2]);
-            if (res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) (resolveTeamKey(res.win3Team || res.team3) === "teamA" ? teamAScores : teamBScores).push(ptsMap[3]);
-        }
-    });
-    return { teamA: teamAScores, teamB: teamBScores };
+    return { teamA: [], teamB: [] };
 }
 
 function calculateAndDisplayHomeScores() {
@@ -481,7 +484,6 @@ function calculateAndDisplayHomeScores() {
         }
     });
 
-    // Add only manual matrixScores entries that do NOT correspond to a published result
     if (appData.matrixScores && typeof appData.matrixScores === "object") {
         Object.keys(appData.matrixScores).forEach(k => {
             const parts = k.split("__");
