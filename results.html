@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Results & Posters — EID-E IRSHAD 2K26</title>
-    <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
@@ -18,7 +18,7 @@
 
         .layout-picker-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
             gap: 6px;
             margin-bottom: 12px;
         }
@@ -30,15 +30,13 @@
             font-size: 0.68rem;
             cursor: pointer;
             color: #fff;
-            background: #064e3b;
         }
         .model-select-btn.active-model {
             border-color: #fbbf24;
             box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.65);
         }
 
-        /* Exact 1:1 Poster Frame using the original uploaded image as locked background */
-        .exact-poster-frame {
+        .poster-frame-1x1 {
             width: 100%;
             max-width: 420px;
             aspect-ratio: 1 / 1;
@@ -46,111 +44,84 @@
             overflow: hidden;
             border-radius: 10px;
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
-            background-color: #f5f1e6;
-            background-position: center;
-            background-size: 100% 100%;
-            background-repeat: no-repeat;
+            user-select: none;
         }
         .saved-poster-box { max-width: 100%; }
 
-        .exact-poster-bg-img {
+        .poster-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 2;
+        }
+
+        .poster-custom-bg {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center;
             z-index: 1;
             pointer-events: none;
-            user-select: none;
         }
 
-        /* Minimal transparent overlay slots — NO background color change */
-        .poster-overlay-layer {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
-
-        .ov-res-no {
-            position: absolute;
-            top: 15%;
-            right: 7%;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 1.05rem;
+        .eid-mini-logo {
+            display: inline-block;
+            background: #ffffff;
             color: #0f172a;
-            text-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
-        }
-
-        .ov-meta-box {
-            position: absolute;
-            top: 28%;
-            left: 7%;
-            width: 54%;
-            text-align: left;
-        }
-        .ov-category {
+            border: 2px solid #0f172a;
+            border-radius: 7px;
+            padding: 2px 7px;
             font-family: 'Montserrat', sans-serif;
             font-weight: 900;
             font-size: 0.68rem;
-            letter-spacing: 0.6px;
-            color: #0f172a;
-            text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+            line-height: 1.05;
         }
-        .ov-program {
-            font-family: 'Anek Malayalam', 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 1.05rem;
-            line-height: 1.15;
-            color: #0f172a;
-            text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
-            margin-top: 2px;
-        }
-
-        .ov-winners-box {
-            position: absolute;
-            top: 43%;
-            left: 7%;
-            width: 56%;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .ov-win-row {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.12;
-        }
-        .ov-win-name {
-            font-family: 'Anek Malayalam', 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 0.82rem;
-            color: #0f172a;
-            text-shadow: 0 0 6px rgba(255, 255, 255, 0.92);
-        }
-        .ov-win-team {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
-            font-size: 0.6rem;
-            color: #334155;
-            text-shadow: 0 0 5px rgba(255, 255, 255, 0.92);
-        }
-
-        /* Contrast helper only for dark reference backgrounds */
-        .exact-poster-frame.dark-bg .ov-res-no,
-        .exact-poster-frame.dark-bg .ov-category,
-        .exact-poster-frame.dark-bg .ov-program,
-        .exact-poster-frame.dark-bg .ov-win-name {
+        .eid-mini-ribbon {
+            display: block;
+            background: #dc2626;
             color: #ffffff;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+            font-size: 0.44rem;
+            font-weight: 800;
+            text-align: center;
+            border-radius: 3px;
+            margin-top: 2px;
+            padding: 1px 4px;
         }
-        .exact-poster-frame.dark-bg .ov-win-team {
-            color: #fde68a;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+        .mal-calli-badge {
+            font-family: 'Anek Malayalam', sans-serif;
+            font-weight: 900;
+            font-size: 0.72rem;
+            line-height: 1.05;
         }
+
+        /* 10 Built-in Distinct Poster Themes */
+        .pm-tree-art { background: linear-gradient(180deg, #faf8f2 0%, #f0ece1 100%); color: #0f172a; }
+        .pm-leaves-pills { background: linear-gradient(160deg, #f9f7f2 0%, #ecfdf5 100%); color: #0f172a; }
+        .pm-orange-medals { background: linear-gradient(180deg, #ea580c 0%, #ea580c 24%, #fbf8f1 24%, #fbf8f1 91%, #ea580c 91%); color: #0f172a; }
+        .pm-teal-01 { background: #ffffff; color: #0f172a; border: 3px solid #0f766e; }
+        .pm-purple-vert { background: linear-gradient(180deg, #ffffff 0%, #ffffff 81%, #581c87 81%); color: #0f172a; }
+        .pm-blue-total { background: radial-gradient(circle at 80% 20%, #1d4ed8 0%, #0f172a 78%); color: #ffffff; }
+        .pm-lavender { background: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 55%, #7c3aed 100%); color: #0f172a; }
+        .pm-red-nib { background: linear-gradient(145deg, #dc2626 0%, #991b1b 100%); color: #ffffff; }
+        .pm-dark-gold { background: #18181b; color: #ffffff; border: 2px solid #fbbf24; }
+        .pm-pink-clean { background: linear-gradient(180deg, #fdf2f8 0%, #ffffff 100%); color: #0f172a; border: 3px solid #db2777; }
+
+        .pm-win-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 11px;
+            border-radius: 9px;
+            font-weight: 900;
+            font-size: 0.84rem;
+        }
+        .pm-light-card { background: rgba(255, 255, 255, 0.88); border-left: 4px solid #0f766e; color: #0f172a; }
+        .pm-dark-card { background: rgba(255, 255, 255, 0.14); border-left: 4px solid #fbbf24; color: #ffffff; }
 
         .pub-poster-card {
             background: var(--card-bg);
@@ -194,9 +165,8 @@
 
     <div class="container">
         <h1 class="page-title">പ്രസിദ്ധീകരിച്ച ഫലങ്ങൾ & പോസ്റ്ററുകൾ</h1>
-        <p class="page-subtitle">ഒറിജിനൽ പോസ്റ്റർ ബാക്ക്ഗ്രൗണ്ടിൽ പേരും വിവരങ്ങളും മാത്രം മാറ്റി പ്രസിദ്ധീകരിക്കാം</p>
+        <p class="page-subtitle">പോസ്റ്ററുകൾ കണ്ട് നേരിട്ട് സേവ് ചെയ്യാം, വാട്സാപ്പ് സ്റ്റാറ്റസ്/ഷെയർ ചെയ്യാം</p>
 
-        <!-- Admin Only Builder -->
         <div class="builder-section" id="studioBuilderSection">
             <h3 style="margin: 0 0 12px; font-family:'Montserrat',sans-serif; font-size:1.05rem; font-weight:900; color:var(--accent-gold);">
                 🛠️ Poster Design & Result Publisher
@@ -205,23 +175,23 @@
             <div class="builder-grid">
                 <div>
                     <div class="form-group">
-                        <label>റെഫറൻസ് പോസ്റ്റർ മോഡൽ തിരഞ്ഞെടുക്കുക:</label>
-                        <div class="layout-picker-grid" id="posterModelButtons">
-                            <button type="button" class="model-select-btn active-model" onclick="selectPosterModel('model-1', this)">1. Tree Model</button>
-                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-2', this)">2. Leaves Model</button>
-                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-3', this)">3. Orange Model</button>
-                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-4', this)">4. Teal 01</button>
-                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-5', this)">5. Purple Model</button>
-                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-6', this)">6. Blue Score</button>
-                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-7', this)">7. Lavender</button>
-                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-8', this)">8. Red Nib</button>
-                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-9', this)">9. Dark Gold</button>
-                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-10', this)">10. Pink Frame</button>
+                        <label>പോസ്റ്റർ മോഡൽ തിരഞ്ഞെടുക്കുക:</label>
+                        <div class="layout-picker-grid">
+                            <button type="button" class="model-select-btn active-model" style="background:#5c3a21;" onclick="selectPosterModel('pm-tree-art', this)">1. Tree & Art</button>
+                            <button type="button" class="model-select-btn" style="background:#15803d;" onclick="selectPosterModel('pm-leaves-pills', this)">2. Leaves & Pills</button>
+                            <button type="button" class="model-select-btn" style="background:#ea580c;" onclick="selectPosterModel('pm-orange-medals', this)">3. Orange Medals</button>
+                            <button type="button" class="model-select-btn" style="background:#0f766e;" onclick="selectPosterModel('pm-teal-01', this)">4. Teal 01</button>
+                            <button type="button" class="model-select-btn" style="background:#581c87;" onclick="selectPosterModel('pm-purple-vert', this)">5. Purple Vert</button>
+                            <button type="button" class="model-select-btn" style="background:#1d4ed8;" onclick="selectPosterModel('pm-blue-total', this)">6. Blue Score</button>
+                            <button type="button" class="model-select-btn" style="background:#7c3aed;" onclick="selectPosterModel('pm-lavender', this)">7. Lavender</button>
+                            <button type="button" class="model-select-btn" style="background:#c8281e;" onclick="selectPosterModel('pm-red-nib', this)">8. Red Nib</button>
+                            <button type="button" class="model-select-btn" style="background:#18181b;" onclick="selectPosterModel('pm-dark-gold', this)">9. Dark Gold</button>
+                            <button type="button" class="model-select-btn" style="background:#db2777;" onclick="selectPosterModel('pm-pink-clean', this)">10. Pink Clean</button>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>അല്ലെങ്കിൽ സ്വന്തം ഒറിജിനൽ പോസ്റ്റർ ഇമേജ് അപ്‌ലോഡ് ചെയ്യുക (മാറ്റമില്ലാതെ):</label>
+                        <label>സ്വന്തം ബാക്ക്ഗ്രൗണ്ട് ഇമേജ് ചേർക്കാൻ (ഓപ്ഷണൽ):</label>
                         <input type="file" id="customBgFileInput" accept="image/*" class="form-control" onchange="handleCustomBgUpload(this)">
                     </div>
 
@@ -284,8 +254,8 @@
                 </div>
 
                 <div class="poster-preview-wrapper">
-                    <span style="font-size:0.7rem; font-weight:800; color:var(--text-muted); margin-bottom:8px;">📱 LIVE POSTER PREVIEW (ORIGINAL BG LOCKED)</span>
-                    <div id="posterCanvas" class="exact-poster-frame"></div>
+                    <span style="font-size:0.7rem; font-weight:800; color:var(--text-muted); margin-bottom:8px;">📱 LIVE POSTER PREVIEW (1:1)</span>
+                    <div id="posterCanvas" class="poster-frame-1x1 pm-tree-art"></div>
                 </div>
             </div>
         </div>
@@ -309,20 +279,14 @@
     <footer>&copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM</footer>
     <script src="app.js"></script>
     <script>
-        const POSTER_MODELS = {
-            "model-1": { src: "./posters/model-1.jpg", dark: false },
-            "model-2": { src: "./posters/model-2.png", dark: false },
-            "model-3": { src: "./posters/model-3.jpg", dark: false },
-            "model-4": { src: "./posters/model-4.jpg", dark: false },
-            "model-5": { src: "./posters/model-5.jpg", dark: false },
-            "model-6": { src: "./posters/model-6.jpg", dark: true },
-            "model-7": { src: "./posters/model-7.jpg", dark: false },
-            "model-8": { src: "./posters/model-8.jpg", dark: true },
-            "model-9": { src: "./posters/model-9.jpg", dark: true },
-            "model-10": { src: "./posters/model-10.jpg", dark: false }
-        };
+        const VALID_MODEL_CLASSES = [
+            "pm-tree-art", "pm-leaves-pills", "pm-orange-medals", "pm-teal-01",
+            "pm-purple-vert", "pm-blue-total", "pm-lavender", "pm-red-nib",
+            "pm-dark-gold", "pm-pink-clean"
+        ];
+        const DARK_MODEL_CLASSES = ["pm-blue-total", "pm-red-nib", "pm-dark-gold"];
 
-        let activeModelKey = "model-1";
+        let activeModelClass = "pm-tree-art";
         let customUploadedBgDataUrl = "";
 
         const EXACT_CATEGORY_PROGRAMS = {
@@ -344,34 +308,52 @@
             }
         };
 
-        function buildExactPosterHtml(res) {
-            const modelKey = res.modelKey && POSTER_MODELS[res.modelKey] ? res.modelKey : "model-1";
-            const modelInfo = POSTER_MODELS[modelKey];
-            const bgSrc = res.customBgDataUrl || modelInfo.src;
-            const darkClass = modelInfo.dark ? "dark-bg" : "";
+        function resolveModelClass(res) {
+            if (res.modelKey && VALID_MODEL_CLASSES.includes(res.modelKey)) return res.modelKey;
+            if (res.themeClass && VALID_MODEL_CLASSES.includes(res.themeClass)) return res.themeClass;
+            return "pm-tree-art";
+        }
 
+        function buildPosterContentHtml(res) {
+            const modelCls = resolveModelClass(res);
+            const isDark = DARK_MODEL_CLASSES.includes(modelCls) && !res.customBgDataUrl;
+            const cardCls = isDark ? "pm-dark-card" : "pm-light-card";
             const t1 = res.win1Name ? (resolveTeamKey(res.win1Team) === "teamB" ? "IZNIK" : "ZELLIJ") : "";
             const t2 = res.win2Name ? (resolveTeamKey(res.win2Team) === "teamB" ? "IZNIK" : "ZELLIJ") : "";
             const t3 = res.win3Name ? (resolveTeamKey(res.win3Team) === "teamB" ? "IZNIK" : "ZELLIJ") : "";
 
-            return {
-                darkClass,
-                html: `
-                    <img src="${bgSrc}" alt="Poster Background" class="exact-poster-bg-img" crossorigin="anonymous">
-                    <div class="poster-overlay-layer">
-                        <div class="ov-res-no">${res.resNo || "01"}</div>
-                        <div class="ov-meta-box">
-                            <div class="ov-category">${res.categoryLabel || res.category || "SENIOR"}</div>
-                            <div class="ov-program">${res.program || ""}</div>
+            const bgImgTag = res.customBgDataUrl
+                ? `<img src="${res.customBgDataUrl}" alt="BG" class="poster-custom-bg">`
+                : "";
+
+            return `
+                ${bgImgTag}
+                <div class="poster-inner" style="${res.customBgDataUrl ? "background:rgba(0,0,0,0.28); color:#fff;" : ""}">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <span class="eid-mini-logo">EID-E<br>IRSHAD<span class="eid-mini-ribbon">Campus Fiesta 2k26</span></span>
+                            <span class="mal-calli-badge" style="color:${isDark || res.customBgDataUrl ? "#fde047" : "#0f766e"};">സർഗ്ഗാത്മകത<br>പൂക്കുന്നു</span>
                         </div>
-                        <div class="ov-winners-box">
-                            ${res.win1Name ? `<div class="ov-win-row"><span class="ov-win-name">🥇 ${res.win1Name}</span><span class="ov-win-team">${t1}</span></div>` : ""}
-                            ${res.win2Name ? `<div class="ov-win-row"><span class="ov-win-name">🥈 ${res.win2Name}</span><span class="ov-win-team">${t2}</span></div>` : ""}
-                            ${res.win3Name ? `<div class="ov-win-row"><span class="ov-win-name">🥉 ${res.win3Name}</span><span class="ov-win-team">${t3}</span></div>` : ""}
-                        </div>
+                        <span style="background:#dc2626; color:#fff; font-family:'Montserrat',sans-serif; font-size:0.65rem; font-weight:900; padding:3px 8px; border-radius:6px;">RESULT ${res.resNo || "01"}</span>
                     </div>
-                `
-            };
+
+                    <div style="margin:8px 0;">
+                        <div style="font-size:0.66rem; font-weight:900; opacity:0.88; font-family:'Montserrat',sans-serif;">${res.categoryLabel || res.category || "SENIOR"}</div>
+                        <div style="font-size:1.14rem; font-weight:900; line-height:1.15;">${res.program || "ഖിറാഅത്ത്"}</div>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:7px; flex:1; justify-content:center;">
+                        ${res.win1Name ? `<div class="pm-win-card ${cardCls}"><span>🥇 ${res.win1Name}</span><span style="font-size:0.66rem; font-family:'Montserrat',sans-serif;">${t1}</span></div>` : ""}
+                        ${res.win2Name ? `<div class="pm-win-card ${cardCls}"><span>🥈 ${res.win2Name}</span><span style="font-size:0.66rem; font-family:'Montserrat',sans-serif;">${t2}</span></div>` : ""}
+                        ${res.win3Name ? `<div class="pm-win-card ${cardCls}"><span>🥉 ${res.win3Name}</span><span style="font-size:0.66rem; font-family:'Montserrat',sans-serif;">${t3}</span></div>` : ""}
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-family:'Montserrat',sans-serif; font-size:0.54rem; font-weight:800; opacity:0.92;">
+                        <span>RAHMANIYYA ARABIC COLLEGE</span>
+                        <span>2026 DEC 18 • 19 • 20</span>
+                    </div>
+                </div>
+            `;
         }
 
         window.addEventListener("DOMContentLoaded", () => {
@@ -385,9 +367,9 @@
             if (studioSection) studioSection.style.display = isAdmin ? "block" : "none";
         }
 
-        function selectPosterModel(modelKey, btnEl) {
+        function selectPosterModel(modelCls, btnEl) {
             if (!isAdmin) return;
-            activeModelKey = modelKey;
+            activeModelClass = modelCls;
             customUploadedBgDataUrl = "";
             document.querySelectorAll(".model-select-btn").forEach(b => b.classList.remove("active-model"));
             if (btnEl) btnEl.classList.add("active-model");
@@ -425,7 +407,7 @@
             const canvas = document.getElementById("posterCanvas");
             if (!canvas) return;
             const payload = {
-                modelKey: activeModelKey,
+                modelKey: activeModelClass,
                 customBgDataUrl: customUploadedBgDataUrl,
                 resNo: document.getElementById("resNoInput")?.value || getNextAutoResultNo(),
                 category: document.getElementById("resCatSelect")?.value || "Senior",
@@ -438,9 +420,8 @@
                 win3Name: (document.getElementById("win3Name")?.value || "").trim(),
                 win3Team: document.getElementById("win3Team")?.value || "teamA"
             };
-            const built = buildExactPosterHtml(payload);
-            canvas.className = `exact-poster-frame ${built.darkClass}`;
-            canvas.innerHTML = built.html;
+            canvas.className = `poster-frame-1x1 ${activeModelClass}`;
+            canvas.innerHTML = buildPosterContentHtml(payload);
         }
 
         function onResultCategoryChange() {
@@ -508,7 +489,7 @@
             const newResult = {
                 id: editingId || ("res_" + Date.now()),
                 resNo, category, categoryLabel, program: prog,
-                modelKey: activeModelKey,
+                modelKey: activeModelClass,
                 customBgDataUrl: customUploadedBgDataUrl && customUploadedBgDataUrl.length < 350000 ? customUploadedBgDataUrl : "",
                 win1Name: w1Name, win1Team: document.getElementById("win1Team")?.value || "teamA",
                 win2Name: (document.getElementById("win2Name")?.value || "").trim(), win2Team: document.getElementById("win2Team")?.value || "teamB",
@@ -542,7 +523,7 @@
             if (found.category) document.getElementById("resCatSelect").value = found.category;
             document.getElementById("resSubTitleInput").value = found.categoryLabel || found.category || "SENIOR";
             document.getElementById("resProgCustom").value = found.program || "";
-            activeModelKey = found.modelKey && POSTER_MODELS[found.modelKey] ? found.modelKey : "model-1";
+            activeModelClass = resolveModelClass(found);
             customUploadedBgDataUrl = found.customBgDataUrl || "";
             document.getElementById("win1Name").value = found.win1Name || "";
             document.getElementById("win1Team").value = resolveTeamKey(found.win1Team);
@@ -573,14 +554,14 @@
             list.forEach((res, idx) => {
                 const rNo = res.resNo || String(idx + 1).padStart(2, "0");
                 const posterDomId = `pubPoster_${res.id || idx}`;
-                const built = buildExactPosterHtml(Object.assign({}, res, { resNo: rNo }));
+                const modelCls = resolveModelClass(res);
                 const shareTxt = `🏆 EID-E IRSHAD 2K26 — RESULT ${rNo}\n${res.category} • ${res.program}\n🥇 ${res.win1Name || "-"} (${formatTeamDisplayName(res.win1Team)})\n${res.win2Name ? `🥈 ${res.win2Name} (${formatTeamDisplayName(res.win2Team)})\n` : ""}${res.win3Name ? `🥉 ${res.win3Name} (${formatTeamDisplayName(res.win3Team)})` : ""}`;
 
                 const card = document.createElement("div");
                 card.className = "pub-poster-card";
                 card.innerHTML = `
-                    <div class="exact-poster-frame saved-poster-box ${built.darkClass}" id="${posterDomId}">
-                        ${built.html}
+                    <div class="poster-frame-1x1 saved-poster-box ${modelCls}" id="${posterDomId}">
+                        ${buildPosterContentHtml(Object.assign({}, res, { resNo: rNo, modelKey: modelCls }))}
                     </div>
                     <div class="pub-card-actions">
                         <button type="button" class="btn-save-status" onclick="downloadElementAsPng('${posterDomId}', 'Result-${rNo}-${res.program}')">📥 Save Poster</button>
