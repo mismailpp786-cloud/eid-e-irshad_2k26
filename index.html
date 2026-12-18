@@ -1,479 +1,282 @@
 <!DOCTYPE html>
-<html lang="ml" data-theme="light">
+<html lang="ml">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EID-E IRSHAD — Campus Fiesta 2k26</title>
-    <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eid-E Irshad 2K26 — Campus Fiesta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060b19;
+      --surface: #111827;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-blue: #3b82f6;
+    }
 
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
 
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .hero {
-            width: 100%;
-            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 36%, #fef9c3 72%, #f4f8e8 100%);
-            color: #0f172a;
-            padding: 14px 12px 32px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
+    * { box-sizing: border-box; }
 
-        .hero-sky-clouds-layer { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-        .hero-trees-layer { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
-        .tree-branch-left { position: absolute; top: -6px; left: -12px; width: 195px; height: 170px; }
-        .tree-branch-right { position: absolute; top: -6px; right: -12px; width: 195px; height: 170px; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', 'Noto Sans Malayalam', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
 
-        @media (max-width: 640px) {
-            .tree-branch-left { top: -4px; left: -24px; width: 92px; height: 80px; }
-            .tree-branch-right { top: -4px; right: -24px; width: 92px; height: 80px; }
-        }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
 
-        .hero-bunting-layer { position: absolute; top: 38px; left: 0; width: 100%; pointer-events: none; z-index: 5; }
-        .hero-content { position: relative; z-index: 10; max-width: 780px; margin: 0 auto; }
-        .college-top-label { font-family: 'Montserrat', 'Anek Malayalam', sans-serif; font-size: 0.82rem; font-weight: 800; color: #064e3b; margin-bottom: 4px; }
-        .hero-calligraphy-img { max-height: 68px !important; width: auto !important; max-width: 82% !important; object-fit: contain; margin: 4px auto; display: block; filter: brightness(0) saturate(100%); }
-        .calligraphy-fallback { font-family: 'Anek Malayalam', sans-serif; font-size: 1.4rem; font-weight: 900; color: #0f172a; margin-bottom: 4px; }
-        .malayalam-tagline { font-family: 'Anek Malayalam', sans-serif; font-size: 0.96rem; font-weight: 800; color: #065f46; margin: 2px 0 4px; }
-        .main-title-poster { font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 6.2vw, 3.4rem); font-weight: 900; line-height: 1.02; margin: 2px 0; color: #991b1b; text-shadow: 0 3px 0 #fde047, 0 8px 18px rgba(153, 27, 27, 0.25); }
-        .sub-title-fiesta { font-family: 'Montserrat', sans-serif; font-size: clamp(0.98rem, 2.8vw, 1.38rem); font-weight: 900; color: #78350f; margin: 2px 0 6px; }
-        .samajam-badge { background: #991b1b; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 800; padding: 5px 14px; border-radius: 6px; display: inline-block; }
-        .dec-date-card { display: inline-block; margin-top: 10px; background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%); border: 2px solid #fbbf24; border-radius: 12px; overflow: hidden; min-width: 215px; }
-        .dec-month-bar { background: #991b1b; color: #fef08a; font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 900; padding: 4px 10px; border-bottom: 1px solid rgba(251, 191, 36, 0.45); }
-        .dec-days-row { display: grid; grid-template-columns: repeat(3, 1fr); color: #ffffff; padding: 6px; }
-        .dec-day-col { padding: 0 8px; border-right: 1px solid rgba(255, 255, 255, 0.28); }
-        .dec-day-col:last-child { border-right: none; }
-        .dec-day-col .num { display: block; font-family: 'Montserrat', sans-serif; font-size: 1.25rem; font-weight: 900; line-height: 1.1; }
-        .dec-day-col .day { display: block; font-family: 'Montserrat', sans-serif; font-size: 0.64rem; font-weight: 700; color: #fde68a; }
-        .college-address-text { font-size: 0.74rem; font-weight: 700; color: #1e293b; margin-top: 6px; }
+    .brand strong {
+      display: block;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+    }
+    .brand span {
+      font-size: 11px;
+      color: var(--muted);
+    }
 
-        @keyframes cloudDriftSlow { 0% { transform: translateX(-6%); } 50% { transform: translateX(6%); } 100% { transform: translateX(-6%); } }
-        .sky-cloud-puff { position: absolute; animation: cloudDriftSlow 20s ease-in-out infinite; opacity: 0.88; }
-        .nav-card.upcoming-highlight { border-color: #dc2626; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
 
-        .hero-roam-bird {
-            position: absolute;
-            top: 0;
-            left: 0;
-            pointer-events: auto;
-            cursor: pointer;
-            z-index: 26;
-            user-select: none;
-            touch-action: manipulation;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
-            will-change: transform;
-        }
-    </style>
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .btn-music.playing {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #052e16;
+    }
+
+    .hero {
+      max-width: 960px;
+      margin: 48px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(59, 130, 246, 0.16);
+      color: #60a5fa;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 46px);
+      margin: 0 0 10px;
+      line-height: 1.2;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: left;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Floating Music Button */
+    .music-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      z-index: 999;
+    }
+    .music-fab.playing {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #052e16;
+    }
+  </style>
 </head>
 <body>
-
-    <audio id="bgMusicPlayer" src="./bg-music.mp3" loop autoplay playsinline preload="auto"></audio>
-
-    <div id="adminBar" class="admin-bar">
-        <span>⚙️ Admin Mode Active</span>
-        <div class="admin-actions">
-            <button class="btn-backup" onclick="exportBackupJSON()">📥 Backup JSON</button>
-            <button class="btn-logout" onclick="logoutAdmin()">🚪 Logout</button>
-        </div>
+  <header class="topbar">
+    <div class="brand">
+      <strong>Eid-E Irshad 2K26</strong>
+      <span>Rahmaniyya Arabic College • Campus Fiesta</span>
     </div>
-
-    <div class="hero" id="mainHeroSection">
-        <div class="hero-sky-clouds-layer" aria-hidden="true">
-            <svg class="sky-cloud-puff" style="top: 14px; left: 10%; width: 110px; height: 46px;" viewBox="0 0 140 60">
-                <path d="M25,48 H115 A14,14 0 0,0 116,20 A22,22 0 0,0 74,14 A20,20 0 0,0 36,22 A13,13 0 0,0 25,48 Z" fill="#ffffff"/>
-            </svg>
-            <svg class="sky-cloud-puff" style="top: 34px; right: 12%; width: 125px; height: 52px; animation-duration: 24s;" viewBox="0 0 140 60">
-                <path d="M25,48 H115 A14,14 0 0,0 116,20 A22,22 0 0,0 74,14 A20,20 0 0,0 36,22 A13,13 0 0,0 25,48 Z" fill="#ffffff"/>
-            </svg>
-        </div>
-
-        <div class="hero-trees-layer" aria-hidden="true">
-            <svg class="tree-branch-left" viewBox="0 0 240 215">
-                <defs>
-                    <linearGradient id="barkGradL" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6b4423"/><stop offset="100%" stop-color="#3e2410"/></linearGradient>
-                    <linearGradient id="leafGradA" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="55%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></linearGradient>
-                </defs>
-                <path d="M-5,8 Q72,34 168,112" stroke="url(#barkGradL)" stroke-width="10" fill="none" stroke-linecap="round"/>
-                <path d="M58,34 Q90,12 128,10" stroke="url(#barkGradL)" stroke-width="6" fill="none" stroke-linecap="round"/>
-                <path d="M36,12 C52,2 72,8 78,20 C62,28 42,24 36,12 Z" fill="url(#leafGradA)"/>
-                <path d="M84,6 C102,-2 122,4 126,16 C108,24 88,18 84,6 Z" fill="url(#leafGradA)"/>
-                <path d="M126,12 C144,6 160,16 158,28 C140,32 126,24 126,12 Z" fill="#22c55e"/>
-            </svg>
-
-            <svg class="tree-branch-right" viewBox="0 0 240 215">
-                <defs>
-                    <linearGradient id="barkGradR" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#6b4423"/><stop offset="100%" stop-color="#3e2410"/></linearGradient>
-                    <linearGradient id="leafGradB" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="55%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></linearGradient>
-                </defs>
-                <path d="M245,8 Q168,34 72,112" stroke="url(#barkGradR)" stroke-width="10" fill="none" stroke-linecap="round"/>
-                <path d="M182,34 Q150,12 112,10" stroke="url(#barkGradR)" stroke-width="6" fill="none" stroke-linecap="round"/>
-                <path d="M204,12 C188,2 168,8 162,20 C178,28 198,24 204,12 Z" fill="url(#leafGradB)"/>
-                <path d="M156,6 C138,-2 118,4 114,16 C132,24 152,18 156,6 Z" fill="url(#leafGradB)"/>
-                <path d="M114,12 C96,6 80,16 82,28 C100,32 114,24 114,12 Z" fill="#22c55e"/>
-            </svg>
-        </div>
-
-        <div class="hero-bunting-layer bunting-sway" aria-hidden="true">
-            <svg viewBox="0 0 1000 75" width="100%" height="52" preserveAspectRatio="none">
-                <path d="M0,5 Q250,48 500,14 Q750,48 1000,5" stroke="#78350f" stroke-width="2.5" fill="none"/>
-                <polygon points="65,15 83,17 74,40" fill="#ef4444"/><polygon points="145,25 163,26 154,49" fill="#f59e0b"/>
-                <polygon points="225,31 243,31 234,54" fill="#10b981"/><polygon points="305,30 323,29 314,52" fill="#3b82f6"/>
-                <polygon points="385,25 403,23 394,46" fill="#ec4899"/><polygon points="465,17 483,15 474,38" fill="#f97316"/>
-                <polygon points="545,17 563,19 554,42" fill="#8b5cf6"/><polygon points="625,25 643,27 634,50" fill="#ef4444"/>
-                <polygon points="705,30 723,31 714,54" fill="#10b981"/><polygon points="785,29 803,28 794,51" fill="#f59e0b"/>
-                <polygon points="865,22 883,19 874,42" fill="#3b82f6"/><polygon points="935,12 953,9 944,32" fill="#ec4899"/>
-            </svg>
-        </div>
-
-        <div class="hero-top-bar">
-            <span class="brand-pill">EID-E IRSHAD 2K26</span>
-            <div class="top-controls">
-                <button class="theme-toggle-btn" onclick="toggleBgMusic()" id="musicToggleBtn">🔇 Music</button>
-                <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">🌙 Dark</button>
-                <button class="admin-top-btn" onclick="openAdminLoginModal()" id="adminLoginBtn">🔐 Admin</button>
-            </div>
-        </div>
-
-        <div class="hero-content">
-            <div class="college-top-label">Rahmaniyya Arabic College</div>
-            <div class="calligraphy-box">
-                <img src="calligraphy.png" alt="സർഗ്ഗാത്മകത പൂക്കുന്നു" class="hero-calligraphy-img" onerror="this.style.display='none'; document.getElementById('calligraphyFallbackText').style.display='block';">
-                <div id="calligraphyFallbackText" class="calligraphy-fallback" style="display: none;">സർഗ്ഗാത്മകത പൂക്കുന്നു</div>
-            </div>
-            <div class="malayalam-tagline">“ഇനി കല കതിരിടും കാലം”</div>
-            <h1 class="main-title-poster" id="mainHeroTitleEl">Eid-E Irshad</h1>
-            <div class="sub-title-fiesta">Campus Fiesta 2k26</div>
-            <div class="samajam-badge">IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
-            <div>
-                <div class="dec-date-card">
-                    <div class="dec-month-bar">2026 December</div>
-                    <div class="dec-days-row">
-                        <div class="dec-day-col"><span class="num">18</span><span class="day">Friday</span></div>
-                        <div class="dec-day-col"><span class="num">19</span><span class="day">Saturday</span></div>
-                        <div class="dec-day-col"><span class="num">20</span><span class="day">Sunday</span></div>
-                    </div>
-                </div>
-            </div>
-            <div class="college-address-text">Attassery, Po Trikkadeeri, Palakkad Dt, Kerala - 679502</div>
-        </div>
+    <div class="actions">
+      <button id="themeToggleBtn" class="btn" type="button">Dark</button>
+      <button id="musicToggleBtn" class="btn btn-music" type="button" aria-pressed="false">🔇 Music</button>
+      <a href="./results.html" class="btn btn-primary">Result Studio</a>
     </div>
+  </header>
 
-    <div class="container">
-        <div class="battle-nav-hub">
-            <div class="progress-header">
-                <span style="color:var(--zellij-blue);">🔵 TEAM ZELLIJ: <strong id="homePtsA">0</strong> Pts</span>
-                <span style="color:var(--text-muted); font-size:0.72rem;">LIVE POINTS BATTLE</span>
-                <span style="color:var(--iznik-purple);">TEAM IZNIK: <strong id="homePtsB">0</strong> Pts 🟣</span>
-            </div>
-            <div class="progress-bar-container">
-                <div class="progress-zellij" id="homeBarA" style="width: 50%;"></div>
-                <div class="progress-iznik" id="homeBarB" style="width: 50%;"></div>
-            </div>
+  <main class="hero">
+    <div class="badge">Irshadunnasiheen Sahithya Samajam</div>
+    <h1>സർഗ്ഗാത്മകത പൂക്കുന്നു</h1>
+    <p class="subtitle">December 18, 19, 20 • Rahmaniyya Arabic College, Attassery</p>
 
-            <div class="home-nav-grid">
-                <div class="nav-card" onclick="location.href='points.html'"><div style="font-size: 1.35rem;">📊</div><div class="nav-card-info"><h3>Live Scoreboard</h3><p>തത്സമയ മാസ്റ്റർ സ്കോർബോർഡ്</p></div><div class="nav-card-arrow">&rarr;</div></div>
-                <div class="nav-card" onclick="location.href='results.html'"><div style="font-size: 1.35rem;">🏆</div><div class="nav-card-info"><h3>Results Studio</h3><p>ഫലങ്ങളും പോസ്റ്ററുകളും</p></div><div class="nav-card-arrow">&rarr;</div></div>
-                <div class="nav-card" onclick="location.href='register.html'"><div style="font-size: 1.35rem;">📝</div><div class="nav-card-info"><h3>Event Register</h3><p>ടീം പ്രോഗ്രാം മാട്രിക്സ്</p></div><div class="nav-card-arrow">&rarr;</div></div>
-                <div class="nav-card" onclick="location.href='teams.html'"><div style="font-size: 1.35rem;">👥</div><div class="nav-card-info"><h3>Teams Roster</h3><p>ടീം അംഗങ്ങളും പോയിന്റും</p></div><div class="nav-card-arrow">&rarr;</div></div>
-                <div class="nav-card upcoming-highlight" onclick="location.href='schedule.html'"><div style="font-size: 1.35rem;">🗓️</div><div class="nav-card-info"><h3 style="color:#dc2626;">Upcoming Program</h3><p>വരാനിരിക്കുന്ന പ്രോഗ്രാമുകൾ</p></div><div class="nav-card-arrow" style="color:#dc2626;">&rarr;</div></div>
-            </div>
-        </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Result Studio</h3>
+        <p>പോസ്റ്റർ മോഡലുകൾ തയ്യാറാക്കാനും സേവ് ചെയ്യാനും WhatsApp-ൽ ഷെയർ ചെയ്യാനും മുകളിലെ Result Studio ബട്ടൺ ക്ലിക്ക് ചെയ്യുക.</p>
+      </div>
+      <div class="card">
+        <h3>Campus Anthem</h3>
+        <p>മുകളിലുള്ള Music ബട്ടൺ അല്ലെങ്കിൽ താഴെയുള്ള ഫ്ലോട്ടിംഗ് ഐക്കൺ ടാപ്പ് ചെയ്ത് ബാക്ക്‌ഗ്രൗണ്ട് മ്യൂസിക് പ്ലേ/പോസ് ചെയ്യാം.</p>
+      </div>
     </div>
+  </main>
 
-    <div class="sea-ocean-stage" id="seaFishStage" aria-hidden="true">
-        <div class="sea-wave-track-back">
-            <svg viewBox="0 0 1200 32" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,16 Q150,2 300,16 T600,16 T900,16 T1200,16 L1200,32 L0,32 Z" fill="#0369a1" opacity="0.55"/></svg>
-            <svg viewBox="0 0 1200 32" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,16 Q150,2 300,16 T600,16 T900,16 T1200,16 L1200,32 L0,32 Z" fill="#0369a1" opacity="0.55"/></svg>
-        </div>
-        <div class="sea-wave-track-front">
-            <svg viewBox="0 0 1200 26" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,12 Q150,24 300,12 T600,12 T900,12 T1200,12 L1200,26 L0,26 Z" fill="#38bdf8" opacity="0.72"/></svg>
-            <svg viewBox="0 0 1200 26" width="50%" height="100%" preserveAspectRatio="none"><path d="M0,12 Q150,24 300,12 T600,12 T900,12 T1200,12 L1200,26 L0,26 Z" fill="#38bdf8" opacity="0.72"/></svg>
-        </div>
+  <!-- Floating Music Icon -->
+  <button id="musicFabBtn" class="music-fab" type="button" aria-label="Toggle music" aria-pressed="false">🎵</button>
 
-        <div class="sea-water-clip" id="seaWaterClip">
-            <div class="sea-coral-floor">
-                <svg width="46" height="42" viewBox="0 0 50 45"><path d="M25,44 Q20,25 10,18 M25,44 Q25,22 25,8 M25,44 Q32,26 42,16" stroke="#f97316" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
-                <svg width="36" height="40" viewBox="0 0 40 42"><path d="M12,42 Q8,22 15,8 M20,42 Q24,20 18,4 M28,42 Q34,24 26,12" stroke="#4ade80" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-                <svg width="42" height="38" viewBox="0 0 46 40"><path d="M14,39 C10,20 18,12 20,39 M24,39 C22,14 30,8 30,39 M33,39 C34,22 40,18 38,39" fill="#f472b6"/></svg>
-                <svg width="36" height="40" viewBox="0 0 40 42"><path d="M12,42 Q8,22 15,8 M20,42 Q24,20 18,4 M28,42 Q34,24 26,12" stroke="#2dd4bf" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-                <svg width="44" height="42" viewBox="0 0 50 45"><path d="M25,44 Q18,24 8,16 M25,44 Q28,20 26,6 M25,44 Q34,28 44,20" stroke="#fbbf24" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
-            </div>
-        </div>
-    </div>
+  <!-- Audio Element (campus-anthem.mp3 MUST be in the same folder as index.html) -->
+  <audio id="campusAudio" src="./campus-anthem.mp3" preload="auto" loop></audio>
 
-    <div id="adminLoginModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeAdminLoginModal()">&times;</span>
-            <h3 style="margin: 0 0 12px; font-weight: 900; color: var(--accent-gold);">🔐 Admin Login</h3>
-            <div class="form-group">
-                <label>Admin Email:</label><input type="email" id="adminEmailInput" class="form-control" placeholder="admin@irshad.com" style="margin-bottom:10px;">
-                <label>Password:</label><input type="password" id="adminPassInput" class="form-control" placeholder="പാസ്‌വേഡ് നൽകുക">
-            </div>
-            <button class="btn-submit" onclick="submitAdminLogin()">Login</button>
-        </div>
-    </div>
+  <script>
+    const campusAudio = document.getElementById("campusAudio");
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const musicFabBtn = document.getElementById("musicFabBtn");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
 
-    <footer>&copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM &bull; Rahmaniyya Arabic College</footer>
+    function updateMusicUI(isPlaying) {
+      if (musicToggleBtn) {
+        musicToggleBtn.textContent = isPlaying ? "🔊 Music" : "🔇 Music";
+        musicToggleBtn.setAttribute("aria-pressed", String(isPlaying));
+        musicToggleBtn.classList.toggle("playing", isPlaying);
+      }
+      if (musicFabBtn) {
+        musicFabBtn.textContent = isPlaying ? "🔊" : "🎵";
+        musicFabBtn.setAttribute("aria-pressed", String(isPlaying));
+        musicFabBtn.classList.toggle("playing", isPlaying);
+      }
+    }
 
-    <script src="app.js"></script>
-    <script>
-        const leapingFishRegistry = [];
+    async function tryPlayMusic() {
+      if (!campusAudio) return;
+      try {
+        await campusAudio.play();
+        updateMusicUI(true);
+      } catch (err) {
+        // ബ്രൗസർ ഓട്ടോ-പ്ലേ തടഞ്ഞാൽ ആദ്യ ടാപ്പിനായി കാത്തിരിക്കും
+        updateMusicUI(false);
+      }
+    }
 
-        (function spawnFallingLeaves() {
-            const hero = document.getElementById("mainHeroSection");
-            if (!hero) return;
-            const leafColors = ["#15803d", "#16a34a", "#22c55e", "#65a30d"];
-            for (let i = 0; i < 10; i++) {
-                const leaf = document.createElement("div");
-                leaf.className = "falling-leaf";
-                leaf.style.left = `${Math.random() * 90 + 4}%`;
-                leaf.style.animationDuration = `${7 + Math.random() * 5}s`;
-                leaf.style.animationDelay = `${Math.random() * 6}s`;
-                leaf.innerHTML = `<svg width="18" height="13" viewBox="0 0 24 16"><path d="M2,8 C7,1 17,1 22,8 C17,15 7,15 2,8 Z" fill="${leafColors[i % leafColors.length]}" stroke="#14532d" stroke-width="0.9"/></svg>`;
-                hero.appendChild(leaf);
-            }
-        })();
+    async function toggleMusic(e) {
+      if (e) e.stopPropagation();
+      if (!campusAudio) return;
+      if (campusAudio.paused) {
+        await tryPlayMusic();
+      } else {
+        campusAudio.pause();
+        updateMusicUI(false);
+      }
+    }
 
-        (function initUnderwaterAndLeapingFish() {
-            const waterClip = document.getElementById("seaWaterClip");
-            const stage = document.getElementById("seaFishStage");
-            if (!waterClip || !stage) return;
+    // 1. പേജ് തുറക്കുമ്പോൾ തന്നെ പ്ലേ ചെയ്യാൻ ശ്രമിക്കും
+    window.addEventListener("load", () => {
+      tryPlayMusic();
+    });
 
-            const isMobile = window.innerWidth <= 640;
-            const speedFactor = isMobile ? 0.35 : 0.85;
-            const swimmers = [];
+    // 2. ബ്രൗസർ തടഞ്ഞിരുന്നാൽ, പേജിൽ ആദ്യം ടാപ്പ് ചെയ്യുമ്പോൾ തന്നെ പ്ലേ ആകും
+    function unlockOnFirstInteraction() {
+      if (campusAudio && campusAudio.paused) {
+        tryPlayMusic();
+      }
+      document.removeEventListener("click", unlockOnFirstInteraction);
+      document.removeEventListener("touchstart", unlockOnFirstInteraction);
+    }
+    document.addEventListener("click", unlockOnFirstInteraction, { once: true });
+    document.addEventListener("touchstart", unlockOnFirstInteraction, { once: true });
 
-            const fishDesigns = [
-                { svg: `<svg width="42" height="26" viewBox="0 0 54 32"><path d="M10,16 C18,4 38,5 48,16 C38,27 18,28 10,16 Z" fill="#f97316" stroke="#0f172a" stroke-width="1"/><path d="M22,6 Q25,16 22,26" stroke="#fff" stroke-width="4" fill="none"/><polygon points="10,16 2,8 5,16 2,24" fill="#ea580c"/><circle cx="40" cy="13" r="2.2" fill="#0f172a"/></svg>`, jumper: false },
-                { svg: `<svg width="40" height="28" viewBox="0 0 48 36"><ellipse cx="24" cy="18" rx="14" ry="11" fill="#fde047" stroke="#0f172a" stroke-width="1"/><path d="M18,8 Q21,18 18,28 M26,8 Q29,18 26,28" stroke="#0284c7" stroke-width="3" fill="none"/><circle cx="32" cy="15" r="2.2" fill="#0f172a"/></svg>`, jumper: true },
-                { svg: `<svg width="44" height="26" viewBox="0 0 54 32"><path d="M10,16 C18,5 40,5 49,16 C40,27 18,27 10,16 Z" fill="#2563eb" stroke="#0f172a" stroke-width="1"/><polygon points="10,16 1,9 4,16 1,23" fill="#facc15"/><circle cx="41" cy="13" r="2.2" fill="#fff"/><circle cx="42" cy="13" r="1.2" fill="#0f172a"/></svg>`, jumper: false },
-                { svg: `<svg width="42" height="28" viewBox="0 0 52 34"><path d="M10,17 C16,4 36,4 46,17 C36,30 16,30 10,17 Z" fill="#fb7185" stroke="#0f172a" stroke-width="1"/><polygon points="10,17 2,10 5,17 2,24" fill="#f97316"/><circle cx="38" cy="14" r="2.2" fill="#0f172a"/></svg>`, jumper: true },
-                { svg: `<svg width="24" height="40" viewBox="0 0 28 48"><path d="M16,6 C22,6 24,12 20,16 C16,20 12,24 14,32 C16,38 22,40 16,44 C10,46 8,40 12,38 C15,36 11,30 10,24 C9,18 11,14 13,11 L8,10 L13,8 Z" fill="#f97316" stroke="#7c2d12" stroke-width="1"/></svg>`, jumper: false },
-                { svg: `<svg width="34" height="42" viewBox="0 0 44 52" class="jellyfish-bell"><path d="M6,22 C6,7 38,7 38,22 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/><path d="M13,22 Q10,36 14,48 M22,22 Q25,38 22,50 M31,22 Q34,36 30,48" stroke="#bae6fd" stroke-width="2" fill="none"/></svg>`, jumper: false },
-                { svg: `<svg width="34" height="42" viewBox="0 0 44 52" class="jellyfish-bell"><path d="M6,22 C6,7 38,7 38,22 Z" fill="#f472b6" stroke="#0f172a" stroke-width="1"/><path d="M13,22 Q10,36 14,48 M22,22 Q25,38 22,50 M31,22 Q34,36 30,48" stroke="#fbcfe8" stroke-width="2" fill="none"/></svg>`, jumper: false }
-            ];
+    // 3. ടോപ്പ് ബട്ടണിലും ഫ്ലോട്ടിംഗ് ഐക്കണിലും Play / Pause
+    musicToggleBtn?.addEventListener("click", toggleMusic);
+    musicFabBtn?.addEventListener("click", toggleMusic);
 
-            fishDesigns.forEach((cfg, idx) => {
-                const el = document.createElement("div");
-                el.className = "interactive-fish";
-                el.innerHTML = cfg.svg;
-                waterClip.appendChild(el);
-
-                const w = stage.clientWidth || window.innerWidth;
-                const item = {
-                    el,
-                    jumper: cfg.jumper,
-                    x: Math.random() * Math.max(120, w - 70) + 8,
-                    y: 44 + Math.random() * 68,
-                    vx: (idx % 2 === 0 ? 1 : -1) * (0.75 + Math.random() * 0.35) * speedFactor,
-                    jumpTimer: 140 + idx * 80,
-                    jumping: false,
-                    jumpPhase: 0,
-                    phase: Math.random() * Math.PI * 2
-                };
-                swimmers.push(item);
-                if (cfg.jumper) leapingFishRegistry.push(item);
-
-                el.addEventListener("pointerdown", (e) => {
-                    e.stopPropagation();
-                    item.vx = -item.vx * 1.15;
-                });
-            });
-
-            function stepSwimmers() {
-                const w = stage.clientWidth || window.innerWidth;
-                swimmers.forEach(s => {
-                    s.phase += isMobile ? 0.025 : 0.045;
-                    s.x += s.vx;
-
-                    if (s.jumper) {
-                        if (!s.jumping) {
-                            s.y = 58 + Math.sin(s.phase) * 8;
-                            s.jumpTimer--;
-                            if (s.jumpTimer <= 0) { s.jumping = true; s.jumpPhase = 0; }
-                        } else {
-                            s.jumpPhase += 0.036;
-                            s.y = 58 - Math.sin(s.jumpPhase * Math.PI) * 32;
-                            if (s.jumpPhase >= 1) { s.jumping = false; s.y = 58; s.jumpTimer = 200 + Math.random() * 120; }
-                        }
-                    } else {
-                        s.y += Math.sin(s.phase) * 0.3 * speedFactor;
-                        if (s.y < 34) s.y = 34;
-                        if (s.y > 125) s.y = 125;
-                    }
-
-                    if (s.x > w - 45) s.vx = -Math.abs(s.vx);
-                    if (s.x < 6) s.vx = Math.abs(s.vx);
-
-                    const tilt = s.jumping ? Math.cos(s.jumpPhase * Math.PI) * -24 : Math.sin(s.phase) * 7;
-                    s.el.style.transform = `translate3d(${s.x}px, ${s.y}px, 0) scaleX(${s.vx < 0 ? -1 : 1}) rotate(${tilt}deg)`;
-                });
-                requestAnimationFrame(stepSwimmers);
-            }
-            requestAnimationFrame(stepSwimmers);
-        })();
-
-        (function initHeroBoundedBirds() {
-            const hero = document.getElementById("mainHeroSection");
-            if (!hero) return;
-
-            const isMobile = window.innerWidth <= 640;
-            const birdCount = isMobile ? 3 : 6;
-            const speedScale = isMobile ? 0.48 : 0.85;
-
-            const birdDesigns = [
-                `<svg width="42" height="28" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#ef4444" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.2" fill="#ef4444" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#38bdf8"/><polygon points="13,20 4,15 7,22" fill="#1e293b"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#334155"/></g><g class="bird-caught-fish" style="display:none;"><path d="M43,17 Q48,14 52,17 Q48,20 43,17 Z" fill="#facc15"/></g></svg>`,
-                `<svg width="42" height="28" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#facc15" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#38bdf8"/><polygon points="13,20 4,15 7,22" fill="#334155"/><circle cx="34.2" cy="15.2" r="1.2" fill="#fff"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#475569"/></g></svg>`,
-                `<svg width="42" height="28" viewBox="0 0 52 36"><ellipse cx="24" cy="20" rx="11" ry="6" fill="#f472b6" stroke="#0f172a" stroke-width="1"/><circle cx="33" cy="16" r="4.2" fill="#2563eb" stroke="#0f172a" stroke-width="1"/><polygon points="37,15.5 44,16.5 37,18" fill="#a855f7"/><polygon points="13,20 4,15 7,22" fill="#1d4ed8"/><circle cx="34.2" cy="15.2" r="1.2" fill="#0f172a"/><g class="bird-wing-anim"><path d="M23,17 C16,2 6,1 2.5,10 C10,12 17,15 23,18 Z" fill="#1e40af"/></g></svg>`
-            ];
-
-            const birds = [];
-            for (let i = 0; i < birdCount; i++) {
-                const el = document.createElement("div");
-                el.className = "hero-roam-bird";
-                el.innerHTML = birdDesigns[i % birdDesigns.length];
-                hero.appendChild(el);
-
-                const w = hero.clientWidth || window.innerWidth;
-                const h = hero.clientHeight || 340;
-                const bObj = {
-                    el,
-                    role: i === 0 ? "fish_hunter" : (i === 1 ? "title_pecker" : "glider"),
-                    fishEl: el.querySelector(".bird-caught-fish"),
-                    x: Math.random() * Math.max(100, w - 70) + 12,
-                    y: 44 + Math.random() * Math.min(110, h * 0.35),
-                    vx: (i % 2 === 0 ? 1 : -1) * (1.0 + Math.random() * 0.45) * speedScale,
-                    vy: 0,
-                    state: "roam",
-                    timer: 150 + i * 70,
-                    phase: Math.random() * Math.PI * 2
-                };
-                birds.push(bObj);
-
-                el.addEventListener("pointerdown", (e) => {
-                    e.stopPropagation();
-                    if (bObj.fishEl) bObj.fishEl.style.display = "none";
-                    bObj.state = "roam";
-                    bObj.vx = -bObj.vx;
-                });
-            }
-
-            function stepBirds() {
-                const w = hero.clientWidth || window.innerWidth;
-                const h = hero.clientHeight || 340;
-                const titleEl = document.getElementById("mainHeroTitleEl");
-                const titleRect = titleEl ? titleEl.getBoundingClientRect() : null;
-                const heroRect = hero.getBoundingClientRect();
-
-                birds.forEach((b, idx) => {
-                    b.phase += 0.04;
-                    b.timer--;
-
-                    if (b.state === "roam") {
-                        b.x += b.vx;
-                        b.y += Math.sin(b.phase) * 0.35 * speedScale;
-                        if (b.x > w - 48) b.vx = -Math.abs(b.vx);
-                        if (b.x < 8) b.vx = Math.abs(b.vx);
-                        if (b.y < 38) b.y = 38;
-                        if (b.y > h - 55) b.y = h - 55;
-
-                        if (b.timer <= 0) {
-                            if (b.role === "fish_hunter") { b.state = "dive_edge"; b.timer = 120; }
-                            else if (b.role === "title_pecker" && titleRect) { b.state = "peck_title"; b.timer = 90; }
-                            else { b.timer = 220 + idx * 35; }
-                        }
-                    } else if (b.state === "dive_edge") {
-                        b.x += b.vx * 0.7;
-                        b.y += 1.6 * speedScale;
-                        if (b.y >= h - 32 || b.timer <= 0) {
-                            if (b.fishEl) b.fishEl.style.display = "block";
-                            b.state = "climb_back";
-                            b.timer = 100;
-                        }
-                    } else if (b.state === "climb_back") {
-                        b.x += b.vx;
-                        b.y -= 1.5 * speedScale;
-                        if (b.y <= 46 || b.timer <= 0) {
-                            if (b.fishEl) b.fishEl.style.display = "none";
-                            b.state = "roam";
-                            b.timer = 240;
-                        }
-                    } else if (b.state === "peck_title" && titleRect) {
-                        const tx = titleRect.left - heroRect.left + titleRect.width * 0.5;
-                        const ty = Math.max(42, titleRect.top - heroRect.top - 10);
-                        b.x += (tx - b.x) * 0.04;
-                        b.y += (ty - b.y) * 0.05;
-                        if (Math.abs(tx - b.x) < 18 && Math.abs(ty - b.y) < 14) {
-                            b.state = "roam";
-                            b.timer = 240;
-                        }
-                    }
-
-                    const angle = b.state === "dive_edge" ? 20 : (b.state === "climb_back" ? -18 : Math.sin(b.phase) * 8);
-                    b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) scaleX(${b.vx < 0 ? -1 : 1}) rotate(${angle}deg)`;
-                });
-                requestAnimationFrame(stepBirds);
-            }
-            requestAnimationFrame(stepBirds);
-        })();
-
-        (function initScreenBubbleTouch() {
-            document.addEventListener("pointerdown", (e) => {
-                for (let i = 0; i < 3; i++) {
-                    const b = document.createElement("span");
-                    b.className = "touch-bubble-pop";
-                    const sz = 12 + Math.random() * 14;
-                    b.style.width = `${sz}px`;
-                    b.style.height = `${sz}px`;
-                    b.style.left = `${e.clientX + (Math.random() - 0.5) * 24}px`;
-                    b.style.top = `${e.clientY + (Math.random() - 0.5) * 18}px`;
-                    b.style.setProperty("--drift-x", `${(Math.random() - 0.5) * 40}px`);
-                    document.body.appendChild(b);
-                    setTimeout(() => b.remove(), 880);
-                }
-            }, { passive: true });
-        })();
-
-        // Background music autoplay + user-gesture fallback + toggle button
-        let bgMusicEnabled = false;
-        function updateMusicButtonUI() {
-            const btn = document.getElementById("musicToggleBtn");
-            if (!btn) return;
-            btn.textContent = bgMusicEnabled ? "🔊 Music" : "🔇 Music";
-        }
-        function toggleBgMusic() {
-            const audio = document.getElementById("bgMusicPlayer");
-            if (!audio) return;
-            if (audio.paused) {
-                audio.volume = 0.45;
-                audio.play().then(() => {
-                    bgMusicEnabled = true;
-                    updateMusicButtonUI();
-                }).catch(() => {});
-            } else {
-                audio.pause();
-                bgMusicEnabled = false;
-                updateMusicButtonUI();
-            }
-        }
-        (function initAutoplayMusic() {
-            const audio = document.getElementById("bgMusicPlayer");
-            if (!audio) return;
-            audio.volume = 0.45;
-            const tryPlay = () => {
-                audio.play().then(() => {
-                    bgMusicEnabled = true;
-                    updateMusicButtonUI();
-                }).catch(() => {});
-            };
-            tryPlay();
-            window.addEventListener("DOMContentLoaded", tryPlay);
-            document.addEventListener("click", tryPlay, { once: true });
-            document.addEventListener("touchstart", tryPlay, { once: true });
-        })();
-    </script>
+    // 4. Dark / Light Theme Toggle
+    themeToggleBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isLight = document.body.classList.toggle("light");
+      themeToggleBtn.textContent = isLight ? "Light" : "Dark";
+    });
+  </script>
 </body>
 </html>
