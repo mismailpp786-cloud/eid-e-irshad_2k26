@@ -13,7 +13,16 @@ if (!firebase.apps.length) {
 const db = firebase.firestore();
 const auth = firebase.auth();
 
-const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v7";
+const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v8";
+const LEGACY_CACHE_KEYS = [
+    "eid_irshad_2k26_live_cache_v1",
+    "eid_irshad_2k26_live_cache_v2",
+    "eid_irshad_2k26_live_cache_v3",
+    "eid_irshad_2k26_live_cache_v4",
+    "eid_irshad_2k26_live_cache_v5",
+    "eid_irshad_2k26_live_cache_v6",
+    "eid_irshad_2k26_live_cache_v7"
+];
 
 const defaultData = {
     teams: {
@@ -75,7 +84,14 @@ function normalizeProgName(name) {
     return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
 }
 
+function purgeLegacyCaches() {
+    try {
+        LEGACY_CACHE_KEYS.forEach((k) => localStorage.removeItem(k));
+    } catch (e) {}
+}
+
 function loadCachedData() {
+    purgeLegacyCaches();
     try {
         const raw = localStorage.getItem(LOCAL_CACHE_KEY);
         if (raw) {
@@ -84,6 +100,11 @@ function loadCachedData() {
                 const merged = Object.assign({}, JSON.parse(JSON.stringify(defaultData)), parsed);
                 merged.teams = normalizeTeamsData(merged.teams);
                 merged.programs = normalizeProgramsData(merged.programs);
+                if (!Array.isArray(merged.results)) merged.results = [];
+                if (!merged.matrixScores || typeof merged.matrixScores !== "object") merged.matrixScores = {};
+                if (!merged.manualScoreOverride || typeof merged.manualScoreOverride !== "object") {
+                    merged.manualScoreOverride = { enabled: false, teamA: 0, teamB: 0 };
+                }
                 return merged;
             }
         }
@@ -212,9 +233,13 @@ function applyCloudPayload(cloudData) {
     appData.teams = normalizeTeamsData(appData.teams);
     appData.programs = normalizeProgramsData(appData.programs);
     if (!appData.registrations) appData.registrations = {};
-    if (!appData.matrixScores) appData.matrixScores = {};
     appData.results = remoteResults;
-    if (!appData.manualScoreOverride) {
+
+    // Only keep matrixScores for cells that actually have published results
+    if (!appData.matrixScores || typeof appData.matrixScores !== "object") appData.matrixScores = {};
+    syncMatrixScoresFromResults(appData);
+
+    if (!appData.manualScoreOverride || typeof appData.manualScoreOverride !== "object") {
         appData.manualScoreOverride = { enabled: false, teamA: 0, teamB: 0 };
     }
     writeCachedData(appData);
@@ -258,16 +283,13 @@ function refreshAllPageViews() {
     if (typeof renderTeamsRosterWithPoints === "function") renderTeamsRosterWithPoints();
 }
 
+// Results-first source of truth: if there are no published results, matrixScores is wiped to {}
 function syncMatrixScoresFromResults(dataObj) {
     if (!dataObj || typeof dataObj !== "object") return;
-    if (!dataObj.matrixScores || typeof dataObj.matrixScores !== "object") {
-        dataObj.matrixScores = {};
-    }
-
     const results = Array.isArray(dataObj.results) ? dataObj.results : [];
+
     const seen = new Set();
     const deduped = [];
-
     results.forEach((res) => {
         if (!res || !res.program) return;
         const cKey = normalizeCategoryKey(res.category);
@@ -300,18 +322,6 @@ function syncMatrixScoresFromResults(dataObj) {
         nextMatrix[cellKey] = { teamA, teamB };
     });
 
-    Object.keys(dataObj.matrixScores).forEach((k) => {
-        if (!nextMatrix[k]) {
-            const entry = dataObj.matrixScores[k];
-            if (entry && (Array.isArray(entry.teamA) || Array.isArray(entry.teamB))) {
-                nextMatrix[k] = {
-                    teamA: Array.isArray(entry.teamA) ? entry.teamA.map(Number).filter(n => Number.isFinite(n) && n > 0) : [],
-                    teamB: Array.isArray(entry.teamB) ? entry.teamB.map(Number).filter(n => Number.isFinite(n) && n > 0) : []
-                };
-            }
-        }
-    });
-
     dataObj.matrixScores = nextMatrix;
 }
 
@@ -321,6 +331,19 @@ function recalculateLiveScoresFromResults(dataObj) {
     return dataObj;
 }
 window.recalculateLiveScoresFromResults = recalculateLiveScoresFromResults;
+
+// Admin helper: wipe stale Firestore scores/results back to 0
+function resetAllScoresAndResults() {
+    if (!isAdmin && !auth.currentUser) { openAdminLoginModal(); return; }
+    if (!confirm("പ്രസിദ്ധീകരിച്ച എല്ലാ ഫലങ്ങളും മാട്രിക്സ് സ്കോറുകളും മായ്ച്ച് 0 ആക്കണോ?")) return;
+    const cleared = Object.assign({}, JSON.parse(JSON.stringify(appData)), {
+        results: [],
+        matrixScores: {},
+        manualScoreOverride: { enabled: false, teamA: 0, teamB: 0 }
+    });
+    saveAppData(true, cleared);
+}
+window.resetAllScoresAndResults = resetAllScoresAndResults;
 
 function saveAppData(showAlert = true, customData = null, callback = null) {
     const currentUser = auth.currentUser;
@@ -421,7 +444,6 @@ function getPointsMapForProgram(progName) {
 
 function getProgramScoresForCell(catKey, progName) {
     const cKey = normalizeCategoryKey(catKey);
-    const cellKey = buildCellKey(cKey, progName);
     const results = Array.isArray(appData.results) ? appData.results : [];
     const targetProg = normalizeProgName(progName);
 
@@ -429,25 +451,17 @@ function getProgramScoresForCell(catKey, progName) {
         res => res && res.program && normalizeCategoryKey(res.category) === cKey && normalizeProgName(res.program) === targetProg
     );
 
-    if (matchingResults.length > 0) {
-        const res = matchingResults[0];
-        const ptsMap = getPointsMapForProgram(res.program);
-        const teamAScores = [], teamBScores = [];
-        if (res.win1Name && String(res.win1Name).trim()) (resolveTeamKey(res.win1Team || res.team1) === "teamA" ? teamAScores : teamBScores).push(ptsMap[1]);
-        if (res.win2Name && String(res.win2Name).trim()) (resolveTeamKey(res.win2Team || res.team2) === "teamA" ? teamAScores : teamBScores).push(ptsMap[2]);
-        if (res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) (resolveTeamKey(res.win3Team || res.team3) === "teamA" ? teamAScores : teamBScores).push(ptsMap[3]);
-        return { teamA: teamAScores, teamB: teamBScores };
+    if (matchingResults.length === 0) {
+        return { teamA: [], teamB: [] };
     }
 
-    if (appData.matrixScores && appData.matrixScores[cellKey]) {
-        const m = appData.matrixScores[cellKey];
-        return {
-            teamA: Array.isArray(m.teamA) ? m.teamA.map(Number).filter(n => Number.isFinite(n) && n > 0) : [],
-            teamB: Array.isArray(m.teamB) ? m.teamB.map(Number).filter(n => Number.isFinite(n) && n > 0) : []
-        };
-    }
-
-    return { teamA: [], teamB: [] };
+    const res = matchingResults[0];
+    const ptsMap = getPointsMapForProgram(res.program);
+    const teamAScores = [], teamBScores = [];
+    if (res.win1Name && String(res.win1Name).trim()) (resolveTeamKey(res.win1Team || res.team1) === "teamA" ? teamAScores : teamBScores).push(ptsMap[1]);
+    if (res.win2Name && String(res.win2Name).trim()) (resolveTeamKey(res.win2Team || res.team2) === "teamA" ? teamAScores : teamBScores).push(ptsMap[2]);
+    if (res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) (resolveTeamKey(res.win3Team || res.team3) === "teamA" ? teamAScores : teamBScores).push(ptsMap[3]);
+    return { teamA: teamAScores, teamB: teamBScores };
 }
 
 function calculateAndDisplayHomeScores() {
@@ -483,21 +497,6 @@ function calculateAndDisplayHomeScores() {
             else { medalsB.bronze++; ptsB += ptsMap[3]; }
         }
     });
-
-    if (appData.matrixScores && typeof appData.matrixScores === "object") {
-        Object.keys(appData.matrixScores).forEach(k => {
-            const parts = k.split("__");
-            const cKey = normalizeCategoryKey(parts[0]);
-            const pNorm = normalizeProgName(parts.slice(1).join("__"));
-            if (seenResultKeys.has(`${cKey}__${pNorm}`)) return;
-
-            const entry = appData.matrixScores[k];
-            if (entry) {
-                if (Array.isArray(entry.teamA)) ptsA += entry.teamA.reduce((a, b) => a + (Number(b) || 0), 0);
-                if (Array.isArray(entry.teamB)) ptsB += entry.teamB.reduce((a, b) => a + (Number(b) || 0), 0);
-            }
-        });
-    }
 
     if (appData.manualScoreOverride && appData.manualScoreOverride.enabled) {
         ptsA = Number(appData.manualScoreOverride.teamA) || 0;
