@@ -13,7 +13,7 @@ if (!firebase.apps.length) {
 const db = firebase.firestore();
 const auth = firebase.auth();
 
-const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v5";
+const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v6";
 
 const defaultData = {
     teams: {
@@ -92,7 +92,7 @@ function writeCachedData(dataObj) {
 
 let appData = loadCachedData();
 let isAdmin = false;
-let currentPosterLayout = "theme-tree-art";
+let currentPosterLayout = "scene-tree-art";
 let computedGrandTotals = {
     teamA: 0, teamB: 0,
     medalsA: { gold: 0, silver: 0, bronze: 0 },
@@ -104,21 +104,12 @@ window.addEventListener("DOMContentLoaded", () => {
     refreshAllPageViews();
 
     auth.onAuthStateChanged((user) => {
-        if (user) {
-            isAdmin = true;
-            document.body.classList.add("admin-mode");
-            const adminBar = document.getElementById("adminBar");
-            if (adminBar) adminBar.style.display = "flex";
-            const loginBtn = document.getElementById("adminLoginBtn");
-            if (loginBtn) loginBtn.textContent = "✅ Admin";
-        } else {
-            isAdmin = false;
-            document.body.classList.remove("admin-mode");
-            const adminBar = document.getElementById("adminBar");
-            if (adminBar) adminBar.style.display = "none";
-            const loginBtn = document.getElementById("adminLoginBtn");
-            if (loginBtn) loginBtn.textContent = "🔐 Admin";
-        }
+        isAdmin = !!user;
+        document.body.classList.toggle("admin-mode", isAdmin);
+        const adminBar = document.getElementById("adminBar");
+        if (adminBar) adminBar.style.display = isAdmin ? "flex" : "none";
+        const loginBtn = document.getElementById("adminLoginBtn");
+        if (loginBtn) loginBtn.textContent = isAdmin ? "✅ Admin" : "🔐 Admin";
         refreshAllPageViews();
     });
 
@@ -199,14 +190,19 @@ function logoutAdmin() {
 
 function applyCloudPayload(cloudData) {
     if (!cloudData || typeof cloudData !== "object") return;
+    const remoteTs = Number(cloudData.updatedAt) || 0;
+    const localTs = Number(appData.updatedAt) || 0;
+    const remoteResults = Array.isArray(cloudData.results) ? cloudData.results : (cloudData.results ? Object.values(cloudData.results) : []);
+    const localResults = Array.isArray(appData.results) ? appData.results : [];
+
+    if (remoteTs < localTs && localResults.length > remoteResults.length) return;
+
     appData = Object.assign({}, JSON.parse(JSON.stringify(defaultData)), cloudData);
     appData.teams = normalizeTeamsData(appData.teams);
     appData.programs = normalizeProgramsData(appData.programs);
     if (!appData.registrations) appData.registrations = {};
     if (!appData.matrixScores) appData.matrixScores = {};
-    if (!Array.isArray(appData.results)) {
-        appData.results = appData.results ? Object.values(appData.results) : [];
-    }
+    appData.results = remoteResults;
     if (!appData.manualScoreOverride) {
         appData.manualScoreOverride = { enabled: false, teamA: 0, teamB: 0 };
     }
@@ -225,17 +221,12 @@ function initRealtimeSync() {
     });
 
     setInterval(() => {
-        docRef.get().then((snap) => {
+        docRef.get({ source: "server" }).then((snap) => {
             if (snap.exists) {
-                const remote = snap.data() || {};
-                const remoteTs = Number(remote.updatedAt) || 0;
-                const localTs = Number(appData.updatedAt) || 0;
-                if (remoteTs !== localTs || JSON.stringify(remote.results || []) !== JSON.stringify(appData.results || [])) {
-                    applyCloudPayload(remote);
-                }
+                applyCloudPayload(snap.data() || {});
             }
         }).catch(() => {});
-    }, 4000);
+    }, 5000);
 }
 
 function refreshAllPageViews() {
@@ -257,24 +248,30 @@ function refreshAllPageViews() {
 }
 
 function saveAppData(showAlert = true, customData = null, callback = null) {
-    if (!isAdmin && !auth.currentUser) {
+    const currentUser = auth.currentUser;
+    if (!isAdmin && !currentUser) {
         alert("അഡ്മിൻ ലോഗിൻ ആവശ്യമാണ്!");
         openAdminLoginModal();
         return;
     }
-    const dataToSave = Object.assign({}, customData || appData, { updatedAt: Date.now() });
+
+    const dataToSave = Object.assign({}, customData || appData, {
+        updatedAt: Date.now(),
+        updatedBy: currentUser?.email || "admin"
+    });
     dataToSave.teams = normalizeTeamsData(dataToSave.teams);
+
     appData = dataToSave;
     writeCachedData(dataToSave);
     refreshAllPageViews();
 
     db.collection("fiesta2k26").doc("mainData").set(dataToSave, { merge: false }).then(() => {
-        if (showAlert) alert("മാറ്റങ്ങൾ വിജയകരമായി സേവ് ചെയ്തു!");
+        if (showAlert) alert("മാറ്റങ്ങൾ ക്ലൗഡിൽ സേവ് ചെയ്തു!");
         if (callback) callback(true);
     }).catch((err) => {
-        console.error("Save error:", err);
-        if (callback) callback(true);
-        if (showAlert) alert("സേവ് ചെയ്യുന്നതിൽ പിശക് നേരിട്ടു: " + err.message);
+        console.error("Firestore save failed:", err);
+        alert("ക്ലൗഡിൽ സേവ് ചെയ്യാനായില്ല (Firestore Rules പരിശോധിക്കുക): " + err.message);
+        if (callback) callback(false);
     });
 }
 
@@ -340,9 +337,7 @@ function isSpotMagazineProgram(progName) {
 }
 
 function getPointsMapForProgram(progName) {
-    if (isSpotMagazineProgram(progName)) {
-        return { 1: 30, 2: 15, 3: 0 };
-    }
+    if (isSpotMagazineProgram(progName)) return { 1: 30, 2: 15, 3: 0 };
     return { 1: 5, 2: 3, 3: 1 };
 }
 
@@ -366,15 +361,9 @@ function getProgramScoresForCell(catKey, progName) {
         if (!res || !res.program) return;
         if (normalizeCategoryKey(res.category) === cKey && String(res.program).trim().toLowerCase() === targetProg) {
             const ptsMap = getPointsMapForProgram(res.program);
-            if (res.win1Name && String(res.win1Name).trim()) {
-                (resolveTeamKey(res.win1Team || res.team1) === "teamA" ? teamAScores : teamBScores).push(ptsMap[1]);
-            }
-            if (res.win2Name && String(res.win2Name).trim()) {
-                (resolveTeamKey(res.win2Team || res.team2) === "teamA" ? teamAScores : teamBScores).push(ptsMap[2]);
-            }
-            if (res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) {
-                (resolveTeamKey(res.win3Team || res.team3) === "teamA" ? teamAScores : teamBScores).push(ptsMap[3]);
-            }
+            if (res.win1Name && String(res.win1Name).trim()) (resolveTeamKey(res.win1Team || res.team1) === "teamA" ? teamAScores : teamBScores).push(ptsMap[1]);
+            if (res.win2Name && String(res.win2Name).trim()) (resolveTeamKey(res.win2Team || res.team2) === "teamA" ? teamAScores : teamBScores).push(ptsMap[2]);
+            if (res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) (resolveTeamKey(res.win3Team || res.team3) === "teamA" ? teamAScores : teamBScores).push(ptsMap[3]);
         }
     });
     return { teamA: teamAScores, teamB: teamBScores };
