@@ -13,7 +13,7 @@ if (!firebase.apps.length) {
 const db = firebase.firestore();
 const auth = firebase.auth();
 
-const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v8";
+const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v9";
 const LEGACY_CACHE_KEYS = [
     "eid_irshad_2k26_live_cache_v1",
     "eid_irshad_2k26_live_cache_v2",
@@ -21,7 +21,8 @@ const LEGACY_CACHE_KEYS = [
     "eid_irshad_2k26_live_cache_v4",
     "eid_irshad_2k26_live_cache_v5",
     "eid_irshad_2k26_live_cache_v6",
-    "eid_irshad_2k26_live_cache_v7"
+    "eid_irshad_2k26_live_cache_v7",
+    "eid_irshad_2k26_live_cache_v8"
 ];
 
 const defaultData = {
@@ -84,6 +85,26 @@ function normalizeProgName(name) {
     return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
 }
 
+function normalizeSectionKey(sec) {
+    const s = String(sec || "").trim().toLowerCase().replace(/[\s_-]+/g, "");
+    if (s === "offstage" || s === "off") return "offStage";
+    return "onStage";
+}
+
+function resolveResultSection(res, catKey, progName) {
+    if (res && res.section) {
+        return normalizeSectionKey(res.section);
+    }
+    const cKey = normalizeCategoryKey(catKey);
+    const progObj = appData?.programs?.[cKey];
+    const target = normalizeProgName(progName);
+    if (progObj && Array.isArray(progObj.offStage)) {
+        const isOff = progObj.offStage.some(item => normalizeProgName(item) === target);
+        if (isOff) return "offStage";
+    }
+    return "onStage";
+}
+
 function purgeLegacyCaches() {
     try {
         LEGACY_CACHE_KEYS.forEach((k) => localStorage.removeItem(k));
@@ -121,6 +142,8 @@ let isAdmin = false;
 let currentPosterLayout = "scene-tree-art";
 let computedGrandTotals = {
     teamA: 0, teamB: 0,
+    onStageA: 0, onStageB: 0,
+    offStageA: 0, offStageB: 0,
     medalsA: { gold: 0, silver: 0, bronze: 0 },
     medalsB: { gold: 0, silver: 0, bronze: 0 }
 };
@@ -235,7 +258,6 @@ function applyCloudPayload(cloudData) {
     if (!appData.registrations) appData.registrations = {};
     appData.results = remoteResults;
 
-    // Only keep matrixScores for cells that actually have published results
     if (!appData.matrixScores || typeof appData.matrixScores !== "object") appData.matrixScores = {};
     syncMatrixScoresFromResults(appData);
 
@@ -283,7 +305,6 @@ function refreshAllPageViews() {
     if (typeof renderTeamsRosterWithPoints === "function") renderTeamsRosterWithPoints();
 }
 
-// Results-first source of truth: if there are no published results, matrixScores is wiped to {}
 function syncMatrixScoresFromResults(dataObj) {
     if (!dataObj || typeof dataObj !== "object") return;
     const results = Array.isArray(dataObj.results) ? dataObj.results : [];
@@ -293,18 +314,20 @@ function syncMatrixScoresFromResults(dataObj) {
     results.forEach((res) => {
         if (!res || !res.program) return;
         const cKey = normalizeCategoryKey(res.category);
+        const secKey = resolveResultSection(res, cKey, res.program);
         const pNorm = normalizeProgName(res.program);
-        const key = `${cKey}__${pNorm}`;
+        const key = `${cKey}__${secKey}__${pNorm}`;
         if (seen.has(key)) return;
         seen.add(key);
-        deduped.push(res);
+        deduped.push(Object.assign({}, res, { section: secKey }));
     });
     dataObj.results = deduped;
 
     const nextMatrix = {};
     deduped.forEach((res) => {
         const cKey = normalizeCategoryKey(res.category);
-        const cellKey = buildCellKey(cKey, res.program);
+        const secKey = resolveResultSection(res, cKey, res.program);
+        const cellKey = buildCellKey(cKey, res.program, secKey);
         const ptsMap = getPointsMapForProgram(res.program);
         const teamA = [];
         const teamB = [];
@@ -332,7 +355,6 @@ function recalculateLiveScoresFromResults(dataObj) {
 }
 window.recalculateLiveScoresFromResults = recalculateLiveScoresFromResults;
 
-// Admin helper: wipe stale Firestore scores/results back to 0
 function resetAllScoresAndResults() {
     if (!isAdmin && !auth.currentUser) { openAdminLoginModal(); return; }
     if (!confirm("പ്രസിദ്ധീകരിച്ച എല്ലാ ഫലങ്ങളും മാട്രിക്സ് സ്കോറുകളും മായ്ച്ച് 0 ആക്കണോ?")) return;
@@ -394,8 +416,11 @@ function formatTeamDisplayName(teamVal) {
     return resolveTeamKey(teamVal) === "teamB" ? "Team IZNIK" : "Team ZELLIJ";
 }
 
-function buildCellKey(catKey, progName) {
-    return `${normalizeCategoryKey(catKey)}__${String(progName || "").trim()}`;
+function buildCellKey(catKey, progName, sectionKey) {
+    const c = normalizeCategoryKey(catKey);
+    const p = String(progName || "").trim();
+    const s = sectionKey ? normalizeSectionKey(sectionKey) : "";
+    return s ? `${c}__${s}__${p}` : `${c}__${p}`;
 }
 
 function normalizeTeamsData(teams) {
@@ -442,14 +467,19 @@ function getPointsMapForProgram(progName) {
     return { 1: 5, 2: 3, 3: 1 };
 }
 
-function getProgramScoresForCell(catKey, progName) {
+function getProgramScoresForCell(catKey, progName, sectionKey) {
     const cKey = normalizeCategoryKey(catKey);
-    const results = Array.isArray(appData.results) ? appData.results : [];
     const targetProg = normalizeProgName(progName);
+    const targetSec = sectionKey ? normalizeSectionKey(sectionKey) : "";
+    const results = Array.isArray(appData.results) ? appData.results : [];
 
-    const matchingResults = results.filter(
-        res => res && res.program && normalizeCategoryKey(res.category) === cKey && normalizeProgName(res.program) === targetProg
-    );
+    const matchingResults = results.filter((res) => {
+        if (!res || !res.program) return false;
+        if (normalizeCategoryKey(res.category) !== cKey) return false;
+        if (normalizeProgName(res.program) !== targetProg) return false;
+        if (targetSec && resolveResultSection(res, cKey, res.program) !== targetSec) return false;
+        return true;
+    });
 
     if (matchingResults.length === 0) {
         return { teamA: [], teamB: [] };
@@ -466,6 +496,7 @@ function getProgramScoresForCell(catKey, progName) {
 
 function calculateAndDisplayHomeScores() {
     let ptsA = 0, ptsB = 0;
+    let onStageA = 0, onStageB = 0, offStageA = 0, offStageB = 0;
     let medalsA = { gold: 0, silver: 0, bronze: 0 };
     let medalsB = { gold: 0, silver: 0, bronze: 0 };
 
@@ -475,7 +506,8 @@ function calculateAndDisplayHomeScores() {
     results.forEach(res => {
         if (!res || !res.program) return;
         const cKey = normalizeCategoryKey(res.category);
-        const dedupKey = `${cKey}__${normalizeProgName(res.program)}`;
+        const secKey = resolveResultSection(res, cKey, res.program);
+        const dedupKey = `${cKey}__${secKey}__${normalizeProgName(res.program)}`;
         if (seenResultKeys.has(dedupKey)) return;
         seenResultKeys.add(dedupKey);
 
@@ -485,16 +517,31 @@ function calculateAndDisplayHomeScores() {
         const t3 = resolveTeamKey(res.win3Team || res.team3);
 
         if (res.win1Name && String(res.win1Name).trim()) {
-            if (t1 === "teamA") { medalsA.gold++; ptsA += ptsMap[1]; }
-            else { medalsB.gold++; ptsB += ptsMap[1]; }
+            if (t1 === "teamA") {
+                medalsA.gold++; ptsA += ptsMap[1];
+                if (secKey === "offStage") offStageA += ptsMap[1]; else onStageA += ptsMap[1];
+            } else {
+                medalsB.gold++; ptsB += ptsMap[1];
+                if (secKey === "offStage") offStageB += ptsMap[1]; else onStageB += ptsMap[1];
+            }
         }
         if (res.win2Name && String(res.win2Name).trim()) {
-            if (t2 === "teamA") { medalsA.silver++; ptsA += ptsMap[2]; }
-            else { medalsB.silver++; ptsB += ptsMap[2]; }
+            if (t2 === "teamA") {
+                medalsA.silver++; ptsA += ptsMap[2];
+                if (secKey === "offStage") offStageA += ptsMap[2]; else onStageA += ptsMap[2];
+            } else {
+                medalsB.silver++; ptsB += ptsMap[2];
+                if (secKey === "offStage") offStageB += ptsMap[2]; else onStageB += ptsMap[2];
+            }
         }
         if (res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) {
-            if (t3 === "teamA") { medalsA.bronze++; ptsA += ptsMap[3]; }
-            else { medalsB.bronze++; ptsB += ptsMap[3]; }
+            if (t3 === "teamA") {
+                medalsA.bronze++; ptsA += ptsMap[3];
+                if (secKey === "offStage") offStageA += ptsMap[3]; else onStageA += ptsMap[3];
+            } else {
+                medalsB.bronze++; ptsB += ptsMap[3];
+                if (secKey === "offStage") offStageB += ptsMap[3]; else onStageB += ptsMap[3];
+            }
         }
     });
 
@@ -503,7 +550,11 @@ function calculateAndDisplayHomeScores() {
         ptsB = Number(appData.manualScoreOverride.teamB) || 0;
     }
 
-    computedGrandTotals = { teamA: ptsA, teamB: ptsB, medalsA, medalsB };
+    computedGrandTotals = {
+        teamA: ptsA, teamB: ptsB,
+        onStageA, onStageB, offStageA, offStageB,
+        medalsA, medalsB
+    };
     updateIndexScoreboard(ptsA, ptsB);
 
     const bigPtsA = document.getElementById("bigPtsA"), bigPtsB = document.getElementById("bigPtsB");
@@ -526,11 +577,12 @@ function updateIndexScoreboard(ptsA, ptsB) {
     if (elBarB) elBarB.style.width = (total > 0 ? (finalPtsB / total) * 100 : 50) + "%";
 }
 
-function openCellScoreModal(catKey, progName) {
+function openCellScoreModal(catKey, progName, sectionKey) {
     if (!isAdmin) return;
-    const cellKey = buildCellKey(catKey, progName);
-    const current = getProgramScoresForCell(catKey, progName);
-    document.getElementById("cellModalTitle").textContent = `${catKey.toUpperCase()} • ${progName}`;
+    const secKey = normalizeSectionKey(sectionKey);
+    const cellKey = buildCellKey(catKey, progName, secKey);
+    const current = getProgramScoresForCell(catKey, progName, secKey);
+    document.getElementById("cellModalTitle").textContent = `${catKey.toUpperCase()} • ${secKey.toUpperCase()} • ${progName}`;
     document.getElementById("editCellKey").value = cellKey;
     document.getElementById("editCellTeamA").value = current.teamA.join(", ");
     document.getElementById("editCellTeamB").value = current.teamB.join(", ");
