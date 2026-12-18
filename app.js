@@ -13,7 +13,7 @@ if (!firebase.apps.length) {
 const db = firebase.firestore();
 const auth = firebase.auth();
 
-const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v3";
+const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v4";
 
 const defaultData = {
     teams: {
@@ -83,19 +83,12 @@ function writeCachedData(dataObj) {
 
 let appData = loadCachedData();
 let isAdmin = false;
-let currentPosterLayout = "scene-tree-art";
+let currentPosterLayout = "theme-tree-art";
 let computedGrandTotals = {
     teamA: 0, teamB: 0,
     medalsA: { gold: 0, silver: 0, bronze: 0 },
     medalsB: { gold: 0, silver: 0, bronze: 0 }
 };
-
-let GROUP_EVENTS_LIST = [
-    "സംഘഗാനം", "ബുർദ", "ഖവാലി", "ക്യാമ്പസ് സോങ്", "സ്പോട്ട് മാഗസിൻ",
-    "GROUP SONG", "PATRIOTIC SONG", "BURDA", "MOULID", "QAWWALI",
-    "DUFF MUTTU", "KOLKKALI", "ARABANA MUTTU", "VATTAPPATTU",
-    "QUIZ", "DEBATE", "MAGAZINE", "WALL POSTER", "DOCUMENTARY"
-];
 
 window.addEventListener("DOMContentLoaded", () => {
     ensureAdminModalExists();
@@ -195,28 +188,46 @@ function logoutAdmin() {
     }).catch(() => {});
 }
 
-// Instant real-time sync across all mobile & desktop devices
+function applyCloudPayload(cloudData) {
+    if (!cloudData || typeof cloudData !== "object") return;
+    appData = Object.assign({}, JSON.parse(JSON.stringify(defaultData)), cloudData);
+    appData.teams = normalizeTeamsData(appData.teams);
+    appData.programs = normalizeProgramsData(appData.programs);
+    if (!appData.registrations) appData.registrations = {};
+    if (!appData.matrixScores) appData.matrixScores = {};
+    if (!Array.isArray(appData.results)) {
+        appData.results = appData.results ? Object.values(appData.results) : [];
+    }
+    if (!appData.manualScoreOverride) {
+        appData.manualScoreOverride = { enabled: false, teamA: 0, teamB: 0 };
+    }
+    writeCachedData(appData);
+    refreshAllPageViews();
+}
+
 function initRealtimeSync() {
-    db.collection("fiesta2k26").doc("mainData").onSnapshot({ includeMetadataChanges: true }, (doc) => {
+    const docRef = db.collection("fiesta2k26").doc("mainData");
+    docRef.onSnapshot({ includeMetadataChanges: true }, (doc) => {
         if (doc.exists) {
-            const cloudData = doc.data() || {};
-            appData = Object.assign({}, JSON.parse(JSON.stringify(defaultData)), cloudData);
-            appData.teams = normalizeTeamsData(appData.teams);
-            appData.programs = normalizeProgramsData(appData.programs);
-            if (!appData.registrations) appData.registrations = {};
-            if (!appData.matrixScores) appData.matrixScores = {};
-            if (!Array.isArray(appData.results)) {
-                appData.results = appData.results ? Object.values(appData.results) : [];
-            }
-            if (!appData.manualScoreOverride) {
-                appData.manualScoreOverride = { enabled: false, teamA: 0, teamB: 0 };
-            }
-            writeCachedData(appData);
-            refreshAllPageViews();
+            applyCloudPayload(doc.data() || {});
         }
     }, (err) => {
         console.error("Realtime sync error:", err);
     });
+
+    // Periodic fresh read fallback so mobile devices never lag behind desktop updates
+    setInterval(() => {
+        docRef.get().then((snap) => {
+            if (snap.exists) {
+                const remote = snap.data() || {};
+                const remoteTs = Number(remote.updatedAt) || 0;
+                const localTs = Number(appData.updatedAt) || 0;
+                if (remoteTs !== localTs || JSON.stringify(remote.results || []) !== JSON.stringify(appData.results || [])) {
+                    applyCloudPayload(remote);
+                }
+            }
+        }).catch(() => {});
+    }, 4000);
 }
 
 function refreshAllPageViews() {
@@ -243,8 +254,7 @@ function saveAppData(showAlert = true, customData = null, callback = null) {
         openAdminLoginModal();
         return;
     }
-    const dataToSave = customData || appData;
-    dataToSave.updatedAt = Date.now();
+    const dataToSave = Object.assign({}, customData || appData, { updatedAt: Date.now() });
     appData = dataToSave;
     writeCachedData(dataToSave);
     refreshAllPageViews();
@@ -310,11 +320,19 @@ function normalizeProgramsData(programs) {
     return programs;
 }
 
+function isSpotMagazineProgram(progName) {
+    const p = String(progName || "").trim().toLowerCase();
+    return p.includes("സ്പോട്ട് മാഗസിൻ") || p.includes("spot magazine") || p.includes("മാഗസിൻ");
+}
+
+// Scoring Rule:
+// Default all programs: 1st = 5, 2nd = 3, 3rd = 1 (only when winner exists)
+// Spot Magazine: 1st = 30, 2nd = 15, 3rd = 0
 function getPointsMapForProgram(progName) {
-    if (appData.pointPreset === "10-5-3") return { 1: 10, 2: 5, 3: 3 };
-    const upperProg = String(progName || "").trim().toUpperCase();
-    const isGroup = GROUP_EVENTS_LIST.some(g => upperProg.includes(g.toUpperCase()));
-    return isGroup ? { 1: 10, 2: 6, 3: 3 } : { 1: 5, 2: 3, 3: 1 };
+    if (isSpotMagazineProgram(progName)) {
+        return { 1: 30, 2: 15, 3: 0 };
+    }
+    return { 1: 5, 2: 3, 3: 1 };
 }
 
 function getProgramScoresForCell(catKey, progName) {
@@ -337,9 +355,15 @@ function getProgramScoresForCell(catKey, progName) {
         if (!res || !res.program) return;
         if (normalizeCategoryKey(res.category) === cKey && String(res.program).trim().toLowerCase() === targetProg) {
             const ptsMap = getPointsMapForProgram(res.program);
-            if (res.win1Name) (resolveTeamKey(res.win1Team || res.team1) === "teamA" ? teamAScores : teamBScores).push(ptsMap[1]);
-            if (res.win2Name) (resolveTeamKey(res.win2Team || res.team2) === "teamA" ? teamAScores : teamBScores).push(ptsMap[2]);
-            if (res.win3Name) (resolveTeamKey(res.win3Team || res.team3) === "teamA" ? teamAScores : teamBScores).push(ptsMap[3]);
+            if (res.win1Name && String(res.win1Name).trim()) {
+                (resolveTeamKey(res.win1Team || res.team1) === "teamA" ? teamAScores : teamBScores).push(ptsMap[1]);
+            }
+            if (res.win2Name && String(res.win2Name).trim()) {
+                (resolveTeamKey(res.win2Team || res.team2) === "teamA" ? teamAScores : teamBScores).push(ptsMap[2]);
+            }
+            if (res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) {
+                (resolveTeamKey(res.win3Team || res.team3) === "teamA" ? teamAScores : teamBScores).push(ptsMap[3]);
+            }
         }
     });
     return { teamA: teamAScores, teamB: teamBScores };
@@ -361,9 +385,18 @@ function calculateAndDisplayHomeScores() {
         const t2 = resolveTeamKey(res.win2Team || res.team2);
         const t3 = resolveTeamKey(res.win3Team || res.team3);
 
-        if (res.win1Name) { if (t1 === "teamA") { medalsA.gold++; if (!appData.matrixScores?.[cellKey]) ptsA += ptsMap[1]; } else { medalsB.gold++; if (!appData.matrixScores?.[cellKey]) ptsB += ptsMap[1]; } }
-        if (res.win2Name) { if (t2 === "teamA") { medalsA.silver++; if (!appData.matrixScores?.[cellKey]) ptsA += ptsMap[2]; } else { medalsB.silver++; if (!appData.matrixScores?.[cellKey]) ptsB += ptsMap[2]; } }
-        if (res.win3Name) { if (t3 === "teamA") { medalsA.bronze++; if (!appData.matrixScores?.[cellKey]) ptsA += ptsMap[3]; } else { medalsB.bronze++; if (!appData.matrixScores?.[cellKey]) ptsB += ptsMap[3]; } }
+        if (res.win1Name && String(res.win1Name).trim()) {
+            if (t1 === "teamA") { medalsA.gold++; if (!appData.matrixScores?.[cellKey]) ptsA += ptsMap[1]; }
+            else { medalsB.gold++; if (!appData.matrixScores?.[cellKey]) ptsB += ptsMap[1]; }
+        }
+        if (res.win2Name && String(res.win2Name).trim()) {
+            if (t2 === "teamA") { medalsA.silver++; if (!appData.matrixScores?.[cellKey]) ptsA += ptsMap[2]; }
+            else { medalsB.silver++; if (!appData.matrixScores?.[cellKey]) ptsB += ptsMap[2]; }
+        }
+        if (res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) {
+            if (t3 === "teamA") { medalsA.bronze++; if (!appData.matrixScores?.[cellKey]) ptsA += ptsMap[3]; }
+            else { medalsB.bronze++; if (!appData.matrixScores?.[cellKey]) ptsB += ptsMap[3]; }
+        }
     });
 
     if (appData.matrixScores && typeof appData.matrixScores === "object") {
