@@ -1,800 +1,659 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="ml" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Result Studio — Eid-E Irshad 2K26</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #070d1a;
-      --panel: #111827;
-      --panel-2: #1f2937;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #22c55e;
-      --accent-2: #3b82f6;
-      --danger: #ef4444;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results & Posters — EID-E IRSHAD 2K26</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
-    * { box-sizing: border-box; }
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 
-    body {
-      margin: 0;
-      font-family: 'Poppins', 'Noto Sans Malayalam', system-ui, sans-serif;
-      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
-      color: var(--text);
-      min-height: 100vh;
-    }
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body:not(.admin-mode) #studioBuilderSection { display: none !important; }
 
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      background: rgba(17, 24, 39, 0.92);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(8px);
-    }
+        .layout-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .model-select-btn {
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 7px 6px;
+            font-weight: 800;
+            font-size: 0.68rem;
+            cursor: pointer;
+            color: #fff;
+            background: #064e3b;
+        }
+        .model-select-btn.active-model {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.65);
+        }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
-    .brand strong { font-size: 16px; letter-spacing: 0.3px; }
-    .brand span { font-size: 11px; color: var(--muted); }
+        .exact-poster-frame {
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 1 / 1;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+            background-color: #f5f1e6;
+            background-position: center;
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+        }
+        .saved-poster-box { max-width: 100%; }
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+        .exact-poster-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+        }
 
-    button, select, input {
-      font-family: inherit;
-      font-size: 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      padding: 9px 12px;
-    }
+        .poster-overlay-layer {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
 
-    button {
-      cursor: pointer;
-      font-weight: 600;
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-    button:active { transform: scale(0.97); }
-    .btn-green { background: var(--accent); color: #052e16; border: none; }
-    .btn-blue { background: var(--accent-2); color: #fff; border: none; }
-    .btn-dark { background: #0f172a; color: #e2e8f0; }
+        .ov-res-no {
+            position: absolute;
+            top: 15%;
+            right: 7%;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.05rem;
+            color: #0f172a;
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+        }
 
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(300px, 380px) 1fr;
-      gap: 18px;
-      padding: 18px;
-      max-width: 1320px;
-      margin: 0 auto;
-    }
+        .ov-meta-box {
+            position: absolute;
+            top: 28%;
+            left: 7%;
+            width: 54%;
+            text-align: left;
+        }
+        .ov-category {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 0.68rem;
+            letter-spacing: 0.6px;
+            color: #0f172a;
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+        }
+        .ov-program {
+            font-family: 'Anek Malayalam', 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.05rem;
+            line-height: 1.15;
+            color: #0f172a;
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+            margin-top: 2px;
+        }
 
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; }
-    }
+        .ov-winners-box {
+            position: absolute;
+            top: 43%;
+            left: 7%;
+            width: 56%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .ov-win-row {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.12;
+        }
+        .ov-win-name {
+            font-family: 'Anek Malayalam', 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 0.82rem;
+            color: #0f172a;
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.92);
+        }
+        .ov-win-team {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.6rem;
+            color: #334155;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.92);
+        }
 
-    .sidebar {
-      background: rgba(17, 24, 39, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      height: fit-content;
-    }
+        .exact-poster-frame.dark-bg .ov-res-no,
+        .exact-poster-frame.dark-bg .ov-category,
+        .exact-poster-frame.dark-bg .ov-program,
+        .exact-poster-frame.dark-bg .ov-win-name {
+            color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+        }
+        .exact-poster-frame.dark-bg .ov-win-team {
+            color: #fde68a;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+        }
 
-    .section-title {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--muted);
-      margin: 4px 0 0;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .field label { font-size: 12px; color: #cbd5e1; }
-    .field input, .field select { width: 100%; }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .rank-box {
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid #263348;
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .rank-box strong { font-size: 12px; color: #fbbf24; }
-
-    .preview-area {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* Poster Canvas (4:5 Instagram / WhatsApp friendly) */
-    .poster {
-      width: 100%;
-      max-width: 440px;
-      aspect-ratio: 4 / 5;
-      border-radius: 18px;
-      padding: 24px 20px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      color: #ffffff;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .poster::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, transparent 55%);
-      pointer-events: none;
-    }
-
-    .poster-header, .poster-body, .poster-footer {
-      position: relative;
-      z-index: 2;
-    }
-
-    .poster-header {
-      text-align: center;
-    }
-    .fest-tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      margin-bottom: 6px;
-    }
-    .fest-title {
-      font-size: 18px;
-      font-weight: 800;
-      margin: 0;
-      line-height: 1.2;
-    }
-    .fest-sub {
-      font-size: 11px;
-      opacity: 0.9;
-      margin-top: 2px;
-    }
-
-    .result-badge {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 4px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .category-title {
-      text-align: center;
-      font-size: 20px;
-      font-weight: 800;
-      margin: 10px 0 12px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-    }
-
-    .winners-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .winner-card {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      backdrop-filter: blur(6px);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .rank-pill {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 14px;
-      flex-shrink: 0;
-    }
-    .r1 { background: #facc15; color: #422006; }
-    .r2 { background: #e2e8f0; color: #0f172a; }
-    .r3 { background: #fb923c; color: #431407; }
-
-    .winner-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .winner-name {
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .winner-team {
-      font-size: 11px;
-      opacity: 0.9;
-    }
-
-    .photos-grid {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .photo-frame {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      border: 3px solid rgba(255, 255, 255, 0.85);
-      overflow: hidden;
-      background: rgba(0, 0, 0, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      color: rgba(255,255,255,0.8);
-      flex-shrink: 0;
-    }
-    .photo-frame.single {
-      width: 118px;
-      height: 118px;
-      border-radius: 18px;
-    }
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .score-board {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 8px;
-    }
-    .score-card {
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 14px;
-      padding: 16px 10px;
-      text-align: center;
-    }
-    .score-team { font-size: 15px; font-weight: 700; opacity: 0.95; }
-    .score-val { font-size: 38px; font-weight: 800; line-height: 1.1; margin-top: 6px; }
-
-    .poster-footer {
-      text-align: center;
-      font-size: 10px;
-      opacity: 0.88;
-      border-top: 1px solid rgba(255,255,255,0.2);
-      padding-top: 8px;
-    }
-
-    /* 13 Theme Gradients */
-    .t-tree-art { background: linear-gradient(155deg, #064e3b 0%, #047857 50%, #0f172a 100%); }
-    .t-leaves { background: linear-gradient(155deg, #14532d 0%, #16a34a 55%, #052e16 100%); }
-    .t-orange { background: linear-gradient(155deg, #7c2d12 0%, #ea580c 52%, #431407 100%); }
-    .t-teal-01 { background: linear-gradient(155deg, #134e4a 0%, #0d9488 52%, #0f172a 100%); }
-    .t-purple { background: linear-gradient(155deg, #3b0764 0%, #7e22ce 52%, #1e1b4b 100%); }
-    .t-total-score { background: linear-gradient(155deg, #1e3a8a 0%, #2563eb 52%, #0f172a 100%); }
-    .t-lavender { background: linear-gradient(155deg, #4c1d95 0%, #a855f7 55%, #2e1065 100%); }
-    .t-red-nib { background: linear-gradient(155deg, #7f1d1d 0%, #dc2626 52%, #1f2937 100%); }
-    .t-star-photo { background: linear-gradient(155deg, #78350f 0%, #d97706 52%, #1c1917 100%); }
-    .t-blue-3photo { background: linear-gradient(155deg, #172554 0%, #1d4ed8 55%, #0c4a6e 100%); }
-    .t-pink-3photo { background: linear-gradient(155deg, #831843 0%, #db2777 52%, #3b0764 100%); }
-    .t-trophy-final { background: linear-gradient(155deg, #422006 0%, #ca8a04 52%, #1c1917 100%); }
-    .t-dark-3photo { background: linear-gradient(155deg, #020617 0%, #0f172a 55%, #1e293b 100%); }
-
-    .status {
-      font-size: 12px;
-      color: #cbd5e1;
-      text-align: center;
-      min-height: 18px;
-    }
-
-    .hidden { display: none !important; }
-
-    /* Modal for Admin Login */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      padding: 16px;
-    }
-    .modal {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      width: 100%;
-      max-width: 340px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-  </style>
+        .pub-poster-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .pub-card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .btn-save-status {
+            flex: 1; background: #059669; color: #fff; border: none;
+            border-radius: 8px; padding: 8px 10px; font-weight: 800; font-size: 0.72rem; cursor: pointer;
+        }
+        .btn-wa-share {
+            flex: 1; background: #16a34a; color: #fff; border: none;
+            border-radius: 8px; padding: 8px 10px; font-weight: 800; font-size: 0.72rem; cursor: pointer;
+        }
+    </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <strong>Eid-E Irshad Result Studio</strong>
-      <span>Rahmaniyya Arabic College • Campus Fiesta 2K26</span>
+
+    <div id="adminBar" class="admin-bar">
+        <span>⚙️ Admin Mode Active</span>
+        <div class="admin-actions">
+            <button class="btn-backup" onclick="exportBackupJSON()">📥 Backup</button>
+            <button class="btn-logout" onclick="logoutAdmin()">🚪 Logout</button>
+        </div>
     </div>
-    <div class="actions">
-      <button id="loginToggleBtn" class="btn-dark" type="button">Admin Login</button>
-      <button id="saveBtn" class="btn-blue" type="button">Save</button>
-      <button id="downloadBtn" class="btn-dark" type="button">Download PNG</button>
-      <button id="waShareBtn" class="btn-green" type="button">WhatsApp Share</button>
+
+    <div class="top-nav-bar">
+        <button class="back-home-btn" onclick="location.href='index.html'">⬅️ Back</button>
+        <span class="nav-page-title">🏆 RESULTS & POSTERS</span>
+        <div style="display:flex; gap:6px;">
+            <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">🌙 Dark</button>
+            <button class="admin-top-btn" onclick="openAdminLoginModal()" id="adminLoginBtn">🔐 Admin</button>
+        </div>
     </div>
-  </header>
 
-  <main class="layout">
-    <aside class="sidebar">
-      <div class="field">
-        <label for="modelSelect">Poster Model (13 Themes)</label>
-        <select id="modelSelect"></select>
-      </div>
+    <div class="container">
+        <h1 class="page-title">പ്രസിദ്ധീകരിച്ച ഫലങ്ങൾ & പോസ്റ്ററുകൾ</h1>
+        <p class="page-subtitle">ഒറിജിനൽ പോസ്റ്റർ ബാക്ക്ഗ്രൗണ്ടിൽ പേരും വിവരങ്ങളും മാത്രം മാറ്റി പ്രസിദ്ധീകരിക്കാം</p>
 
-      <div class="row-2">
-        <div class="field">
-          <label for="resultNoInput">Result No</label>
-          <input id="resultNoInput" type="text" placeholder="Result 01" />
-        </div>
-        <div class="field">
-          <label for="categoryInput">Category / Title</label>
-          <input id="categoryInput" type="text" placeholder="Senior Qira'ath" />
-        </div>
-      </div>
+        <div class="builder-section" id="studioBuilderSection">
+            <h3 style="margin: 0 0 12px; font-family:'Montserrat',sans-serif; font-size:1.05rem; font-weight:900; color:var(--accent-gold);">
+                🛠️ Poster Design & Result Publisher
+            </h3>
+            <input type="hidden" id="editingResultId" value="">
+            <div class="builder-grid">
+                <div>
+                    <div class="form-group">
+                        <label>റെഫറൻസ് പോസ്റ്റർ മോഡൽ തിരഞ്ഞെടുക്കുക:</label>
+                        <div class="layout-picker-grid" id="posterModelButtons">
+                            <button type="button" class="model-select-btn active-model" onclick="selectPosterModel('model-1', this)">1. Tree Model</button>
+                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-2', this)">2. Leaves Model</button>
+                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-3', this)">3. Orange Model</button>
+                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-4', this)">4. Teal 01</button>
+                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-5', this)">5. Purple Model</button>
+                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-6', this)">6. Blue Score</button>
+                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-7', this)">7. Lavender</button>
+                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-8', this)">8. Red Nib</button>
+                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-9', this)">9. Dark Gold</button>
+                            <button type="button" class="model-select-btn" onclick="selectPosterModel('model-10', this)">10. Pink Frame</button>
+                        </div>
+                    </div>
 
-      <div id="winnersEditor">
-        <div class="section-title">Winners (1st – 3rd)</div>
-        <div class="rank-box" style="margin-top:6px;">
-          <strong>1st Place</strong>
-          <input id="p1Name" type="text" placeholder="Muhammed Ismail" />
-          <input id="p1Team" type="text" placeholder="Iznik" />
-        </div>
-        <div class="rank-box" style="margin-top:8px;">
-          <strong>2nd Place</strong>
-          <input id="p2Name" type="text" placeholder="Muhammed Ramees" />
-          <input id="p2Team" type="text" placeholder="Zellij" />
-        </div>
-        <div class="rank-box" style="margin-top:8px;">
-          <strong>3rd Place</strong>
-          <input id="p3Name" type="text" placeholder="Muhammed Adhil" />
-          <input id="p3Team" type="text" placeholder="Iznik" />
-        </div>
-      </div>
+                    <div class="form-group">
+                        <label>അല്ലെങ്കിൽ സ്വന്തം ഒറിജിനൽ പോസ്റ്റർ ഇമേജ് അപ്‌ലോഡ് ചെയ്യുക (മാറ്റമില്ലാതെ):</label>
+                        <input type="file" id="customBgFileInput" accept="image/*" class="form-control" onchange="handleCustomBgUpload(this)">
+                    </div>
 
-      <div id="scoresEditor" class="hidden">
-        <div class="section-title">Team Total Scores</div>
-        <div class="row-2" style="margin-top:6px;">
-          <div class="field">
-            <label for="scoreTeam1">Team 1 (Iznik)</label>
-            <input id="scoreTeam1" type="number" placeholder="0" />
-          </div>
-          <div class="field">
-            <label for="scoreTeam2">Team 2 (Zellij)</label>
-            <input id="scoreTeam2" type="number" placeholder="0" />
-          </div>
-        </div>
-      </div>
+                    <div style="display:grid; grid-template-columns: 95px 1fr; gap:8px;">
+                        <div class="form-group"><label>Result No:</label><input type="text" id="resNoInput" class="form-control" style="font-weight:900;" value="01" oninput="updatePosterPreview()"></div>
+                        <div class="form-group"><label>Category:</label>
+                            <select id="resCatSelect" class="form-control" onchange="onResultCategoryChange(); updatePosterPreview();">
+                                <option value="Senior">Senior</option>
+                                <option value="Junior">Junior</option>
+                                <option value="Sub Junior">Sub Junior</option>
+                                <option value="General">General</option>
+                            </select>
+                        </div>
+                    </div>
 
-      <div id="photoEditorWrap" class="hidden">
-        <div class="section-title">Photo Uploads</div>
-        <div id="photoInputs" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;"></div>
-      </div>
-    </aside>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+                        <div class="form-group"><label>Section:</label>
+                            <select id="resSectionSelect" class="form-control" onchange="onResultCategoryChange(); updatePosterPreview();">
+                                <option value="onStage">On-Stage</option>
+                                <option value="offStage">Off-Stage</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Category Label:</label><input type="text" id="resSubTitleInput" class="form-control" value="SENIOR" oninput="updatePosterPreview()"></div>
+                    </div>
 
-    <section class="preview-area">
-      <div id="posterStage" class="poster t-teal-01">
-        <div class="poster-header">
-          <div class="fest-tag">Irshadunnasiheen Sahithya Samajam</div>
-          <h1 class="fest-title">Eid-E Irshad 2K26</h1>
-          <div class="fest-sub">സർഗ്ഗാത്മകത പൂക്കുന്നു • Dec 18, 19, 20</div>
-          <div id="pvResultNo" class="result-badge">Result 01</div>
-        </div>
+                    <div class="form-group"><label>മത്സര ഇനം:</label><select id="resProgSelect" class="form-control" onchange="onProgramDropdownSelect()"><option value="">-- പ്രോഗ്രാം --</option></select></div>
+                    <div class="form-group"><label>അല്ലെങ്കിൽ പുതിയ പേര്:</label><input type="text" id="resProgCustom" class="form-control" placeholder="പുതിയ പ്രോഗ്രാം പേര്" oninput="updatePosterPreview()"></div>
 
-        <div class="poster-body">
-          <div id="pvCategory" class="category-title">Senior Qira'ath</div>
+                    <div class="winner-input-box">
+                        <h5>🥇 ഒന്നാം സ്ഥാനം (First Place)</h5>
+                        <select id="selWinner1" class="form-control" style="font-size:0.78rem; padding:6px; margin-bottom:6px;" onchange="onWinnerStudentSelect(1)"></select>
+                        <div style="display:grid; grid-template-columns: 1fr 125px; gap:6px;">
+                            <input type="text" id="win1Name" class="form-control" placeholder="പേര്" oninput="updatePosterPreview()">
+                            <select id="win1Team" class="form-control" onchange="updatePosterPreview()"><option value="teamA">🔵 ZELLIJ</option><option value="teamB">🟣 IZNIK</option></select>
+                        </div>
+                    </div>
 
-          <div id="pvPhotos" class="photos-grid hidden"></div>
+                    <div class="winner-input-box">
+                        <h5>🥈 രണ്ടാം സ്ഥാനം (Second Place)</h5>
+                        <select id="selWinner2" class="form-control" style="font-size:0.78rem; padding:6px; margin-bottom:6px;" onchange="onWinnerStudentSelect(2)"></select>
+                        <div style="display:grid; grid-template-columns: 1fr 125px; gap:6px;">
+                            <input type="text" id="win2Name" class="form-control" placeholder="പേര്" oninput="updatePosterPreview()">
+                            <select id="win2Team" class="form-control" onchange="updatePosterPreview()"><option value="teamB">🟣 IZNIK</option><option value="teamA">🔵 ZELLIJ</option></select>
+                        </div>
+                    </div>
 
-          <div id="pvWinners" class="winners-list">
-            <div class="winner-card">
-              <div class="rank-pill r1">1</div>
-              <div class="winner-info">
-                <div id="pvP1Name" class="winner-name">Muhammed Ismail</div>
-                <div id="pvP1Team" class="winner-team">Iznik</div>
-              </div>
+                    <div class="winner-input-box">
+                        <h5>🥉 മൂന്നാം സ്ഥാനം (Third Place)</h5>
+                        <select id="selWinner3" class="form-control" style="font-size:0.78rem; padding:6px; margin-bottom:6px;" onchange="onWinnerStudentSelect(3)"></select>
+                        <div style="display:grid; grid-template-columns: 1fr 125px; gap:6px;">
+                            <input type="text" id="win3Name" class="form-control" placeholder="പേര്" oninput="updatePosterPreview()">
+                            <select id="win3Team" class="form-control" onchange="updatePosterPreview()"><option value="teamA">🔵 ZELLIJ</option><option value="teamB">🟣 IZNIK</option></select>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+                        <button type="button" class="btn-submit" style="background:#2563eb; color:#fff; flex:1;" onclick="downloadResultPoster()">📥 PNG Download</button>
+                        <button type="button" class="btn-submit" style="background:#059669; color:#fff; flex:1;" onclick="publishResultToSite()">🚀 Publish Result</button>
+                    </div>
+                </div>
+
+                <div class="poster-preview-wrapper">
+                    <span style="font-size:0.7rem; font-weight:800; color:var(--text-muted); margin-bottom:8px;">📱 LIVE POSTER PREVIEW (ORIGINAL BG LOCKED)</span>
+                    <div id="posterCanvas" class="exact-poster-frame"></div>
+                </div>
             </div>
-            <div class="winner-card">
-              <div class="rank-pill r2">2</div>
-              <div class="winner-info">
-                <div id="pvP2Name" class="winner-name">Muhammed Ramees</div>
-                <div id="pvP2Team" class="winner-team">Zellij</div>
-              </div>
-            </div>
-            <div class="winner-card">
-              <div class="rank-pill r3">3</div>
-              <div class="winner-info">
-                <div id="pvP3Name" class="winner-name">Muhammed Adhil</div>
-                <div id="pvP3Team" class="winner-team">Iznik</div>
-              </div>
-            </div>
-          </div>
-
-          <div id="pvScores" class="score-board hidden">
-            <div class="score-card">
-              <div class="score-team">IZNIK</div>
-              <div id="pvScore1" class="score-val">0</div>
-            </div>
-            <div class="score-card">
-              <div class="score-team">ZELLIJ</div>
-              <div id="pvScore2" class="score-val">0</div>
-            </div>
-          </div>
         </div>
 
-        <div class="poster-footer">
-          Rahmaniyya Arabic College, Attassery • ISMAIL DESIGN
-        </div>
-      </div>
-
-      <div id="statusText" class="status">Ready</div>
-    </section>
-  </main>
-
-  <div id="loginModal" class="modal-backdrop hidden">
-    <div class="modal">
-      <strong style="font-size:15px;">Admin Login</strong>
-      <input id="adminEmail" type="email" placeholder="Admin Email" />
-      <input id="adminPassword" type="password" placeholder="Password" />
-      <div class="row-2">
-        <button id="loginSubmitBtn" class="btn-green" type="button">Sign In</button>
-        <button id="loginCloseBtn" class="btn-dark" type="button">Close</button>
-      </div>
+        <h2 style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:1.12rem; margin: 16px 0 12px;">🏆 Published Posters (പ്രസിദ്ധീകരിച്ച ഫലങ്ങൾ)</h2>
+        <div class="results-grid" id="publishedResultsContainer"></div>
     </div>
-  </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAdminLoginModal()">&times;</span>
+            <h3 style="margin: 0 0 12px; font-weight: 900; color: var(--accent-gold);">🔐 Admin Login</h3>
+            <div class="form-group">
+                <label>Admin Email:</label><input type="email" id="adminEmailInput" class="form-control" placeholder="admin@irshad.com" style="margin-bottom:10px;">
+                <label>Password:</label><input type="password" id="adminPassInput" class="form-control" placeholder="പാസ്‌വേഡ് നൽകുക">
+            </div>
+            <button class="btn-submit" onclick="submitAdminLogin()">Login</button>
+        </div>
+    </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    <footer>&copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM</footer>
+    <script src="app.js"></script>
+    <script>
+        const POSTER_MODELS = {
+            "model-1": { src: "./posters/model-1.jpg", dark: false },
+            "model-2": { src: "./posters/model-2.png", dark: false },
+            "model-3": { src: "./posters/model-3.jpg", dark: false },
+            "model-4": { src: "./posters/model-4.jpg", dark: false },
+            "model-5": { src: "./posters/model-5.jpg", dark: false },
+            "model-6": { src: "./posters/model-6.jpg", dark: true },
+            "model-7": { src: "./posters/model-7.jpg", dark: false },
+            "model-8": { src: "./posters/model-8.jpg", dark: true },
+            "model-9": { src: "./posters/model-9.jpg", dark: true },
+            "model-10": { src: "./posters/model-10.jpg", dark: false }
+        };
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyBJ7gw3JRcvYIft5vA-4nxhE1AVPrpTDmw",
-      authDomain: "eid-e-irshad-2k26.firebaseapp.com",
-      projectId: "eid-e-irshad-2k26",
-      storageBucket: "eid-e-irshad-2k26.firebasestorage.app",
-      messagingSenderId: "926291213815",
-      appId: "1:926291213815:web:50729ca345f5d6b0d002f2"
-    };
+        let activeModelKey = "model-1";
+        let customUploadedBgDataUrl = "";
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const auth = getAuth(app);
+        const EXACT_CATEGORY_PROGRAMS = {
+            senior: {
+                onStage: ["ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "അറബിക് പ്രസംഗം", "മധുരമലയാളം", "ഖുർആൻ പ്രഭാഷണം", "അനൗൺസ്മെന്റ്", "മലയാള ഗാനം", "അറബി ഗാനം", "നിമിഷ പ്രസംഗം", "സംഘഗാനം"],
+                offStage: ["മലയാള പ്രബന്ധം", "ഇംഗ്ലീഷ് പ്രബന്ധം", "അറബിക് പ്രബന്ധം", "മലയാളം കയ്യെഴുത്ത്", "ഇംഗ്ലീഷ് കയ്യെഴുത്ത്", "അറബിക് കയ്യെഴുത്ത്", "ചിത്ര രചന", "പോസ്റ്റർ ഡിസൈൻ", "അറബി വായന", "കഥാരചന", "അടിക്കുറിപ്പ് രചന", "Al Poster Design", "സുഡോക്കോ", "ഹിഫ്ള്", "കാലിഗ്രഫി", "കമ്പ്യൂട്ടർ ടൈപ്പിംഗ്", "ട്രാൻസിലേഷൻ M to A", "ട്രാൻസിലേഷൻ M to E", "അറബിക് പദപ്പയറ്റ്", "ക്വിസ്", "Writing", "മദ്ഹ്ഗാന രചന"]
+            },
+            junior: {
+                onStage: ["ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "ഇംഗ്ലീഷ് പ്രസംഗം", "മധുരമലയാളം", "അനൗൺസ്മെന്റ്", "മലയാള ഗാനം", "അറബി ഗാനം", "കവിത പാരായണം", "സംഘഗാനം"],
+                offStage: ["മലയാള പ്രബന്ധം", "ഇംഗ്ലീഷ് പ്രബന്ധം", "അറബിക് പ്രബന്ധം", "മലയാളം കയ്യെഴുത്ത്", "ഇംഗ്ലീഷ് കയ്യെഴുത്ത്", "അറബിക് കയ്യെഴുത്ത്", "ചിത്ര രചന", "പോസ്റ്റർ ഡിസൈൻ", "അറബി വായന", "കഥാരചന", "അടിക്കുറിപ്പ് രചന", "ഇംഗ്ലീഷ് വായന", "IQ Test", "അറബിക് പദപ്പയറ്റ്", "ഹിഫ്ള്", "കാലിഗ്രഫി", "ക്വിസ്"]
+            },
+            subjunior: {
+                onStage: ["ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "കഥ പറയൽ", "ബാങ്ക് വിളി", "മലയാള ഗാനം", "അറബി ഗാനം", "സംഘഗാനം"],
+                offStage: ["മലയാള പ്രബന്ധം", "പെൻസിൽ ഡ്രോയിംഗ്", "ഇംഗ്ലീഷ് വായന", "മലയാളം കയ്യെഴുത്ത്", "ഇംഗ്ലീഷ് കയ്യെഴുത്ത്", "അറബിക് കയ്യെഴുത്ത്", "ചിത്ര രചന", "മലയാളം വായന", "കാലിഗ്രഫി", "ഖുർആൻ മെമ്മറി", "കഥാരചന", "ക്വിസ്", "മെമ്മറി ടെസ്റ്റ്"]
+            },
+            general: {
+                onStage: ["മോട്ടിവേഷൻ സ്പീച്ച്", "കഥാപ്രസംഗം", "ബുർദ", "റീൽ മേക്കിങ്", "ക്യാമ്പസ് സോങ്", "തദ്‌രീസ്", "ഖുതുബ & മആശറ", "സയൻസ് പ്രൊജക്ട്", "Table Talk", "ഖവാലി", "സ്പോട്ട് മാഗസിൻ"],
+                offStage: ["മോട്ടിവേഷൻ സ്പീച്ച്", "കഥാപ്രസംഗം", "ബുർദ", "റീൽ മേക്കിങ്", "ക്യാമ്പസ് സോങ്", "തദ്‌രീസ്", "ഖുതുബ & മആശറ", "സയൻസ് പ്രൊജക്ട്", "Table Talk", "ഖവാലി", "സ്പോട്ട് മാഗസിൻ"]
+            }
+        };
 
-    const MODELS = [
-      { id: "tree-art", label: "Tree & Art", cls: "t-tree-art", mode: "winners", photos: 0 },
-      { id: "leaves", label: "Leaves", cls: "t-leaves", mode: "winners", photos: 0 },
-      { id: "orange", label: "Orange", cls: "t-orange", mode: "winners", photos: 0 },
-      { id: "teal-01", label: "Teal 01", cls: "t-teal-01", mode: "winners", photos: 0 },
-      { id: "purple", label: "Purple", cls: "t-purple", mode: "winners", photos: 0 },
-      { id: "total-score", label: "Total Score", cls: "t-total-score", mode: "scores", photos: 0 },
-      { id: "lavender", label: "Lavender", cls: "t-lavender", mode: "winners", photos: 0 },
-      { id: "red-nib", label: "Red Nib", cls: "t-red-nib", mode: "winners", photos: 0 },
-      { id: "star-photo", label: "Star of the Fest (1 Photo)", cls: "t-star-photo", mode: "star", photos: 1 },
-      { id: "blue-3photo", label: "Blue (3 Photos)", cls: "t-blue-3photo", mode: "winners", photos: 3 },
-      { id: "pink-3photo", label: "Pink (3 Photos)", cls: "t-pink-3photo", mode: "winners", photos: 3 },
-      { id: "trophy-final", label: "Trophy Final Score", cls: "t-trophy-final", mode: "scores", photos: 0 },
-      { id: "dark-3photo", label: "Dark (3 Photos)", cls: "t-dark-3photo", mode: "winners", photos: 3 }
-    ];
+        function buildExactPosterHtml(res) {
+            const modelKey = res.modelKey && POSTER_MODELS[res.modelKey] ? res.modelKey : "model-1";
+            const modelInfo = POSTER_MODELS[modelKey];
+            const bgSrc = res.customBgDataUrl || modelInfo.src;
+            const darkClass = modelInfo.dark ? "dark-bg" : "";
 
-    const state = {
-      modelId: "teal-01",
-      resultNo: "Result 01",
-      category: "Senior Qira'ath",
-      p1Name: "Muhammed Ismail",
-      p1Team: "Iznik",
-      p2Name: "Muhammed Ramees",
-      p2Team: "Zellij",
-      p3Name: "Muhammed Adhil",
-      p3Team: "Iznik",
-      score1: "0",
-      score2: "0",
-      photos: []
-    };
+            const t1 = res.win1Name ? (resolveTeamKey(res.win1Team) === "teamB" ? "IZNIK" : "ZELLIJ") : "";
+            const t2 = res.win2Name ? (resolveTeamKey(res.win2Team) === "teamB" ? "IZNIK" : "ZELLIJ") : "";
+            const t3 = res.win3Name ? (resolveTeamKey(res.win3Team) === "teamB" ? "IZNIK" : "ZELLIJ") : "";
 
-    const $ = (id) => document.getElementById(id);
-    const statusText = $("statusText");
+            return {
+                darkClass,
+                html: `
+                    <img src="${bgSrc}" alt="Poster Background" class="exact-poster-bg-img" crossorigin="anonymous">
+                    <div class="poster-overlay-layer">
+                        <div class="ov-res-no">${res.resNo || "01"}</div>
+                        <div class="ov-meta-box">
+                            <div class="ov-category">${res.categoryLabel || res.category || "SENIOR"}</div>
+                            <div class="ov-program">${res.program || ""}</div>
+                        </div>
+                        <div class="ov-winners-box">
+                            ${res.win1Name ? `<div class="ov-win-row"><span class="ov-win-name">🥇 ${res.win1Name}</span><span class="ov-win-team">${t1}</span></div>` : ""}
+                            ${res.win2Name ? `<div class="ov-win-row"><span class="ov-win-name">🥈 ${res.win2Name}</span><span class="ov-win-team">${t2}</span></div>` : ""}
+                            ${res.win3Name ? `<div class="ov-win-row"><span class="ov-win-name">🥉 ${res.win3Name}</span><span class="ov-win-team">${t3}</span></div>` : ""}
+                        </div>
+                    </div>
+                `
+            };
+        }
 
-    MODELS.forEach((m) => {
-      const opt = document.createElement("option");
-      opt.value = m.id;
-      opt.textContent = m.label;
-      $("modelSelect").appendChild(opt);
-    });
-    $("modelSelect").value = state.modelId;
-
-    function getModel() {
-      return MODELS.find((m) => m.id === state.modelId) || MODELS[0];
-    }
-
-    function buildPhotoInputs(count) {
-      const wrap = $("photoEditorWrap");
-      const container = $("photoInputs");
-      container.innerHTML = "";
-      if (count === 0) {
-        wrap.classList.add("hidden");
-        return;
-      }
-      wrap.classList.remove("hidden");
-      for (let i = 0; i < count; i++) {
-        const input = document.createElement("input");
-        input.type = "file";
-        input.accept = "image/*";
-        input.addEventListener("change", (e) => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            state.photos[i] = reader.result;
-            render();
-          };
-          reader.readAsDataURL(file);
+        window.addEventListener("DOMContentLoaded", () => {
+            syncAdminBuilderAccess();
+            onResultCategoryChange();
+            renderPublishedResults();
         });
-        container.appendChild(input);
-      }
-    }
 
-    function render() {
-      const m = getModel();
-      $("posterStage").className = `poster ${m.cls}`;
-      $("pvResultNo").textContent = state.resultNo || "Result 01";
-      $("pvCategory").textContent = state.category || "Category";
-
-      // Editor & preview mode switching
-      const isScore = m.mode === "scores";
-      $("winnersEditor").classList.toggle("hidden", isScore);
-      $("scoresEditor").classList.toggle("hidden", !isScore);
-      $("pvWinners").classList.toggle("hidden", isScore);
-      $("pvScores").classList.toggle("hidden", !isScore);
-
-      // Winners
-      $("pvP1Name").textContent = state.p1Name || "-";
-      $("pvP1Team").textContent = state.p1Team || "-";
-      $("pvP2Name").textContent = state.p2Name || "-";
-      $("pvP2Team").textContent = state.p2Team || "-";
-      $("pvP3Name").textContent = state.p3Name || "-";
-      $("pvP3Team").textContent = state.p3Team || "-";
-
-      // Star mode shows only 1st place card
-      const cards = $("pvWinners").querySelectorAll(".winner-card");
-      cards.forEach((c, idx) => c.classList.toggle("hidden", m.mode === "star" && idx > 0));
-
-      // Scores
-      $("pvScore1").textContent = state.score1 || "0";
-      $("pvScore2").textContent = state.score2 || "0";
-
-      // Photos
-      const pGrid = $("pvPhotos");
-      pGrid.innerHTML = "";
-      if (m.photos > 0) {
-        pGrid.classList.remove("hidden");
-        for (let i = 0; i < m.photos; i++) {
-          const frame = document.createElement("div");
-          frame.className = m.photos === 1 ? "photo-frame single" : "photo-frame";
-          if (state.photos[i]) {
-            const img = document.createElement("img");
-            img.src = state.photos[i];
-            img.alt = `Photo ${i + 1}`;
-            frame.appendChild(img);
-          } else {
-            frame.textContent = m.photos === 1 ? "Photo" : `#${i + 1}`;
-          }
-          pGrid.appendChild(frame);
+        function syncAdminBuilderAccess() {
+            const studioSection = document.getElementById("studioBuilderSection");
+            if (studioSection) studioSection.style.display = isAdmin ? "block" : "none";
         }
-      } else {
-        pGrid.classList.add("hidden");
-      }
-    }
 
-    function syncInputsFromState() {
-      $("resultNoInput").value = state.resultNo;
-      $("categoryInput").value = state.category;
-      $("p1Name").value = state.p1Name;
-      $("p1Team").value = state.p1Team;
-      $("p2Name").value = state.p2Name;
-      $("p2Team").value = state.p2Team;
-      $("p3Name").value = state.p3Name;
-      $("p3Team").value = state.p3Team;
-      $("scoreTeam1").value = state.score1;
-      $("scoreTeam2").value = state.score2;
-    }
-
-    async function loadFromFirestore(modelId) {
-      try {
-        const snap = await getDoc(doc(db, "results_posters", modelId));
-        if (snap.exists()) {
-          Object.assign(state, snap.data());
-          statusText.textContent = `Loaded saved data for ${getModel().label}`;
-        } else {
-          statusText.textContent = `Ready (${getModel().label})`;
+        function selectPosterModel(modelKey, btnEl) {
+            if (!isAdmin) return;
+            activeModelKey = modelKey;
+            customUploadedBgDataUrl = "";
+            document.querySelectorAll(".model-select-btn").forEach(b => b.classList.remove("active-model"));
+            if (btnEl) btnEl.classList.add("active-model");
+            updatePosterPreview();
         }
-      } catch (err) {
-        statusText.textContent = `Load error: ${err.message}`;
-      }
-      syncInputsFromState();
-      buildPhotoInputs(getModel().photos);
-      render();
-    }
 
-    // Input bindings
-    $("modelSelect").addEventListener("change", (e) => {
-      state.modelId = e.target.value;
-      loadFromFirestore(state.modelId);
-    });
-    [
-      ["resultNoInput", "resultNo"],
-      ["categoryInput", "category"],
-      ["p1Name", "p1Name"],
-      ["p1Team", "p1Team"],
-      ["p2Name", "p2Name"],
-      ["p2Team", "p2Team"],
-      ["p3Name", "p3Name"],
-      ["p3Team", "p3Team"],
-      ["scoreTeam1", "score1"],
-      ["scoreTeam2", "score2"]
-    ].forEach(([elId, key]) => {
-      $(elId).addEventListener("input", (e) => {
-        state[key] = e.target.value;
-        render();
-      });
-    });
-
-    // Auth UI
-    onAuthStateChanged(auth, (user) => {
-      $("loginToggleBtn").textContent = user ? "Logout" : "Admin Login";
-    });
-    $("loginToggleBtn").addEventListener("click", () => {
-      if (auth.currentUser) {
-        signOut(auth);
-        statusText.textContent = "Logged out.";
-      } else {
-        $("loginModal").classList.remove("hidden");
-      }
-    });
-    $("loginCloseBtn").addEventListener("click", () => $("loginModal").classList.add("hidden"));
-    $("loginSubmitBtn").addEventListener("click", async () => {
-      try {
-        await signInWithEmailAndPassword(auth, $("adminEmail").value.trim(), $("adminPassword").value);
-        $("loginModal").classList.add("hidden");
-        statusText.textContent = "Admin logged in.";
-      } catch (err) {
-        statusText.textContent = `Login failed: ${err.message}`;
-      }
-    });
-
-    // Firestore Save
-    $("saveBtn").addEventListener("click", async () => {
-      if (!auth.currentUser) {
-        $("loginModal").classList.remove("hidden");
-        statusText.textContent = "Please login as admin to save.";
-        return;
-      }
-      try {
-        await setDoc(doc(db, "results_posters", state.modelId), {
-          ...state,
-          photos: state.photos.slice(0, getModel().photos),
-          updatedAt: Date.now()
-        }, { merge: true });
-        statusText.textContent = "Saved to Firestore!";
-      } catch (err) {
-        statusText.textContent = `Save error: ${err.message}`;
-      }
-    });
-
-    // Capture PNG
-    async function getPosterBlob() {
-      const canvas = await html2canvas($("posterStage"), { scale: 2, useCORS: true });
-      return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-    }
-
-    $("downloadBtn").addEventListener("click", async () => {
-      statusText.textContent = "Generating PNG...";
-      const blob = await getPosterBlob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${state.modelId}-eid-e-irshad.png`;
-      a.click();
-      URL.revokeObjectURL(url);
-      statusText.textContent = "PNG downloaded.";
-    });
-
-    // Phone + Desktop WhatsApp Share
-    $("waShareBtn").addEventListener("click", async () => {
-      const m = getModel();
-      const text = m.mode === "scores"
-        ? `Eid-E Irshad 2K26 — ${state.category}\nIZNIK: ${state.score1} | ZELLIJ: ${state.score2}`
-        : `Eid-E Irshad 2K26 — ${state.resultNo}: ${state.category}\n1st: ${state.p1Name} (${state.p1Team})\n2nd: ${state.p2Name} (${state.p2Team})\n3rd: ${state.p3Name} (${state.p3Team})`;
-
-      try {
-        const blob = await getPosterBlob();
-        const file = new File([blob], `${state.modelId}.png`, { type: "image/png" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ title: "Eid-E Irshad 2K26 Result", text, files: [file] });
-          statusText.textContent = "Shared successfully.";
-          return;
+        function handleCustomBgUpload(inputEl) {
+            if (!isAdmin) return;
+            const file = inputEl.files && inputEl.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                customUploadedBgDataUrl = ev.target.result;
+                updatePosterPreview();
+            };
+            reader.readAsDataURL(file);
         }
-      } catch (err) {
-        if (err && err.name === "AbortError") return;
-      }
 
-      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text + "\n" + window.location.href)}`;
-      window.location.href = waUrl;
-    });
+        function onProgramDropdownSelect() {
+            const drop = document.getElementById("resProgSelect"), custom = document.getElementById("resProgCustom");
+            if (drop && custom && drop.value) custom.value = drop.value;
+            updatePosterPreview();
+        }
 
-    syncInputsFromState();
-    buildPhotoInputs(getModel().photos);
-    render();
-    loadFromFirestore(state.modelId);
-  </script>
+        function getNextAutoResultNo() {
+            const editingId = document.getElementById("editingResultId")?.value;
+            if (editingId) {
+                const found = (appData.results || []).find(r => r.id === editingId);
+                if (found && found.resNo) return found.resNo;
+            }
+            return String((appData.results || []).length + 1).padStart(2, "0");
+        }
+
+        function updatePosterPreview() {
+            const canvas = document.getElementById("posterCanvas");
+            if (!canvas) return;
+            const payload = {
+                modelKey: activeModelKey,
+                customBgDataUrl: customUploadedBgDataUrl,
+                resNo: document.getElementById("resNoInput")?.value || getNextAutoResultNo(),
+                category: document.getElementById("resCatSelect")?.value || "Senior",
+                categoryLabel: document.getElementById("resSubTitleInput")?.value || "SENIOR",
+                program: (document.getElementById("resProgCustom")?.value || document.getElementById("resProgSelect")?.value || "").trim(),
+                win1Name: (document.getElementById("win1Name")?.value || "").trim(),
+                win1Team: document.getElementById("win1Team")?.value || "teamA",
+                win2Name: (document.getElementById("win2Name")?.value || "").trim(),
+                win2Team: document.getElementById("win2Team")?.value || "teamB",
+                win3Name: (document.getElementById("win3Name")?.value || "").trim(),
+                win3Team: document.getElementById("win3Team")?.value || "teamA"
+            };
+            const built = buildExactPosterHtml(payload);
+            canvas.className = `exact-poster-frame ${built.darkClass}`;
+            canvas.innerHTML = built.html;
+        }
+
+        function onResultCategoryChange() {
+            const catVal = document.getElementById("resCatSelect")?.value || "Senior";
+            const secVal = document.getElementById("resSectionSelect")?.value || "onStage";
+            const cKey = normalizeCategoryKey(catVal);
+            const sectionProgs = EXACT_CATEGORY_PROGRAMS[cKey]?.[secVal] || [];
+
+            const progSelect = document.getElementById("resProgSelect");
+            if (progSelect) {
+                progSelect.innerHTML = "<option value=''>-- പ്രോഗ്രാം തിരഞ്ഞെടുക്കുക --</option>";
+                sectionProgs.forEach(p => {
+                    const o = document.createElement("option");
+                    o.value = p; o.textContent = p; progSelect.appendChild(o);
+                });
+                if (sectionProgs.length) {
+                    progSelect.value = sectionProgs[0];
+                    if (!document.getElementById("editingResultId")?.value) document.getElementById("resProgCustom").value = sectionProgs[0];
+                }
+            }
+
+            const teams = normalizeTeamsData(appData.teams);
+            const cats = cKey === "general" ? ["senior", "junior", "subjunior"] : [cKey];
+            const rosterEntries = [];
+            cats.forEach(cat => {
+                (teams.teamA?.[cat] || []).forEach(name => rosterEntries.push({ name, team: "teamA", label: `🔵 ${name} (ZELLIJ)` }));
+                (teams.teamB?.[cat] || []).forEach(name => rosterEntries.push({ name, team: "teamB", label: `🟣 ${name} (IZNIK)` }));
+            });
+
+            [1, 2, 3].forEach(rank => {
+                const sel = document.getElementById(`selWinner${rank}`);
+                if (sel) {
+                    sel.innerHTML = "<option value=''>-- വിദ്യാർത്ഥിയെ തിരഞ്ഞെടുക്കുക --</option>";
+                    rosterEntries.forEach(st => {
+                        const o = document.createElement("option");
+                        o.value = `${st.name}|${st.team}`; o.textContent = st.label; sel.appendChild(o);
+                    });
+                }
+            });
+
+            document.getElementById("resSubTitleInput").value = `${catVal.toUpperCase()} • ${secVal === "onStage" ? "ON STAGE" : "OFF STAGE"}`;
+            if (!document.getElementById("editingResultId")?.value) document.getElementById("resNoInput").value = getNextAutoResultNo();
+            updatePosterPreview();
+        }
+
+        function onWinnerStudentSelect(rank) {
+            const val = document.getElementById(`selWinner${rank}`)?.value;
+            if (!val) return;
+            const [name, teamKey] = val.split("|");
+            document.getElementById(`win${rank}Name`).value = name;
+            document.getElementById(`win${rank}Team`).value = teamKey;
+            updatePosterPreview();
+        }
+
+        function publishResultToSite() {
+            if (!isAdmin && !auth.currentUser) { openAdminLoginModal(); return; }
+            const editingId = document.getElementById("editingResultId")?.value;
+            const resNo = document.getElementById("resNoInput")?.value || getNextAutoResultNo();
+            const category = document.getElementById("resCatSelect")?.value || "Senior";
+            const categoryLabel = document.getElementById("resSubTitleInput")?.value || category.toUpperCase();
+            const prog = (document.getElementById("resProgCustom")?.value || document.getElementById("resProgSelect")?.value || "").trim();
+            const w1Name = (document.getElementById("win1Name")?.value || "").trim();
+            if (!prog || !w1Name) { alert("പ്രോഗ്രാമിന്റെ പേരും ഒന്നാം സ്ഥാനക്കാരന്റെ പേരും നൽകണം!"); return; }
+
+            const newResult = {
+                id: editingId || ("res_" + Date.now()),
+                resNo, category, categoryLabel, program: prog,
+                modelKey: activeModelKey,
+                customBgDataUrl: customUploadedBgDataUrl && customUploadedBgDataUrl.length < 350000 ? customUploadedBgDataUrl : "",
+                win1Name: w1Name, win1Team: document.getElementById("win1Team")?.value || "teamA",
+                win2Name: (document.getElementById("win2Name")?.value || "").trim(), win2Team: document.getElementById("win2Team")?.value || "teamB",
+                win3Name: (document.getElementById("win3Name")?.value || "").trim(), win3Team: document.getElementById("win3Team")?.value || "teamA",
+                timestamp: Date.now()
+            };
+
+            let clonedData = JSON.parse(JSON.stringify(appData));
+            if (!Array.isArray(clonedData.results)) clonedData.results = [];
+            if (editingId) clonedData.results = clonedData.results.filter(r => r.id !== editingId);
+            clonedData.results.unshift(newResult);
+
+            document.getElementById("editingResultId").value = "";
+            saveAppData(false, clonedData, () => {
+                alert("ഫലം ഉടൻ പ്രസിദ്ധീകരിച്ചു!");
+                if (typeof confetti === "function") confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+                document.getElementById("win1Name").value = "";
+                document.getElementById("win2Name").value = "";
+                document.getElementById("win3Name").value = "";
+                onResultCategoryChange();
+                renderPublishedResults();
+            });
+        }
+
+        function editResult(resultId) {
+            if (!isAdmin) return;
+            const found = (appData.results || []).find(r => r.id === resultId);
+            if (!found) return;
+            document.getElementById("editingResultId").value = found.id;
+            document.getElementById("resNoInput").value = found.resNo || "01";
+            if (found.category) document.getElementById("resCatSelect").value = found.category;
+            document.getElementById("resSubTitleInput").value = found.categoryLabel || found.category || "SENIOR";
+            document.getElementById("resProgCustom").value = found.program || "";
+            activeModelKey = found.modelKey && POSTER_MODELS[found.modelKey] ? found.modelKey : "model-1";
+            customUploadedBgDataUrl = found.customBgDataUrl || "";
+            document.getElementById("win1Name").value = found.win1Name || "";
+            document.getElementById("win1Team").value = resolveTeamKey(found.win1Team);
+            document.getElementById("win2Name").value = found.win2Name || "";
+            document.getElementById("win2Team").value = resolveTeamKey(found.win2Team);
+            document.getElementById("win3Name").value = found.win3Name || "";
+            document.getElementById("win3Team").value = resolveTeamKey(found.win3Team);
+            updatePosterPreview();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function deleteResult(resultId) {
+            if (!isAdmin || !confirm("ഈ ഫലം നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?")) return;
+            let cloned = JSON.parse(JSON.stringify(appData));
+            cloned.results = (cloned.results || []).filter(r => r.id !== resultId);
+            saveAppData(false, cloned, () => renderPublishedResults());
+        }
+
+        async function captureElementAsPngBlob(elementId) {
+            const el = document.getElementById(elementId);
+            if (!el || typeof html2canvas !== "function") return null;
+            const canvas = await html2canvas(el, {
+                scale: 2,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: null
+            });
+            return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), "image/png"));
+        }
+
+        async function downloadResultPoster() {
+            const blob = await captureElementAsPngBlob("posterCanvas");
+            if (!blob) return;
+            const resNo = document.getElementById("resNoInput")?.value || "01";
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `eid-e-irshad-result-${resNo}.png`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+
+        async function savePosterForStatus(elementId, resNo) {
+            const blob = await captureElementAsPngBlob(elementId);
+            if (!blob) return;
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `status-result-${resNo}.png`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+
+        async function sharePosterToWhatsApp(elementId, text, resNo) {
+            try {
+                const blob = await captureElementAsPngBlob(elementId);
+                const file = blob ? new File([blob], `result-${resNo}.png`, { type: "image/png" }) : null;
+                if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        title: `Eid-E Irshad 2K26 — Result ${resNo}`,
+                        text,
+                        files: [file]
+                    });
+                    return;
+                }
+            } catch (_) {
+                // Fallback to WhatsApp text URL
+            }
+            const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+        }
+
+        function renderPublishedResults() {
+            const container = document.getElementById("publishedResultsContainer");
+            if (!container) return;
+            const list = Array.isArray(appData.results) ? appData.results : [];
+            if (!list.length) {
+                container.innerHTML = "<div style='grid-column:1/-1; text-align:center; padding:24px; color:var(--text-muted); background:var(--card-bg); border-radius:12px; border:1px solid var(--border-color);'>ഇതുവരെ ഫലങ്ങളൊന്നും പ്രസിദ്ധീകരിച്ചിട്ടില്ല.</div>";
+                return;
+            }
+            container.innerHTML = "";
+            list.forEach((res, idx) => {
+                const rNo = res.resNo || String(idx + 1).padStart(2, "0");
+                const posterDomId = `pubPoster_${res.id || idx}`;
+                const built = buildExactPosterHtml(Object.assign({}, res, { resNo: rNo }));
+                const t1Label = res.win1Name ? (resolveTeamKey(res.win1Team) === "teamB" ? "IZNIK" : "ZELLIJ") : "";
+                const t2Label = res.win2Name ? (resolveTeamKey(res.win2Team) === "teamB" ? "IZNIK" : "ZELLIJ") : "";
+                const t3Label = res.win3Name ? (resolveTeamKey(res.win3Team) === "teamB" ? "IZNIK" : "ZELLIJ") : "";
+
+                const shareLines = [
+                    `🏆 EID-E IRSHAD 2K26 — RESULT ${rNo}`,
+                    `${res.category || ""} • ${res.program || ""}`,
+                    res.win1Name ? `🥇 ${res.win1Name} (${t1Label})` : "",
+                    res.win2Name ? `🥈 ${res.win2Name} (${t2Label})` : "",
+                    res.win3Name ? `🥉 ${res.win3Name} (${t3Label})` : ""
+                ].filter(Boolean).join("\n");
+
+                const card = document.createElement("div");
+                card.className = "pub-poster-card";
+                card.innerHTML = `
+                    <div id="${posterDomId}" class="exact-poster-frame saved-poster-box ${built.darkClass}">${built.html}</div>
+                    <div class="pub-card-actions">
+                        <button type="button" class="btn-save-status" onclick="savePosterForStatus('${posterDomId}', '${rNo}')">💾 Save PNG</button>
+                        <button type="button" class="btn-wa-share" data-share="${encodeURIComponent(shareLines)}" onclick="sharePosterToWhatsApp('${posterDomId}', decodeURIComponent(this.dataset.share), '${rNo}')">📲 WhatsApp</button>
+                    </div>
+                    ${isAdmin ? `
+                        <div class="pub-card-actions">
+                            <button type="button" class="btn-edit" style="flex:1;" onclick="editResult('${res.id}')">✏️ Edit</button>
+                            <button type="button" class="btn-delete" style="flex:1;" onclick="deleteResult('${res.id}')">🗑️ Delete</button>
+                        </div>
+                    ` : ""}
+                `;
+                container.appendChild(card);
+            });
+        }
+    </script>
 </body>
 </html>
