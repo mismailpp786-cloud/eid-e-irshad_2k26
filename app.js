@@ -13,7 +13,7 @@ if (!firebase.apps.length) {
 const db = firebase.firestore();
 const auth = firebase.auth();
 
-const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v9";
+const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v10";
 const LEGACY_CACHE_KEYS = [
     "eid_irshad_2k26_live_cache_v1",
     "eid_irshad_2k26_live_cache_v2",
@@ -22,7 +22,8 @@ const LEGACY_CACHE_KEYS = [
     "eid_irshad_2k26_live_cache_v5",
     "eid_irshad_2k26_live_cache_v6",
     "eid_irshad_2k26_live_cache_v7",
-    "eid_irshad_2k26_live_cache_v8"
+    "eid_irshad_2k26_live_cache_v8",
+    "eid_irshad_2k26_live_cache_v9"
 ];
 
 const defaultData = {
@@ -51,7 +52,7 @@ const defaultData = {
     programs: {
         senior: {
             onStage: ["ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "അറബിക് പ്രസംഗം", "മധുരമലയാളം", "ഖുർആൻ പ്രഭാഷണം", "അനൗൺസ്മെന്റ്", "മലയാള ഗാനം", "അറബി ഗാനം", "നിമിഷ പ്രസംഗം", "സംഘഗാനം"],
-            offStage: ["മലയാള പ്രബന്ധം", "ഇംഗ്ലീഷ് പ്രബന്ധം", "അറബിക് പ്രബന്ധം", "മലയാളം കയ്യെഴുത്ത്", "ഇംഗ്ലീഷ് കയ്യെഴുത്ത്", "അറബിക് കയ്യെഴുത്ത്", "ചിത്ര രചന", "പോസ്റ്റർ ഡിസൈൻ", "അറബി വായന", "കഥാരചന", "അടിക്കുറിപ്പ് രചന", "Al Poster Design", "സുഡോക്കോ", "ഹിഫ്ള്", "കാലിഗ്രഫി", "കമ്പ്യൂട്ടർ ടൈപ്പിംഗ്", "ട്രാൻസിലേഷൻ M to A", "ട്രാൻസിലേഷൻ M to E", "അറബിക് പദപ്പയറ്റ്", "ക്വിസ്", "Writing", "മദ്ഹ്ഗാന രചന"]
+            offStage: ["മലയാള പ്രബന്ധം", "ഇംഗ്ലീഷ് പ്രബന്ധം", "അറബിക് പ്രബന്ധം", "മലയാളം കയ്യെഴുത്ത്", "ഇംഗ്ലീഷ് കയ്യെഴുത്ത്", "അറബിക് കയ്യെഴുത്ത്", "കവിതാ രചന", "ചിത്ര രചന", "പോസ്റ്റർ ഡിസൈൻ", "അറബി വായന", "കഥാരചന", "അടിക്കുറിപ്പ് രചന", "Al Poster Design", "സുഡോക്കോ", "ഹിഫ്ള്", "കാലിഗ്രഫി", "കമ്പ്യൂട്ടർ ടൈപ്പിംഗ്", "ട്രാൻസിലേഷൻ M to A", "ട്രാൻസിലേഷൻ M to E", "അറബിക് പദപ്പയറ്റ്", "ക്വിസ്", "Writing", "മദ്ഹ്ഗാന രചന"]
         },
         junior: {
             onStage: ["ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "ഇംഗ്ലീഷ് പ്രസംഗം", "മധുരമലയാളം", "അനൗൺസ്മെന്റ്", "മലയാള ഗാനം", "അറബി ഗാനം", "കവിത പാരായണം", "സംഘഗാനം"],
@@ -447,10 +448,22 @@ function normalizeProgramsData(programs) {
     if (!programs || typeof programs !== "object") return fallback;
     ["senior", "junior", "subjunior", "general"].forEach(cKey => {
         const catObj = programs[cKey];
-        if (!catObj || typeof catObj !== "object" || Array.isArray(catObj)) programs[cKey] = fallback[cKey];
-        else {
-            if (!Array.isArray(catObj.onStage) || catObj.onStage.length === 0) catObj.onStage = fallback[cKey].onStage;
-            if (!Array.isArray(catObj.offStage)) catObj.offStage = fallback[cKey].offStage;
+        if (!catObj || typeof catObj !== "object" || Array.isArray(catObj)) {
+            programs[cKey] = fallback[cKey];
+        } else {
+            if (!Array.isArray(catObj.onStage) || catObj.onStage.length === 0) {
+                catObj.onStage = fallback[cKey].onStage;
+            }
+            if (!Array.isArray(catObj.offStage) || catObj.offStage.length === 0) {
+                catObj.offStage = fallback[cKey].offStage;
+            } else if (cKey === "senior") {
+                const hasKavitha = catObj.offStage.some(p => normalizeProgName(p) === normalizeProgName("കവിതാ രചന"));
+                if (!hasKavitha) {
+                    const idx = catObj.offStage.findIndex(p => normalizeProgName(p) === normalizeProgName("അറബിക് കയ്യെഴുത്ത്"));
+                    if (idx >= 0) catObj.offStage.splice(idx + 1, 0, "കവിതാ രചന");
+                    else catObj.offStage.push("കവിതാ രചന");
+                }
+            }
             delete catObj.sports;
         }
     });
