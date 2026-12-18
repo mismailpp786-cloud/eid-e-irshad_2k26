@@ -13,29 +13,29 @@ if (!firebase.apps.length) {
 const db = firebase.firestore();
 const auth = firebase.auth();
 
-const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v4";
+const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v5";
 
 const defaultData = {
     teams: {
         teamA: {
             name: "ZELLIJ",
             senior: [
-                "300. Safwan (C)", "301. Ramees (Vc)", "302. Fayiz (Vc)", "303. Thangal",
+                "300. Safwan", "301. Ramees", "302. Fayiz", "303. Thangal",
                 "304. Asaf", "305. Thasnif", "306. Thwahir", "307. Irfan"
             ],
             junior: ["308. Qasim", "309. Sinan MT", "310. Ashiq", "311. Saeed"],
             subjunior: ["312. Shahin", "313. Muhsin", "314. Razi", "315. Anshid"],
-            general: ["300. Safwan (C)", "301. Ramees (Vc)", "308. Qasim", "312. Shahin"]
+            general: ["300. Safwan", "301. Ramees", "308. Qasim", "312. Shahin"]
         },
         teamB: {
             name: "IZNIK",
             senior: [
-                "100. Shibili (C)", "101. Ismail (Vc)", "102. Abdul Vahab (Vc)", "103. Sinan P.K",
+                "100. Shibili", "101. Ismail", "102. Abdul Vahab", "103. Sinan P.K",
                 "104. Adhil", "105. Rahees", "106. Amir", "107. Afsal"
             ],
             junior: ["108. Sinan Edayoor", "109. Sinan Cherushola", "110. Aslam", "111. Hijaz", "112. Jazeel"],
             subjunior: ["113. Nijad", "114. Farhan", "115. Nusaif"],
-            general: ["100. Shibili (C)", "101. Ismail (Vc)", "108. Sinan Edayoor", "113. Nijad"]
+            general: ["100. Shibili", "101. Ismail", "108. Sinan Edayoor", "113. Nijad"]
         }
     },
     programs: {
@@ -64,13 +64,22 @@ const defaultData = {
     updatedAt: 0
 };
 
+function cleanRoleTags(str) {
+    return String(str || "")
+        .replace(/\(\s*(C|Vc|VC|V|c|vc|v)\s*\)/g, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+}
+
 function loadCachedData() {
     try {
         const raw = localStorage.getItem(LOCAL_CACHE_KEY);
         if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && typeof parsed === "object") {
-                return Object.assign({}, JSON.parse(JSON.stringify(defaultData)), parsed);
+                const merged = Object.assign({}, JSON.parse(JSON.stringify(defaultData)), parsed);
+                merged.teams = normalizeTeamsData(merged.teams);
+                return merged;
             }
         }
     } catch (e) {}
@@ -215,7 +224,6 @@ function initRealtimeSync() {
         console.error("Realtime sync error:", err);
     });
 
-    // Periodic fresh read fallback so mobile devices never lag behind desktop updates
     setInterval(() => {
         docRef.get().then((snap) => {
             if (snap.exists) {
@@ -255,6 +263,7 @@ function saveAppData(showAlert = true, customData = null, callback = null) {
         return;
     }
     const dataToSave = Object.assign({}, customData || appData, { updatedAt: Date.now() });
+    dataToSave.teams = normalizeTeamsData(dataToSave.teams);
     appData = dataToSave;
     writeCachedData(dataToSave);
     refreshAllPageViews();
@@ -295,10 +304,15 @@ function normalizeTeamsData(teams) {
     const fallback = JSON.parse(JSON.stringify(defaultData.teams));
     if (!teams || typeof teams !== "object") return fallback;
     ["teamA", "teamB"].forEach(tKey => {
-        if (!teams[tKey] || typeof teams[tKey] !== "object") teams[tKey] = fallback[tKey];
-        else {
+        if (!teams[tKey] || typeof teams[tKey] !== "object") {
+            teams[tKey] = fallback[tKey];
+        } else {
             ["senior", "junior", "subjunior", "general"].forEach(cKey => {
-                if (!Array.isArray(teams[tKey][cKey]) || teams[tKey][cKey].length === 0) teams[tKey][cKey] = fallback[tKey][cKey];
+                if (!Array.isArray(teams[tKey][cKey]) || teams[tKey][cKey].length === 0) {
+                    teams[tKey][cKey] = fallback[tKey][cKey];
+                } else {
+                    teams[tKey][cKey] = teams[tKey][cKey].map(cleanRoleTags);
+                }
             });
         }
     });
@@ -325,9 +339,6 @@ function isSpotMagazineProgram(progName) {
     return p.includes("സ്പോട്ട് മാഗസിൻ") || p.includes("spot magazine") || p.includes("മാഗസിൻ");
 }
 
-// Scoring Rule:
-// Default all programs: 1st = 5, 2nd = 3, 3rd = 1 (only when winner exists)
-// Spot Magazine: 1st = 30, 2nd = 15, 3rd = 0
 function getPointsMapForProgram(progName) {
     if (isSpotMagazineProgram(progName)) {
         return { 1: 30, 2: 15, 3: 0 };
