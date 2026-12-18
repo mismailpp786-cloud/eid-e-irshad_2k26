@@ -3,138 +3,519 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Results Posters — Eid-E Irshad 2K26</title>
+  <title>Result Studio — Eid-E Irshad 2K26</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #070d1a;
+      --panel: #111827;
+      --panel-2: #1f2937;
+      --border: #334155;
       --text: #f8fafc;
+      --muted: #94a3b8;
       --accent: #22c55e;
+      --accent-2: #3b82f6;
+      --danger: #ef4444;
     }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: 'Poppins', 'Noto Sans Malayalam', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
       color: var(--text);
-      padding: 16px;
+      min-height: 100vh;
     }
-    .toolbar {
+
+    .topbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
-      margin-bottom: 16px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(17, 24, 39, 0.92);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
     }
-    select, input, button {
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: var(--card);
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand strong { font-size: 16px; letter-spacing: 0.3px; }
+    .brand span { font-size: 11px; color: var(--muted); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      font-size: 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
       color: var(--text);
-      font-size: 14px;
+      padding: 9px 12px;
     }
-    button.primary {
-      background: var(--accent);
-      color: #052e16;
-      font-weight: 700;
-      border: none;
+
+    button {
       cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.12s ease, opacity 0.12s ease;
     }
-    .grid {
+    button:active { transform: scale(0.97); }
+    .btn-green { background: var(--accent); color: #052e16; border: none; }
+    .btn-blue { background: var(--accent-2); color: #fff; border: none; }
+    .btn-dark { background: #0f172a; color: #e2e8f0; }
+
+    .layout {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 16px;
+      grid-template-columns: minmax(300px, 380px) 1fr;
+      gap: 18px;
+      padding: 18px;
+      max-width: 1320px;
+      margin: 0 auto;
     }
-    .poster-card {
-      background: #ffffff;
-      color: #111827;
-      border-radius: 14px;
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .sidebar {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: fit-content;
+    }
+
+    .section-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin: 4px 0 0;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label { font-size: 12px; color: #cbd5e1; }
+    .field input, .field select { width: 100%; }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .rank-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid #263348;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rank-box strong { font-size: 12px; color: #fbbf24; }
+
+    .preview-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Poster Canvas (4:5 Instagram / WhatsApp friendly) */
+    .poster {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4 / 5;
+      border-radius: 18px;
+      padding: 24px 20px;
       position: relative;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
     }
-    .theme-tree-art { border-top: 8px solid #15803d; }
-    .theme-leaves { border-top: 8px solid #16a34a; }
-    .theme-orange { border-top: 8px solid #ea580c; }
-    .theme-teal-01 { border-top: 8px solid #0d9488; }
-    .theme-purple { border-top: 8px solid #7e22ce; }
-    .theme-total-score { border-top: 8px solid #1d4ed8; }
-    .theme-lavender { border-top: 8px solid #a855f7; }
-    .theme-red-nib { border-top: 8px solid #dc2626; }
-    .theme-star-photo { border-top: 8px solid #d97706; }
-    .theme-blue-3photo { border-top: 8px solid #2563eb; }
-    .theme-pink-3photo { border-top: 8px solid #db2777; }
-    .theme-trophy-final { border-top: 8px solid #ca8a04; }
-    .theme-dark-3photo { background: #0b1120; color: #f8fafc; border-top: 8px solid #38bdf8; }
 
-    .photo-slots {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
-      gap: 8px;
-      margin: 12px 0;
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, transparent 55%);
+      pointer-events: none;
     }
-    .photo-box {
-      aspect-ratio: 1 / 1;
-      border: 1.5px dashed #94a3b8;
+
+    .poster-header, .poster-body, .poster-footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    .poster-header {
+      text-align: center;
+    }
+    .fest-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      margin-bottom: 6px;
+    }
+    .fest-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .fest-sub {
+      font-size: 11px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .result-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .category-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      margin: 10px 0 12px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .winners-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .winner-card {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rank-pill {
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      background: rgba(148, 163, 184, 0.12);
-      font-size: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
     }
-    .photo-box img {
+    .r1 { background: #facc15; color: #422006; }
+    .r2 { background: #e2e8f0; color: #0f172a; }
+    .r3 { background: #fb923c; color: #431407; }
+
+    .winner-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .winner-name {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .winner-team {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .photos-grid {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .photo-frame {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: rgba(255,255,255,0.8);
+      flex-shrink: 0;
+    }
+    .photo-frame.single {
+      width: 118px;
+      height: 118px;
+      border-radius: 18px;
+    }
+    .photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-    .editor-panel {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 18px;
+
+    .score-board {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .score-card {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 14px;
+      padding: 16px 10px;
+      text-align: center;
+    }
+    .score-team { font-size: 15px; font-weight: 700; opacity: 0.95; }
+    .score-val { font-size: 38px; font-weight: 800; line-height: 1.1; margin-top: 6px; }
+
+    .poster-footer {
+      text-align: center;
+      font-size: 10px;
+      opacity: 0.88;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 8px;
+    }
+
+    /* 13 Theme Gradients */
+    .t-tree-art { background: linear-gradient(155deg, #064e3b 0%, #047857 50%, #0f172a 100%); }
+    .t-leaves { background: linear-gradient(155deg, #14532d 0%, #16a34a 55%, #052e16 100%); }
+    .t-orange { background: linear-gradient(155deg, #7c2d12 0%, #ea580c 52%, #431407 100%); }
+    .t-teal-01 { background: linear-gradient(155deg, #134e4a 0%, #0d9488 52%, #0f172a 100%); }
+    .t-purple { background: linear-gradient(155deg, #3b0764 0%, #7e22ce 52%, #1e1b4b 100%); }
+    .t-total-score { background: linear-gradient(155deg, #1e3a8a 0%, #2563eb 52%, #0f172a 100%); }
+    .t-lavender { background: linear-gradient(155deg, #4c1d95 0%, #a855f7 55%, #2e1065 100%); }
+    .t-red-nib { background: linear-gradient(155deg, #7f1d1d 0%, #dc2626 52%, #1f2937 100%); }
+    .t-star-photo { background: linear-gradient(155deg, #78350f 0%, #d97706 52%, #1c1917 100%); }
+    .t-blue-3photo { background: linear-gradient(155deg, #172554 0%, #1d4ed8 55%, #0c4a6e 100%); }
+    .t-pink-3photo { background: linear-gradient(155deg, #831843 0%, #db2777 52%, #3b0764 100%); }
+    .t-trophy-final { background: linear-gradient(155deg, #422006 0%, #ca8a04 52%, #1c1917 100%); }
+    .t-dark-3photo { background: linear-gradient(155deg, #020617 0%, #0f172a 55%, #1e293b 100%); }
+
+    .status {
+      font-size: 12px;
+      color: #cbd5e1;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Modal for Admin Login */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
-    .hidden { display: none !important; }
-    .status { font-size: 13px; color: #cbd5e1; margin-top: 8px; }
   </style>
 </head>
 <body>
-  <div class="toolbar">
-    <select id="modelSelect"></select>
-    <button id="saveFirestoreBtn" class="primary" type="button">Save to Firestore</button>
-    <button id="downloadPngBtn" type="button">Download PNG</button>
-    <button id="whatsappShareBtn" class="primary" type="button">Share on WhatsApp</button>
-  </div>
+  <header class="topbar">
+    <div class="brand">
+      <strong>Eid-E Irshad Result Studio</strong>
+      <span>Rahmaniyya Arabic College • Campus Fiesta 2K26</span>
+    </div>
+    <div class="actions">
+      <button id="loginToggleBtn" class="btn-dark" type="button">Admin Login</button>
+      <button id="saveBtn" class="btn-blue" type="button">Save</button>
+      <button id="downloadBtn" class="btn-dark" type="button">Download PNG</button>
+      <button id="waShareBtn" class="btn-green" type="button">WhatsApp Share</button>
+    </div>
+  </header>
 
-  <div class="editor-panel">
-    <input id="categoryInput" type="text" placeholder="Category (ഉദാ: Senior Qira'ath)" />
-    <input id="nameInput" type="text" placeholder="Name / Team" />
-    <input id="numberInput" type="text" placeholder="Number / Score / Rank" />
-    <div id="photoInputsWrap"></div>
-  </div>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="field">
+        <label for="modelSelect">Poster Model (13 Themes)</label>
+        <select id="modelSelect"></select>
+      </div>
 
-  <div class="grid">
-    <div id="posterStage" class="poster-card theme-tree-art">
-      <div id="posterModelLabel" style="font-size:12px;font-weight:700;opacity:.7;"></div>
-      <h2 id="posterCategory" style="margin:6px 0 4px;">Category</h2>
-      <div id="posterName" style="font-size:20px;font-weight:800;">Name</div>
-      <div id="posterNumber" style="font-size:16px;margin-top:4px;">#01</div>
-      <div id="posterPhotos" class="photo-slots"></div>
+      <div class="row-2">
+        <div class="field">
+          <label for="resultNoInput">Result No</label>
+          <input id="resultNoInput" type="text" placeholder="Result 01" />
+        </div>
+        <div class="field">
+          <label for="categoryInput">Category / Title</label>
+          <input id="categoryInput" type="text" placeholder="Senior Qira'ath" />
+        </div>
+      </div>
+
+      <div id="winnersEditor">
+        <div class="section-title">Winners (1st – 3rd)</div>
+        <div class="rank-box" style="margin-top:6px;">
+          <strong>1st Place</strong>
+          <input id="p1Name" type="text" placeholder="Muhammed Ismail" />
+          <input id="p1Team" type="text" placeholder="Iznik" />
+        </div>
+        <div class="rank-box" style="margin-top:8px;">
+          <strong>2nd Place</strong>
+          <input id="p2Name" type="text" placeholder="Muhammed Ramees" />
+          <input id="p2Team" type="text" placeholder="Zellij" />
+        </div>
+        <div class="rank-box" style="margin-top:8px;">
+          <strong>3rd Place</strong>
+          <input id="p3Name" type="text" placeholder="Muhammed Adhil" />
+          <input id="p3Team" type="text" placeholder="Iznik" />
+        </div>
+      </div>
+
+      <div id="scoresEditor" class="hidden">
+        <div class="section-title">Team Total Scores</div>
+        <div class="row-2" style="margin-top:6px;">
+          <div class="field">
+            <label for="scoreTeam1">Team 1 (Iznik)</label>
+            <input id="scoreTeam1" type="number" placeholder="0" />
+          </div>
+          <div class="field">
+            <label for="scoreTeam2">Team 2 (Zellij)</label>
+            <input id="scoreTeam2" type="number" placeholder="0" />
+          </div>
+        </div>
+      </div>
+
+      <div id="photoEditorWrap" class="hidden">
+        <div class="section-title">Photo Uploads</div>
+        <div id="photoInputs" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;"></div>
+      </div>
+    </aside>
+
+    <section class="preview-area">
+      <div id="posterStage" class="poster t-teal-01">
+        <div class="poster-header">
+          <div class="fest-tag">Irshadunnasiheen Sahithya Samajam</div>
+          <h1 class="fest-title">Eid-E Irshad 2K26</h1>
+          <div class="fest-sub">സർഗ്ഗാത്മകത പൂക്കുന്നു • Dec 18, 19, 20</div>
+          <div id="pvResultNo" class="result-badge">Result 01</div>
+        </div>
+
+        <div class="poster-body">
+          <div id="pvCategory" class="category-title">Senior Qira'ath</div>
+
+          <div id="pvPhotos" class="photos-grid hidden"></div>
+
+          <div id="pvWinners" class="winners-list">
+            <div class="winner-card">
+              <div class="rank-pill r1">1</div>
+              <div class="winner-info">
+                <div id="pvP1Name" class="winner-name">Muhammed Ismail</div>
+                <div id="pvP1Team" class="winner-team">Iznik</div>
+              </div>
+            </div>
+            <div class="winner-card">
+              <div class="rank-pill r2">2</div>
+              <div class="winner-info">
+                <div id="pvP2Name" class="winner-name">Muhammed Ramees</div>
+                <div id="pvP2Team" class="winner-team">Zellij</div>
+              </div>
+            </div>
+            <div class="winner-card">
+              <div class="rank-pill r3">3</div>
+              <div class="winner-info">
+                <div id="pvP3Name" class="winner-name">Muhammed Adhil</div>
+                <div id="pvP3Team" class="winner-team">Iznik</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="pvScores" class="score-board hidden">
+            <div class="score-card">
+              <div class="score-team">IZNIK</div>
+              <div id="pvScore1" class="score-val">0</div>
+            </div>
+            <div class="score-card">
+              <div class="score-team">ZELLIJ</div>
+              <div id="pvScore2" class="score-val">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="poster-footer">
+          Rahmaniyya Arabic College, Attassery • ISMAIL DESIGN
+        </div>
+      </div>
+
+      <div id="statusText" class="status">Ready</div>
+    </section>
+  </main>
+
+  <div id="loginModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <strong style="font-size:15px;">Admin Login</strong>
+      <input id="adminEmail" type="email" placeholder="Admin Email" />
+      <input id="adminPassword" type="password" placeholder="Password" />
+      <div class="row-2">
+        <button id="loginSubmitBtn" class="btn-green" type="button">Sign In</button>
+        <button id="loginCloseBtn" class="btn-dark" type="button">Close</button>
+      </div>
     </div>
   </div>
-
-  <div id="statusText" class="status">Ready</div>
 
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBJ7gw3JRcvYIft5vA-4nxhE1AVPrpTDmw",
@@ -149,65 +530,62 @@
     const db = getFirestore(app);
     const auth = getAuth(app);
 
-    const POSTER_MODELS = [
-      { id: "tree-art", label: "Tree & Art", theme: "theme-tree-art", photos: 0 },
-      { id: "leaves", label: "Leaves", theme: "theme-leaves", photos: 0 },
-      { id: "orange", label: "Orange", theme: "theme-orange", photos: 0 },
-      { id: "teal-01", label: "Teal 01", theme: "theme-teal-01", photos: 0 },
-      { id: "purple", label: "Purple", theme: "theme-purple", photos: 0 },
-      { id: "total-score", label: "Total Score", theme: "theme-total-score", photos: 0 },
-      { id: "lavender", label: "Lavender", theme: "theme-lavender", photos: 0 },
-      { id: "red-nib", label: "Red Nib", theme: "theme-red-nib", photos: 0 },
-      { id: "star-photo", label: "Star Photo", theme: "theme-star-photo", photos: 1 },
-      { id: "blue-3photo", label: "Blue 3-Photo", theme: "theme-blue-3photo", photos: 3 },
-      { id: "pink-3photo", label: "Pink 3-Photo", theme: "theme-pink-3photo", photos: 3 },
-      { id: "trophy-final", label: "Trophy Final", theme: "theme-trophy-final", photos: 0 },
-      { id: "dark-3photo", label: "Dark 3-Photo", theme: "theme-dark-3photo", photos: 3 }
+    const MODELS = [
+      { id: "tree-art", label: "Tree & Art", cls: "t-tree-art", mode: "winners", photos: 0 },
+      { id: "leaves", label: "Leaves", cls: "t-leaves", mode: "winners", photos: 0 },
+      { id: "orange", label: "Orange", cls: "t-orange", mode: "winners", photos: 0 },
+      { id: "teal-01", label: "Teal 01", cls: "t-teal-01", mode: "winners", photos: 0 },
+      { id: "purple", label: "Purple", cls: "t-purple", mode: "winners", photos: 0 },
+      { id: "total-score", label: "Total Score", cls: "t-total-score", mode: "scores", photos: 0 },
+      { id: "lavender", label: "Lavender", cls: "t-lavender", mode: "winners", photos: 0 },
+      { id: "red-nib", label: "Red Nib", cls: "t-red-nib", mode: "winners", photos: 0 },
+      { id: "star-photo", label: "Star of the Fest (1 Photo)", cls: "t-star-photo", mode: "star", photos: 1 },
+      { id: "blue-3photo", label: "Blue (3 Photos)", cls: "t-blue-3photo", mode: "winners", photos: 3 },
+      { id: "pink-3photo", label: "Pink (3 Photos)", cls: "t-pink-3photo", mode: "winners", photos: 3 },
+      { id: "trophy-final", label: "Trophy Final Score", cls: "t-trophy-final", mode: "scores", photos: 0 },
+      { id: "dark-3photo", label: "Dark (3 Photos)", cls: "t-dark-3photo", mode: "winners", photos: 3 }
     ];
 
     const state = {
-      modelId: POSTER_MODELS[0].id,
-      category: "",
-      name: "",
-      number: "",
+      modelId: "teal-01",
+      resultNo: "Result 01",
+      category: "Senior Qira'ath",
+      p1Name: "Muhammed Ismail",
+      p1Team: "Iznik",
+      p2Name: "Muhammed Ramees",
+      p2Team: "Zellij",
+      p3Name: "Muhammed Adhil",
+      p3Team: "Iznik",
+      score1: "0",
+      score2: "0",
       photos: []
     };
 
-    const modelSelect = document.getElementById("modelSelect");
-    const categoryInput = document.getElementById("categoryInput");
-    const nameInput = document.getElementById("nameInput");
-    const numberInput = document.getElementById("numberInput");
-    const photoInputsWrap = document.getElementById("photoInputsWrap");
-    const posterStage = document.getElementById("posterStage");
-    const posterModelLabel = document.getElementById("posterModelLabel");
-    const posterCategory = document.getElementById("posterCategory");
-    const posterName = document.getElementById("posterName");
-    const posterNumber = document.getElementById("posterNumber");
-    const posterPhotos = document.getElementById("posterPhotos");
-    const statusText = document.getElementById("statusText");
+    const $ = (id) => document.getElementById(id);
+    const statusText = $("statusText");
 
-    POSTER_MODELS.forEach((m) => {
+    MODELS.forEach((m) => {
       const opt = document.createElement("option");
       opt.value = m.id;
       opt.textContent = m.label;
-      modelSelect.appendChild(opt);
+      $("modelSelect").appendChild(opt);
     });
+    $("modelSelect").value = state.modelId;
 
-    function getCurrentModel() {
-      return POSTER_MODELS.find((m) => m.id === state.modelId) || POSTER_MODELS[0];
+    function getModel() {
+      return MODELS.find((m) => m.id === state.modelId) || MODELS[0];
     }
 
     function buildPhotoInputs(count) {
-      photoInputsWrap.innerHTML = "";
-      state.photos = state.photos.slice(0, count);
-      if (count === 0) return;
-
+      const wrap = $("photoEditorWrap");
+      const container = $("photoInputs");
+      container.innerHTML = "";
+      if (count === 0) {
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
       for (let i = 0; i < count; i++) {
-        const label = document.createElement("label");
-        label.style.display = "block";
-        label.style.fontSize = "12px";
-        label.textContent = `Photo ${i + 1}: `;
-
         const input = document.createElement("input");
         input.type = "file";
         input.accept = "image/*";
@@ -217,155 +595,206 @@
           const reader = new FileReader();
           reader.onload = () => {
             state.photos[i] = reader.result;
-            renderPoster();
+            render();
           };
           reader.readAsDataURL(file);
         });
-
-        label.appendChild(input);
-        photoInputsWrap.appendChild(label);
+        container.appendChild(input);
       }
     }
 
-    function renderPoster() {
-      const model = getCurrentModel();
-      posterStage.className = `poster-card ${model.theme}`;
-      posterModelLabel.textContent = model.label;
-      posterCategory.textContent = state.category || "Category";
-      posterName.textContent = state.name || "Name";
-      posterNumber.textContent = state.number || "#01";
+    function render() {
+      const m = getModel();
+      $("posterStage").className = `poster ${m.cls}`;
+      $("pvResultNo").textContent = state.resultNo || "Result 01";
+      $("pvCategory").textContent = state.category || "Category";
 
-      posterPhotos.innerHTML = "";
-      if (model.photos === 0) {
-        posterPhotos.classList.add("hidden");
-      } else {
-        posterPhotos.classList.remove("hidden");
-        for (let i = 0; i < model.photos; i++) {
-          const box = document.createElement("div");
-          box.className = "photo-box";
+      // Editor & preview mode switching
+      const isScore = m.mode === "scores";
+      $("winnersEditor").classList.toggle("hidden", isScore);
+      $("scoresEditor").classList.toggle("hidden", !isScore);
+      $("pvWinners").classList.toggle("hidden", isScore);
+      $("pvScores").classList.toggle("hidden", !isScore);
+
+      // Winners
+      $("pvP1Name").textContent = state.p1Name || "-";
+      $("pvP1Team").textContent = state.p1Team || "-";
+      $("pvP2Name").textContent = state.p2Name || "-";
+      $("pvP2Team").textContent = state.p2Team || "-";
+      $("pvP3Name").textContent = state.p3Name || "-";
+      $("pvP3Team").textContent = state.p3Team || "-";
+
+      // Star mode shows only 1st place card
+      const cards = $("pvWinners").querySelectorAll(".winner-card");
+      cards.forEach((c, idx) => c.classList.toggle("hidden", m.mode === "star" && idx > 0));
+
+      // Scores
+      $("pvScore1").textContent = state.score1 || "0";
+      $("pvScore2").textContent = state.score2 || "0";
+
+      // Photos
+      const pGrid = $("pvPhotos");
+      pGrid.innerHTML = "";
+      if (m.photos > 0) {
+        pGrid.classList.remove("hidden");
+        for (let i = 0; i < m.photos; i++) {
+          const frame = document.createElement("div");
+          frame.className = m.photos === 1 ? "photo-frame single" : "photo-frame";
           if (state.photos[i]) {
             const img = document.createElement("img");
             img.src = state.photos[i];
             img.alt = `Photo ${i + 1}`;
-            box.appendChild(img);
+            frame.appendChild(img);
           } else {
-            box.textContent = `Photo ${i + 1}`;
+            frame.textContent = m.photos === 1 ? "Photo" : `#${i + 1}`;
           }
-          posterPhotos.appendChild(box);
+          pGrid.appendChild(frame);
         }
+      } else {
+        pGrid.classList.add("hidden");
       }
     }
 
-    async function loadModelData(modelId) {
+    function syncInputsFromState() {
+      $("resultNoInput").value = state.resultNo;
+      $("categoryInput").value = state.category;
+      $("p1Name").value = state.p1Name;
+      $("p1Team").value = state.p1Team;
+      $("p2Name").value = state.p2Name;
+      $("p2Team").value = state.p2Team;
+      $("p3Name").value = state.p3Name;
+      $("p3Team").value = state.p3Team;
+      $("scoreTeam1").value = state.score1;
+      $("scoreTeam2").value = state.score2;
+    }
+
+    async function loadFromFirestore(modelId) {
       try {
         const snap = await getDoc(doc(db, "results_posters", modelId));
         if (snap.exists()) {
-          const data = snap.data();
-          state.category = data.category || "";
-          state.name = data.name || "";
-          state.number = data.number || "";
-          state.photos = Array.isArray(data.photos) ? data.photos : [];
+          Object.assign(state, snap.data());
+          statusText.textContent = `Loaded saved data for ${getModel().label}`;
         } else {
-          state.category = "";
-          state.name = "";
-          state.number = "";
-          state.photos = [];
+          statusText.textContent = `Ready (${getModel().label})`;
         }
       } catch (err) {
         statusText.textContent = `Load error: ${err.message}`;
       }
-      categoryInput.value = state.category;
-      nameInput.value = state.name;
-      numberInput.value = state.number;
-      buildPhotoInputs(getCurrentModel().photos);
-      renderPoster();
+      syncInputsFromState();
+      buildPhotoInputs(getModel().photos);
+      render();
     }
 
-    modelSelect.addEventListener("change", async (e) => {
+    // Input bindings
+    $("modelSelect").addEventListener("change", (e) => {
       state.modelId = e.target.value;
-      await loadModelData(state.modelId);
+      loadFromFirestore(state.modelId);
+    });
+    [
+      ["resultNoInput", "resultNo"],
+      ["categoryInput", "category"],
+      ["p1Name", "p1Name"],
+      ["p1Team", "p1Team"],
+      ["p2Name", "p2Name"],
+      ["p2Team", "p2Team"],
+      ["p3Name", "p3Name"],
+      ["p3Team", "p3Team"],
+      ["scoreTeam1", "score1"],
+      ["scoreTeam2", "score2"]
+    ].forEach(([elId, key]) => {
+      $(elId).addEventListener("input", (e) => {
+        state[key] = e.target.value;
+        render();
+      });
     });
 
-    categoryInput.addEventListener("input", (e) => { state.category = e.target.value; renderPoster(); });
-    nameInput.addEventListener("input", (e) => { state.name = e.target.value; renderPoster(); });
-    numberInput.addEventListener("input", (e) => { state.number = e.target.value; renderPoster(); });
-
-    document.getElementById("saveFirestoreBtn").addEventListener("click", async () => {
+    // Auth UI
+    onAuthStateChanged(auth, (user) => {
+      $("loginToggleBtn").textContent = user ? "Logout" : "Admin Login";
+    });
+    $("loginToggleBtn").addEventListener("click", () => {
+      if (auth.currentUser) {
+        signOut(auth);
+        statusText.textContent = "Logged out.";
+      } else {
+        $("loginModal").classList.remove("hidden");
+      }
+    });
+    $("loginCloseBtn").addEventListener("click", () => $("loginModal").classList.add("hidden"));
+    $("loginSubmitBtn").addEventListener("click", async () => {
       try {
-        if (!auth.currentUser) {
-          statusText.textContent = "Admin login required before saving.";
-          return;
-        }
-        await setDoc(doc(db, "results_posters", state.modelId), {
-          modelId: state.modelId,
-          category: state.category,
-          name: state.name,
-          number: state.number,
-          photos: state.photos.slice(0, getCurrentModel().photos),
-          updatedAt: Date.now()
-        }, { merge: true });
-        statusText.textContent = "Saved to Firestore.";
+        await signInWithEmailAndPassword(auth, $("adminEmail").value.trim(), $("adminPassword").value);
+        $("loginModal").classList.add("hidden");
+        statusText.textContent = "Admin logged in.";
       } catch (err) {
-        statusText.textContent = `Save failed: ${err.message}`;
+        statusText.textContent = `Login failed: ${err.message}`;
       }
     });
 
-    async function capturePosterBlob() {
-      if (typeof html2canvas !== "function") return null;
-      const canvas = await html2canvas(posterStage, { scale: 2, useCORS: true, backgroundColor: null });
-      return await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    // Firestore Save
+    $("saveBtn").addEventListener("click", async () => {
+      if (!auth.currentUser) {
+        $("loginModal").classList.remove("hidden");
+        statusText.textContent = "Please login as admin to save.";
+        return;
+      }
+      try {
+        await setDoc(doc(db, "results_posters", state.modelId), {
+          ...state,
+          photos: state.photos.slice(0, getModel().photos),
+          updatedAt: Date.now()
+        }, { merge: true });
+        statusText.textContent = "Saved to Firestore!";
+      } catch (err) {
+        statusText.textContent = `Save error: ${err.message}`;
+      }
+    });
+
+    // Capture PNG
+    async function getPosterBlob() {
+      const canvas = await html2canvas($("posterStage"), { scale: 2, useCORS: true });
+      return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     }
 
-    document.getElementById("downloadPngBtn").addEventListener("click", async () => {
-      const blob = await capturePosterBlob();
-      if (!blob) return;
+    $("downloadBtn").addEventListener("click", async () => {
+      statusText.textContent = "Generating PNG...";
+      const blob = await getPosterBlob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${state.modelId}-result.png`;
+      a.download = `${state.modelId}-eid-e-irshad.png`;
       a.click();
       URL.revokeObjectURL(url);
+      statusText.textContent = "PNG downloaded.";
     });
 
-    document.getElementById("whatsappShareBtn").addEventListener("click", async () => {
-      const model = getCurrentModel();
-      const shareText = `${model.label} — ${state.category || ""} | ${state.name || ""} (${state.number || ""})`.trim();
-      const shareUrl = window.location.href;
-
-      let file = null;
-      try {
-        const blob = await capturePosterBlob();
-        if (blob) {
-          file = new File([blob], `${state.modelId}-result.png`, { type: "image/png" });
-        }
-      } catch (_) {
-        file = null;
-      }
+    // Phone + Desktop WhatsApp Share
+    $("waShareBtn").addEventListener("click", async () => {
+      const m = getModel();
+      const text = m.mode === "scores"
+        ? `Eid-E Irshad 2K26 — ${state.category}\nIZNIK: ${state.score1} | ZELLIJ: ${state.score2}`
+        : `Eid-E Irshad 2K26 — ${state.resultNo}: ${state.category}\n1st: ${state.p1Name} (${state.p1Team})\n2nd: ${state.p2Name} (${state.p2Team})\n3rd: ${state.p3Name} (${state.p3Team})`;
 
       try {
-        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            title: `${model.label} Result`,
-            text: shareText,
-            files: [file]
-          });
-          statusText.textContent = "Shared via system share sheet.";
+        const blob = await getPosterBlob();
+        const file = new File([blob], `${state.modelId}.png`, { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: "Eid-E Irshad 2K26 Result", text, files: [file] });
+          statusText.textContent = "Shared successfully.";
           return;
         }
       } catch (err) {
         if (err && err.name === "AbortError") return;
       }
 
-      const combined = `${shareText}\n${shareUrl}`;
-      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(combined)}`;
+      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text + "\n" + window.location.href)}`;
       window.location.href = waUrl;
     });
 
-    window.adminLogin = (email, password) => signInWithEmailAndPassword(auth, email, password);
-
-    buildPhotoInputs(getCurrentModel().photos);
-    renderPoster();
-    loadModelData(state.modelId);
+    syncInputsFromState();
+    buildPhotoInputs(getModel().photos);
+    render();
+    loadFromFirestore(state.modelId);
   </script>
 </body>
 </html>
