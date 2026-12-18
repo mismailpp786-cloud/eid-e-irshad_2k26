@@ -54,7 +54,6 @@
         .sky-cloud-puff { position: absolute; animation: cloudDriftSlow 20s ease-in-out infinite; opacity: 0.88; }
         .nav-card.upcoming-highlight { border-color: #dc2626; }
 
-        /* Birds stay clipped inside hero so they never cause horizontal overflow or white sidebars */
         .hero-roam-bird {
             position: absolute;
             top: 0;
@@ -71,7 +70,7 @@
 </head>
 <body>
 
-    <audio id="bgMusicPlayer" src="bg-music.mp3" loop autoplay preload="auto"></audio>
+    <audio id="bgMusicPlayer" src="./bg-music.mp3" loop autoplay playsinline preload="auto"></audio>
 
     <div id="adminBar" class="admin-bar">
         <span>⚙️ Admin Mode Active</span>
@@ -132,6 +131,7 @@
         <div class="hero-top-bar">
             <span class="brand-pill">EID-E IRSHAD 2K26</span>
             <div class="top-controls">
+                <button class="theme-toggle-btn" onclick="toggleBgMusic()" id="musicToggleBtn">🔇 Music</button>
                 <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">🌙 Dark</button>
                 <button class="admin-top-btn" onclick="openAdminLoginModal()" id="adminLoginBtn">🔐 Admin</button>
             </div>
@@ -237,7 +237,6 @@
             }
         })();
 
-        // Fish swim inside waterClip; leaping fish arc gently
         (function initUnderwaterAndLeapingFish() {
             const waterClip = document.getElementById("seaWaterClip");
             const stage = document.getElementById("seaFishStage");
@@ -317,7 +316,6 @@
             requestAnimationFrame(stepSwimmers);
         })();
 
-        // Birds stay strictly inside hero bounds so page width never stretches
         (function initHeroBoundedBirds() {
             const hero = document.getElementById("mainHeroSection");
             if (!hero) return;
@@ -439,11 +437,38 @@
             }, { passive: true });
         })();
 
+        // Background music autoplay + user-gesture fallback + toggle button
+        let bgMusicEnabled = false;
+        function updateMusicButtonUI() {
+            const btn = document.getElementById("musicToggleBtn");
+            if (!btn) return;
+            btn.textContent = bgMusicEnabled ? "🔊 Music" : "🔇 Music";
+        }
+        function toggleBgMusic() {
+            const audio = document.getElementById("bgMusicPlayer");
+            if (!audio) return;
+            if (audio.paused) {
+                audio.volume = 0.45;
+                audio.play().then(() => {
+                    bgMusicEnabled = true;
+                    updateMusicButtonUI();
+                }).catch(() => {});
+            } else {
+                audio.pause();
+                bgMusicEnabled = false;
+                updateMusicButtonUI();
+            }
+        }
         (function initAutoplayMusic() {
             const audio = document.getElementById("bgMusicPlayer");
             if (!audio) return;
             audio.volume = 0.45;
-            const tryPlay = () => audio.play().catch(() => {});
+            const tryPlay = () => {
+                audio.play().then(() => {
+                    bgMusicEnabled = true;
+                    updateMusicButtonUI();
+                }).catch(() => {});
+            };
             tryPlay();
             window.addEventListener("DOMContentLoaded", tryPlay);
             document.addEventListener("click", tryPlay, { once: true });
