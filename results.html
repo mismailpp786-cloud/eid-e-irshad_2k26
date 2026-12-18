@@ -252,7 +252,7 @@
 
     <div class="container">
         <h1 class="page-title">പ്രസിദ്ധീകരിച്ച ഫലങ്ങൾ & പോസ്റ്ററുകൾ</h1>
-        <p class="page-subtitle">13 റെഫറൻസ് പോസ്റ്റർ മോഡലുകൾ — സേവ് & വാട്സാപ്പ് ഷെയർ</p>
+        <p class="page-subtitle">13 റെഫറൻസ് പോസ്റ്റർ മോഡലുകൾ — HD സേവ് & വാട്സാപ്പ് ഷെയർ</p>
 
         <div class="builder-section" id="studioBuilderSection">
             <h3 style="margin: 0 0 12px; font-family:'Montserrat',sans-serif; font-size:1.05rem; font-weight:900; color:var(--accent-gold);">
@@ -352,7 +352,7 @@
                     </div>
 
                     <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
-                        <button type="button" class="btn-submit" style="background:#2563eb; color:#fff; flex:1;" onclick="downloadResultPoster()">📥 PNG Download</button>
+                        <button type="button" class="btn-submit" style="background:#2563eb; color:#fff; flex:1;" onclick="downloadResultPoster()">📥 HD PNG Download</button>
                         <button type="button" class="btn-submit" style="background:#059669; color:#fff; flex:1;" onclick="publishResultToSite()">🚀 Publish Result</button>
                     </div>
                 </div>
@@ -759,23 +759,61 @@
             saveAppData(false, cloned, () => renderPublishedResults());
         }
 
-        // Fallback PNG download & WhatsApp share helpers
+        async function waitForPosterAssets(el) {
+            if (document.fonts && document.fonts.ready) {
+                try { await document.fonts.ready; } catch (_) {}
+            }
+            const imgs = Array.from(el.querySelectorAll("img"));
+            await Promise.all(imgs.map((img) => {
+                if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+                return new Promise((resolve) => {
+                    const done = () => resolve();
+                    img.addEventListener("load", done, { once: true });
+                    img.addEventListener("error", done, { once: true });
+                    setTimeout(done, 1500);
+                });
+            }));
+        }
+
         async function capturePosterPngBlob(elementId) {
             const el = document.getElementById(elementId);
             if (!el || typeof html2canvas !== "function") return null;
-            const canvas = await html2canvas(el, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: null });
-            return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), "image/png"));
+
+            await waitForPosterAssets(el);
+
+            const rect = el.getBoundingClientRect();
+            const targetPx = 1200;
+            const baseWidth = Math.max(rect.width || 420, 1);
+            const hdScale = Math.min(4, Math.max(3, targetPx / baseWidth));
+
+            const canvas = await html2canvas(el, {
+                scale: hdScale,
+                width: rect.width || undefined,
+                height: rect.height || undefined,
+                useCORS: true,
+                allowTaint: false,
+                backgroundColor: "#ffffff",
+                logging: false,
+                imageTimeout: 0
+            });
+
+            return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), "image/png", 1.0));
         }
 
         async function downloadElementAsPng(elementId, filename) {
             const blob = await capturePosterPngBlob(elementId);
-            if (!blob) return;
+            if (!blob) {
+                alert("PNG ജനറേറ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല. പേജ് ഒന്ന് റീലോഡ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.");
+                return;
+            }
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
-            a.download = `${filename || "poster"}.png`;
+            a.download = `${(filename || "poster").replace(/[\\/:*?"<>|]/g, "_")}.png`;
+            document.body.appendChild(a);
             a.click();
-            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
         }
 
         function downloadResultPoster() {
@@ -784,16 +822,58 @@
             downloadElementAsPng("posterCanvas", `Result-${resNo}-${prog}`);
         }
 
+        function openWhatsAppTextDirect(text) {
+            const encoded = encodeURIComponent(text);
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const url = isMobile
+                ? `whatsapp://send?text=${encoded}`
+                : `https://api.whatsapp.com/send?text=${encoded}`;
+
+            if (isMobile) {
+                window.location.href = url;
+                setTimeout(() => {
+                    if (document.hasFocus()) {
+                        window.open(`https://api.whatsapp.com/send?text=${encoded}`, "_blank", "noopener,noreferrer");
+                    }
+                }, 900);
+            } else {
+                window.open(url, "_blank", "noopener,noreferrer");
+            }
+        }
+
         async function sharePosterToWhatsApp(elementId, label, text) {
-            try {
-                const blob = await capturePosterPngBlob(elementId);
-                const file = blob ? new File([blob], `${label || "result"}.png`, { type: "image/png" }) : null;
-                if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-                    await navigator.share({ title: `Eid-E Irshad 2K26 — ${label}`, text, files: [file] });
-                    return;
+            const safeLabel = (label || "result").replace(/[\\/:*?"<>|]/g, "_");
+            const blob = await capturePosterPngBlob(elementId);
+
+            if (blob && typeof File !== "undefined" && navigator.share) {
+                const file = new File([blob], `${safeLabel}.png`, { type: "image/png" });
+                const canShareFiles = !navigator.canShare || navigator.canShare({ files: [file] });
+                if (canShareFiles) {
+                    try {
+                        await navigator.share({
+                            title: `Eid-E Irshad 2K26 — ${safeLabel}`,
+                            text,
+                            files: [file]
+                        });
+                        return;
+                    } catch (err) {
+                        if (err && err.name === "AbortError") return;
+                    }
                 }
-            } catch (_) {}
-            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+            }
+
+            if (blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `${safeLabel}.png`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 2000);
+            }
+
+            openWhatsAppTextDirect(text);
         }
 
         function renderPublishedResults() {
@@ -818,8 +898,8 @@
                         ${buildSceneMarkup(sceneId, Object.assign({}, res, { resNo: rNo }), uploadedWinnerPhotos, idx)}
                     </div>
                     <div class="pub-card-actions">
-                        <button type="button" class="btn-save-status" onclick="downloadElementAsPng('${posterDomId}', 'Result-${rNo}-${res.program}')">📥 Save Poster</button>
-                        <button type="button" class="btn-wa-share" onclick="sharePosterToWhatsApp('${posterDomId}', 'Result-${rNo}', ${JSON.stringify(shareTxt)})">📲 WhatsApp Share</button>
+                        <button type="button" class="btn-save-status" onclick="downloadElementAsPng('${posterDomId}', 'Result-${rNo}-${res.program}')">📥 HD PNG</button>
+                        <button type="button" class="btn-wa-share" data-share="${encodeURIComponent(shareTxt)}" onclick="sharePosterToWhatsApp('${posterDomId}', 'Result-${rNo}', decodeURIComponent(this.dataset.share))">📲 WhatsApp Share</button>
                         ${isAdmin ? `<button type="button" class="btn-action-sm" style="background:#2563eb; color:#fff;" onclick="editResult('${res.id}')">✏️</button>` : ""}
                         ${isAdmin ? `<button type="button" class="btn-action-sm" style="background:#dc2626; color:#fff;" onclick="deleteResult('${res.id}')">🗑️</button>` : ""}
                     </div>
