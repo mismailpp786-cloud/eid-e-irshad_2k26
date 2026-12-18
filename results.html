@@ -419,7 +419,13 @@
             }
         };
 
-        // Calligraphy PNG helper (falls back to text if image is missing)
+        function buildProgramMatchKey(category, section, program) {
+            const c = String(category || "").trim().toLowerCase();
+            const s = String(section || "onStage").trim().toLowerCase();
+            const p = String(program || "").trim().toLowerCase().replace(/\s+/g, " ");
+            return `${c}__${s}__${p}`;
+        }
+
         function calliImgHtml(extraClass, fallbackColor) {
             return `<img src="calligraphy.png" alt="സർഗ്ഗാത്മകത പൂക്കുന്നു" class="poster-calli-img ${extraClass || ""}" crossorigin="anonymous" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline';"><span class="mal-calli-badge" style="display:none; color:${fallbackColor || '#0f766e'};">സർഗ്ഗാത്മകത പൂക്കുന്നു</span>`;
         }
@@ -696,32 +702,45 @@
 
         function publishResultToSite() {
             if (!isAdmin && !auth.currentUser) { openAdminLoginModal(); return; }
-            const editingId = document.getElementById("editingResultId")?.value;
-            const resNo = document.getElementById("resNoInput")?.value || getNextAutoResultNo();
+            const editingId = (document.getElementById("editingResultId")?.value || "").trim();
+            const resNo = (document.getElementById("resNoInput")?.value || getNextAutoResultNo()).trim();
             const category = document.getElementById("resCatSelect")?.value || "Senior";
-            const categoryLabel = document.getElementById("resSubTitleInput")?.value || category.toUpperCase();
+            const section = document.getElementById("resSectionSelect")?.value || "onStage";
+            const categoryLabel = (document.getElementById("resSubTitleInput")?.value || `${category.toUpperCase()} • ${section === "onStage" ? "ON STAGE" : "OFF STAGE"}`).trim();
             const prog = (document.getElementById("resProgCustom")?.value || document.getElementById("resProgSelect")?.value || "").trim();
             const w1Name = (document.getElementById("win1Name")?.value || "").trim();
             if (!prog || !w1Name) { alert("പ്രോഗ്രാമിന്റെ പേരും ഒന്നാം സ്ഥാനക്കാരന്റെ പേരും നൽകണം!"); return; }
 
+            const resultId = editingId || ("res_" + section + "_" + Date.now());
+            const programKey = buildProgramMatchKey(category, section, prog);
+
             const newResult = {
-                id: editingId || ("res_" + Date.now()),
-                resNo, category, categoryLabel, program: prog,
+                id: resultId,
+                resNo, category, section, programKey, categoryLabel, program: prog,
                 sceneId: activeSceneId,
-                win1Name: w1Name, win1Team: document.getElementById("win1Team")?.value || "teamA",
-                win2Name: (document.getElementById("win2Name")?.value || "").trim(), win2Team: document.getElementById("win2Team")?.value || "teamB",
-                win3Name: (document.getElementById("win3Name")?.value || "").trim(), win3Team: document.getElementById("win3Team")?.value || "teamA",
+                win1Name: w1Name, win1Team: resolveTeamKey(document.getElementById("win1Team")?.value || "teamA"),
+                win2Name: (document.getElementById("win2Name")?.value || "").trim(), win2Team: resolveTeamKey(document.getElementById("win2Team")?.value || "teamB"),
+                win3Name: (document.getElementById("win3Name")?.value || "").trim(), win3Team: resolveTeamKey(document.getElementById("win3Team")?.value || "teamA"),
                 timestamp: Date.now()
             };
 
-            let clonedData = JSON.parse(JSON.stringify(appData));
+            let clonedData = JSON.parse(JSON.stringify(appData || {}));
             if (!Array.isArray(clonedData.results)) clonedData.results = [];
-            if (editingId) clonedData.results = clonedData.results.filter(r => r.id !== editingId);
+            clonedData.results = clonedData.results.filter(r => {
+                if (r.id === resultId) return false;
+                const existingKey = r.programKey || buildProgramMatchKey(r.category, r.section, r.program);
+                if (!editingId && existingKey === programKey) return false;
+                return true;
+            });
             clonedData.results.unshift(newResult);
+
+            if (typeof window.recalculateLiveScoresFromResults === "function") {
+                window.recalculateLiveScoresFromResults(clonedData);
+            }
 
             document.getElementById("editingResultId").value = "";
             saveAppData(false, clonedData, () => {
-                alert("ഫലം ഉടൻ പ്രസിദ്ധീകരിച്ചു!");
+                alert("ഫലം പ്രസിദ്ധീകരിച്ചു; ലൈവ് സ്കോർ അപ്ഡേറ്റ് ആയി!");
                 if (typeof confetti === "function") confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
                 document.getElementById("win1Name").value = "";
                 document.getElementById("win2Name").value = "";
@@ -738,6 +757,7 @@
             document.getElementById("editingResultId").value = found.id;
             document.getElementById("resNoInput").value = found.resNo || "01";
             if (found.category) document.getElementById("resCatSelect").value = found.category;
+            if (found.section) document.getElementById("resSectionSelect").value = found.section;
             document.getElementById("resSubTitleInput").value = found.categoryLabel || found.category || "SENIOR";
             document.getElementById("resProgCustom").value = found.program || "";
             activeSceneId = ALL_13_SCENES.includes(found.sceneId) ? found.sceneId : "scene-tree-art";
@@ -756,6 +776,9 @@
             if (!isAdmin || !confirm("ഈ ഫലം നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?")) return;
             let cloned = JSON.parse(JSON.stringify(appData));
             cloned.results = (cloned.results || []).filter(r => r.id !== resultId);
+            if (typeof window.recalculateLiveScoresFromResults === "function") {
+                window.recalculateLiveScoresFromResults(cloned);
+            }
             saveAppData(false, cloned, () => renderPublishedResults());
         }
 
