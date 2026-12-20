@@ -67,151 +67,148 @@
         .saved-poster-box { max-width: 100%; border-radius: 10px; }
 
         .poster-scene {
-            display: none;
+            display: flex;
             width: 100%;
             height: 100%;
             position: relative;
-            padding: 16px;
+            padding: 15px;
             flex-direction: column;
             justify-content: space-between;
         }
-        .poster-scene.active-scene { display: flex; }
 
         .eid-mini-logo {
             display: inline-block;
             background: #ffffff;
             color: #0f172a;
-            border: 2px solid #0f172a;
-            border-radius: 7px;
-            padding: 2px 7px;
+            border: 2.5px solid #0f172a;
+            border-radius: 9px;
+            padding: 3px 8px;
             font-family: 'Montserrat', sans-serif;
             font-weight: 900;
-            font-size: 0.7rem;
-            line-height: 1.05;
-            box-shadow: 0 2px 0 #dc2626;
+            font-size: 0.72rem;
+            line-height: 1.02;
+            box-shadow: 0 2.5px 0 #dc2626;
         }
         .eid-mini-ribbon {
             display: block;
-            background: #dc2626;
+            background: linear-gradient(90deg, #dc2626, #b91c1c);
             color: #ffffff;
             font-size: 0.44rem;
             font-weight: 800;
             text-align: center;
-            border-radius: 3px;
+            border-radius: 4px;
             margin-top: 2px;
-            padding: 1px 4px;
+            padding: 1px 5px;
         }
-        .mal-calli-badge { font-family: 'Anek Malayalam', sans-serif; font-weight: 900; font-size: 0.74rem; line-height: 1.05; }
+        .date-pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,0.92);
+            color: #0f172a;
+            border-radius: 999px;
+            padding: 3px 9px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.48rem;
+            font-weight: 900;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+        .mal-calli-badge { font-family: 'Anek Malayalam', sans-serif; font-weight: 900; font-size: 0.78rem; line-height: 1.05; }
         .poster-calli-img {
-            height: 30px;
+            height: 34px;
             width: auto;
-            max-width: 120px;
+            max-width: 132px;
             object-fit: contain;
             display: inline-block;
             vertical-align: middle;
         }
-        .poster-calli-img.white-tint {
-            filter: brightness(0) invert(1);
-        }
+        .poster-calli-img.white-tint { filter: brightness(0) invert(1); }
 
-        /* 01. Tree & Art */
-        .scene-tree-art { background: linear-gradient(180deg, #faf8f2 0%, #f5f1e6 100%); color: #0f172a; }
-        .scene-tree-art .top-bar { display: flex; justify-content: space-between; align-items: flex-start; }
-        .scene-tree-art .college-head { text-align: center; font-family: 'Montserrat', sans-serif; font-size: 0.54rem; font-weight: 800; color: #1e293b; }
-        .scene-tree-art .res-circle { width: 44px; height: 44px; border-radius: 50%; border: 1.5px dashed #475569; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; line-height: 1; }
+        .scene-tree-art { background: radial-gradient(circle at 85% 15%, #e6f4ea 0%, #faf7ef 55%, #efe9d8 100%); color: #0f172a; }
+        .scene-tree-art .top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+        .scene-tree-art .college-head { text-align: center; font-family: 'Montserrat', sans-serif; font-size: 0.5rem; font-weight: 800; color: #1e293b; }
+        .scene-tree-art .res-circle { width: 46px; height: 46px; border-radius: 50%; border: 2px dashed #0f766e; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; line-height: 1; flex-shrink: 0; }
         .scene-tree-art .body-split { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; margin: 6px 0; }
-        .scene-tree-art .info-panel { width: 58%; background: #f0ece1; border-radius: 18px; padding: 12px; }
-        .scene-tree-art .prog-lbl { font-size: 0.92rem; font-weight: 900; color: #0f172a; margin-bottom: 8px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
-        .scene-tree-art .win-line { display: flex; align-items: center; gap: 7px; margin: 6px 0; }
+        .scene-tree-art .info-panel { width: 62%; background: rgba(255,255,255,0.86); border: 1.5px solid #d6cbb5; border-radius: 18px; padding: 11px; }
+        .scene-tree-art .prog-lbl { font-size: 0.94rem; font-weight: 900; color: #0f172a; margin-bottom: 6px; border-bottom: 1.5px solid #e2d9c5; padding-bottom: 4px; }
+        .scene-tree-art .win-line { display: flex; align-items: center; gap: 7px; margin: 5px 0; }
         .scene-tree-art .rank-num { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.85rem; }
         .scene-tree-art .win-n { font-size: 0.72rem; font-weight: 900; color: #0f172a; }
-        .scene-tree-art .win-t { font-size: 0.55rem; font-weight: 800; color: #475569; }
-        .scene-tree-art .tree-art-col { width: 42%; display: flex; justify-content: center; align-items: flex-end; }
-        .scene-tree-art .foot-bar { background: #ffffff; padding: 5px 10px; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-size: 0.5rem; font-weight: 800; color: #1e293b; }
+        .scene-tree-art .win-t { font-size: 0.54rem; font-weight: 800; color: #475569; }
+        .scene-tree-art .tree-art-col { width: 38%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+        .scene-tree-art .foot-bar { background: #0f172a; color: #fef3c7; padding: 5px 10px; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-size: 0.48rem; font-weight: 800; display: flex; justify-content: space-between; }
 
-        /* 02. Leaves & Pills */
-        .scene-leaves-pills { background: #f9f7f2; color: #0f172a; }
-        .scene-leaves-pills .top-row { display: flex; justify-content: space-between; align-items: center; }
-        .scene-leaves-pills .res-ring { width: 42px; height: 42px; border-radius: 50%; border: 1px solid #334155; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; line-height: 1.05; }
+        .scene-leaves-pills { background: linear-gradient(160deg, #f0fdf4 0%, #f9f7f2 100%); color: #0f172a; }
+        .scene-leaves-pills .top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+        .scene-leaves-pills .res-ring { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #15803d; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; line-height: 1.05; }
         .scene-leaves-pills .mid-area { display: flex; align-items: center; gap: 10px; flex: 1; margin: 6px 0; }
-        .scene-leaves-pills .leaf-side { width: 42%; display: flex; justify-content: center; }
-        .scene-leaves-pills .winners-side { width: 58%; }
-        .scene-leaves-pills .pill-item { background: #ffffff; border-radius: 999px; padding: 6px 10px; display: flex; align-items: center; gap: 8px; margin-top: 7px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .scene-leaves-pills .leaf-side { width: 38%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .scene-leaves-pills .winners-side { width: 62%; }
+        .scene-leaves-pills .pill-item { background: #ffffff; border: 1px solid #dcfce7; border-radius: 999px; padding: 6px 10px; display: flex; align-items: center; gap: 8px; margin-top: 6px; box-shadow: 0 3px 8px rgba(21,128,61,0.08); }
         .scene-leaves-pills .num-badge { width: 24px; height: 24px; border-radius: 50%; background: #fde047; color: #0f172a; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.78rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-        /* 03. Orange Medals */
         .scene-orange-medals { background: #fbf8f1; color: #0f172a; padding: 0; }
-        .scene-orange-medals .org-top { background: linear-gradient(90deg, #ea580c 0%, #f97316 100%); color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
-        .scene-orange-medals .org-body { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 10px; padding: 12px 14px; flex: 1; align-items: center; }
-        .scene-orange-medals .medal-strip { padding: 5px 9px; border-radius: 4px; margin-top: 6px; display: flex; align-items: center; gap: 8px; }
+        .scene-orange-medals .org-top { background: linear-gradient(90deg, #c2410c 0%, #ea580c 55%, #f97316 100%); color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
+        .scene-orange-medals .org-body { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 10px; padding: 12px 14px; flex: 1; align-items: center; }
+        .scene-orange-medals .medal-strip { padding: 6px 10px; border-radius: 8px; margin-top: 6px; display: flex; align-items: center; gap: 8px; }
         .scene-orange-medals .m1 { background: #fde047; }
         .scene-orange-medals .m2 { background: #e2e8f0; }
         .scene-orange-medals .m3 { background: #fed7aa; }
-        .scene-orange-medals .date-card-right { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 10px; padding: 8px; text-align: center; }
-        .scene-orange-medals .org-foot { background: #ea580c; color: #fff; text-align: center; padding: 5px; font-family: 'Montserrat', sans-serif; font-size: 0.5rem; font-weight: 800; }
+        .scene-orange-medals .date-card-right { background: #fff7ed; border: 1.5px solid #f59e0b; border-radius: 14px; padding: 10px 8px; text-align: center; }
+        .scene-orange-medals .org-foot { background: #9a3412; color: #fff; text-align: center; padding: 6px; font-family: 'Montserrat', sans-serif; font-size: 0.49rem; font-weight: 800; }
 
-        /* 04. Teal 01 */
-        .scene-teal-big01 { background: #ffffff; color: #0f172a; }
+        .scene-teal-big01 { background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); color: #0f172a; }
         .scene-teal-big01 .top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
-        .scene-teal-big01 .ghost-num { font-family: 'Montserrat', sans-serif; font-size: 3.3rem; font-weight: 900; color: #cbd5e1; line-height: 0.95; }
-        .scene-teal-big01 .teal-box { background: #0f766e; color: #fff; height: 112px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.05rem; }
+        .scene-teal-big01 .ghost-num { font-family: 'Montserrat', sans-serif; font-size: 3.1rem; font-weight: 900; color: #99f6e4; line-height: 0.95; }
+        .scene-teal-big01 .teal-box { background: linear-gradient(135deg, #0f766e, #115e59); color: #fff; height: 104px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 900; gap: 4px; }
         .scene-teal-big01 .bot-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 8px; align-items: end; }
 
-        /* 05. Purple Vertical */
         .scene-purple-vert { background: #ffffff; color: #0f172a; padding: 0; }
         .scene-purple-vert .p-main-pad { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
-        .scene-purple-vert .vert-res-label { position: absolute; right: 10px; top: 38%; writing-mode: vertical-rl; font-family: 'Montserrat', sans-serif; font-size: 1.15rem; font-weight: 300; letter-spacing: 3px; color: #cbd5e1; }
-        .scene-purple-vert .purp-circle { width: 22px; height: 22px; border-radius: 50%; background: #581c87; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.72rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .scene-purple-vert .purp-foot { background: linear-gradient(90deg, #4c1d95, #581c87); color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; font-family: 'Montserrat', sans-serif; font-size: 0.5rem; font-weight: 800; }
+        .scene-purple-vert .vert-res-label { position: absolute; right: 10px; top: 38%; writing-mode: vertical-rl; font-family: 'Montserrat', sans-serif; font-size: 1.15rem; font-weight: 800; letter-spacing: 3px; color: #e9d5ff; }
+        .scene-purple-vert .purp-circle { width: 24px; height: 24px; border-radius: 50%; background: #581c87; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.74rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .scene-purple-vert .purp-foot { background: linear-gradient(90deg, #3b0764, #6b21a8); color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; font-family: 'Montserrat', sans-serif; font-size: 0.5rem; font-weight: 800; }
 
-        /* 06. Blue Total Score */
-        .scene-blue-total { background: radial-gradient(circle at 80% 20%, #1d4ed8 0%, #0f172a 75%); color: #ffffff; }
-        .scene-blue-total .glass-score-pill { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+        .scene-blue-total { background: radial-gradient(circle at 80% 20%, #2563eb 0%, #0f172a 75%); color: #ffffff; }
+        .scene-blue-total .glass-score-pill { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
         .scene-blue-total .num-orb { width: 26px; height: 26px; border-radius: 50%; background: #3b82f6; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.82rem; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; }
 
-        /* 07. Lavender Mosque */
-        .scene-lavender-mosque { background: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 55%, #8b5cf6 100%); color: #0f172a; }
-        .scene-lavender-mosque .top-banner-strip { background: rgba(255,255,255,0.84); border-radius: 999px; padding: 5px 12px; display: flex; justify-content: space-between; align-items: center; }
-        .scene-lavender-mosque .white-sheet { background: #ffffff; border-radius: 22px 22px 10px 10px; padding: 12px 14px; margin-top: 8px; }
-        .scene-lavender-mosque .olive-sq { width: 28px; height: 28px; border-radius: 7px; background: #84995a; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .scene-lavender-mosque { background: linear-gradient(135deg, #ddd6fe 0%, #a78bfa 55%, #7c3aed 100%); color: #0f172a; }
+        .scene-lavender-mosque .top-banner-strip { background: rgba(255,255,255,0.9); border-radius: 999px; padding: 5px 12px; display: flex; justify-content: space-between; align-items: center; }
+        .scene-lavender-mosque .white-sheet { background: #ffffff; border-radius: 22px 22px 14px 14px; padding: 12px 14px; margin-top: 8px; }
+        .scene-lavender-mosque .olive-sq { width: 28px; height: 28px; border-radius: 8px; background: #65a30d; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-        /* 08. Red Nib */
-        .scene-red-nib { background: #c8281e; color: #ffffff; }
-        .scene-red-nib .nib-split { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; flex: 1; }
-        .scene-red-nib .gold-res-num { font-family: 'Montserrat', sans-serif; font-size: 2.1rem; font-weight: 900; color: #facc15; line-height: 1; }
-        .scene-red-nib .line-win { border-bottom: 1px solid rgba(255,255,255,0.28); padding: 6px 0; }
+        .scene-red-nib { background: linear-gradient(160deg, #dc2626 0%, #991b1b 100%); color: #ffffff; }
+        .scene-red-nib .nib-split { display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; flex: 1; }
+        .scene-red-nib .gold-res-num { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 900; color: #fde047; line-height: 1; }
+        .scene-red-nib .line-win { border-bottom: 1px solid rgba(255,255,255,0.3); padding: 6px 0; }
 
-        /* 09. Star of the Fest (1 Photo) */
-        .scene-star-photo { background: radial-gradient(circle at 50% 30%, #0f766e 0%, #042f2e 85%); color: #ffffff; }
+        .scene-star-photo { background: radial-gradient(circle at 50% 25%, #0d9488 0%, #042f2e 85%); color: #ffffff; }
         .scene-star-photo .star-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 10px; align-items: center; margin: 6px 0; }
-        .scene-star-photo .star-script { font-family: 'Pacifico', cursive; color: #facc15; font-size: 1.3rem; line-height: 1.05; }
-        .scene-star-photo .single-photo-box { width: 100%; aspect-ratio: 3 / 4; border-radius: 12px; border: 3px solid #fde68a; background: #e2e8f0; color: #0f172a; overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.7rem; }
+        .scene-star-photo .star-script { font-family: 'Pacifico', cursive; color: #facc15; font-size: 1.25rem; line-height: 1.05; }
+        .scene-star-photo .single-photo-box { width: 100%; aspect-ratio: 3 / 4; border-radius: 14px; border: 3px solid #fde68a; background: #e2e8f0; color: #0f172a; overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.7rem; }
         .scene-star-photo .single-photo-box img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* 10. Blue 3-Photo */
-        .scene-blue-3photo { background: #f8fafc; color: #0f172a; }
-        .scene-blue-3photo .layout-two { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 10px; height: 100%; align-items: center; }
+        .scene-blue-3photo { background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%); color: #0f172a; }
+        .scene-blue-3photo .layout-two { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 10px; height: 100%; align-items: center; }
         .scene-blue-3photo .left-photos { display: flex; flex-direction: column; gap: 6px; }
         .scene-blue-3photo .p-slot-row { display: flex; align-items: center; gap: 6px; }
-        .scene-blue-3photo .blue-sq-frame { width: 50px; height: 50px; border-radius: 10px; border: 2.5px solid #2563eb; background: #e2e8f0; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 0.48rem; font-weight: 800; flex-shrink: 0; }
+        .scene-blue-3photo .blue-sq-frame { width: 52px; height: 52px; border-radius: 12px; border: 2.5px solid #2563eb; background: #e2e8f0; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 0.48rem; font-weight: 800; flex-shrink: 0; }
         .scene-blue-3photo .blue-sq-frame img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* 11. Pink 3-Photo */
-        .scene-pink-3photo { background: #ffffff; color: #0f172a; }
+        .scene-pink-3photo { background: linear-gradient(180deg, #fdf2f8 0%, #ffffff 100%); color: #0f172a; }
         .scene-pink-3photo .row-3-frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
-        .scene-pink-3photo .pink-gold-frame { width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; border: 2.5px solid #ca8a04; box-shadow: inset 0 0 0 2px #db2777; background: #f1f5f9; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: 800; }
+        .scene-pink-3photo .pink-gold-frame { width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; border: 2.5px solid #ca8a04; box-shadow: inset 0 0 0 2px #db2777; background: #f1f5f9; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: 800; }
         .scene-pink-3photo .pink-gold-frame img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* 12. Trophy Final */
-        .scene-trophy-final { background: #f8fafc; color: #0f172a; }
-        .scene-trophy-final .trophy-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 8px; align-items: center; flex: 1; }
-        .scene-trophy-final .score-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.05rem; color: #581c87; margin: 8px 0; }
+        .scene-trophy-final { background: linear-gradient(180deg, #fffbeb 0%, #f8fafc 100%); color: #0f172a; }
+        .scene-trophy-final .trophy-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 8px; align-items: center; flex: 1; }
+        .scene-trophy-final .score-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.92rem; color: #581c87; margin: 8px 0; background: #f3e8ff; padding: 6px 8px; border-radius: 8px; }
 
-        /* 13. Dark 3-Photo */
         .scene-dark-3photo { background: #18181b; color: #ffffff; padding: 0; }
         .scene-dark-3photo .dark-pad { padding: 12px 14px 6px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
         .scene-dark-3photo .dark-3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
-        .scene-dark-3photo .gold-photo-box { width: 100%; aspect-ratio: 3 / 4; border: 2px solid #fbbf24; background: linear-gradient(160deg, #fdba74, #b45309); overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: 900; color: #0f172a; }
+        .scene-dark-3photo .gold-photo-box { width: 100%; aspect-ratio: 3 / 4; border-radius: 8px; border: 2px solid #fbbf24; background: linear-gradient(160deg, #fdba74, #b45309); overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: 900; color: #0f172a; }
         .scene-dark-3photo .gold-photo-box img { width: 100%; height: 100%; object-fit: cover; }
         .scene-dark-3photo .red-ornament-strip { height: 22px; background: repeating-linear-gradient(90deg, #dc2626 0px, #dc2626 14px, #991b1b 14px, #991b1b 28px); border-top: 1px solid #fbbf24; }
 
@@ -304,7 +301,6 @@
 
                     <div class="form-group"><label>മത്സര ഇനം:</label><select id="resProgSelect" class="form-control" onchange="onProgramDropdownSelect()"><option value="">-- പ്രോഗ്രാം --</option></select></div>
 
-                    <!-- Shown ONLY for photo-frame poster models -->
                     <div class="photo-upload-box" id="photoUploadSection">
                         <h5 id="photoUploadHeading" style="margin:0 0 4px; font-size:0.8rem; font-weight:900;">📷 ഫോട്ടോ ചേർക്കുക:</h5>
                         <div class="photo-inputs-grid" id="photoInputsGrid">
@@ -401,7 +397,7 @@
 
         const EXACT_CATEGORY_PROGRAMS = {
             senior: {
-                onStage: ["ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "അറബിക് പ്രസംഗം", "മധുരമലയാളം", "ഖുർആൻ പ്രഭാഷണം", "അനൗൺസ്മെന്റ്", "മലയാള ഗാനം", "അറബി ഗാനം", "നിമിഷ പ്രസംഗം", "സംഘഗാനം"],
+                onStage: ["ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "അറബിക് പ്രസംഗം", "മധുരമലയാളം", "ഖുർആൻ പ്രഭാഷണം", "അനൗൺസ്മെന്റ്", "മലയാള ഗാനം", "മാപ്പിളപ്പാട്ട്", "നിമിഷ പ്രസംഗം", "സംഘഗാനം"],
                 offStage: ["മലയാള പ്രബന്ധം", "ഇംഗ്ലീഷ് പ്രബന്ധം", "അറബിക് പ്രബന്ധം", "മലയാളം കയ്യെഴുത്ത്", "ഇംഗ്ലീഷ് കയ്യെഴുത്ത്", "അറബിക് കയ്യെഴുത്ത്", "കവിതാ രചന", "ചിത്ര രചന", "പോസ്റ്റർ ഡിസൈൻ", "അറബി വായന", "കഥാരചന", "അടിക്കുറിപ്പ് രചന", "Al Poster Design", "സുഡോക്കോ", "ഹിഫ്ള്", "കാലിഗ്രഫി", "കമ്പ്യൂട്ടർ ടൈപ്പിംഗ്", "ട്രാൻസിലേഷൻ M to A", "ട്രാൻസിലേഷൻ M to E", "അറബിക് പദപ്പയറ്റ്", "ക്വിസ്", "Writing", "മദ്ഹ്ഗാന രചന"]
             },
             junior: {
@@ -443,6 +439,9 @@
         function normalizeProgDisplay(progName) {
             const p = String(progName || "").trim();
             if (/ഖുതുബ\s*&\s*മആശറ/i.test(p)) return "ഖുതുബ";
+            if (/^അറബി\s*ഗാനം$/i.test(p) && normalizeCategoryKey(document.getElementById("resCatSelect")?.value) === "senior") {
+                return "മാപ്പിളപ്പാട്ട്";
+            }
             return p;
         }
 
@@ -474,6 +473,14 @@
             return `<img src="calligraphy.png" alt="സർഗ്ഗാത്മകത പൂക്കുന്നു" class="poster-calli-img ${extraClass || ""}" crossorigin="anonymous" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline';"><span class="mal-calli-badge" style="display:none; color:${fallbackColor || '#0f766e'};">സർഗ്ഗാത്മകത പൂക്കുന്നു</span>`;
         }
 
+        function brandBadgeHtml() {
+            return `<div class="eid-mini-logo">EID-E IRSHAD<span class="eid-mini-ribbon">Campus Fiesta 2k26</span></div>`;
+        }
+
+        function datePillHtml() {
+            return `<span class="date-pill-badge">📅 2026 DEC 18•19•20</span>`;
+        }
+
         function photoImgOrPlaceholder(src, label) {
             if (src) return `<img src="${src}" alt="${label}">`;
             return `<span>${label}</span>`;
@@ -499,14 +506,17 @@
             const p3 = photos?.[3] || "";
 
             if (sceneId === "scene-leaves-pills") {
-                return `<div class="poster-scene scene-leaves-pills active-scene" id="${uid}">
+                return `<div class="poster-scene scene-leaves-pills" id="${uid}">
                     <div class="top-row">
-                        <div><div class="eid-mini-logo">EID-E IRSHAD<span class="eid-mini-ribbon">Campus Fiesta 2k26</span></div></div>
+                        ${brandBadgeHtml()}
                         <div>${calliImgHtml("", "#15803d")}</div>
                         <div class="res-ring"><span style="font-size:0.42rem;font-weight:800;">RESULT</span><strong style="font-size:0.9rem;">${resNo}</strong></div>
                     </div>
                     <div class="mid-area">
-                        <div class="leaf-side" style="font-size:4.2rem;">🌿</div>
+                        <div class="leaf-side">
+                            <div style="font-size:3.5rem;">🌿</div>
+                            ${datePillHtml()}
+                        </div>
                         <div class="winners-side">
                             <div style="font-size:0.58rem;font-weight:800;color:#15803d;">${sub}</div>
                             <div style="font-size:1.02rem;font-weight:900;margin-bottom:4px;">${prog}</div>
@@ -520,10 +530,10 @@
             }
 
             if (sceneId === "scene-orange-medals") {
-                return `<div class="poster-scene scene-orange-medals active-scene" id="${uid}">
+                return `<div class="poster-scene scene-orange-medals" id="${uid}">
                     <div class="org-top">
-                        <div><div style="font-size:0.6rem;font-weight:900;">EID-E IRSHAD 2K26</div><div style="font-size:0.45rem;opacity:0.9;">${sub}</div></div>
-                        <div style="font-size:0.9rem;font-weight:900;">#${resNo}</div>
+                        <div style="display:flex;align-items:center;gap:8px;">${brandBadgeHtml()}<div><div style="font-size:0.56rem;font-weight:900;">${sub}</div><div style="font-size:0.45rem;opacity:0.9;">2026 DEC 18•19•20</div></div></div>
+                        <div style="font-size:0.92rem;font-weight:900;">#${resNo}</div>
                     </div>
                     <div class="org-body">
                         <div>
@@ -532,17 +542,17 @@
                             <div class="medal-strip m2"><strong>2</strong><div><div style="font-size:0.74rem;font-weight:900;">${w2}</div><div style="font-size:0.52rem;font-weight:800;">${t2}</div></div></div>
                             ${thirdHtml(() => `<div class="medal-strip m3"><strong>3</strong><div><div style="font-size:0.74rem;font-weight:900;">${w3}</div><div style="font-size:0.52rem;font-weight:800;">${t3}</div></div></div>`)}
                         </div>
-                        <div class="date-card-right">${calliImgHtml("", "#ea580c")}<div style="font-size:0.65rem;font-weight:900;margin-top:8px;">DEC 18•19•20</div><div style="font-size:0.5rem;font-weight:700;">2026</div></div>
+                        <div class="date-card-right">${calliImgHtml("", "#ea580c")}<div style="font-size:0.65rem;font-weight:900;margin-top:8px;">DEC 18•19•20</div><div style="font-size:0.5rem;font-weight:700;">FRI • SAT • SUN</div></div>
                     </div>
                     <div class="org-foot">IRSHADUNNASIHEEN SAHITHYA SAMAJAM • ATTASSERY</div>
                 </div>`;
             }
 
             if (sceneId === "scene-teal-big01") {
-                return `<div class="poster-scene scene-teal-big01 active-scene" id="${uid}">
+                return `<div class="poster-scene scene-teal-big01" id="${uid}">
                     <div class="top-grid">
                         <div><div class="ghost-num">${resNo}</div><div style="font-size:0.6rem;font-weight:900;color:#0f766e;">${sub}</div></div>
-                        <div class="teal-box">RESULT</div>
+                        <div class="teal-box">${brandBadgeHtml()}<span style="font-size:0.62rem;">RESULT</span></div>
                     </div>
                     <div class="bot-grid">
                         <div>
@@ -551,65 +561,67 @@
                             <div style="margin:4px 0;"><strong style="color:#0f766e;">02</strong> <span style="font-weight:900;font-size:0.78rem;">${w2}</span> <small>(${t2})</small></div>
                             ${thirdHtml(() => `<div style="margin:4px 0;"><strong style="color:#0f766e;">03</strong> <span style="font-weight:900;font-size:0.78rem;">${w3}</span> <small>(${t3})</small></div>`)}
                         </div>
-                        <div style="text-align:right;">${calliImgHtml("", "#0f766e")}</div>
+                        <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px;">${calliImgHtml("", "#0f766e")}${datePillHtml()}</div>
                     </div>
                 </div>`;
             }
 
             if (sceneId === "scene-purple-vert") {
-                return `<div class="poster-scene scene-purple-vert active-scene" id="${uid}">
+                return `<div class="poster-scene scene-purple-vert" id="${uid}">
                     <div class="p-main-pad">
                         <div class="vert-res-label">RESULT</div>
                         <div style="display:flex;justify-content:space-between;align-items:center;">
-                            <div class="eid-mini-logo">EID-E IRSHAD<span class="eid-mini-ribbon">2K26</span></div>
-                            <strong style="font-size:1.1rem;color:#581c87;">${resNo}</strong>
+                            ${brandBadgeHtml()}
+                            <strong style="font-size:1.1rem;color:#581c87;">#${resNo}</strong>
                         </div>
                         <div style="padding-right:26px;">
-                            <div style="font-size:0.6rem;font-weight:800;color:#6b21a8;">${sub}</div>
+                            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;"><span style="font-size:0.6rem;font-weight:800;color:#6b21a8;">${sub}</span>${datePillHtml()}</div>
                             <div style="font-size:1.08rem;font-weight:900;margin-bottom:8px;">${prog}</div>
                             <div style="display:flex;align-items:center;gap:8px;margin:7px 0;"><div class="purp-circle">1</div><div><div style="font-size:0.78rem;font-weight:900;">${w1}</div><div style="font-size:0.55rem;font-weight:800;color:#64748b;">${t1}</div></div></div>
                             <div style="display:flex;align-items:center;gap:8px;margin:7px 0;"><div class="purp-circle">2</div><div><div style="font-size:0.78rem;font-weight:900;">${w2}</div><div style="font-size:0.55rem;font-weight:800;color:#64748b;">${t2}</div></div></div>
                             ${thirdHtml(() => `<div style="display:flex;align-items:center;gap:8px;margin:7px 0;"><div class="purp-circle">3</div><div><div style="font-size:0.78rem;font-weight:900;">${w3}</div><div style="font-size:0.55rem;font-weight:800;color:#64748b;">${t3}</div></div></div>`)}
                         </div>
                     </div>
-                    <div class="purp-foot"><span>RAHMANIYYA ARABIC COLLEGE</span><span>DEC 2026</span></div>
+                    <div class="purp-foot"><span>RAHMANIYYA ARABIC COLLEGE</span><span>2026 DEC 18•19•20</span></div>
                 </div>`;
             }
 
             if (sceneId === "scene-blue-total") {
-                return `<div class="poster-scene scene-blue-total active-scene" id="${uid}">
-                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                return `<div class="poster-scene scene-blue-total" id="${uid}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        ${brandBadgeHtml()}
                         <div>${calliImgHtml("white-tint", "#93c5fd")}</div>
                         <div style="font-weight:900;font-size:0.9rem;">#${resNo}</div>
                     </div>
                     <div>
-                        <div style="font-size:0.62rem;font-weight:800;color:#93c5fd;">${sub}</div>
-                        <div style="font-size:1.2rem;font-weight:900;margin-bottom:8px;">${prog}</div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-size:0.62rem;font-weight:800;color:#93c5fd;">${sub}</span>${datePillHtml()}</div>
+                        <div style="font-size:1.15rem;font-weight:900;margin-bottom:6px;">${prog}</div>
                         <div class="glass-score-pill"><div><span class="num-orb">1</span><strong>${w1}</strong></div><span>${t1}</span></div>
                         <div class="glass-score-pill"><div><span class="num-orb">2</span><strong>${w2}</strong></div><span>${t2}</span></div>
                         ${thirdHtml(() => `<div class="glass-score-pill"><div><span class="num-orb">3</span><strong>${w3}</strong></div><span>${t3}</span></div>`)}
                     </div>
-                    <div style="text-align:center;font-size:0.52rem;font-weight:800;opacity:0.85;">EID-E IRSHAD 2K26 • IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
+                    <div style="text-align:center;font-size:0.5rem;font-weight:800;opacity:0.9;">EID-E IRSHAD 2K26 • IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
                 </div>`;
             }
 
             if (sceneId === "scene-lavender-mosque") {
-                return `<div class="poster-scene scene-lavender-mosque active-scene" id="${uid}">
-                    <div class="top-banner-strip"><strong style="font-size:0.62rem;">EID-E IRSHAD 2K26</strong><strong style="font-size:0.68rem;">RESULT ${resNo}</strong></div>
+                return `<div class="poster-scene scene-lavender-mosque" id="${uid}">
+                    <div class="top-banner-strip">${brandBadgeHtml()}<strong style="font-size:0.68rem;">RESULT ${resNo}</strong>${datePillHtml()}</div>
                     <div class="white-sheet">
-                        <div style="font-size:0.58rem;font-weight:800;color:#6d28d9;">${sub}</div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.58rem;font-weight:800;color:#6d28d9;">${sub}</span>${calliImgHtml("", "#6d28d9")}</div>
                         <div style="font-size:1.05rem;font-weight:900;margin-bottom:8px;">${prog}</div>
                         <div style="display:flex;align-items:center;gap:8px;margin:7px 0;"><div class="olive-sq">1</div><div><div style="font-size:0.78rem;font-weight:900;">${w1}</div><div style="font-size:0.55rem;font-weight:800;color:#475569;">${t1}</div></div></div>
                         <div style="display:flex;align-items:center;gap:8px;margin:7px 0;"><div class="olive-sq">2</div><div><div style="font-size:0.78rem;font-weight:900;">${w2}</div><div style="font-size:0.55rem;font-weight:800;color:#475569;">${t2}</div></div></div>
                         ${thirdHtml(() => `<div style="display:flex;align-items:center;gap:8px;margin:7px 0;"><div class="olive-sq">3</div><div><div style="font-size:0.78rem;font-weight:900;">${w3}</div><div style="font-size:0.55rem;font-weight:800;color:#475569;">${t3}</div></div></div>`)}
                     </div>
-                    <div style="text-align:center;font-size:0.52rem;font-weight:800;">RAHMANIYYA ARABIC COLLEGE • ATTASSERY</div>
+                    <div style="text-align:center;font-size:0.52rem;font-weight:800;color:#fff;">RAHMANIYYA ARABIC COLLEGE • ATTASSERY</div>
                 </div>`;
             }
 
             if (sceneId === "scene-red-nib") {
-                return `<div class="poster-scene scene-red-nib active-scene" id="${uid}">
-                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                return `<div class="poster-scene scene-red-nib" id="${uid}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        ${brandBadgeHtml()}
                         <div>${calliImgHtml("white-tint", "#fde047")}</div>
                         <div class="gold-res-num">${resNo}</div>
                     </div>
@@ -621,35 +633,37 @@
                             <div class="line-win"><strong>02.</strong> ${w2} <small>(${t2})</small></div>
                             ${thirdHtml(() => `<div class="line-win"><strong>03.</strong> ${w3} <small>(${t3})</small></div>`)}
                         </div>
-                        <div style="text-align:center;font-size:4rem;">✒️</div>
+                        <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;"><span style="font-size:3.5rem;">✒️</span>${datePillHtml()}</div>
                     </div>
-                    <div style="font-size:0.5rem;font-weight:800;opacity:0.9;">EID-E IRSHAD 2K26 • RAHMANIYYA ARABIC COLLEGE</div>
+                    <div style="font-size:0.5rem;font-weight:800;opacity:0.92;">EID-E IRSHAD 2K26 • RAHMANIYYA ARABIC COLLEGE</div>
                 </div>`;
             }
 
             if (sceneId === "scene-star-photo") {
-                return `<div class="poster-scene scene-star-photo active-scene" id="${uid}">
-                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                return `<div class="poster-scene scene-star-photo" id="${uid}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        ${brandBadgeHtml()}
                         <div class="star-script">Star of the Fest</div>
                         <strong style="font-size:0.8rem;">#${resNo}</strong>
                     </div>
                     <div class="star-grid">
                         <div class="single-photo-box">${photoImgOrPlaceholder(p1, "1st Photo")}</div>
                         <div>
+                            <div style="margin-bottom:4px;">${calliImgHtml("white-tint", "#fde68a")}</div>
                             <div style="font-size:0.58rem;font-weight:800;color:#fde68a;">${sub}</div>
-                            <div style="font-size:1rem;font-weight:900;margin-bottom:8px;">${prog}</div>
-                            <div style="font-size:0.86rem;font-weight:900;">🥇 ${w1}</div>
-                            <div style="font-size:0.62rem;font-weight:700;opacity:0.85;margin-bottom:8px;">${t1}</div>
+                            <div style="font-size:1rem;font-weight:900;margin-bottom:6px;">${prog}</div>
+                            <div style="font-size:0.84rem;font-weight:900;">🥇 ${w1}</div>
+                            <div style="font-size:0.6rem;font-weight:700;opacity:0.88;margin-bottom:6px;">${t1}</div>
                             <div style="font-size:0.72rem;font-weight:800;">🥈 ${w2} (${t2})</div>
                             ${thirdHtml(() => `<div style="font-size:0.72rem;font-weight:800;margin-top:4px;">🥉 ${w3} (${t3})</div>`)}
                         </div>
                     </div>
-                    <div style="text-align:center;font-size:0.5rem;font-weight:800;">EID-E IRSHAD 2K26</div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.5rem;font-weight:800;"><span>EID-E IRSHAD 2K26</span>${datePillHtml()}</div>
                 </div>`;
             }
 
             if (sceneId === "scene-blue-3photo") {
-                return `<div class="poster-scene scene-blue-3photo active-scene" id="${uid}">
+                return `<div class="poster-scene scene-blue-3photo" id="${uid}">
                     <div class="layout-two">
                         <div class="left-photos">
                             <div class="p-slot-row"><div class="blue-sq-frame">${photoImgOrPlaceholder(p1, "1st")}</div><strong>1</strong></div>
@@ -657,21 +671,25 @@
                             ${thirdHtml(() => `<div class="p-slot-row"><div class="blue-sq-frame">${photoImgOrPlaceholder(p3, "3rd")}</div><strong>3</strong></div>`)}
                         </div>
                         <div>
-                            <div style="font-size:0.58rem;font-weight:800;color:#2563eb;">RESULT ${resNo} • ${sub}</div>
-                            <div style="font-size:1.05rem;font-weight:900;margin:4px 0 8px;">${prog}</div>
-                            <div style="margin:5px 0;"><strong>01.</strong> ${w1} <small>(${t1})</small></div>
-                            <div style="margin:5px 0;"><strong>02.</strong> ${w2} <small>(${t2})</small></div>
-                            ${thirdHtml(() => `<div style="margin:5px 0;"><strong>03.</strong> ${w3} <small>(${t3})</small></div>`)}
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;">${brandBadgeHtml()}<strong style="color:#2563eb;font-size:0.72rem;">#${resNo}</strong></div>
+                            <div>${calliImgHtml("", "#2563eb")}</div>
+                            <div style="font-size:0.56rem;font-weight:800;color:#2563eb;margin-top:4px;">${sub}</div>
+                            <div style="font-size:1.05rem;font-weight:900;margin:2px 0 6px;">${prog}</div>
+                            <div style="margin:4px 0;"><strong>01.</strong> ${w1} <small>(${t1})</small></div>
+                            <div style="margin:4px 0;"><strong>02.</strong> ${w2} <small>(${t2})</small></div>
+                            ${thirdHtml(() => `<div style="margin:4px 0;"><strong>03.</strong> ${w3} <small>(${t3})</small></div>`)}
+                            <div style="margin-top:6px;">${datePillHtml()}</div>
                         </div>
                     </div>
                 </div>`;
             }
 
             if (sceneId === "scene-pink-3photo") {
-                return `<div class="poster-scene scene-pink-3photo active-scene" id="${uid}">
-                    <div style="display:flex;justify-content:space-between;align-items:center;">
-                        <div class="eid-mini-logo">EID-E IRSHAD<span class="eid-mini-ribbon">2K26</span></div>
-                        <strong style="color:#db2777;">RESULT ${resNo}</strong>
+                return `<div class="poster-scene scene-pink-3photo" id="${uid}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        ${brandBadgeHtml()}
+                        <div>${calliImgHtml("", "#db2777")}</div>
+                        <strong style="color:#db2777;font-size:0.75rem;">RESULT ${resNo}</strong>
                     </div>
                     <div>
                         <div style="text-align:center;font-size:0.6rem;font-weight:800;color:#db2777;">${sub}</div>
@@ -682,14 +700,15 @@
                             ${thirdHtml(() => `<div><div class="pink-gold-frame">${photoImgOrPlaceholder(p3, "3rd")}</div><div style="font-size:0.58rem;font-weight:900;text-align:center;margin-top:3px;">3. ${w3}</div></div>`)}
                         </div>
                     </div>
-                    <div style="text-align:center;font-size:0.5rem;font-weight:800;">IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.5rem;font-weight:800;"><span>IRSHADUNNASIHEEN SAHITHYA SAMAJAM</span>${datePillHtml()}</div>
                 </div>`;
             }
 
             if (sceneId === "scene-trophy-final") {
-                return `<div class="poster-scene scene-trophy-final active-scene" id="${uid}">
-                    <div style="display:flex;justify-content:space-between;align-items:center;">
-                        <strong style="font-size:0.65rem;">EID-E IRSHAD 2K26</strong>
+                return `<div class="poster-scene scene-trophy-final" id="${uid}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        ${brandBadgeHtml()}
+                        ${datePillHtml()}
                         <strong>#${resNo}</strong>
                     </div>
                     <div class="trophy-grid">
@@ -699,20 +718,21 @@
                             <div style="font-size:0.74rem;font-weight:900;">🥇 ${w1} (${t1})</div>
                             <div style="font-size:0.74rem;font-weight:900;margin-top:4px;">🥈 ${w2} (${t2})</div>
                             ${thirdHtml(() => `<div style="font-size:0.74rem;font-weight:900;margin-top:4px;">🥉 ${w3} (${t3})</div>`)}
-                            <div class="score-pair"><span>Z: ${computedGrandTotals?.teamA ?? 0}</span><span>I: ${computedGrandTotals?.teamB ?? 0}</span></div>
+                            <div class="score-pair"><span>ZELLIJ: ${computedGrandTotals?.teamA ?? 0}</span><span>IZNIK: ${computedGrandTotals?.teamB ?? 0}</span></div>
                         </div>
-                        <div style="text-align:center;font-size:4.4rem;">🏆</div>
+                        <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;"><span style="font-size:4rem;">🏆</span>${calliImgHtml("", "#854d0e")}</div>
                     </div>
                     <div style="text-align:center;font-size:0.5rem;font-weight:800;">RAHMANIYYA ARABIC COLLEGE • ATTASSERY</div>
                 </div>`;
             }
 
             if (sceneId === "scene-dark-3photo") {
-                return `<div class="poster-scene scene-dark-3photo active-scene" id="${uid}">
+                return `<div class="poster-scene scene-dark-3photo" id="${uid}">
                     <div class="dark-pad">
-                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                            ${brandBadgeHtml()}
                             <div>${calliImgHtml("white-tint", "#fbbf24")}</div>
-                            <strong style="color:#fbbf24;">RESULT ${resNo}</strong>
+                            <strong style="color:#fbbf24;font-size:0.75rem;">RESULT ${resNo}</strong>
                         </div>
                         <div>
                             <div style="font-size:0.58rem;font-weight:800;color:#fbbf24;text-align:center;">${sub}</div>
@@ -728,9 +748,9 @@
                 </div>`;
             }
 
-            return `<div class="poster-scene scene-tree-art active-scene" id="${uid}">
+            return `<div class="poster-scene scene-tree-art" id="${uid}">
                 <div class="top-bar">
-                    <div class="eid-mini-logo">EID-E IRSHAD<span class="eid-mini-ribbon">Campus Fiesta 2k26</span></div>
+                    ${brandBadgeHtml()}
                     <div class="college-head">RAHMANIYYA ARABIC COLLEGE<br>IRSHADUNNASIHEEN SAHITHYA SAMAJAM</div>
                     <div class="res-circle"><span style="font-size:0.42rem;font-weight:800;">RESULT</span><strong style="font-size:0.9rem;">${resNo}</strong></div>
                 </div>
@@ -742,9 +762,13 @@
                         <div class="win-line"><span class="rank-num" style="color:#ca8a04;">02</span><div><div class="win-n">${w2}</div><div class="win-t">${t2}</div></div></div>
                         ${thirdHtml(() => `<div class="win-line"><span class="rank-num" style="color:#ea580c;">03</span><div><div class="win-n">${w3}</div><div class="win-t">${t3}</div></div></div>`)}
                     </div>
-                    <div class="tree-art-col" style="font-size:4.2rem;">🌳</div>
+                    <div class="tree-art-col">
+                        <div>${calliImgHtml("", "#0f766e")}</div>
+                        <div style="font-size:3.5rem;">🌳</div>
+                        ${datePillHtml()}
+                    </div>
                 </div>
-                <div class="foot-bar">IRSHADUNNASIHEEN SAHITHYA SAMAJAM • RAHMANIYYA ARABIC COLLEGE</div>
+                <div class="foot-bar"><span>IRSHADUNNASIHEEN SAHITHYA SAMAJAM</span><span>2026 DEC 18•19•20</span></div>
             </div>`;
         }
 
