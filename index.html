@@ -60,6 +60,7 @@
             border-color: #15803d;
         }
 
+        /* Birds stay clipped inside hero so they never cause horizontal overflow or white sidebars */
         .hero-roam-bird {
             position: absolute;
             top: 0;
@@ -72,161 +73,6 @@
             filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
             will-change: transform;
         }
-
-        /* Admin-only corner button */
-        #adminSiteUpdateBtn {
-            display: none;
-            position: fixed;
-            right: 14px;
-            bottom: 14px;
-            z-index: 99999;
-            background: #071b2b;
-            color: #38bdf8;
-            border: 1.5px solid #38bdf8;
-            padding: 9px 15px;
-            border-radius: 999px;
-            font-family: 'Anek Malayalam', 'Montserrat', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 900;
-            cursor: pointer;
-            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
-        }
-        body.admin-mode #adminSiteUpdateBtn { display: inline-flex; align-items: center; gap: 6px; }
-
-        /* Cyber System Hacked Lock Screen (Responsive for Mobile & Desktop) */
-        #cyberLockOverlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 999999;
-            background:
-                radial-gradient(circle at 50% 35%, rgba(14, 165, 233, 0.22) 0%, rgba(2, 12, 24, 0.96) 62%, #01070f 100%);
-            color: #e0f2fe;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            overflow: hidden;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-        #cyberLockOverlay.active { display: flex; }
-
-        .cyber-grid-bg {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
-            background-size: 34px 34px;
-            pointer-events: none;
-        }
-
-        .cyber-stream-text {
-            position: absolute;
-            inset: 0;
-            padding: 14px;
-            font-size: clamp(0.62rem, 1.3vw, 0.78rem);
-            line-height: 1.55;
-            color: rgba(125, 211, 252, 0.26);
-            overflow: hidden;
-            pointer-events: none;
-            word-break: break-all;
-        }
-
-        .cyber-hud-card {
-            position: relative;
-            z-index: 2;
-            width: min(560px, 94vw);
-            background: rgba(3, 18, 34, 0.9);
-            border: 1.5px solid #38bdf8;
-            box-shadow: 0 0 36px rgba(14, 165, 233, 0.45), inset 0 0 24px rgba(2, 132, 199, 0.22);
-            border-radius: 14px;
-            padding: clamp(18px, 4vw, 30px);
-            text-align: center;
-        }
-
-        .cyber-hud-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.72rem;
-            color: #7dd3fc;
-            border-bottom: 1px solid rgba(56, 189, 248, 0.35);
-            padding-bottom: 8px;
-            margin-bottom: 16px;
-        }
-
-        .cyber-node-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 64px;
-            height: 64px;
-            border-radius: 16px;
-            background: rgba(14, 165, 233, 0.16);
-            border: 1.5px solid #38bdf8;
-            color: #fde047;
-            font-weight: 900;
-            font-size: 1.05rem;
-            margin: 0 auto 12px;
-        }
-
-        .cyber-warn-svg {
-            width: clamp(74px, 18vw, 106px);
-            height: auto;
-            display: block;
-            margin: 0 auto 10px;
-            filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.65));
-        }
-
-        .cyber-hacked-title {
-            margin: 0 0 8px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(1.55rem, 5.2vw, 2.55rem);
-            font-weight: 900;
-            color: #ffffff;
-            letter-spacing: 1.5px;
-            text-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
-        }
-
-        .cyber-log-box {
-            margin-top: 14px;
-            background: rgba(1, 10, 20, 0.85);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: 8px;
-            padding: 10px 12px;
-            text-align: left;
-            font-size: clamp(0.68rem, 2.1vw, 0.78rem);
-            color: #7dd3fc;
-            line-height: 1.5;
-        }
-
-        .cyber-admin-restore-btn {
-            display: none;
-            margin-top: 16px;
-            background: #0284c7;
-            color: #ffffff;
-            border: 1px solid #7dd3fc;
-            border-radius: 8px;
-            padding: 10px 18px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-        body.admin-mode .cyber-admin-restore-btn { display: inline-block; }
-
-        .cyber-admin-login-btn {
-            margin-top: 14px;
-            background: transparent;
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.55);
-            border-radius: 8px;
-            padding: 8px 14px;
-            font-size: 0.76rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        body.admin-mode .cyber-admin-login-btn { display: none; }
     </style>
 </head>
 <body>
@@ -377,37 +223,6 @@
         </div>
     </div>
 
-    <!-- Admin-only trigger button -->
-    <button id="adminSiteUpdateBtn" type="button" onclick="setGlobalSiteLock(true)">അപ്‌ഡേറ്റ്</button>
-
-    <!-- Global Cyber Lock Overlay -->
-    <div id="cyberLockOverlay" aria-hidden="true">
-        <div class="cyber-grid-bg"></div>
-        <div class="cyber-stream-text" id="cyberStreamText"></div>
-        <div class="cyber-hud-card">
-            <div class="cyber-hud-top">
-                <span>NODE // 0x48F</span>
-                <span>SYNC: 48%</span>
-                <span>STATUS: LOCKED</span>
-            </div>
-            <div class="cyber-node-badge">48%</div>
-            <svg class="cyber-warn-svg" viewBox="0 0 120 106">
-                <polygon points="60,8 114,98 6,98" fill="rgba(250,204,21,0.14)" stroke="#facc15" stroke-width="7" stroke-linejoin="round"/>
-                <rect x="55" y="38" width="10" height="33" rx="4" fill="#facc15"/>
-                <circle cx="60" cy="83" r="6" fill="#facc15"/>
-            </svg>
-            <h2 class="cyber-hacked-title">System HACKED</h2>
-            <div class="cyber-log-box">
-                <div>[ERR] address logged &lt;IF&gt; retilog.origr set(278,56,34,0)</div>
-                <div>[ERR] script src=(#wq.xk,#89_method) response?</div>
-                <div>[SEC] [lock.corrrard]#&gt;&gt;access.denial // fiesta2k26</div>
-                <div>[SYS] Remote gateway suspended. All client actions blocked.</div>
-            </div>
-            <button class="cyber-admin-restore-btn" type="button" onclick="setGlobalSiteLock(false)">🔓 Restore Site</button>
-            <button class="cyber-admin-login-btn" type="button" onclick="openAdminLoginModal()">Admin Auth</button>
-        </div>
-    </div>
-
     <footer>&copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM &bull; Rahmaniyya Arabic College</footer>
 
     <script src="app.js"></script>
@@ -429,6 +244,7 @@
             }
         })();
 
+        // Fish swim inside waterClip; leaping fish arc gently
         (function initUnderwaterAndLeapingFish() {
             const waterClip = document.getElementById("seaWaterClip");
             const stage = document.getElementById("seaFishStage");
@@ -508,6 +324,7 @@
             requestAnimationFrame(stepSwimmers);
         })();
 
+        // Birds stay strictly inside hero bounds so page width never stretches
         (function initHeroBoundedBirds() {
             const hero = document.getElementById("mainHeroSection");
             if (!hero) return;
@@ -629,11 +446,27 @@
             }, { passive: true });
         })();
 
+        // Smart Music Toggle: remembers when user turns music off
         (function initCampusMusic() {
+            const MUSIC_PREF_KEY = "eid_irshad_music_muted_v1";
             const audio = document.getElementById("bgMusicPlayer");
             const btn = document.getElementById("musicToggleBtn");
             if (!audio) return;
             audio.volume = 0.45;
+
+            function isMutedByUser() {
+                try {
+                    return localStorage.getItem(MUSIC_PREF_KEY) === "1";
+                } catch (_) {
+                    return false;
+                }
+            }
+
+            function setMutedByUser(muted) {
+                try {
+                    localStorage.setItem(MUSIC_PREF_KEY, muted ? "1" : "0");
+                } catch (_) {}
+            }
 
             function syncUI(isPlaying) {
                 if (!btn) return;
@@ -643,6 +476,10 @@
             }
 
             async function tryPlay() {
+                if (isMutedByUser()) {
+                    syncUI(false);
+                    return;
+                }
                 try {
                     await audio.play();
                     syncUI(true);
@@ -655,7 +492,7 @@
             window.addEventListener("DOMContentLoaded", tryPlay);
 
             function unlockOnce() {
-                if (audio.paused) tryPlay();
+                if (!isMutedByUser() && audio.paused) tryPlay();
                 document.removeEventListener("click", unlockOnce);
                 document.removeEventListener("touchstart", unlockOnce);
             }
@@ -665,8 +502,15 @@
             btn?.addEventListener("click", async (e) => {
                 e.stopPropagation();
                 if (audio.paused) {
-                    await tryPlay();
+                    setMutedByUser(false);
+                    try {
+                        await audio.play();
+                        syncUI(true);
+                    } catch (_) {
+                        syncUI(false);
+                    }
                 } else {
+                    setMutedByUser(true);
                     audio.pause();
                     syncUI(false);
                 }
@@ -674,56 +518,6 @@
 
             audio.addEventListener("play", () => syncUI(true));
             audio.addEventListener("pause", () => syncUI(false));
-        })();
-
-        // Global Cyber Lock synced via Firestore (admin-only control)
-        (function initGlobalCyberLock() {
-            const streamEl = document.getElementById("cyberStreamText");
-            if (streamEl) {
-                const lines = [
-                    "address logged <IF> retilog.origr set(278,56,34,0) // ",
-                    "script src=(#wq.xk,#89_method) response? // ",
-                    "[lock.corrrard]#>>access.denial // ",
-                    "0x48F 0x92A 0x77C packet_drop=true // "
-                ];
-                streamEl.textContent = Array.from({ length: 120 }, (_, i) => lines[i % lines.length]).join(" ");
-            }
-
-            function renderLockOverlay(isLocked) {
-                const overlay = document.getElementById("cyberLockOverlay");
-                if (!overlay) return;
-                overlay.classList.toggle("active", !!isLocked);
-                overlay.setAttribute("aria-hidden", isLocked ? "false" : "true");
-                document.documentElement.style.overflow = isLocked ? "hidden" : "";
-                document.body.style.overflow = isLocked ? "hidden" : "";
-            }
-
-            window.setGlobalSiteLock = async function(enable) {
-                if (!auth?.currentUser) {
-                    openAdminLoginModal?.();
-                    return;
-                }
-                const docRef = db.collection("fiesta2k26").doc("mainData");
-                try {
-                    await docRef.set({
-                        siteLock: {
-                            enabled: !!enable,
-                            updatedAt: Date.now(),
-                            updatedBy: auth.currentUser.email || "admin"
-                        }
-                    }, { merge: true });
-                    renderLockOverlay(!!enable);
-                } catch (err) {
-                    alert("Lock update failed (check Firestore Rules): " + err.message);
-                }
-            };
-
-            const docRef = db.collection("fiesta2k26").doc("mainData");
-            docRef.onSnapshot((snap) => {
-                if (!snap.exists) return;
-                const data = snap.data() || {};
-                renderLockOverlay(Boolean(data.siteLock && data.siteLock.enabled));
-            }, () => {});
         })();
     </script>
 </body>
