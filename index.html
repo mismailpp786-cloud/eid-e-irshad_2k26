@@ -60,7 +60,6 @@
             border-color: #15803d;
         }
 
-        /* Birds stay clipped inside hero so they never cause horizontal overflow or white sidebars */
         .hero-roam-bird {
             position: absolute;
             top: 0;
@@ -72,6 +71,65 @@
             touch-action: manipulation;
             filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
             will-change: transform;
+        }
+
+        /* Admin-only corner trigger button */
+        #adminPrankUpdateBtn {
+            display: none;
+            position: fixed;
+            right: 14px;
+            bottom: 14px;
+            z-index: 99999;
+            background: #0f172a;
+            color: #22c55e;
+            border: 1.5px solid #22c55e;
+            padding: 9px 14px;
+            border-radius: 999px;
+            font-family: 'Anek Malayalam', 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+        body.admin-mode #adminPrankUpdateBtn { display: inline-flex; align-items: center; gap: 6px; }
+
+        /* Prank Hacker Overlay (UI-only lock, no data loss) */
+        #prankHackerOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            background: #020804;
+            color: #00ff66;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            padding: 28px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        #prankHackerOverlay.active { display: flex; }
+        #prankHackerOverlay .glitch-title {
+            font-size: clamp(2rem, 7vw, 4rem);
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-shadow: 0 0 18px rgba(0, 255, 102, 0.8);
+            margin: 0 0 12px;
+        }
+        #prankHackerOverlay .sub-msg {
+            max-width: 620px;
+            font-size: 1rem;
+            opacity: 0.92;
+            margin-bottom: 24px;
+        }
+        #adminUnlockPrankBtn {
+            background: rgba(0, 255, 102, 0.14);
+            color: #00ff66;
+            border: 1.5px solid #00ff66;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
         }
     </style>
 </head>
@@ -223,6 +281,19 @@
         </div>
     </div>
 
+    <!-- Admin-only prank trigger button -->
+    <button id="adminPrankUpdateBtn" type="button" onclick="toggleHackerPrank(true)">അപ്‌ഡേറ്റ്</button>
+
+    <!-- Hacker Prank Overlay (UI-only lock, no data loss) -->
+    <div id="prankHackerOverlay" aria-hidden="true">
+        <h1 class="glitch-title">SYSTEM HACKED // PRANK</h1>
+        <p class="sub-msg">
+            EID-E IRSHAD 2K26 — താൽക്കാലികമായി ലോക്ക് ചെയ്തിരിക്കുന്നു (കോളേജ് പ്രാങ്ക് മോഡ്).
+            ഒരു ബട്ടണും പ്രവർത്തിക്കില്ല.
+        </p>
+        <button id="adminUnlockPrankBtn" type="button" onclick="unlockHackerPrank()">🔓 Admin Unlock</button>
+    </div>
+
     <footer>&copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM &bull; Rahmaniyya Arabic College</footer>
 
     <script src="app.js"></script>
@@ -244,7 +315,6 @@
             }
         })();
 
-        // Fish swim inside waterClip; leaping fish arc gently
         (function initUnderwaterAndLeapingFish() {
             const waterClip = document.getElementById("seaWaterClip");
             const stage = document.getElementById("seaFishStage");
@@ -324,7 +394,6 @@
             requestAnimationFrame(stepSwimmers);
         })();
 
-        // Birds stay strictly inside hero bounds so page width never stretches
         (function initHeroBoundedBirds() {
             const hero = document.getElementById("mainHeroSection");
             if (!hero) return;
@@ -492,6 +561,30 @@
             audio.addEventListener("play", () => syncUI(true));
             audio.addEventListener("pause", () => syncUI(false));
         })();
+
+        const PRANK_KEY = "eid_irshad_prank_locked_v1";
+
+        function applyHackerPrankState() {
+            const locked = localStorage.getItem(PRANK_KEY) === "1";
+            const overlay = document.getElementById("prankHackerOverlay");
+            if (overlay) overlay.classList.toggle("active", locked);
+        }
+
+        function toggleHackerPrank(enable) {
+            if (!isAdmin && !auth?.currentUser) return;
+            localStorage.setItem(PRANK_KEY, enable ? "1" : "0");
+            applyHackerPrankState();
+        }
+
+        function unlockHackerPrank() {
+            if (isAdmin || auth?.currentUser) {
+                toggleHackerPrank(false);
+                return;
+            }
+            openAdminLoginModal?.();
+        }
+
+        window.addEventListener("DOMContentLoaded", applyHackerPrankState);
     </script>
 </body>
 </html>
