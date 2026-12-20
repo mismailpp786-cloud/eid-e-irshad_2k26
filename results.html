@@ -327,7 +327,7 @@
                         <h5>🥇 ഒന്നാം സ്ഥാനം (First Place)</h5>
                         <select id="selWinner1" class="form-control" style="font-size:0.78rem; padding:6px; margin-bottom:6px;" onchange="onWinnerStudentSelect(1)"></select>
                         <div style="display:grid; grid-template-columns: 1fr 125px; gap:6px;">
-                            <input type="text" id="win1Name" class="form-control" placeholder="പേര്" oninput="updatePosterPreview()">
+                            <input type="text" id="win1Name" class="form-control" placeholder="ചെസ്സ് നമ്പർ & പേര് (ഉദാ: 302. Fayiz)" oninput="onWinnerNameTyped(1)">
                             <select id="win1Team" class="form-control" onchange="updatePosterPreview()"><option value="teamA">🔵 ZELLIJ</option><option value="teamB">🟣 IZNIK</option></select>
                         </div>
                     </div>
@@ -336,7 +336,7 @@
                         <h5>🥈 രണ്ടാം സ്ഥാനം (Second Place)</h5>
                         <select id="selWinner2" class="form-control" style="font-size:0.78rem; padding:6px; margin-bottom:6px;" onchange="onWinnerStudentSelect(2)"></select>
                         <div style="display:grid; grid-template-columns: 1fr 125px; gap:6px;">
-                            <input type="text" id="win2Name" class="form-control" placeholder="പേര്" oninput="updatePosterPreview()">
+                            <input type="text" id="win2Name" class="form-control" placeholder="ചെസ്സ് നമ്പർ & പേര് (ഉദാ: 101. Ismail)" oninput="onWinnerNameTyped(2)">
                             <select id="win2Team" class="form-control" onchange="updatePosterPreview()"><option value="teamB">🟣 IZNIK</option><option value="teamA">🔵 ZELLIJ</option></select>
                         </div>
                     </div>
@@ -345,7 +345,7 @@
                         <h5>🥉 മൂന്നാം സ്ഥാനം (Third Place)</h5>
                         <select id="selWinner3" class="form-control" style="font-size:0.78rem; padding:6px; margin-bottom:6px;" onchange="onWinnerStudentSelect(3)"></select>
                         <div style="display:grid; grid-template-columns: 1fr 125px; gap:6px;">
-                            <input type="text" id="win3Name" class="form-control" placeholder="പേര്" oninput="updatePosterPreview()">
+                            <input type="text" id="win3Name" class="form-control" placeholder="ചെസ്സ് നമ്പർ & പേര് (ഉദാ: 300. Safwan)" oninput="onWinnerNameTyped(3)">
                             <select id="win3Team" class="form-control" onchange="updatePosterPreview()"><option value="teamA">🔵 ZELLIJ</option><option value="teamB">🟣 IZNIK</option></select>
                         </div>
                     </div>
@@ -418,6 +418,28 @@
             }
         };
 
+        function extractChestNo(text) {
+            const match = String(text || "").match(/\b(\d{2,4})\b/);
+            return match ? Number(match[1]) : null;
+        }
+
+        function resolveTeamByChestNo(text, fallbackTeam) {
+            const chest = extractChestNo(text);
+            if (chest !== null) {
+                const teams = appData?.teams;
+                if (teams) {
+                    const cats = ["senior", "junior", "subjunior", "general"];
+                    for (const c of cats) {
+                        if ((teams.teamA?.[c] || []).some(item => extractChestNo(item) === chest)) return "teamA";
+                        if ((teams.teamB?.[c] || []).some(item => extractChestNo(item) === chest)) return "teamB";
+                    }
+                }
+                if (chest >= 300 && chest < 400) return "teamA";
+                if (chest >= 100 && chest < 200) return "teamB";
+            }
+            return resolveTeamKey(fallbackTeam || "teamA");
+        }
+
         function normalizeProgDisplay(progName) {
             const p = String(progName || "").trim();
             if (/ഖുതുബ\s*&\s*മആശറ/i.test(p)) return "ഖുതുബ";
@@ -463,9 +485,9 @@
             const prog = normalizeProgDisplay(d.program || "ഖിറാഅത്ത്");
             const twoPlaceOnly = isTwoPlaceOnlyProgram(prog, d.category);
 
-            const t1 = resolveTeamKey(d.win1Team) === "teamB" ? "IZNIK" : "ZELLIJ";
-            const t2 = resolveTeamKey(d.win2Team) === "teamB" ? "IZNIK" : "ZELLIJ";
-            const t3 = resolveTeamKey(d.win3Team) === "teamB" ? "IZNIK" : "ZELLIJ";
+            const t1 = resolveTeamByChestNo(d.win1Name, d.win1Team) === "teamB" ? "IZNIK" : "ZELLIJ";
+            const t2 = resolveTeamByChestNo(d.win2Name, d.win2Team) === "teamB" ? "IZNIK" : "ZELLIJ";
+            const t3 = resolveTeamByChestNo(d.win3Name, d.win3Team) === "teamB" ? "IZNIK" : "ZELLIJ";
 
             const w1 = d.win1Name || "—";
             const w2 = d.win2Name || "—";
@@ -706,7 +728,6 @@
                 </div>`;
             }
 
-            // Default: 01. Tree & Art
             return `<div class="poster-scene scene-tree-art active-scene" id="${uid}">
                 <div class="top-bar">
                     <div class="eid-mini-logo">EID-E IRSHAD<span class="eid-mini-ribbon">Campus Fiesta 2k26</span></div>
@@ -791,6 +812,37 @@
             updatePhotoUploadVisibility();
         }
 
+        function buildAllStudentOptions(catKey) {
+            const teams = appData?.teams || {};
+            const cats = ["senior", "junior", "subjunior", "general"];
+            const labelMap = { senior: "Senior", junior: "Junior", subjunior: "Sub Junior", general: "General" };
+
+            let html = '<option value="">-- ചെസ്സ് നമ്പർ / വിദ്യാർത്ഥിയെ തിരഞ്ഞെടുക്കുക --</option>';
+
+            const curA = teams.teamA?.[catKey] || [];
+            const curB = teams.teamB?.[catKey] || [];
+            if (curA.length || curB.length) {
+                html += `<optgroup label="${labelMap[catKey] || catKey} — ZELLIJ">`;
+                curA.forEach(n => { html += `<option value="teamA|${n}">${n} • ZELLIJ</option>`; });
+                html += `</optgroup><optgroup label="${labelMap[catKey] || catKey} — IZNIK">`;
+                curB.forEach(n => { html += `<option value="teamB|${n}">${n} • IZNIK</option>`; });
+                html += `</optgroup>`;
+            }
+
+            cats.filter(c => c !== catKey).forEach(c => {
+                const listA = teams.teamA?.[c] || [];
+                const listB = teams.teamB?.[c] || [];
+                if (listA.length || listB.length) {
+                    html += `<optgroup label="${labelMap[c]} (All Roster)">`;
+                    listA.forEach(n => { html += `<option value="teamA|${n}">${n} • ZELLIJ</option>`; });
+                    listB.forEach(n => { html += `<option value="teamB|${n}">${n} • IZNIK</option>`; });
+                    html += `</optgroup>`;
+                }
+            });
+
+            return html;
+        }
+
         function onResultCategoryChange() {
             const catKey = normalizeCategoryKey(document.getElementById("resCatSelect")?.value || "Senior");
             const secKey = normalizeSectionKey(document.getElementById("resSectionSelect")?.value || "onStage");
@@ -809,14 +861,7 @@
                 if (prev && progList.includes(prev)) sel.value = prev;
             }
 
-            const teamA = (appData?.teams?.teamA?.[catKey]) || [];
-            const teamB = (appData?.teams?.teamB?.[catKey]) || [];
-            const studentOpts = [
-                '<option value="">-- വിദ്യാർത്ഥിയെ തിരഞ്ഞെടുക്കുക --</option>',
-                ...teamA.map(n => `<option value="teamA|${n}">${n} (ZELLIJ)</option>`),
-                ...teamB.map(n => `<option value="teamB|${n}">${n} (IZNIK)</option>`)
-            ].join("");
-
+            const studentOpts = buildAllStudentOptions(catKey);
             [1, 2, 3].forEach(rank => {
                 const el = document.getElementById(`selWinner${rank}`);
                 if (el) el.innerHTML = studentOpts;
@@ -840,7 +885,19 @@
             const nameEl = document.getElementById(`win${rank}Name`);
             const teamEl = document.getElementById(`win${rank}Team`);
             if (nameEl) nameEl.value = formatNameForProgram(rawName || "", prog, catKey);
-            if (teamEl && tKey) teamEl.value = tKey;
+            const resolvedTeam = resolveTeamByChestNo(rawName, tKey);
+            if (teamEl) teamEl.value = resolvedTeam;
+            updatePosterPreview();
+        }
+
+        function onWinnerNameTyped(rank) {
+            const nameEl = document.getElementById(`win${rank}Name`);
+            const teamEl = document.getElementById(`win${rank}Team`);
+            const txt = nameEl?.value || "";
+            const chest = extractChestNo(txt);
+            if (chest !== null && teamEl) {
+                teamEl.value = resolveTeamByChestNo(txt, teamEl.value);
+            }
             updatePosterPreview();
         }
 
@@ -849,17 +906,26 @@
             const prog = normalizeProgDisplay((document.getElementById("resProgSelect")?.value || "ഖിറാഅത്ത്").trim());
             const twoPlaceOnly = isTwoPlaceOnlyProgram(prog, catKey);
 
+            const n1 = formatNameForProgram(document.getElementById("win1Name")?.value || "", prog, catKey);
+            const n2 = formatNameForProgram(document.getElementById("win2Name")?.value || "", prog, catKey);
+            const n3 = twoPlaceOnly ? "" : formatNameForProgram(document.getElementById("win3Name")?.value || "", prog, catKey);
+
+            const t1 = resolveTeamByChestNo(n1, document.getElementById("win1Team")?.value || "teamA");
+            const t2 = resolveTeamByChestNo(n2, document.getElementById("win2Team")?.value || "teamB");
+            const t3 = resolveTeamByChestNo(n3, document.getElementById("win3Team")?.value || "teamA");
+
+            if (document.getElementById("win1Team")) document.getElementById("win1Team").value = t1;
+            if (document.getElementById("win2Team")) document.getElementById("win2Team").value = t2;
+            if (document.getElementById("win3Team")) document.getElementById("win3Team").value = t3;
+
             const d = {
                 resNo: (document.getElementById("resNoInput")?.value || "01").trim(),
                 category: catKey,
                 subtitle: (document.getElementById("resSubTitleInput")?.value || "SENIOR").trim(),
                 program: prog,
-                win1Name: formatNameForProgram(document.getElementById("win1Name")?.value || "", prog, catKey),
-                win1Team: document.getElementById("win1Team")?.value || "teamA",
-                win2Name: formatNameForProgram(document.getElementById("win2Name")?.value || "", prog, catKey),
-                win2Team: document.getElementById("win2Team")?.value || "teamB",
-                win3Name: twoPlaceOnly ? "" : formatNameForProgram(document.getElementById("win3Name")?.value || "", prog, catKey),
-                win3Team: document.getElementById("win3Team")?.value || "teamA"
+                win1Name: n1, win1Team: t1,
+                win2Name: n2, win2Team: t2,
+                win3Name: n3, win3Team: t3
             };
             const canvas = document.getElementById("posterCanvas");
             if (canvas) canvas.innerHTML = buildSceneMarkup(activeSceneId, d, uploadedWinnerPhotos, "livePosterScene");
@@ -877,18 +943,22 @@
             if (!prog) { alert("മത്സര ഇനം തിരഞ്ഞെടുക്കുക!"); return; }
 
             const twoPlaceOnly = isTwoPlaceOnlyProgram(prog, catKey);
+            const n1 = formatNameForProgram(document.getElementById("win1Name")?.value || "", prog, catKey);
+            const n2 = formatNameForProgram(document.getElementById("win2Name")?.value || "", prog, catKey);
+            const n3 = twoPlaceOnly ? "" : formatNameForProgram(document.getElementById("win3Name")?.value || "", prog, catKey);
+
             const entry = {
                 resNo: (document.getElementById("resNoInput")?.value || "01").trim(),
                 category: catKey,
                 section: secKey,
                 subtitle: (document.getElementById("resSubTitleInput")?.value || "").trim(),
                 program: prog,
-                win1Name: formatNameForProgram(document.getElementById("win1Name")?.value || "", prog, catKey),
-                win1Team: resolveTeamKey(document.getElementById("win1Team")?.value || "teamA"),
-                win2Name: formatNameForProgram(document.getElementById("win2Name")?.value || "", prog, catKey),
-                win2Team: resolveTeamKey(document.getElementById("win2Team")?.value || "teamB"),
-                win3Name: twoPlaceOnly ? "" : formatNameForProgram(document.getElementById("win3Name")?.value || "", prog, catKey),
-                win3Team: resolveTeamKey(document.getElementById("win3Team")?.value || "teamA"),
+                win1Name: n1,
+                win1Team: resolveTeamByChestNo(n1, document.getElementById("win1Team")?.value || "teamA"),
+                win2Name: n2,
+                win2Team: resolveTeamByChestNo(n2, document.getElementById("win2Team")?.value || "teamB"),
+                win3Name: n3,
+                win3Team: resolveTeamByChestNo(n3, document.getElementById("win3Team")?.value || "teamA"),
                 sceneId: activeSceneId,
                 photos: { 1: uploadedWinnerPhotos[1] || "", 2: uploadedWinnerPhotos[2] || "", 3: twoPlaceOnly ? "" : (uploadedWinnerPhotos[3] || "") },
                 publishedAt: Date.now()
@@ -925,11 +995,11 @@
             document.getElementById("resProgSelect").value = normalizeProgDisplay(r.program || "");
             document.getElementById("resSubTitleInput").value = r.subtitle || "";
             document.getElementById("win1Name").value = r.win1Name || "";
-            document.getElementById("win1Team").value = resolveTeamKey(r.win1Team);
+            document.getElementById("win1Team").value = resolveTeamByChestNo(r.win1Name, r.win1Team);
             document.getElementById("win2Name").value = r.win2Name || "";
-            document.getElementById("win2Team").value = resolveTeamKey(r.win2Team);
+            document.getElementById("win2Team").value = resolveTeamByChestNo(r.win2Name, r.win2Team);
             document.getElementById("win3Name").value = r.win3Name || "";
-            document.getElementById("win3Team").value = resolveTeamKey(r.win3Team);
+            document.getElementById("win3Team").value = resolveTeamByChestNo(r.win3Name, r.win3Team);
             if (r.sceneId && ALL_13_SCENES.includes(r.sceneId)) activeSceneId = r.sceneId;
             uploadedWinnerPhotos[1] = r.photos?.[1] || "";
             uploadedWinnerPhotos[2] = r.photos?.[2] || "";
