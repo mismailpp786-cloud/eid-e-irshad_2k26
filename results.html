@@ -413,26 +413,37 @@
                 offStage: ["മലയാള പ്രബന്ധം", "പോസ്റ്റർ ഡിസൈൻ", "ഇംഗ്ലീഷ് വായന", "മലയാളം കയ്യെഴുത്ത്", "ഇംഗ്ലീഷ് കയ്യെഴുത്ത്", "അറബിക് കയ്യെഴുത്ത്", "ചിത്ര രചന", "മലയാളം വായന", "കാലിഗ്രഫി", "ഖുർആൻ മെമ്മറി", "കഥാരചന", "ക്വിസ്", "മെമ്മറി ടെസ്റ്റ്"]
             },
             general: {
-                onStage: ["മോട്ടിവേഷൻ സ്പീച്ച്", "കഥാപ്രസംഗം", "ബുർദ", "റീൽ മേക്കിങ്", "ക്യാമ്പസ് സോങ്", "തദ്‌രീസ്", "ഖുതുബ & മആശറ", "സയൻസ് പ്രൊജക്ട്", "Table Talk", "ഖവാലി", "സ്പോട്ട് മാഗസിൻ"],
-                offStage: ["മോട്ടിവേഷൻ സ്പീച്ച്", "കഥാപ്രസംഗം", "ബുർദ", "റീൽ മേക്കിങ്", "ക്യാമ്പസ് സോങ്", "തദ്‌രീസ്", "ഖുതുബ & മആശറ", "സയൻസ് പ്രൊജക്ട്", "Table Talk", "ഖവാലി", "സ്പോട്ട് മാഗസിൻ"]
+                onStage: ["മോട്ടിവേഷൻ സ്പീച്ച്", "കഥാപ്രസംഗം", "ബുർദ", "റീൽ മേക്കിങ്", "ക്യാമ്പസ് സോങ്", "തദ്‌രീസ്", "ഖുതുബ", "സയൻസ് പ്രൊജക്ട്", "Table Talk", "ഖവാലി", "സ്പോട്ട് മാഗസിൻ"],
+                offStage: ["മോട്ടിവേഷൻ സ്പീച്ച്", "കഥാപ്രസംഗം", "ബുർദ", "റീൽ മേക്കിങ്", "ക്യാമ്പസ് സോങ്", "തദ്‌രീസ്", "ഖുതുബ", "സയൻസ് പ്രൊജക്ട്", "Table Talk", "ഖവാലി", "സ്പോട്ട് മാഗസിൻ"]
             }
         };
 
-        function isCurrentGroupSong() {
-            const prog = (document.getElementById("resProgSelect")?.value || "").trim();
-            return typeof isGroupSongProgram === "function"
-                ? isGroupSongProgram(prog)
-                : (prog.includes("സംഘഗാനം") || prog.toLowerCase().includes("group song"));
+        function normalizeProgDisplay(progName) {
+            const p = String(progName || "").trim();
+            if (/ഖുതുബ\s*&\s*മആശറ/i.test(p)) return "ഖുതുബ";
+            return p;
         }
 
-        function formatNameForCurrentProg(name, progName) {
+        function isPartyRequiredProgram(progName, catKey) {
+            const cKey = normalizeCategoryKey(catKey || document.getElementById("resCatSelect")?.value || "Senior");
+            if (cKey === "general") return true;
+            const p = String(progName || "").trim().toLowerCase();
+            if (typeof isGroupSongProgram === "function") return isGroupSongProgram(p);
+            return p.includes("സംഘഗാനം") || p.includes("group song");
+        }
+
+        function isTwoPlaceOnlyProgram(progName, catKey) {
+            const cKey = normalizeCategoryKey(catKey || document.getElementById("resCatSelect")?.value || "Senior");
+            if (cKey === "general") return true;
+            const p = String(progName || "").trim().toLowerCase();
+            if (typeof isGroupSongProgram === "function") return isGroupSongProgram(p);
+            return p.includes("സംഘഗാനം") || p.includes("group song");
+        }
+
+        function formatNameForProgram(name, progName, catKey) {
             const raw = String(name || "").trim();
             if (!raw) return "";
-            const target = progName || (document.getElementById("resProgSelect")?.value || "");
-            const isGroup = typeof isGroupSongProgram === "function"
-                ? isGroupSongProgram(target)
-                : (target.includes("സംഘഗാനം") || target.toLowerCase().includes("group song"));
-            if (!isGroup) return raw;
+            if (!isPartyRequiredProgram(progName, catKey)) return raw;
             if (/&\s*party$/i.test(raw) || /and\s*party$/i.test(raw)) return raw;
             return `${raw} & Party`;
         }
@@ -449,10 +460,8 @@
         function buildSceneMarkup(sceneId, d, photos, uid) {
             const resNo = d.resNo || "01";
             const sub = d.subtitle || "SENIOR";
-            const prog = d.program || "ഖിറാഅത്ത്";
-            const isGroup = typeof isGroupSongProgram === "function"
-                ? isGroupSongProgram(prog)
-                : (prog.includes("സംഘഗാനം") || prog.toLowerCase().includes("group song"));
+            const prog = normalizeProgDisplay(d.program || "ഖിറാഅത്ത്");
+            const twoPlaceOnly = isTwoPlaceOnlyProgram(prog, d.category);
 
             const t1 = resolveTeamKey(d.win1Team) === "teamB" ? "IZNIK" : "ZELLIJ";
             const t2 = resolveTeamKey(d.win2Team) === "teamB" ? "IZNIK" : "ZELLIJ";
@@ -460,8 +469,8 @@
 
             const w1 = d.win1Name || "—";
             const w2 = d.win2Name || "—";
-            const w3 = isGroup ? "" : (d.win3Name || "—");
-            const thirdHtml = (showFn) => isGroup ? "" : showFn();
+            const w3 = twoPlaceOnly ? "" : (d.win3Name || "—");
+            const thirdHtml = (showFn) => twoPlaceOnly ? "" : showFn();
 
             const p1 = photos?.[1] || "";
             const p2 = photos?.[2] || "";
@@ -645,7 +654,7 @@
                     <div>
                         <div style="text-align:center;font-size:0.6rem;font-weight:800;color:#db2777;">${sub}</div>
                         <div style="text-align:center;font-size:1.05rem;font-weight:900;">${prog}</div>
-                        <div class="row-3-frames" style="${isGroup ? 'grid-template-columns: repeat(2, 1fr);' : ''}">
+                        <div class="row-3-frames" style="${twoPlaceOnly ? 'grid-template-columns: repeat(2, 1fr);' : ''}">
                             <div><div class="pink-gold-frame">${photoImgOrPlaceholder(p1, "1st")}</div><div style="font-size:0.58rem;font-weight:900;text-align:center;margin-top:3px;">1. ${w1}</div></div>
                             <div><div class="pink-gold-frame">${photoImgOrPlaceholder(p2, "2nd")}</div><div style="font-size:0.58rem;font-weight:900;text-align:center;margin-top:3px;">2. ${w2}</div></div>
                             ${thirdHtml(() => `<div><div class="pink-gold-frame">${photoImgOrPlaceholder(p3, "3rd")}</div><div style="font-size:0.58rem;font-weight:900;text-align:center;margin-top:3px;">3. ${w3}</div></div>`)}
@@ -686,7 +695,7 @@
                         <div>
                             <div style="font-size:0.58rem;font-weight:800;color:#fbbf24;text-align:center;">${sub}</div>
                             <div style="font-size:1.02rem;font-weight:900;text-align:center;">${prog}</div>
-                            <div class="dark-3-grid" style="${isGroup ? 'grid-template-columns: repeat(2, 1fr);' : ''}">
+                            <div class="dark-3-grid" style="${twoPlaceOnly ? 'grid-template-columns: repeat(2, 1fr);' : ''}">
                                 <div><div class="gold-photo-box">${photoImgOrPlaceholder(p1, "1st")}</div><div style="font-size:0.56rem;font-weight:900;text-align:center;margin-top:3px;">1. ${w1}</div></div>
                                 <div><div class="gold-photo-box">${photoImgOrPlaceholder(p2, "2nd")}</div><div style="font-size:0.56rem;font-weight:900;text-align:center;margin-top:3px;">2. ${w2}</div></div>
                                 ${thirdHtml(() => `<div><div class="gold-photo-box">${photoImgOrPlaceholder(p3, "3rd")}</div><div style="font-size:0.56rem;font-weight:900;text-align:center;margin-top:3px;">3. ${w3}</div></div>`)}
@@ -731,17 +740,19 @@
             const box = document.getElementById("photoUploadSection");
             const grid = document.getElementById("photoInputsGrid");
             const heading = document.getElementById("photoUploadHeading");
-            const isGroup = isCurrentGroupSong();
+            const prog = (document.getElementById("resProgSelect")?.value || "").trim();
+            const catKey = document.getElementById("resCatSelect")?.value || "Senior";
+            const twoPlaceOnly = isTwoPlaceOnlyProgram(prog, catKey);
 
             if (!box) return;
             box.style.display = cfg.show ? "block" : "none";
-            if (heading && cfg.label) heading.textContent = cfg.label;
+            if (heading && cfg.label) heading.textContent = twoPlaceOnly && cfg.count === 3 ? "📷 Winners Photos (1st & 2nd):" : cfg.label;
             if (grid) grid.className = "photo-inputs-grid" + (cfg.count === 1 ? " single-only" : "");
 
             const s2 = document.getElementById("photoSlot2");
             const s3 = document.getElementById("photoSlot3");
             if (s2) s2.style.display = cfg.count >= 2 ? "block" : "none";
-            if (s3) s3.style.display = (cfg.count >= 3 && !isGroup) ? "block" : "none";
+            if (s3) s3.style.display = (cfg.count >= 3 && !twoPlaceOnly) ? "block" : "none";
         }
 
         function handleWinnerPhotoUpload(rank, inputEl) {
@@ -755,19 +766,26 @@
             reader.readAsDataURL(file);
         }
 
-        function applyGroupSongMode() {
-            const isGroup = isCurrentGroupSong();
-            const box3 = document.getElementById("winnerBox3");
-            if (box3) box3.style.display = isGroup ? "none" : "block";
+        function applyProgramRulesUI() {
+            const prog = (document.getElementById("resProgSelect")?.value || "").trim();
+            const catKey = document.getElementById("resCatSelect")?.value || "Senior";
+            const twoPlaceOnly = isTwoPlaceOnlyProgram(prog, catKey);
+            const partyReq = isPartyRequiredProgram(prog, catKey);
 
-            if (isGroup) {
+            const box3 = document.getElementById("winnerBox3");
+            if (box3) box3.style.display = twoPlaceOnly ? "none" : "block";
+
+            if (twoPlaceOnly) {
                 const w3 = document.getElementById("win3Name");
                 const s3 = document.getElementById("selWinner3");
                 if (w3) w3.value = "";
                 if (s3) s3.value = "";
+            }
+
+            if (partyReq) {
                 [1, 2].forEach(rank => {
                     const inp = document.getElementById(`win${rank}Name`);
-                    if (inp && inp.value.trim()) inp.value = formatNameForCurrentProg(inp.value);
+                    if (inp && inp.value.trim()) inp.value = formatNameForProgram(inp.value, prog, catKey);
                 });
             }
             updatePhotoUploadVisibility();
@@ -782,10 +800,11 @@
                 subInput.value = `${cLabel} • ${secKey === "offStage" ? "OFF STAGE" : "ON STAGE"}`;
             }
 
-            const progList = (appData?.programs?.[catKey]?.[secKey]) || EXACT_CATEGORY_PROGRAMS[catKey]?.[secKey] || [];
+            const rawList = (appData?.programs?.[catKey]?.[secKey]) || EXACT_CATEGORY_PROGRAMS[catKey]?.[secKey] || [];
+            const progList = rawList.map(normalizeProgDisplay);
             const sel = document.getElementById("resProgSelect");
             if (sel) {
-                const prev = sel.value;
+                const prev = normalizeProgDisplay(sel.value);
                 sel.innerHTML = progList.map(p => `<option value="${p}">${p}</option>`).join("");
                 if (prev && progList.includes(prev)) sel.value = prev;
             }
@@ -803,12 +822,12 @@
                 if (el) el.innerHTML = studentOpts;
             });
 
-            applyGroupSongMode();
+            applyProgramRulesUI();
             updatePosterPreview();
         }
 
         function onProgramDropdownSelect() {
-            applyGroupSongMode();
+            applyProgramRulesUI();
             updatePosterPreview();
         }
 
@@ -816,25 +835,30 @@
             const val = document.getElementById(`selWinner${rank}`)?.value || "";
             if (!val) return;
             const [tKey, rawName] = val.split("|");
+            const prog = (document.getElementById("resProgSelect")?.value || "").trim();
+            const catKey = document.getElementById("resCatSelect")?.value || "Senior";
             const nameEl = document.getElementById(`win${rank}Name`);
             const teamEl = document.getElementById(`win${rank}Team`);
-            if (nameEl) nameEl.value = formatNameForCurrentProg(rawName || "");
+            if (nameEl) nameEl.value = formatNameForProgram(rawName || "", prog, catKey);
             if (teamEl && tKey) teamEl.value = tKey;
             updatePosterPreview();
         }
 
         function updatePosterPreview() {
-            const prog = (document.getElementById("resProgSelect")?.value || "ഖിറാഅത്ത്").trim();
-            const isGroup = isCurrentGroupSong();
+            const catKey = document.getElementById("resCatSelect")?.value || "Senior";
+            const prog = normalizeProgDisplay((document.getElementById("resProgSelect")?.value || "ഖിറാഅത്ത്").trim());
+            const twoPlaceOnly = isTwoPlaceOnlyProgram(prog, catKey);
+
             const d = {
                 resNo: (document.getElementById("resNoInput")?.value || "01").trim(),
+                category: catKey,
                 subtitle: (document.getElementById("resSubTitleInput")?.value || "SENIOR").trim(),
                 program: prog,
-                win1Name: formatNameForCurrentProg(document.getElementById("win1Name")?.value || "", prog),
+                win1Name: formatNameForProgram(document.getElementById("win1Name")?.value || "", prog, catKey),
                 win1Team: document.getElementById("win1Team")?.value || "teamA",
-                win2Name: formatNameForCurrentProg(document.getElementById("win2Name")?.value || "", prog),
+                win2Name: formatNameForProgram(document.getElementById("win2Name")?.value || "", prog, catKey),
                 win2Team: document.getElementById("win2Team")?.value || "teamB",
-                win3Name: isGroup ? "" : formatNameForCurrentProg(document.getElementById("win3Name")?.value || "", prog),
+                win3Name: twoPlaceOnly ? "" : formatNameForProgram(document.getElementById("win3Name")?.value || "", prog, catKey),
                 win3Team: document.getElementById("win3Team")?.value || "teamA"
             };
             const canvas = document.getElementById("posterCanvas");
@@ -849,24 +873,24 @@
             }
             const catKey = normalizeCategoryKey(document.getElementById("resCatSelect")?.value || "Senior");
             const secKey = normalizeSectionKey(document.getElementById("resSectionSelect")?.value || "onStage");
-            const prog = (document.getElementById("resProgSelect")?.value || "").trim();
+            const prog = normalizeProgDisplay((document.getElementById("resProgSelect")?.value || "").trim());
             if (!prog) { alert("മത്സര ഇനം തിരഞ്ഞെടുക്കുക!"); return; }
 
-            const isGroup = isCurrentGroupSong();
+            const twoPlaceOnly = isTwoPlaceOnlyProgram(prog, catKey);
             const entry = {
                 resNo: (document.getElementById("resNoInput")?.value || "01").trim(),
                 category: catKey,
                 section: secKey,
                 subtitle: (document.getElementById("resSubTitleInput")?.value || "").trim(),
                 program: prog,
-                win1Name: formatNameForCurrentProg(document.getElementById("win1Name")?.value || "", prog),
+                win1Name: formatNameForProgram(document.getElementById("win1Name")?.value || "", prog, catKey),
                 win1Team: resolveTeamKey(document.getElementById("win1Team")?.value || "teamA"),
-                win2Name: formatNameForCurrentProg(document.getElementById("win2Name")?.value || "", prog),
+                win2Name: formatNameForProgram(document.getElementById("win2Name")?.value || "", prog, catKey),
                 win2Team: resolveTeamKey(document.getElementById("win2Team")?.value || "teamB"),
-                win3Name: isGroup ? "" : formatNameForCurrentProg(document.getElementById("win3Name")?.value || "", prog),
+                win3Name: twoPlaceOnly ? "" : formatNameForProgram(document.getElementById("win3Name")?.value || "", prog, catKey),
                 win3Team: resolveTeamKey(document.getElementById("win3Team")?.value || "teamA"),
                 sceneId: activeSceneId,
-                photos: { 1: uploadedWinnerPhotos[1] || "", 2: uploadedWinnerPhotos[2] || "", 3: isGroup ? "" : (uploadedWinnerPhotos[3] || "") },
+                photos: { 1: uploadedWinnerPhotos[1] || "", 2: uploadedWinnerPhotos[2] || "", 3: twoPlaceOnly ? "" : (uploadedWinnerPhotos[3] || "") },
                 publishedAt: Date.now()
             };
 
@@ -880,7 +904,7 @@
                 const existingIdx = cloned.results.findIndex(
                     r => r && normalizeCategoryKey(r.category) === catKey &&
                          resolveResultSection(r, catKey, r.program) === secKey &&
-                         normalizeProgName(r.program) === normalizeProgName(prog)
+                         normalizeProgName(normalizeProgDisplay(r.program)) === normalizeProgName(prog)
                 );
                 if (existingIdx >= 0) cloned.results[existingIdx] = entry;
                 else cloned.results.unshift(entry);
@@ -898,7 +922,7 @@
             document.getElementById("resCatSelect").value = r.category === "subjunior" ? "Sub Junior" : (r.category.charAt(0).toUpperCase() + r.category.slice(1));
             document.getElementById("resSectionSelect").value = normalizeSectionKey(r.section);
             onResultCategoryChange();
-            document.getElementById("resProgSelect").value = r.program || "";
+            document.getElementById("resProgSelect").value = normalizeProgDisplay(r.program || "");
             document.getElementById("resSubTitleInput").value = r.subtitle || "";
             document.getElementById("win1Name").value = r.win1Name || "";
             document.getElementById("win1Team").value = resolveTeamKey(r.win1Team);
@@ -910,7 +934,7 @@
             uploadedWinnerPhotos[1] = r.photos?.[1] || "";
             uploadedWinnerPhotos[2] = r.photos?.[2] || "";
             uploadedWinnerPhotos[3] = r.photos?.[3] || "";
-            applyGroupSongMode();
+            applyProgramRulesUI();
             updatePosterPreview();
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
@@ -934,11 +958,12 @@
             container.innerHTML = list.map((r, i) => {
                 const sid = (r.sceneId && ALL_13_SCENES.includes(r.sceneId)) ? r.sceneId : "scene-tree-art";
                 const boxId = `savedPoster_${i}`;
+                const progLabel = normalizeProgDisplay(r.program || "");
                 return `<div class="pub-poster-card">
-                    <div class="saved-poster-box" id="${boxId}">${buildSceneMarkup(sid, r, r.photos || {}, `scene_${i}`)}</div>
+                    <div class="saved-poster-box" id="${boxId}">${buildSceneMarkup(sid, Object.assign({}, r, { program: progLabel }), r.photos || {}, `scene_${i}`)}</div>
                     <div class="pub-card-actions">
                         <button class="btn-save-status" onclick="downloadElementAsPng('${boxId}', 'EID-E-IRSHAD-Result-${r.resNo || i+1}')">📥 HD PNG</button>
-                        <button class="btn-wa-share" onclick="sharePosterToWhatsApp('${boxId}', 'Result-${r.resNo || i+1}', '🏆 EID-E IRSHAD 2K26 — ${r.program || ""}')">📲 WhatsApp</button>
+                        <button class="btn-wa-share" onclick="sharePosterToWhatsApp('${boxId}', 'Result-${r.resNo || i+1}', '🏆 EID-E IRSHAD 2K26 — ${progLabel}')">📲 WhatsApp</button>
                         ${isAdmin ? `<button class="btn-save-status" style="background:#2563eb;" onclick="editPublishedResult(${i})">✏️</button><button class="btn-save-status" style="background:#dc2626;" onclick="deletePublishedResult(${i})">🗑️</button>` : ""}
                     </div>
                 </div>`;
