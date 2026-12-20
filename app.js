@@ -13,7 +13,7 @@ if (!firebase.apps.length) {
 const db = firebase.firestore();
 const auth = firebase.auth();
 
-const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v12";
+const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v13";
 const LEGACY_CACHE_KEYS = [
     "eid_irshad_2k26_live_cache_v1",
     "eid_irshad_2k26_live_cache_v2",
@@ -25,7 +25,8 @@ const LEGACY_CACHE_KEYS = [
     "eid_irshad_2k26_live_cache_v8",
     "eid_irshad_2k26_live_cache_v9",
     "eid_irshad_2k26_live_cache_v10",
-    "eid_irshad_2k26_live_cache_v11"
+    "eid_irshad_2k26_live_cache_v11",
+    "eid_irshad_2k26_live_cache_v12"
 ];
 
 const defaultData = {
@@ -53,7 +54,7 @@ const defaultData = {
     },
     programs: {
         senior: {
-            onStage: ["ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "അറബിക് പ്രസംഗം", "മധുരമലയാളം", "ഖുർആൻ പ്രഭാഷണം", "അനൗൺസ്മെന്റ്", "മലയാള ഗാനം", "അറബി ഗാനം", "നിമിഷ പ്രസംഗം", "സംഘഗാനം"],
+            onStage: ["ഖിറാഅത്ത്", "മലയാള പ്രസംഗം", "അറബിക് പ്രസംഗം", "മധുരമലയാളം", "ഖുർആൻ പ്രഭാഷണം", "അനൗൺസ്മെന്റ്", "മലയാള ഗാനം", "മാപ്പിളപ്പാട്ട്", "നിമിഷ പ്രസംഗം", "സംഘഗാനം"],
             offStage: ["മലയാള പ്രബന്ധം", "ഇംഗ്ലീഷ് പ്രബന്ധം", "അറബിക് പ്രബന്ധം", "മലയാളം കയ്യെഴുത്ത്", "ഇംഗ്ലീഷ് കയ്യെഴുത്ത്", "അറബിക് കയ്യെഴുത്ത്", "കവിതാ രചന", "ചിത്ര രചന", "പോസ്റ്റർ ഡിസൈൻ", "അറബി വായന", "കഥാരചന", "അടിക്കുറിപ്പ് രചന", "Al Poster Design", "സുഡോക്കോ", "ഹിഫ്ള്", "കാലിഗ്രഫി", "കമ്പ്യൂട്ടർ ടൈപ്പിംഗ്", "ട്രാൻസിലേഷൻ M to A", "ട്രാൻസിലേഷൻ M to E", "അറബിക് പദപ്പയറ്റ്", "ക്വിസ്", "Writing", "മദ്ഹ്ഗാന രചന"]
         },
         junior: {
@@ -65,7 +66,7 @@ const defaultData = {
             offStage: ["മലയാള പ്രബന്ധം", "പോസ്റ്റർ ഡിസൈൻ", "ഇംഗ്ലീഷ് വായന", "മലയാളം കയ്യെഴുത്ത്", "ഇംഗ്ലീഷ് കയ്യെഴുത്ത്", "അറബിക് കയ്യെഴുത്ത്", "ചിത്ര രചന", "മലയാളം വായന", "കാലിഗ്രഫി", "ഖുർആൻ മെമ്മറി", "കഥാരചന", "ക്വിസ്", "മെമ്മറി ടെസ്റ്റ്"]
         },
         general: {
-            onStage: ["മോട്ടിവേഷൻ സ്പീച്ച്", "കഥാപ്രസംഗം", "ബുർദ", "റീൽ മേക്കിങ്", "ക്യാമ്പസ് സോങ്", "തദ്‌രീസ്", "ഖുതുബ & മആശറ", "സയൻസ് പ്രൊജക്ട്", "Table Talk", "ഖവാലി", "സ്പോട്ട് മാഗസിൻ"],
+            onStage: ["മോട്ടിവേഷൻ സ്പീച്ച്", "കഥാപ്രസംഗം", "ബുർദ", "റീൽ മേക്കിങ്", "ക്യാമ്പസ് സോങ്", "തദ്‌രീസ്", "ഖുതുബ", "സയൻസ് പ്രൊജക്ട്", "Table Talk", "ഖവാലി", "സ്പോട്ട് മാഗസിൻ"],
             offStage: []
         }
     },
@@ -347,7 +348,7 @@ function syncMatrixScoresFromResults(dataObj) {
         const secKey = resolveResultSection(res, cKey, res.program);
         const cellKey = buildCellKey(cKey, res.program, secKey);
         const ptsMap = getPointsMapForProgram(res.program);
-        const isGroupSong = isGroupSongProgram(res.program);
+        const isTwoPlaceOnly = cKey === "general" || isGroupSongProgram(res.program);
         const teamA = [];
         const teamB = [];
 
@@ -357,7 +358,7 @@ function syncMatrixScoresFromResults(dataObj) {
         if (res.win2Name && String(res.win2Name).trim()) {
             (resolveTeamKey(res.win2Team || res.team2) === "teamA" ? teamA : teamB).push(ptsMap[2]);
         }
-        if (!isGroupSong && res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) {
+        if (!isTwoPlaceOnly && res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) {
             (resolveTeamKey(res.win3Team || res.team3) === "teamA" ? teamA : teamB).push(ptsMap[3]);
         }
 
@@ -477,6 +478,10 @@ function normalizeProgramsData(programs) {
         } else {
             if (!Array.isArray(catObj.onStage) || catObj.onStage.length === 0) {
                 catObj.onStage = fallback[cKey].onStage;
+            } else if (cKey === "senior") {
+                catObj.onStage = catObj.onStage.map(p =>
+                    normalizeProgName(p) === normalizeProgName("അറബി ഗാനം") ? "മാപ്പിളപ്പാട്ട്" : p
+                );
             }
             if (!Array.isArray(catObj.offStage) || catObj.offStage.length === 0) {
                 catObj.offStage = fallback[cKey].offStage;
@@ -485,13 +490,6 @@ function normalizeProgramsData(programs) {
                     catObj.offStage = catObj.offStage.map(p =>
                         normalizeProgName(p) === normalizeProgName("പെൻസിൽ ഡ്രോയിംഗ്") ? "പോസ്റ്റർ ഡിസൈൻ" : p
                     );
-                    const dedup = [];
-                    const seen = new Set();
-                    catObj.offStage.forEach(p => {
-                        const k = normalizeProgName(p);
-                        if (!seen.has(k)) { seen.add(k); dedup.push(p); }
-                    });
-                    catObj.offStage = dedup;
                 }
                 if (cKey === "senior") {
                     const hasKavitha = catObj.offStage.some(p => normalizeProgName(p) === normalizeProgName("കവിതാ രചന"));
@@ -539,11 +537,11 @@ function getProgramScoresForCell(catKey, progName, sectionKey) {
 
     const res = matchingResults[0];
     const ptsMap = getPointsMapForProgram(res.program);
-    const isGroupSong = isGroupSongProgram(res.program);
+    const isTwoPlaceOnly = cKey === "general" || isGroupSongProgram(res.program);
     const teamAScores = [], teamBScores = [];
     if (res.win1Name && String(res.win1Name).trim()) (resolveTeamKey(res.win1Team || res.team1) === "teamA" ? teamAScores : teamBScores).push(ptsMap[1]);
     if (res.win2Name && String(res.win2Name).trim()) (resolveTeamKey(res.win2Team || res.team2) === "teamA" ? teamAScores : teamBScores).push(ptsMap[2]);
-    if (!isGroupSong && res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) (resolveTeamKey(res.win3Team || res.team3) === "teamA" ? teamAScores : teamBScores).push(ptsMap[3]);
+    if (!isTwoPlaceOnly && res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) (resolveTeamKey(res.win3Team || res.team3) === "teamA" ? teamAScores : teamBScores).push(ptsMap[3]);
     return { teamA: teamAScores, teamB: teamBScores };
 }
 
@@ -565,7 +563,7 @@ function calculateAndDisplayHomeScores() {
         seenResultKeys.add(dedupKey);
 
         const ptsMap = getPointsMapForProgram(res.program);
-        const isGroupSong = isGroupSongProgram(res.program);
+        const isTwoPlaceOnly = cKey === "general" || isGroupSongProgram(res.program);
         const t1 = resolveTeamKey(res.win1Team || res.team1);
         const t2 = resolveTeamKey(res.win2Team || res.team2);
         const t3 = resolveTeamKey(res.win3Team || res.team3);
@@ -588,7 +586,7 @@ function calculateAndDisplayHomeScores() {
                 if (secKey === "offStage") offStageB += ptsMap[2]; else onStageB += ptsMap[2];
             }
         }
-        if (!isGroupSong && res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) {
+        if (!isTwoPlaceOnly && res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) {
             if (t3 === "teamA") {
                 medalsA.bronze++; ptsA += ptsMap[3];
                 if (secKey === "offStage") offStageA += ptsMap[3]; else onStageA += ptsMap[3];
