@@ -3,27 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Live Score Matrix — EID-E IRSHAD 2K26</title>
+    <title>Live Master Scoreboard — EID-E IRSHAD 2K26</title>
     <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
     <link rel="stylesheet" href="style.css">
     <style>
-        .matrix-card { background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: 16px; padding: 14px; margin-bottom: 18px; overflow-x: auto; }
-        .matrix-table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.78rem; }
-        .matrix-table th, .matrix-table td { border: 1px solid var(--border-color); padding: 7px 8px; text-align: center; }
-        .matrix-table th { background: rgba(11,74,43,0.08); font-weight: 800; }
-        .cell-btn { background: none; border: none; color: inherit; font-weight: 800; cursor: pointer; width: 100%; }
-        body.admin-mode .admin-custom-box { display: block; }
-        .admin-custom-box { display: none; background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: 16px; padding: 14px; margin-bottom: 18px; }
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; z-index: 9999; }
-        .modal-content { background: var(--card-bg); color: var(--text-color); padding: 20px; border-radius: 14px; width: 92%; max-width: 420px; position: relative; }
-        .close-btn { position: absolute; right: 14px; top: 10px; font-size: 22px; cursor: pointer; }
+        .live-status-bar {
+            background: #064e3b;
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.78rem;
+        }
+        .live-pulse-dot {
+            width: 8px; height: 8px; background: #22c55e; border-radius: 50%;
+            display: inline-block; margin-right: 6px; animation: pulseLive 1.5s infinite;
+        }
+        @keyframes pulseLive {
+            0% { transform: scale(0.95); opacity: 1; }
+            70% { transform: scale(1.4); opacity: 0.4; }
+            100% { transform: scale(0.95); opacity: 1; }
+        }
+        .tv-mode-btn {
+            background: #fbbf24; color: #0f172a; border: none; padding: 5px 11px;
+            border-radius: 6px; font-weight: 900; font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem; cursor: pointer;
+        }
+        .broadcast-score-banner {
+            display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;
+            background: var(--card-bg); color: var(--text-color); padding: 10px 14px;
+            border-radius: 12px; border: 1.5px solid var(--border-color); margin-bottom: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+        @media (max-width: 600px) {
+            .broadcast-score-banner { grid-template-columns: 1fr; text-align: center; }
+            .vs-circle { margin: 0 auto; }
+        }
+        .team-score-box {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 8px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.65);
+            border: 1px solid var(--border-color);
+        }
+        [data-theme="dark"] .team-score-box { background: rgba(2, 19, 14, 0.55); }
+        .team-score-box.zellij-box { border-left: 5px solid #2563eb; }
+        .team-score-box.iznik-box { border-left: 5px solid #7e22ce; }
+        .team-badge-title { font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 900; }
+        .team-giant-pts { font-family: 'Montserrat', sans-serif; font-size: 1.35rem; font-weight: 900; color: #b45309; }
+        [data-theme="dark"] .team-giant-pts { color: #fbbf24; }
+        .vs-circle {
+            width: 28px; height: 28px; border-radius: 50%; background: var(--accent-gold); color: #0f172a;
+            font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.65rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .matrix-section-card {
+            background: var(--card-bg); border: 1.5px solid var(--border-color);
+            border-radius: 12px; padding: 12px; margin-bottom: 14px; box-shadow: var(--shadow-sm);
+        }
+        .matrix-section-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap; gap: 8px;
+        }
+        .matrix-section-title {
+            font-size: 0.88rem; font-weight: 900; margin: 0;
+            font-family: 'Montserrat', 'Anek Malayalam', sans-serif; color: #065f46;
+        }
+        [data-theme="dark"] .matrix-section-title { color: #fbbf24; }
+        .section-sub-score {
+            display: flex; gap: 12px; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 900;
+        }
+        .matrix-scroll-wrapper { width: 100%; overflow-x: auto; }
+        .score-matrix-table {
+            border-collapse: separate; border-spacing: 0; width: 100%;
+            background: var(--card-bg); font-size: 0.64rem;
+        }
+        .score-matrix-table th,
+        .score-matrix-table td {
+            border-right: 1px solid rgba(100, 116, 139, 0.35);
+            border-bottom: 1px solid rgba(100, 116, 139, 0.35);
+            text-align: center; vertical-align: middle;
+        }
+        .score-matrix-table th.sticky-col,
+        .score-matrix-table td.sticky-col {
+            position: sticky; left: 0; z-index: 5; background: var(--card-bg);
+            border-right: 2px solid var(--accent-gold); width: 82px; min-width: 82px;
+        }
+        .score-matrix-table th.cat-group-banner {
+            background: rgba(234, 179, 8, 0.22); color: #78350f;
+            font-family: 'Montserrat', 'Anek Malayalam', sans-serif; font-weight: 900;
+            font-size: 0.6rem; padding: 4px 2px;
+        }
+        [data-theme="dark"] .score-matrix-table th.cat-group-banner { color: #fde047; }
+
+        .score-matrix-table th.prog-vert-header {
+            height: 112px;
+            min-width: 24px;
+            width: 24px;
+            padding: 6px 3px;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 0.56rem;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .score-matrix-table th.sec-total-header,
+        .score-matrix-table th.sticky-right-col {
+            height: 112px; width: 34px; min-width: 34px;
+            writing-mode: vertical-rl; transform: rotate(180deg);
+            font-size: 0.56rem; font-weight: 900; font-family: 'Montserrat', sans-serif;
+        }
+        .score-matrix-table th.sticky-right-col,
+        .score-matrix-table td.sticky-right-col {
+            position: sticky; right: 0; z-index: 5; background: #064e3b;
+            color: #fde047; border-left: 2px solid var(--accent-gold); width: 38px; min-width: 38px;
+        }
+        .score-matrix-table td.team-name-cell {
+            font-weight: 900; font-size: 0.64rem; padding: 6px;
+            font-family: 'Montserrat', sans-serif; text-align: left; white-space: nowrap;
+        }
+        .score-matrix-table td.score-stack-cell { padding: 3px; min-height: 32px; height: 32px; }
+        .score-matrix-table td.score-stack-cell.admin-clickable { cursor: pointer; }
+        .score-pill-stack { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+        .stacked-score-badge {
+            display: inline-block; min-width: 17px; padding: 1px 4px; border-radius: 3px;
+            font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.56rem;
+        }
+        .badge-team-a { background: #2563eb; color: #ffffff; }
+        .badge-team-b { background: #7e22ce; color: #ffffff; }
+        .empty-dash { color: var(--text-muted); opacity: 0.45; font-size: 0.56rem; }
+        .score-matrix-table td.sec-total-cell,
+        .score-matrix-table td.grand-total-cell {
+            font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.68rem; padding: 4px;
+        }
+        .admin-only { display: none; }
+        body.admin-mode .admin-only { display: block; }
     </style>
 </head>
 <body>
-    <div id="adminBar" class="admin-bar" style="display:none;">
+
+    <div id="adminBar" class="admin-bar">
         <span>⚙️ Admin Mode Active</span>
         <div class="admin-actions">
             <button class="btn-backup" onclick="exportBackupJSON()">📥 Backup</button>
@@ -33,120 +163,222 @@
 
     <div class="top-nav-bar">
         <button class="back-home-btn" onclick="location.href='index.html'">⬅️ Back</button>
-        <span class="nav-page-title">📊 LIVE SCORE MATRIX</span>
-        <div style="display:flex; gap:6px;">
+        <span class="nav-page-title">📊 LIVE MASTER SCOREBOARD</span>
+        <div style="display:flex; gap:8px;">
             <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">🌙 Dark</button>
             <button class="admin-top-btn" onclick="openAdminLoginModal()" id="adminLoginBtn">🔐 Admin</button>
         </div>
     </div>
 
-    <div class="container">
-        <h1 class="page-title">ലൈവ് മാസ്റ്റർ സ്കോർ ബോർഡ്</h1>
-        <p class="page-subtitle">Spot Magazine: 30 / 15 • General & സംഘഗാനം: 5 / 3 • മറ്റുള്ളവ: 5 / 3 / 1</p>
-
-        <div class="admin-custom-box">
-            <h3 style="margin:0 0 10px;">✏️ Custom Grand Score Override</h3>
-            <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-                <input type="checkbox" id="manualScoreToggle"> Manual Score Override Enable
-            </label>
-            <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;">
-                <input type="number" id="manualPtsAInput" class="form-control" placeholder="ZELLIJ Pts">
-                <input type="number" id="manualPtsBInput" class="form-control" placeholder="IZNIK Pts">
-                <button class="btn-submit" onclick="saveManualScoreFromUI()">Save</button>
+    <div class="container" style="max-width: 1320px; margin: 12px auto;">
+        <div class="live-status-bar">
+            <div>
+                <span class="live-pulse-dot"></span>
+                <span style="font-weight: 800;">LIVE SCOREBOARD • EID-E IRSHAD 2K26</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <button class="tv-mode-btn" style="background:#047857; color:#fff;" onclick="location.href='index.html'">🏠 Home</button>
+                <span id="autoRefreshTimerText" style="font-size: 0.66rem; font-weight: 800; font-family: 'Montserrat', sans-serif;">🔄 30s</span>
+                <button class="tv-mode-btn" onclick="toggleTrueFullscreen()" id="tvFullscreenBtn">📺 TV Fullscreen</button>
             </div>
         </div>
 
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-            <button class="btn-submit" style="width:auto;" onclick="selectMatrixCat('senior')">Senior</button>
-            <button class="btn-submit" style="width:auto;" onclick="selectMatrixCat('junior')">Junior</button>
-            <button class="btn-submit" style="width:auto;" onclick="selectMatrixCat('subjunior')">Sub Junior</button>
-            <button class="btn-submit" style="width:auto;" onclick="selectMatrixCat('general')">General</button>
+        <div class="broadcast-score-banner">
+            <div class="team-score-box zellij-box">
+                <div>
+                    <div class="team-badge-title" style="color: #2563eb;">🔵 ZELLIJ</div>
+                    <div style="font-size: 0.62rem; font-weight: 700; color: var(--text-muted);" id="medalsA">🥇0 🥈0 🥉0</div>
+                </div>
+                <div class="team-giant-pts" id="bigPtsA">0</div>
+            </div>
+
+            <div class="vs-circle">VS</div>
+
+            <div class="team-score-box iznik-box">
+                <div>
+                    <div class="team-badge-title" style="color: #7e22ce;">🟣 IZNIK</div>
+                    <div style="font-size: 0.62rem; font-weight: 700; color: var(--text-muted);" id="medalsB">🥇0 🥈0 🥉0</div>
+                </div>
+                <div class="team-giant-pts" id="bigPtsB">0</div>
+            </div>
         </div>
 
-        <div id="matrixSectionsWrap"></div>
+        <div class="admin-only" data-display="block" style="border: 1.5px solid var(--accent-gold); margin-bottom: 10px; padding: 8px; border-radius: 8px; background: var(--card-bg);">
+            <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 0.72rem;">
+                <span style="font-weight:800;">Rules: Spot Mag 30/15 • Gen & Group 5/3 • Others 5/3/1</span>
+                <label style="font-weight: 700; display:flex; align-items:center; gap:3px; margin-left:auto;"><input type="checkbox" id="manualScoreToggle"> Custom Grand Override</label>
+                <input type="number" id="manualPtsAInput" class="form-control" style="width: 72px; padding: 4px;" value="0" placeholder="ZELLIJ">
+                <input type="number" id="manualPtsBInput" class="form-control" style="width: 72px; padding: 4px;" value="0" placeholder="IZNIK">
+                <button class="btn-submit" style="background: #059669; color: #fff; margin: 0; width: auto; padding: 4px 10px;" onclick="saveManualScoreFromUI()">Save</button>
+            </div>
+        </div>
+
+        <div id="masterScoreMatrixContainer"></div>
     </div>
 
     <div id="cellScoreModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeCellScoreModal()">&times;</span>
-            <h3 id="cellModalTitle" style="margin:0 0 12px;">Custom Cell Marks</h3>
+            <h3 id="cellModalTitle" style="margin: 0 0 10px; font-weight: 900; color: var(--accent-gold);">Edit Custom Marks</h3>
             <input type="hidden" id="editCellKey">
             <div class="form-group">
-                <label>ZELLIJ Marks (comma separated, e.g. 5, 3):</label>
-                <input type="text" id="editCellTeamA" class="form-control">
+                <label style="color: #2563eb;">🔵 Team ZELLIJ Marks (comma separated):</label>
+                <input type="text" id="editCellTeamA" class="form-control" placeholder="5, 1">
             </div>
             <div class="form-group">
-                <label>IZNIK Marks (comma separated, e.g. 1):</label>
-                <input type="text" id="editCellTeamB" class="form-control">
+                <label style="color: #7e22ce;">🟣 Team IZNIK Marks (comma separated):</label>
+                <input type="text" id="editCellTeamB" class="form-control" placeholder="3">
             </div>
-            <div style="display:flex;gap:8px;">
-                <button class="btn-submit" onclick="saveCellScoreModal()">Save Custom Marks</button>
-                <button class="btn-submit" style="background:#dc2626;" onclick="clearCellScoreModal()">Reset to Auto</button>
+            <div style="display: flex; gap: 8px; margin-top: 10px;">
+                <button class="btn-submit" style="background: #059669; color: #fff; margin: 0; padding: 6px;" onclick="saveCellScoreModal()">Save</button>
+                <button class="btn-submit" style="background: #dc2626; color: #fff; margin: 0; padding: 6px;" onclick="clearCellScoreModal()">Reset</button>
             </div>
         </div>
     </div>
 
+    <footer>&copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM</footer>
+
     <script src="app.js"></script>
     <script>
-        let currentMatrixCat = "senior";
+        let refreshCountdown = 30;
+        setInterval(() => {
+            refreshCountdown--;
+            if (refreshCountdown <= 0) {
+                refreshCountdown = 30;
+                refreshAllPageViews();
+            }
+            const timerEl = document.getElementById("autoRefreshTimerText");
+            if (timerEl) timerEl.textContent = `🔄 ${refreshCountdown}s`;
+        }, 1000);
 
-        function selectMatrixCat(catKey) {
-            currentMatrixCat = normalizeCategoryKey(catKey);
-            renderMasterScoreMatrix();
+        function toggleTrueFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => alert("Fullscreen error: " + err.message));
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
         }
 
-        function renderSectionTable(catKey, secKey, title) {
-            const progs = (appData?.programs?.[catKey]?.[secKey]) || [];
-            if (!progs.length) return "";
-            let sumA = 0, sumB = 0;
-
-            const rowsA = progs.map(p => {
-                const sc = getProgramScoresForCell(catKey, p, secKey);
-                const tA = (sc.teamA || []).reduce((a, b) => a + Number(b || 0), 0);
-                sumA += tA;
-                const label = (sc.teamA && sc.teamA.length) ? sc.teamA.join(" + ") : "—";
-                return `<td><button class="cell-btn" onclick="openCellScoreModal('${catKey}','${p.replace(/'/g,"\\'")}','${secKey}')">${label}</button></td>`;
-            }).join("");
-
-            const rowsB = progs.map(p => {
-                const sc = getProgramScoresForCell(catKey, p, secKey);
-                const tB = (sc.teamB || []).reduce((a, b) => a + Number(b || 0), 0);
-                sumB += tB;
-                const label = (sc.teamB && sc.teamB.length) ? sc.teamB.join(" + ") : "—";
-                return `<td><button class="cell-btn" onclick="openCellScoreModal('${catKey}','${p.replace(/'/g,"\\'")}','${secKey}')">${label}</button></td>`;
-            }).join("");
-
-            const headers = progs.map(p => `<th>${p}</th>`).join("");
-
-            return `
-                <div class="matrix-card">
-                    <h3 style="margin:0 0 10px;">${title} — ZELLIJ: ${sumA} | IZNIK: ${sumB}</h3>
-                    <table class="matrix-table">
-                        <thead><tr><th>TEAM</th>${headers}<th>TOTAL</th></tr></thead>
-                        <tbody>
-                            <tr><td><strong>🔵 ZELLIJ</strong></td>${rowsA}<td><strong>${sumA}</strong></td></tr>
-                            <tr><td><strong>🟣 IZNIK</strong></td>${rowsB}<td><strong>${sumB}</strong></td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            `;
-        }
+        document.addEventListener("fullscreenchange", () => {
+            const btn = document.getElementById("tvFullscreenBtn");
+            if (btn) btn.textContent = document.fullscreenElement ? "❌ Exit Fullscreen" : "📺 TV Fullscreen";
+        });
 
         function renderMasterScoreMatrix() {
-            const wrap = document.getElementById("matrixSectionsWrap");
-            if (!wrap) return;
+            const container = document.getElementById("masterScoreMatrixContainer");
+            if (!container) return;
+
             const tgl = document.getElementById("manualScoreToggle");
             const inpA = document.getElementById("manualPtsAInput");
             const inpB = document.getElementById("manualPtsBInput");
-            if (tgl && appData?.manualScoreOverride) {
+            if (tgl && appData?.manualScoreOverride && document.activeElement !== inpA && document.activeElement !== inpB) {
                 tgl.checked = !!appData.manualScoreOverride.enabled;
                 if (inpA) inpA.value = appData.manualScoreOverride.teamA || 0;
                 if (inpB) inpB.value = appData.manualScoreOverride.teamB || 0;
             }
-            const label = currentMatrixCat.toUpperCase();
-            wrap.innerHTML =
-                renderSectionTable(currentMatrixCat, "onStage", `🎭 ${label} • ON-STAGE`) +
-                renderSectionTable(currentMatrixCat, "offStage", `✍️ ${label} • OFF-STAGE`);
+
+            const progs = normalizeProgramsData(appData.programs);
+            let onStageGroups = [];
+            let offStageGroups = [];
+
+            const categoriesOrder = [
+                { key: "senior", label: "SNR" },
+                { key: "junior", label: "JNR" },
+                { key: "subjunior", label: "SUB" },
+                { key: "general", label: "GEN" }
+            ];
+
+            categoriesOrder.forEach(cat => {
+                const cObj = progs[cat.key] || { onStage: [], offStage: [] };
+                if ((cObj.onStage || []).length > 0) {
+                    onStageGroups.push({ catLabel: cat.label, programs: cObj.onStage, catKey: cat.key });
+                }
+                if ((cObj.offStage || []).length > 0) {
+                    offStageGroups.push({ catLabel: cat.label, programs: cObj.offStage, catKey: cat.key });
+                }
+            });
+
+            const renderGroupedBoxTable = (boxTitle, secKey, groupsData) => {
+                if (groupsData.length === 0) return "";
+                let secTotalA = 0, secTotalB = 0;
+                let catBannersHtml = `<th class="sticky-col">TEAMS</th>`;
+                let headerColsHtml = "";
+                let rowACellsHtml = "";
+                let rowBCellsHtml = "";
+
+                groupsData.forEach(grp => {
+                    catBannersHtml += `<th colspan="${grp.programs.length}" class="cat-group-banner">${grp.catLabel}</th>`;
+                    grp.programs.forEach(pName => {
+                        const cellData = getProgramScoresForCell(grp.catKey, pName, secKey);
+                        const sumA = (cellData.teamA || []).reduce((a, b) => a + Number(b || 0), 0);
+                        const sumB = (cellData.teamB || []).reduce((a, b) => a + Number(b || 0), 0);
+                        secTotalA += sumA;
+                        secTotalB += sumB;
+
+                        const stackAHtml = cellData.teamA.length > 0
+                            ? `<div class="score-pill-stack">${cellData.teamA.map(n => `<span class="stacked-score-badge badge-team-a">${n}</span>`).join("")}</div>`
+                            : `<span class="empty-dash">·</span>`;
+                        const stackBHtml = cellData.teamB.length > 0
+                            ? `<div class="score-pill-stack">${cellData.teamB.map(n => `<span class="stacked-score-badge badge-team-b">${n}</span>`).join("")}</div>`
+                            : `<span class="empty-dash">·</span>`;
+
+                        const safeCat = grp.catKey.replace(/'/g, "\\'");
+                        const safeProg = pName.replace(/'/g, "\\'");
+                        const clickAttr = isAdmin ? `onclick="openCellScoreModal('${safeCat}', '${safeProg}', '${secKey}')"` : "";
+                        const clickClass = isAdmin ? "admin-clickable" : "";
+
+                        headerColsHtml += `<th class="prog-vert-header" title="${pName}">${pName}</th>`;
+                        rowACellsHtml += `<td class="score-stack-cell ${clickClass}" ${clickAttr}>${stackAHtml}</td>`;
+                        rowBCellsHtml += `<td class="score-stack-cell ${clickClass}" ${clickAttr}>${stackBHtml}</td>`;
+                    });
+                });
+
+                catBannersHtml += `<th class="sec-total-header">TOTAL</th><th class="sticky-right-col">GRAND</th>`;
+
+                return `
+                    <div class="matrix-section-card">
+                        <div class="matrix-section-header">
+                            <h3 class="matrix-section-title">✨ ${boxTitle}</h3>
+                            <div class="section-sub-score">
+                                <span style="color:#2563eb;">🔵 ZELLIJ: ${secTotalA}</span>
+                                <span style="color:#7e22ce;">🟣 IZNIK: ${secTotalB}</span>
+                            </div>
+                        </div>
+                        <div class="matrix-scroll-wrapper">
+                            <table class="score-matrix-table">
+                                <thead>
+                                    <tr>${catBannersHtml}</tr>
+                                    <tr>
+                                        <th class="sticky-col">PROGRAMS</th>
+                                        ${headerColsHtml}
+                                        <th class="sec-total-header">--</th>
+                                        <th class="sticky-right-col">--</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="sticky-col team-name-cell" style="color:#2563eb;">🔵 ZELLIJ</td>
+                                        ${rowACellsHtml}
+                                        <td class="sec-total-cell" style="color:#059669;">${secTotalA}</td>
+                                        <td class="sticky-right-col grand-total-cell" style="color:#93c5fd;">${computedGrandTotals.teamA}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="sticky-col team-name-cell" style="color:#7e22ce;">🟣 IZNIK</td>
+                                        ${rowBCellsHtml}
+                                        <td class="sec-total-cell" style="color:#059669;">${secTotalB}</td>
+                                        <td class="sticky-right-col grand-total-cell" style="color:#d8b4fe;">${computedGrandTotals.teamB}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            };
+
+            const htmlContent = renderGroupedBoxTable("ON-STAGE EVENTS (സ്റ്റേജ് മത്സരങ്ങൾ)", "onStage", onStageGroups) +
+                                renderGroupedBoxTable("OFF-STAGE EVENTS (ഓഫ്-സ്റ്റേജ് മത്സരങ്ങൾ)", "offStage", offStageGroups);
+
+            container.innerHTML = htmlContent || `<div style="text-align:center; padding:20px; background:var(--card-bg); border-radius:8px; border:1px solid var(--border-color); color:var(--text-muted);">മത്സരങ്ങളൊന്നും ചേർത്തിട്ടില്ല.</div>`;
         }
     </script>
 </body>
