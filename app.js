@@ -13,20 +13,13 @@ if (!firebase.apps.length) {
 const db = firebase.firestore();
 const auth = firebase.auth();
 
-const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v13";
+const LOCAL_CACHE_KEY = "eid_irshad_2k26_live_cache_v14";
 const LEGACY_CACHE_KEYS = [
-    "eid_irshad_2k26_live_cache_v1",
-    "eid_irshad_2k26_live_cache_v2",
-    "eid_irshad_2k26_live_cache_v3",
-    "eid_irshad_2k26_live_cache_v4",
-    "eid_irshad_2k26_live_cache_v5",
-    "eid_irshad_2k26_live_cache_v6",
-    "eid_irshad_2k26_live_cache_v7",
-    "eid_irshad_2k26_live_cache_v8",
-    "eid_irshad_2k26_live_cache_v9",
-    "eid_irshad_2k26_live_cache_v10",
-    "eid_irshad_2k26_live_cache_v11",
-    "eid_irshad_2k26_live_cache_v12"
+    "eid_irshad_2k26_live_cache_v1", "eid_irshad_2k26_live_cache_v2", "eid_irshad_2k26_live_cache_v3",
+    "eid_irshad_2k26_live_cache_v4", "eid_irshad_2k26_live_cache_v5", "eid_irshad_2k26_live_cache_v6",
+    "eid_irshad_2k26_live_cache_v7", "eid_irshad_2k26_live_cache_v8", "eid_irshad_2k26_live_cache_v9",
+    "eid_irshad_2k26_live_cache_v10", "eid_irshad_2k26_live_cache_v11", "eid_irshad_2k26_live_cache_v12",
+    "eid_irshad_2k26_live_cache_v13"
 ];
 
 const defaultData = {
@@ -95,10 +88,28 @@ function isGroupSongProgram(progName) {
 }
 window.isGroupSongProgram = isGroupSongProgram;
 
-function formatParticipantForProgram(name, progName) {
+function isSpotMagazineProgram(progName) {
+    const p = normalizeProgName(progName);
+    return p.includes("സ്പോട്ട് മാഗസിൻ") || p.includes("spot magazine") || p.includes("മാഗസിൻ");
+}
+window.isSpotMagazineProgram = isSpotMagazineProgram;
+
+function isTwoPlaceOnly(catKey, progName) {
+    return normalizeCategoryKey(catKey) === "general" || isGroupSongProgram(progName);
+}
+window.isTwoPlaceOnly = isTwoPlaceOnly;
+
+function getPointsMapForProgram(progName, catKey = "") {
+    if (isSpotMagazineProgram(progName)) return { 1: 30, 2: 15, 3: 0 };
+    if (isTwoPlaceOnly(catKey, progName)) return { 1: 5, 2: 3, 3: 0 };
+    return { 1: 5, 2: 3, 3: 1 };
+}
+window.getPointsMapForProgram = getPointsMapForProgram;
+
+function formatParticipantForProgram(name, progName, catKey = "") {
     const raw = String(name || "").trim();
     if (!raw) return "";
-    if (!isGroupSongProgram(progName)) return raw;
+    if (!isTwoPlaceOnly(catKey, progName)) return raw;
     if (/&\s*party$/i.test(raw) || /and\s*party$/i.test(raw)) return raw;
     return `${raw} & Party`;
 }
@@ -110,24 +121,40 @@ function normalizeSectionKey(sec) {
     return "onStage";
 }
 
+function normalizeCategoryKey(cat) {
+    const raw = String(cat || "senior").toLowerCase().replace(/[\s_-]+/g, "");
+    if (raw.includes("subjunior") || raw.includes("sub")) return "subjunior";
+    if (raw.includes("junior")) return "junior";
+    if (raw.includes("general") || raw.includes("genaral")) return "general";
+    return "senior";
+}
+
+function resolveTeamKey(teamVal) {
+    const val = String(teamVal || "").trim().toLowerCase();
+    if (val === "teamb" || val.includes("iznik") || val === "b" || val === "team b") return "teamB";
+    return "teamA";
+}
+
+function buildCellKey(catKey, progName, sectionKey) {
+    const c = normalizeCategoryKey(catKey);
+    const p = String(progName || "").trim();
+    const s = sectionKey ? normalizeSectionKey(sectionKey) : "";
+    return s ? `${c}__${s}__${p}` : `${c}__${p}`;
+}
+
 function resolveResultSection(res, catKey, progName) {
-    if (res && res.section) {
-        return normalizeSectionKey(res.section);
-    }
+    if (res && res.section) return normalizeSectionKey(res.section);
     const cKey = normalizeCategoryKey(catKey);
     const progObj = appData?.programs?.[cKey];
     const target = normalizeProgName(progName);
     if (progObj && Array.isArray(progObj.offStage)) {
-        const isOff = progObj.offStage.some(item => normalizeProgName(item) === target);
-        if (isOff) return "offStage";
+        if (progObj.offStage.some(item => normalizeProgName(item) === target)) return "offStage";
     }
     return "onStage";
 }
 
 function purgeLegacyCaches() {
-    try {
-        LEGACY_CACHE_KEYS.forEach((k) => localStorage.removeItem(k));
-    } catch (e) {}
+    try { LEGACY_CACHE_KEYS.forEach((k) => localStorage.removeItem(k)); } catch (e) {}
 }
 
 function loadCachedData() {
@@ -160,13 +187,10 @@ let appData = loadCachedData();
 let isAdmin = false;
 let currentPosterLayout = "scene-tree-art";
 let computedGrandTotals = {
-    teamA: 0, teamB: 0,
-    onStageA: 0, onStageB: 0,
-    offStageA: 0, offStageB: 0,
+    teamA: 0, teamB: 0, onStageA: 0, onStageB: 0, offStageA: 0, offStageB: 0,
     medalsA: { gold: 0, silver: 0, bronze: 0 },
     medalsB: { gold: 0, silver: 0, bronze: 0 }
 };
-
 let lastCloudSyncAt = 0;
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -237,7 +261,6 @@ function submitAdminLogin() {
     const email = document.getElementById("adminEmailInput")?.value.trim() || "";
     const password = document.getElementById("adminPassInput")?.value.trim() || "";
     if (!email || !password) { alert("ദയവായി ജിമെയിലും പാസ്‌വേഡും നൽകുക!"); return; }
-
     auth.signInWithEmailAndPassword(email, password)
         .then(() => {
             isAdmin = true;
@@ -267,19 +290,14 @@ function applyCloudPayload(cloudData) {
         : (cloudData.results ? Object.values(cloudData.results) : []);
     const localResults = Array.isArray(appData.results) ? appData.results : [];
 
-    if (remoteTs < localTs && Date.now() - lastCloudSyncAt < 15000 && localResults.length >= remoteResults.length) {
-        return;
-    }
+    if (remoteTs < localTs && Date.now() - lastCloudSyncAt < 15000 && localResults.length >= remoteResults.length) return;
 
     appData = Object.assign({}, JSON.parse(JSON.stringify(defaultData)), cloudData);
     appData.teams = normalizeTeamsData(appData.teams);
     appData.programs = normalizeProgramsData(appData.programs);
     if (!appData.registrations) appData.registrations = {};
     appData.results = remoteResults;
-
     if (!appData.matrixScores || typeof appData.matrixScores !== "object") appData.matrixScores = {};
-    syncMatrixScoresFromResults(appData);
-
     if (!appData.manualScoreOverride || typeof appData.manualScoreOverride !== "object") {
         appData.manualScoreOverride = { enabled: false, teamA: 0, teamB: 0 };
     }
@@ -290,18 +308,12 @@ function applyCloudPayload(cloudData) {
 function initRealtimeSync() {
     const docRef = db.collection("fiesta2k26").doc("mainData");
     docRef.onSnapshot({ includeMetadataChanges: true }, (doc) => {
-        if (doc.exists) {
-            applyCloudPayload(doc.data() || {});
-        }
-    }, (err) => {
-        console.error("Realtime sync error:", err);
-    });
+        if (doc.exists) applyCloudPayload(doc.data() || {});
+    }, (err) => console.error("Realtime sync error:", err));
 
     setInterval(() => {
         docRef.get({ source: "server" }).then((snap) => {
-            if (snap.exists) {
-                applyCloudPayload(snap.data() || {});
-            }
+            if (snap.exists) applyCloudPayload(snap.data() || {});
         }).catch(() => {});
     }, 8000);
 }
@@ -313,44 +325,35 @@ function refreshAllPageViews() {
     if (typeof renderRegistrationMatrix === "function") renderRegistrationMatrix();
     if (typeof renderMasterScoreMatrix === "function") renderMasterScoreMatrix();
     if (typeof renderPublishedResults === "function") renderPublishedResults();
-    if (typeof onResultCategoryChange === "function" && document.getElementById("resCatSelect")) {
-        const currentProg = document.getElementById("resProgSelect")?.value;
-        onResultCategoryChange();
-        if (currentProg && document.getElementById("resProgSelect")) {
-            document.getElementById("resProgSelect").value = currentProg;
-        }
-        if (typeof updatePosterPreview === "function") updatePosterPreview();
-    }
     if (typeof renderTeamsRosterWithPoints === "function") renderTeamsRosterWithPoints();
 }
 
 function syncMatrixScoresFromResults(dataObj) {
     if (!dataObj || typeof dataObj !== "object") return;
     const results = Array.isArray(dataObj.results) ? dataObj.results : [];
-
     const seen = new Set();
     const deduped = [];
     results.forEach((res) => {
         if (!res || !res.program) return;
         const cKey = normalizeCategoryKey(res.category);
         const secKey = resolveResultSection(res, cKey, res.program);
-        const pNorm = normalizeProgName(res.program);
-        const key = `${cKey}__${secKey}__${pNorm}`;
+        const key = `${cKey}__${secKey}__${normalizeProgName(res.program)}`;
         if (seen.has(key)) return;
         seen.add(key);
         deduped.push(Object.assign({}, res, { section: secKey }));
     });
     dataObj.results = deduped;
 
+    const existingMatrix = (dataObj.matrixScores && typeof dataObj.matrixScores === "object") ? dataObj.matrixScores : {};
     const nextMatrix = {};
+
     deduped.forEach((res) => {
         const cKey = normalizeCategoryKey(res.category);
         const secKey = resolveResultSection(res, cKey, res.program);
         const cellKey = buildCellKey(cKey, res.program, secKey);
-        const ptsMap = getPointsMapForProgram(res.program);
-        const isTwoPlaceOnly = cKey === "general" || isGroupSongProgram(res.program);
-        const teamA = [];
-        const teamB = [];
+        const ptsMap = getPointsMapForProgram(res.program, cKey);
+        const twoPlace = isTwoPlaceOnly(cKey, res.program);
+        const teamA = [], teamB = [];
 
         if (res.win1Name && String(res.win1Name).trim()) {
             (resolveTeamKey(res.win1Team || res.team1) === "teamA" ? teamA : teamB).push(ptsMap[1]);
@@ -358,34 +361,20 @@ function syncMatrixScoresFromResults(dataObj) {
         if (res.win2Name && String(res.win2Name).trim()) {
             (resolveTeamKey(res.win2Team || res.team2) === "teamA" ? teamA : teamB).push(ptsMap[2]);
         }
-        if (!isTwoPlaceOnly && res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) {
+        if (!twoPlace && res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) {
             (resolveTeamKey(res.win3Team || res.team3) === "teamA" ? teamA : teamB).push(ptsMap[3]);
         }
-
         nextMatrix[cellKey] = { teamA, teamB };
+    });
+
+    Object.keys(existingMatrix).forEach((k) => {
+        if (!nextMatrix[k] && existingMatrix[k] && existingMatrix[k].manualOverride) {
+            nextMatrix[k] = existingMatrix[k];
+        }
     });
 
     dataObj.matrixScores = nextMatrix;
 }
-
-function recalculateLiveScoresFromResults(dataObj) {
-    if (!dataObj || typeof dataObj !== "object") return dataObj;
-    syncMatrixScoresFromResults(dataObj);
-    return dataObj;
-}
-window.recalculateLiveScoresFromResults = recalculateLiveScoresFromResults;
-
-function resetAllScoresAndResults() {
-    if (!isAdmin && !auth.currentUser) { openAdminLoginModal(); return; }
-    if (!confirm("പ്രസിദ്ധീകരിച്ച എല്ലാ ഫലങ്ങളും മാട്രിക്സ് സ്കോറുകളും മായ്ച്ച് 0 ആക്കണോ?")) return;
-    const cleared = Object.assign({}, JSON.parse(JSON.stringify(appData)), {
-        results: [],
-        matrixScores: {},
-        manualScoreOverride: { enabled: false, teamA: 0, teamB: 0 }
-    });
-    saveAppData(true, cleared);
-}
-window.resetAllScoresAndResults = resetAllScoresAndResults;
 
 function saveAppData(showAlert = true, customData = null, callback = null) {
     const currentUser = auth.currentUser;
@@ -412,54 +401,25 @@ function saveAppData(showAlert = true, customData = null, callback = null) {
         if (showAlert) alert("മാറ്റങ്ങൾ ക്ലൗഡിൽ സേവ് ചെയ്തു!");
         if (callback) callback(true);
     }).catch((err) => {
-        console.error("Firestore save failed:", err);
-        alert("ക്ലൗഡിൽ സേവ് ചെയ്യാനായില്ല (Firestore Rules പരിശോധിക്കുക): " + err.message);
+        alert("ക്ലൗഡിൽ സേവ് ചെയ്യാനായില്ല: " + err.message);
         if (callback) callback(false);
     });
-}
-
-function normalizeCategoryKey(cat) {
-    const raw = String(cat || "senior").toLowerCase().replace(/[\s_-]+/g, "");
-    if (raw.includes("subjunior") || raw.includes("sub")) return "subjunior";
-    if (raw.includes("junior")) return "junior";
-    if (raw.includes("general") || raw.includes("genaral")) return "general";
-    return "senior";
-}
-
-function resolveTeamKey(teamVal) {
-    const val = String(teamVal || "").trim().toLowerCase();
-    if (val === "teamb" || val.includes("iznik") || val === "b" || val === "team b") return "teamB";
-    return "teamA";
-}
-
-function formatTeamDisplayName(teamVal) {
-    return resolveTeamKey(teamVal) === "teamB" ? "Team IZNIK" : "Team ZELLIJ";
-}
-
-function buildCellKey(catKey, progName, sectionKey) {
-    const c = normalizeCategoryKey(catKey);
-    const p = String(progName || "").trim();
-    const s = sectionKey ? normalizeSectionKey(sectionKey) : "";
-    return s ? `${c}__${s}__${p}` : `${c}__${p}`;
 }
 
 function normalizeTeamsData(teams) {
     const fallback = JSON.parse(JSON.stringify(defaultData.teams));
     if (!teams || typeof teams !== "object") return fallback;
     ["teamA", "teamB"].forEach(tKey => {
-        if (!teams[tKey] || typeof teams[tKey] !== "object") {
-            teams[tKey] = fallback[tKey];
-        } else {
+        if (!teams[tKey] || typeof teams[tKey] !== "object") teams[tKey] = fallback[tKey];
+        else {
             ["senior", "junior", "subjunior", "general"].forEach(cKey => {
                 if (!Array.isArray(teams[tKey][cKey]) || teams[tKey][cKey].length === 0) {
                     teams[tKey][cKey] = fallback[tKey][cKey];
                 } else {
                     teams[tKey][cKey] = teams[tKey][cKey].map(item => {
                         const cleaned = cleanRoleTags(item);
-                        if (tKey === "teamA" && cKey === "senior" && /^303\.\s*thangal$/i.test(cleaned)) {
-                            return "303. Sayyid Swalih";
-                        }
-                        return cleaned;
+                        return (tKey === "teamA" && cKey === "senior" && /^303\.\s*thangal$/i.test(cleaned))
+                            ? "303. Sayyid Swalih" : cleaned;
                     });
                 }
             });
@@ -476,29 +436,16 @@ function normalizeProgramsData(programs) {
         if (!catObj || typeof catObj !== "object" || Array.isArray(catObj)) {
             programs[cKey] = fallback[cKey];
         } else {
-            if (!Array.isArray(catObj.onStage) || catObj.onStage.length === 0) {
-                catObj.onStage = fallback[cKey].onStage;
-            } else if (cKey === "senior") {
-                catObj.onStage = catObj.onStage.map(p =>
-                    normalizeProgName(p) === normalizeProgName("അറബി ഗാനം") ? "മാപ്പിളപ്പാട്ട്" : p
-                );
+            if (!Array.isArray(catObj.onStage) || catObj.onStage.length === 0) catObj.onStage = fallback[cKey].onStage;
+            else if (cKey === "senior") {
+                catObj.onStage = catObj.onStage.map(p => normalizeProgName(p) === normalizeProgName("അറബി ഗാനം") ? "മാപ്പിളപ്പാട്ട്" : p);
             }
-            if (!Array.isArray(catObj.offStage) || catObj.offStage.length === 0) {
-                catObj.offStage = fallback[cKey].offStage;
-            } else {
-                if (cKey === "subjunior") {
-                    catObj.offStage = catObj.offStage.map(p =>
-                        normalizeProgName(p) === normalizeProgName("പെൻസിൽ ഡ്രോയിംഗ്") ? "പോസ്റ്റർ ഡിസൈൻ" : p
-                    );
-                }
-                if (cKey === "senior") {
-                    const hasKavitha = catObj.offStage.some(p => normalizeProgName(p) === normalizeProgName("കവിതാ രചന"));
-                    if (!hasKavitha) {
-                        const idx = catObj.offStage.findIndex(p => normalizeProgName(p) === normalizeProgName("അറബിക് കയ്യെഴുത്ത്"));
-                        if (idx >= 0) catObj.offStage.splice(idx + 1, 0, "കവിതാ രചന");
-                        else catObj.offStage.push("കവിതാ രചന");
-                    }
-                }
+            if (!Array.isArray(catObj.offStage) || catObj.offStage.length === 0) catObj.offStage = fallback[cKey].offStage;
+            else if (cKey === "subjunior") {
+                catObj.offStage = catObj.offStage.map(p => normalizeProgName(p) === normalizeProgName("പെൻസിൽ ഡ്രോയിംഗ്") ? "പോസ്റ്റർ ഡിസൈൻ" : p);
+            }
+            if (cKey === "general") {
+                catObj.onStage = catObj.onStage.map(p => /ഖുതുബ\s*&\s*മആശറ/i.test(p) ? "ഖുതുബ" : p);
             }
             delete catObj.sports;
         }
@@ -506,94 +453,64 @@ function normalizeProgramsData(programs) {
     return programs;
 }
 
-function isSpotMagazineProgram(progName) {
-    const p = String(progName || "").trim().toLowerCase();
-    return p.includes("സ്പോട്ട് മാഗസിൻ") || p.includes("spot magazine") || p.includes("മാഗസിൻ");
-}
-
-function getPointsMapForProgram(progName) {
-    if (isSpotMagazineProgram(progName)) return { 1: 30, 2: 15, 3: 0 };
-    if (isGroupSongProgram(progName)) return { 1: 5, 2: 3, 3: 0 };
-    return { 1: 5, 2: 3, 3: 1 };
-}
-
 function getProgramScoresForCell(catKey, progName, sectionKey) {
     const cKey = normalizeCategoryKey(catKey);
-    const targetProg = normalizeProgName(progName);
-    const targetSec = sectionKey ? normalizeSectionKey(sectionKey) : "";
-    const results = Array.isArray(appData.results) ? appData.results : [];
-
-    const matchingResults = results.filter((res) => {
-        if (!res || !res.program) return false;
-        if (normalizeCategoryKey(res.category) !== cKey) return false;
-        if (normalizeProgName(res.program) !== targetProg) return false;
-        if (targetSec && resolveResultSection(res, cKey, res.program) !== targetSec) return false;
-        return true;
-    });
-
-    if (matchingResults.length === 0) {
-        return { teamA: [], teamB: [] };
+    const secKey = normalizeSectionKey(sectionKey);
+    const cellKey = buildCellKey(cKey, progName, secKey);
+    const manualCell = appData?.matrixScores?.[cellKey];
+    if (manualCell && manualCell.manualOverride) {
+        return {
+            teamA: Array.isArray(manualCell.teamA) ? manualCell.teamA : [],
+            teamB: Array.isArray(manualCell.teamB) ? manualCell.teamB : []
+        };
     }
 
-    const res = matchingResults[0];
-    const ptsMap = getPointsMapForProgram(res.program);
-    const isTwoPlaceOnly = cKey === "general" || isGroupSongProgram(res.program);
-    const teamAScores = [], teamBScores = [];
-    if (res.win1Name && String(res.win1Name).trim()) (resolveTeamKey(res.win1Team || res.team1) === "teamA" ? teamAScores : teamBScores).push(ptsMap[1]);
-    if (res.win2Name && String(res.win2Name).trim()) (resolveTeamKey(res.win2Team || res.team2) === "teamA" ? teamAScores : teamBScores).push(ptsMap[2]);
-    if (!isTwoPlaceOnly && res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) (resolveTeamKey(res.win3Team || res.team3) === "teamA" ? teamAScores : teamBScores).push(ptsMap[3]);
-    return { teamA: teamAScores, teamB: teamBScores };
+    const targetProg = normalizeProgName(progName);
+    const results = Array.isArray(appData.results) ? appData.results : [];
+    const res = results.find(r => r && normalizeCategoryKey(r.category) === cKey && resolveResultSection(r, cKey, r.program) === secKey && normalizeProgName(r.program) === targetProg);
+    if (!res) return { teamA: [], teamB: [] };
+
+    const ptsMap = getPointsMapForProgram(res.program, cKey);
+    const twoPlace = isTwoPlaceOnly(cKey, res.program);
+    const teamA = [], teamB = [];
+    if (res.win1Name && String(res.win1Name).trim()) (resolveTeamKey(res.win1Team || res.team1) === "teamA" ? teamA : teamB).push(ptsMap[1]);
+    if (res.win2Name && String(res.win2Name).trim()) (resolveTeamKey(res.win2Team || res.team2) === "teamA" ? teamA : teamB).push(ptsMap[2]);
+    if (!twoPlace && res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) (resolveTeamKey(res.win3Team || res.team3) === "teamA" ? teamA : teamB).push(ptsMap[3]);
+    return { teamA, teamB };
 }
 
 function calculateAndDisplayHomeScores() {
-    let ptsA = 0, ptsB = 0;
-    let onStageA = 0, onStageB = 0, offStageA = 0, offStageB = 0;
-    let medalsA = { gold: 0, silver: 0, bronze: 0 };
-    let medalsB = { gold: 0, silver: 0, bronze: 0 };
+    let ptsA = 0, ptsB = 0, onStageA = 0, onStageB = 0, offStageA = 0, offStageB = 0;
+    let medalsA = { gold: 0, silver: 0, bronze: 0 }, medalsB = { gold: 0, silver: 0, bronze: 0 };
 
-    const results = Array.isArray(appData.results) ? appData.results : Object.values(appData.results || {});
-    const seenResultKeys = new Set();
+    const results = Array.isArray(appData.results) ? appData.results : [];
+    const seen = new Set();
 
     results.forEach(res => {
         if (!res || !res.program) return;
         const cKey = normalizeCategoryKey(res.category);
         const secKey = resolveResultSection(res, cKey, res.program);
-        const dedupKey = `${cKey}__${secKey}__${normalizeProgName(res.program)}`;
-        if (seenResultKeys.has(dedupKey)) return;
-        seenResultKeys.add(dedupKey);
+        const key = `${cKey}__${secKey}__${normalizeProgName(res.program)}`;
+        if (seen.has(key)) return;
+        seen.add(key);
 
-        const ptsMap = getPointsMapForProgram(res.program);
-        const isTwoPlaceOnly = cKey === "general" || isGroupSongProgram(res.program);
+        const ptsMap = getPointsMapForProgram(res.program, cKey);
+        const twoPlace = isTwoPlaceOnly(cKey, res.program);
         const t1 = resolveTeamKey(res.win1Team || res.team1);
         const t2 = resolveTeamKey(res.win2Team || res.team2);
         const t3 = resolveTeamKey(res.win3Team || res.team3);
 
         if (res.win1Name && String(res.win1Name).trim()) {
-            if (t1 === "teamA") {
-                medalsA.gold++; ptsA += ptsMap[1];
-                if (secKey === "offStage") offStageA += ptsMap[1]; else onStageA += ptsMap[1];
-            } else {
-                medalsB.gold++; ptsB += ptsMap[1];
-                if (secKey === "offStage") offStageB += ptsMap[1]; else onStageB += ptsMap[1];
-            }
+            if (t1 === "teamA") { medalsA.gold++; ptsA += ptsMap[1]; if (secKey === "offStage") offStageA += ptsMap[1]; else onStageA += ptsMap[1]; }
+            else { medalsB.gold++; ptsB += ptsMap[1]; if (secKey === "offStage") offStageB += ptsMap[1]; else onStageB += ptsMap[1]; }
         }
         if (res.win2Name && String(res.win2Name).trim()) {
-            if (t2 === "teamA") {
-                medalsA.silver++; ptsA += ptsMap[2];
-                if (secKey === "offStage") offStageA += ptsMap[2]; else onStageA += ptsMap[2];
-            } else {
-                medalsB.silver++; ptsB += ptsMap[2];
-                if (secKey === "offStage") offStageB += ptsMap[2]; else onStageB += ptsMap[2];
-            }
+            if (t2 === "teamA") { medalsA.silver++; ptsA += ptsMap[2]; if (secKey === "offStage") offStageA += ptsMap[2]; else onStageA += ptsMap[2]; }
+            else { medalsB.silver++; ptsB += ptsMap[2]; if (secKey === "offStage") offStageB += ptsMap[2]; else onStageB += ptsMap[2]; }
         }
-        if (!isTwoPlaceOnly && res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) {
-            if (t3 === "teamA") {
-                medalsA.bronze++; ptsA += ptsMap[3];
-                if (secKey === "offStage") offStageA += ptsMap[3]; else onStageA += ptsMap[3];
-            } else {
-                medalsB.bronze++; ptsB += ptsMap[3];
-                if (secKey === "offStage") offStageB += ptsMap[3]; else onStageB += ptsMap[3];
-            }
+        if (!twoPlace && res.win3Name && String(res.win3Name).trim() && ptsMap[3] > 0) {
+            if (t3 === "teamA") { medalsA.bronze++; ptsA += ptsMap[3]; if (secKey === "offStage") offStageA += ptsMap[3]; else onStageA += ptsMap[3]; }
+            else { medalsB.bronze++; ptsB += ptsMap[3]; if (secKey === "offStage") offStageB += ptsMap[3]; else onStageB += ptsMap[3]; }
         }
     });
 
@@ -602,11 +519,7 @@ function calculateAndDisplayHomeScores() {
         ptsB = Number(appData.manualScoreOverride.teamB) || 0;
     }
 
-    computedGrandTotals = {
-        teamA: ptsA, teamB: ptsB,
-        onStageA, onStageB, offStageA, offStageB,
-        medalsA, medalsB
-    };
+    computedGrandTotals = { teamA: ptsA, teamB: ptsB, onStageA, onStageB, offStageA, offStageB, medalsA, medalsB };
     updateIndexScoreboard(ptsA, ptsB);
 
     const bigPtsA = document.getElementById("bigPtsA"), bigPtsB = document.getElementById("bigPtsB");
@@ -618,26 +531,26 @@ function calculateAndDisplayHomeScores() {
 }
 
 function updateIndexScoreboard(ptsA, ptsB) {
-    const finalPtsA = Number.isFinite(Number(ptsA)) && Number(ptsA) >= 0 ? Number(ptsA) : 0;
-    const finalPtsB = Number.isFinite(Number(ptsB)) && Number(ptsB) >= 0 ? Number(ptsB) : 0;
-    const elPtsA = document.getElementById("homePtsA"), elPtsB = document.getElementById("homePtsB");
-    const elBarA = document.getElementById("homeBarA"), elBarB = document.getElementById("homeBarB");
-    if (elPtsA) elPtsA.textContent = finalPtsA;
-    if (elPtsB) elPtsB.textContent = finalPtsB;
-    const total = finalPtsA + finalPtsB;
-    if (elBarA) elBarA.style.width = (total > 0 ? (finalPtsA / total) * 100 : 50) + "%";
-    if (elBarB) elBarB.style.width = (total > 0 ? (finalPtsB / total) * 100 : 50) + "%";
+    const fA = Number.isFinite(Number(ptsA)) && Number(ptsA) >= 0 ? Number(ptsA) : 0;
+    const fB = Number.isFinite(Number(ptsB)) && Number(ptsB) >= 0 ? Number(ptsB) : 0;
+    const elA = document.getElementById("homePtsA"), elB = document.getElementById("homePtsB");
+    const barA = document.getElementById("homeBarA"), barB = document.getElementById("homeBarB");
+    if (elA) elA.textContent = fA;
+    if (elB) elB.textContent = fB;
+    const total = fA + fB;
+    if (barA) barA.style.width = (total > 0 ? (fA / total) * 100 : 50) + "%";
+    if (barB) barB.style.width = (total > 0 ? (fB / total) * 100 : 50) + "%";
 }
 
 function openCellScoreModal(catKey, progName, sectionKey) {
     if (!isAdmin) return;
     const secKey = normalizeSectionKey(sectionKey);
     const cellKey = buildCellKey(catKey, progName, secKey);
-    const current = getProgramScoresForCell(catKey, progName, secKey);
+    const cur = getProgramScoresForCell(catKey, progName, secKey);
     document.getElementById("cellModalTitle").textContent = `${catKey.toUpperCase()} • ${secKey.toUpperCase()} • ${progName}`;
     document.getElementById("editCellKey").value = cellKey;
-    document.getElementById("editCellTeamA").value = current.teamA.join(", ");
-    document.getElementById("editCellTeamB").value = current.teamB.join(", ");
+    document.getElementById("editCellTeamA").value = cur.teamA.join(", ");
+    document.getElementById("editCellTeamB").value = cur.teamB.join(", ");
     document.getElementById("cellScoreModal").style.display = "flex";
 }
 
@@ -647,31 +560,28 @@ function saveCellScoreModal() {
     if (!isAdmin) return;
     const cellKey = document.getElementById("editCellKey")?.value;
     if (!cellKey) return;
-    const parseMarks = (str) => String(str || "").split(",").map(s => Number(s.trim())).filter(n => Number.isFinite(n) && n > 0);
-    let cloned = JSON.parse(JSON.stringify(appData));
+    const parseMarks = (str) => String(str || "").split(",").map(s => Number(s.trim())).filter(n => Number.isFinite(n) && n >= 0);
+    const cloned = JSON.parse(JSON.stringify(appData));
     if (!cloned.matrixScores) cloned.matrixScores = {};
-    cloned.matrixScores[cellKey] = { teamA: parseMarks(document.getElementById("editCellTeamA")?.value), teamB: parseMarks(document.getElementById("editCellTeamB")?.value) };
+    cloned.matrixScores[cellKey] = {
+        teamA: parseMarks(document.getElementById("editCellTeamA")?.value),
+        teamB: parseMarks(document.getElementById("editCellTeamB")?.value),
+        manualOverride: true
+    };
     saveAppData(false, cloned, () => closeCellScoreModal());
 }
 
 function clearCellScoreModal() {
     if (!isAdmin) return;
     const cellKey = document.getElementById("editCellKey")?.value;
-    let cloned = JSON.parse(JSON.stringify(appData));
+    const cloned = JSON.parse(JSON.stringify(appData));
     if (cloned.matrixScores && cloned.matrixScores[cellKey]) delete cloned.matrixScores[cellKey];
     saveAppData(false, cloned, () => closeCellScoreModal());
 }
 
-function changePointPreset(presetVal) {
-    if (!isAdmin) return;
-    let cloned = JSON.parse(JSON.stringify(appData));
-    cloned.pointPreset = presetVal;
-    saveAppData(false, cloned);
-}
-
 function saveManualScoreFromUI() {
     if (!isAdmin) return;
-    let cloned = JSON.parse(JSON.stringify(appData));
+    const cloned = JSON.parse(JSON.stringify(appData));
     cloned.manualScoreOverride = {
         enabled: !!document.getElementById("manualScoreToggle")?.checked,
         teamA: Number(document.getElementById("manualPtsAInput")?.value) || 0,
@@ -681,9 +591,9 @@ function saveManualScoreFromUI() {
 }
 
 function generatePosterCanvas(elementId) {
-    const posterEl = document.getElementById(elementId);
-    if (!posterEl || typeof html2canvas !== "function") return Promise.reject(new Error("Poster library not loaded"));
-    return html2canvas(posterEl, { scale: 3, useCORS: true, backgroundColor: null });
+    const el = document.getElementById(elementId);
+    if (!el || typeof html2canvas !== "function") return Promise.reject(new Error("Poster library not loaded"));
+    return html2canvas(el, { scale: 3, useCORS: true, backgroundColor: null });
 }
 
 function downloadElementAsPng(elementId, fileNamePrefix = "EID-E-IRSHAD-Poster") {
@@ -698,22 +608,14 @@ function downloadElementAsPng(elementId, fileNamePrefix = "EID-E-IRSHAD-Poster")
 function sharePosterToWhatsApp(elementId, shareTitle, shareText) {
     generatePosterCanvas(elementId).then((canvas) => {
         canvas.toBlob(async (blob) => {
-            if (!blob) {
-                window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
-                return;
-            }
+            if (!blob) { window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank"); return; }
             const file = new File([blob], `${shareTitle.replace(/\s+/g, "-")}.png`, { type: "image/png" });
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                try {
-                    await navigator.share({ title: shareTitle, text: shareText, files: [file] });
-                    return;
-                } catch (e) {}
+                try { await navigator.share({ title: shareTitle, text: shareText, files: [file] }); return; } catch (e) {}
             }
             window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
         }, "image/png");
-    }).catch(() => {
-        window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
-    });
+    }).catch(() => window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank"));
 }
 
 function downloadResultPoster() {
