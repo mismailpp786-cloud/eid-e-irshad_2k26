@@ -82,7 +82,12 @@
         .section-sub-score {
             display: flex; gap: 12px; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 900;
         }
-        .matrix-scroll-wrapper { width: 100%; overflow-x: auto; }
+        .matrix-scroll-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: auto;
+        }
         .score-matrix-table {
             border-collapse: separate; border-spacing: 0; width: 100%;
             background: var(--card-bg); font-size: 0.64rem;
@@ -240,6 +245,12 @@
 
     <script src="app.js"></script>
     <script>
+        // Save horizontal scroll position of each matrix table so auto-refresh never resets it
+        const matrixScrollPositions = {
+            onStage: 0,
+            offStage: 0
+        };
+
         let refreshCountdown = 30;
         setInterval(() => {
             refreshCountdown--;
@@ -264,9 +275,31 @@
             if (btn) btn.textContent = document.fullscreenElement ? "❌ Exit Fullscreen" : "📺 TV Fullscreen";
         });
 
+        function captureMatrixScrollPositions() {
+            document.querySelectorAll(".matrix-scroll-wrapper[data-sec]").forEach(el => {
+                const sec = el.getAttribute("data-sec");
+                if (sec) matrixScrollPositions[sec] = el.scrollLeft;
+            });
+        }
+
+        function restoreMatrixScrollPositions() {
+            document.querySelectorAll(".matrix-scroll-wrapper[data-sec]").forEach(el => {
+                const sec = el.getAttribute("data-sec");
+                if (sec && typeof matrixScrollPositions[sec] === "number") {
+                    el.scrollLeft = matrixScrollPositions[sec];
+                }
+                el.addEventListener("scroll", () => {
+                    matrixScrollPositions[sec] = el.scrollLeft;
+                }, { passive: true });
+            });
+        }
+
         function renderMasterScoreMatrix() {
             const container = document.getElementById("masterScoreMatrixContainer");
             if (!container) return;
+
+            // Preserve current horizontal scroll positions before rebuilding DOM
+            captureMatrixScrollPositions();
 
             const tgl = document.getElementById("manualScoreToggle");
             const inpA = document.getElementById("manualPtsAInput");
@@ -344,7 +377,7 @@
                                 <span style="color:#7e22ce;">🟣 IZNIK: ${secTotalB}</span>
                             </div>
                         </div>
-                        <div class="matrix-scroll-wrapper">
+                        <div class="matrix-scroll-wrapper" data-sec="${secKey}">
                             <table class="score-matrix-table">
                                 <thead>
                                     <tr>${catBannersHtml}</tr>
@@ -379,6 +412,10 @@
                                 renderGroupedBoxTable("OFF-STAGE EVENTS (ഓഫ്-സ്റ്റേജ് മത്സരങ്ങൾ)", "offStage", offStageGroups);
 
             container.innerHTML = htmlContent || `<div style="text-align:center; padding:20px; background:var(--card-bg); border-radius:8px; border:1px solid var(--border-color); color:var(--text-muted);">മത്സരങ്ങളൊന്നും ചേർത്തിട്ടില്ല.</div>`;
+
+            // Restore scroll positions immediately and after layout paint
+            restoreMatrixScrollPositions();
+            requestAnimationFrame(restoreMatrixScrollPositions);
         }
     </script>
 </body>
