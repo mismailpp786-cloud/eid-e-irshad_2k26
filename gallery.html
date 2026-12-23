@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ml" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Gallery — EID-E IRSHAD 2K26</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .gallery-header-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+        .gallery-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .day-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .day-tab-btn {
+            border: 1.5px solid var(--border-color);
+            background: transparent;
+            color: var(--text-color);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-family: 'Montserrat', 'Anek Malayalam', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .day-tab-btn.active {
+            background: #881337;
+            color: #fde047;
+            border-color: #facc15;
+        }
+        .gallery-controls-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            align-items: center;
+        }
+        @media (max-width: 640px) {
+            .gallery-controls-row { grid-template-columns: 1fr; }
+        }
+        .search-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .search-input-wrap input {
+            width: 100%;
+            padding: 9px 36px 9px 14px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+        .clear-search-btn {
+            position: absolute;
+            right: 8px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 2px 6px;
+        }
+        .type-filter-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .type-pill {
+            border: 1px solid var(--border-color);
+            background: rgba(148, 163, 184, 0.14);
+            color: var(--text-color);
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .type-pill.active {
+            background: #064e3b;
+            color: #fde047;
+            border-color: #064e3b;
+        }
+        .people-quick-bar {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+        }
+        .person-chip {
+            border: 1px solid rgba(136, 19, 55, 0.35);
+            background: rgba(136, 19, 55, 0.08);
+            color: var(--text-color);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .person-chip.active {
+            background: #881337;
+            color: #fde047;
+        }
+        .gallery-section-title {
+            font-family: 'Montserrat', 'Anek Malayalam', sans-serif;
+            font-size: 0.96rem;
+            font-weight: 900;
+            margin: 16px 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .photo-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        .photo-thumb-wrap {
+            aspect-ratio: 4 / 3;
+            background: #0f172a;
+            overflow: hidden;
+            position: relative;
+        }
+        .photo-thumb-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .photo-meta {
+            padding: 9px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .photo-badges {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            font-size: 0.65rem;
+            font-weight: 800;
+        }
+        .badge-day {
+            background: #fef3c7;
+            color: #78350f;
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+        .badge-stage {
+            background: #dcfce7;
+            color: #14532d;
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+        .photo-names {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-color);
+            line-height: 1.35;
+        }
+        .admin-upload-box {
+            display: none;
+            background: var(--card-bg);
+            border: 2px dashed #881337;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+        body.admin-mode .admin-upload-box { display: block; }
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .lightbox-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+        .lightbox-backdrop.open { display: flex; }
+        .lightbox-card {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1.5px solid var(--border-color);
+        }
+        .lightbox-card img {
+            width: 100%;
+            max-height: 72vh;
+            object-fit: contain;
+            background: #020617;
+            display: block;
+        }
+        .lightbox-footer {
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="adminBar" class="admin-bar">
+        <span>⚙️ Admin Mode Active</span>
+        <div class="admin-actions">
+            <button class="btn-backup" onclick="exportGalleryJSON()">📥 Export JSON</button>
+            <button class="btn-logout" onclick="logoutAdmin()">🚪 Logout</button>
+        </div>
+    </div>
+
+    <div class="top-nav-bar">
+        <button class="back-home-btn" onclick="location.href='index.html'">⬅️ Back</button>
+        <span class="nav-page-title">🖼️ CAMPUS FIESTA GALLERY</span>
+        <div style="display:flex; gap:8px;">
+            <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">🌙 Dark</button>
+            <button class="admin-top-btn" onclick="openAdminLoginModal()" id="adminLoginBtn">🔐 Admin</button>
+        </div>
+    </div>
+
+    <div class="container" style="max-width: 1240px; margin: 14px auto;">
+        <div class="admin-upload-box">
+            <strong style="color:#881337;">➕ Admin: Add Gallery Photo (Day 1/2/3 • Stage / Name)</strong>
+            <div class="admin-form-grid">
+                <select id="newPhotoDay" class="form-control">
+                    <option value="day1">Day 1 (Dec 18)</option>
+                    <option value="day2">Day 2 (Dec 19)</option>
+                    <option value="day3">Day 3 (Dec 20)</option>
+                </select>
+                <select id="newPhotoType" class="form-control">
+                    <option value="person">Person / Participant</option>
+                    <option value="stage">Stage Photo</option>
+                </select>
+                <input type="text" id="newPhotoPeople" class="form-control" placeholder="പേരുകൾ (comma separated)">
+                <input type="url" id="newPhotoUrl" class="form-control" placeholder="Photo URL (https://...)">
+                <button type="button" class="btn-submit" style="margin:0; background:#881337; color:#fde047;" onclick="addGalleryPhoto()">Save Photo</button>
+            </div>
+        </div>
+
+        <div class="gallery-header-card">
+            <div class="gallery-top-row">
+                <div class="day-tabs" id="dayTabs">
+                    <button type="button" class="day-tab-btn active" data-day="all">All Days</button>
+                    <button type="button" class="day-tab-btn" data-day="day1">Day 1</button>
+                    <button type="button" class="day-tab-btn" data-day="day2">Day 2</button>
+                    <button type="button" class="day-tab-btn" data-day="day3">Day 3</button>
+                </div>
+                <span id="galleryCountText" style="font-size:0.78rem; font-weight:800; color:var(--text-muted);">0 photos</span>
+            </div>
+
+            <div class="gallery-controls-row">
+                <div class="search-input-wrap">
+                    <input type="search" id="nameSearchInput" placeholder="പേര് തിരയുക (ഉദാ: Safwan, Ismail, Adil)...">
+                    <button type="button" class="clear-search-btn" id="clearSearchBtn" title="Clear">✕</button>
+                </div>
+                <div class="type-filter-group">
+                    <button type="button" class="type-pill active" data-type="all">All</button>
+                    <button type="button" class="type-pill" data-type="stage">🎭 Stage Photos</button>
+                    <button type="button" class="type-pill" data-type="person">👤 People</button>
+                </div>
+            </div>
+
+            <div class="people-quick-bar" id="peopleQuickBar"></div>
+        </div>
+
+        <div id="stageSectionBlock">
+            <div class="gallery-section-title">
+                <span>🎭 Stage Photos (സ്റ്റേജ് ഫോട്ടോകൾ)</span>
+                <span id="stageCountBadge" style="font-size:0.74rem; color:var(--text-muted);"></span>
+            </div>
+            <div class="gallery-grid" id="stageGrid"></div>
+        </div>
+
+        <div id="peopleSectionBlock">
+            <div class="gallery-section-title">
+                <span>📸 Participants & Moments (പേര് തിരിച്ചുള്ള ഫോട്ടോകൾ)</span>
+                <span id="peopleCountBadge" style="font-size:0.74rem; color:var(--text-muted);"></span>
+            </div>
+            <div class="gallery-grid" id="peopleGrid"></div>
+        </div>
+    </div>
+
+    <div class="lightbox-backdrop" id="lightboxBackdrop" onclick="closeLightbox(event)">
+        <div class="lightbox-card" onclick="event.stopPropagation()">
+            <img id="lightboxImg" src="" alt="Gallery preview">
+            <div class="lightbox-footer">
+                <div>
+                    <div id="lightboxMeta" style="font-size:0.76rem; font-weight:800; color:#881337;"></div>
+                    <div id="lightboxNames" style="font-size:0.88rem; font-weight:700;"></div>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <a id="lightboxDownloadLink" href="#" target="_blank" rel="noopener" class="theme-toggle-btn" style="text-decoration:none;">🔗 Original</a>
+                    <button type="button" class="admin-top-btn" onclick="closeLightbox()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAdminLoginModal()">&times;</span>
+            <h3 style="margin: 0 0 12px; font-weight: 900; color: var(--accent-gold);">🔐 Admin Login</h3>
+            <div class="form-group">
+                <label>Admin Email:</label><input type="email" id="adminEmailInput" class="form-control" placeholder="admin@irshad.com" style="margin-bottom:10px;">
+                <label>Password:</label><input type="password" id="adminPassInput" class="form-control" placeholder="പാസ്‌വേഡ് നൽകുക">
+            </div>
+            <button class="btn-submit" onclick="submitAdminLogin()">Login</button>
+        </div>
+    </div>
+
+    <footer>&copy; 2026 EID-E IRSHAD &bull; IRSHADUNNASIHEEN SAHITHYA SAMAJAM &bull; Rahmaniyya Arabic College</footer>
+
+    <script src="app.js"></script>
+    <script>
+        const GALLERY_STORAGE_KEY = "eid_irshad_gallery_items_v1";
+
+        const SAMPLE_GALLERY_ITEMS = [
+            {
+                id: "s1",
+                day: "day1",
+                type: "stage",
+                people: [],
+                url: "watermarked_img_10443739396175683299.png",
+                verified: true
+            }
+        ];
+
+        let galleryState = {
+            items: [],
+            day: "all",
+            type: "all",
+            query: "",
+            selectedPerson: ""
+        };
+
+        function loadLocalGallery() {
+            try {
+                const raw = localStorage.getItem(GALLERY_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length) return parsed;
+                }
+            } catch (_) {}
+            return [...SAMPLE_GALLERY_ITEMS];
+        }
+
+        function saveLocalGallery(items) {
+            try { localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(items)); } catch (_) {}
+        }
+
+        async function loadGalleryFromFirestoreIfAvailable() {
+            galleryState.items = loadLocalGallery();
+            try {
+                if (typeof db !== "undefined" && db) {
+                    const snap = await db.collection("fiesta2k26").doc("galleryData").get();
+                    if (snap.exists && Array.isArray(snap.data().items) && snap.data().items.length) {
+                        galleryState.items = snap.data().items;
+                        saveLocalGallery(galleryState.items);
+                    }
+                }
+            } catch (_) {}
+            renderGallery();
+        }
+
+        async function addGalleryPhoto() {
+            const day = document.getElementById("newPhotoDay")?.value || "day1";
+            const type = document.getElementById("newPhotoType")?.value || "person";
+            const url = (document.getElementById("newPhotoUrl")?.value || "").trim();
+            const rawPeople = (document.getElementById("newPhotoPeople")?.value || "").trim();
+
+            if (!url) {
+                alert("ഫോട്ടോയുടെ URL നൽകുക.");
+                return;
+            }
+
+            const people = type === "stage"
+                ? []
+                : rawPeople.split(",").map(s => s.trim()).filter(Boolean);
+
+            const item = {
+                id: "g_" + Date.now(),
+                day,
+                type,
+                people,
+                url,
+                verified: true
+            };
+
+            galleryState.items.unshift(item);
+            saveLocalGallery(galleryState.items);
+
+            try {
+                if (typeof db !== "undefined" && db) {
+                    await db.collection("fiesta2k26").doc("galleryData").set(
+                        { items: galleryState.items, updatedAt: new Date().toISOString() },
+                        { merge: true }
+                    );
+                }
+            } catch (_) {}
+
+            document.getElementById("newPhotoUrl").value = "";
+            document.getElementById("newPhotoPeople").value = "";
+            renderGallery();
+        }
+
+        function exportGalleryJSON() {
+            const blob = new Blob([JSON.stringify(galleryState.items, null, 2)], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "eid-irshad-gallery-backup.json";
+            a.click();
+        }
+
+        function getUniquePeople(items) {
+            const map = new Map();
+            items.forEach(item => {
+                (item.people || []).forEach(name => {
+                    const clean = String(name).trim();
+                    if (!clean) return;
+                    const key = clean.toLowerCase();
+                    if (!map.has(key)) map.set(key, clean);
+                });
+            });
+            return Array.from(map.values()).sort((a, b) => a.localeCompare(b));
+        }
+
+        function renderPeopleChips() {
+            const bar = document.getElementById("peopleQuickBar");
+            if (!bar) return;
+            const people = getUniquePeople(galleryState.items);
+            if (!people.length) {
+                bar.innerHTML = `<span style="font-size:0.72rem; color:var(--text-muted);">പേരുകൾ ചേർക്കുമ്പോൾ ഇവിടെ ക്വിക്ക് ഫിൽട്ടർ വരും.</span>`;
+                return;
+            }
+            bar.innerHTML = people.map(name => {
+                const active = galleryState.selectedPerson.toLowerCase() === name.toLowerCase() ? "active" : "";
+                const safe = name.replace(/'/g, "\\'");
+                return `<button type="button" class="person-chip ${active}" onclick="togglePersonFilter('${safe}')">${name}</button>`;
+            }).join("");
+        }
+
+        function togglePersonFilter(name) {
+            if (galleryState.selectedPerson.toLowerCase() === name.toLowerCase()) {
+                galleryState.selectedPerson = "";
+            } else {
+                galleryState.selectedPerson = name;
+            }
+            renderGallery();
+        }
+
+        function buildPhotoCard(item) {
+            const dayLabel = item.day === "day1" ? "Day 1" : (item.day === "day2" ? "Day 2" : "Day 3");
+            const typeBadge = item.type === "stage"
+                ? `<span class="badge-stage">🎭 Stage</span>`
+                : `<span class="badge-day">👤 Person</span>`;
+            const namesText = item.type === "stage"
+                ? "സ്റ്റേജ് / പൊതു ഫോട്ടോ"
+                : ((item.people && item.people.length) ? item.people.join(", ") : "പേര് ചേർത്തിട്ടില്ല");
+
+            const card = document.createElement("div");
+            card.className = "photo-card";
+            card.innerHTML = `
+                <div class="photo-thumb-wrap">
+                    <img src="${item.url}" alt="${namesText}" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\\'color:#fff;font-size:0.72rem;padding:16px;text-align:center;\\'>Image load failed</div>';">
+                </div>
+                <div class="photo-meta">
+                    <div class="photo-badges">
+                        <span class="badge-day">${dayLabel}</span>
+                        ${typeBadge}
+                    </div>
+                    <div class="photo-names">${namesText}</div>
+                </div>
+            `;
+            card.addEventListener("click", () => openLightbox(item, dayLabel, namesText));
+            return card;
+        }
+
+        function renderGallery() {
+            renderPeopleChips();
+
+            const q = galleryState.query.trim().toLowerCase();
+            const selectedPerson = galleryState.selectedPerson.trim().toLowerCase();
+
+            const filtered = galleryState.items.filter(item => {
+                if (item.verified === false) return false;
+                if (galleryState.day !== "all" && item.day !== galleryState.day) return false;
+                if (galleryState.type !== "all" && item.type !== galleryState.type) return false;
+
+                const people = (item.people || []).map(p => String(p).toLowerCase());
+                if (selectedPerson && !people.includes(selectedPerson)) return false;
+
+                if (q) {
+                    const matchPerson = people.some(p => p.includes(q));
+                    const matchStage = item.type === "stage" && ("stage".includes(q) || "സ്റ്റേജ്".includes(q));
+                    const matchDay = String(item.day || "").toLowerCase().includes(q);
+                    if (!matchPerson && !matchStage && !matchDay) return false;
+                }
+                return true;
+            });
+
+            const stageItems = filtered.filter(i => i.type === "stage");
+            const personItems = filtered.filter(i => i.type !== "stage");
+
+            const stageGrid = document.getElementById("stageGrid");
+            const peopleGrid = document.getElementById("peopleGrid");
+            const stageBlock = document.getElementById("stageSectionBlock");
+            const peopleBlock = document.getElementById("peopleSectionBlock");
+
+            stageGrid.innerHTML = "";
+            peopleGrid.innerHTML = "";
+
+            stageItems.forEach(item => stageGrid.appendChild(buildPhotoCard(item)));
+            personItems.forEach(item => peopleGrid.appendChild(buildPhotoCard(item)));
+
+            stageBlock.style.display = galleryState.type === "person" ? "none" : "block";
+            peopleBlock.style.display = galleryState.type === "stage" ? "none" : "block";
+
+            if (!stageItems.length && stageBlock.style.display !== "none") {
+                stageGrid.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted); padding:8px;">ഈ ഫിൽട്ടറിൽ സ്റ്റേജ് ഫോട്ടോകളൊന്നുമില്ല.</div>`;
+            }
+            if (!peopleItems.length && peopleBlock.style.display !== "none") {
+                peopleGrid.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted); padding:8px;">ഈ പേരിലോ ദിവസത്തിലോ ഫോട്ടോകളൊന്നുമില്ല.</div>`;
+            }
+
+            document.getElementById("stageCountBadge").textContent = `${stageItems.length}`;
+            document.getElementById("peopleCountBadge").textContent = `${personItems.length}`;
+            document.getElementById("galleryCountText").textContent = `${filtered.length} photos shown`;
+        }
+
+        function openLightbox(item, dayLabel, namesText) {
+            document.getElementById("lightboxImg").src = item.url;
+            document.getElementById("lightboxMeta").textContent = `${dayLabel} • ${item.type === "stage" ? "Stage Photo" : "Person"}`;
+            document.getElementById("lightboxNames").textContent = namesText;
+            document.getElementById("lightboxDownloadLink").href = item.url;
+            document.getElementById("lightboxBackdrop").classList.add("open");
+        }
+
+        function closeLightbox(event) {
+            if (event && event.target !== document.getElementById("lightboxBackdrop")) return;
+            document.getElementById("lightboxBackdrop").classList.remove("open");
+        }
+
+        document.querySelectorAll(".day-tab-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".day-tab-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                galleryState.day = btn.dataset.day;
+                renderGallery();
+            });
+        });
+
+        document.querySelectorAll(".type-pill").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".type-pill").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                galleryState.type = btn.dataset.type;
+                renderGallery();
+            });
+        });
+
+        const searchInput = document.getElementById("nameSearchInput");
+        searchInput?.addEventListener("input", () => {
+            galleryState.query = searchInput.value;
+            renderGallery();
+        });
+
+        document.getElementById("clearSearchBtn")?.addEventListener("click", () => {
+            searchInput.value = "";
+            galleryState.query = "";
+            galleryState.selectedPerson = "";
+            renderGallery();
+        });
+
+        loadGalleryFromFirestoreIfAvailable();
+    </script>
+</body>
+</html>
