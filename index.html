@@ -66,10 +66,11 @@
         .sky-cloud-puff { position: absolute; animation: cloudDriftSlow 20s ease-in-out infinite; opacity: 0.88; }
         .nav-card.upcoming-highlight { border-color: #dc2626; }
 
-        .music-toggle-btn.playing {
-            background: #16a34a;
-            color: #ffffff;
-            border-color: #15803d;
+        .gallery-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
         }
 
         .hero-roam-bird {
@@ -121,8 +122,6 @@
     </style>
 </head>
 <body>
-
-    <audio id="bgMusicPlayer" src="campus-anthem.mp3" loop preload="metadata"></audio>
 
     <div id="adminBar" class="admin-bar">
         <span>⚙️ Admin Mode Active</span>
@@ -184,7 +183,7 @@
             <span class="brand-pill">EID-E IRSHAD 2K26</span>
             <div class="top-controls">
                 <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">🌙 Dark</button>
-                <button class="theme-toggle-btn music-toggle-btn" type="button" id="musicToggleBtn" aria-pressed="false">🎵 Music</button>
+                <button class="theme-toggle-btn gallery-nav-btn" type="button" id="galleryNavBtn" onclick="location.href='gallery.html'">🖼️ ഗാലറി</button>
                 <button class="admin-top-btn" onclick="openAdminLoginModal()" id="adminLoginBtn">🔐 Admin</button>
             </div>
         </div>
@@ -501,57 +500,6 @@
                     setTimeout(() => b.remove(), 880);
                 }
             }, { passive: true });
-        })();
-
-        (function initCampusMusic() {
-            const MUSIC_PREF_KEY = "eid_irshad_music_muted_v1";
-            const audio = document.getElementById("bgMusicPlayer");
-            const btn = document.getElementById("musicToggleBtn");
-            if (!audio) return;
-            audio.volume = 0.45;
-
-            function isMutedByUser() {
-                try { return localStorage.getItem(MUSIC_PREF_KEY) === "1"; } catch (_) { return false; }
-            }
-            function setMutedByUser(muted) {
-                try { localStorage.setItem(MUSIC_PREF_KEY, muted ? "1" : "0"); } catch (_) {}
-            }
-            function syncUI(isPlaying) {
-                if (!btn) return;
-                btn.textContent = isPlaying ? "🔊 Music" : "🎵 Music";
-                btn.classList.toggle("playing", isPlaying);
-                btn.setAttribute("aria-pressed", String(isPlaying));
-            }
-            async function tryPlay() {
-                if (isMutedByUser()) { syncUI(false); return; }
-                try { await audio.play(); syncUI(true); } catch (_) { syncUI(false); }
-            }
-
-            tryPlay();
-            window.addEventListener("DOMContentLoaded", tryPlay);
-
-            function unlockOnce() {
-                if (!isMutedByUser() && audio.paused) tryPlay();
-                document.removeEventListener("click", unlockOnce);
-                document.removeEventListener("touchstart", unlockOnce);
-            }
-            document.addEventListener("click", unlockOnce, { once: true });
-            document.addEventListener("touchstart", unlockOnce, { once: true });
-
-            btn?.addEventListener("click", async (e) => {
-                e.stopPropagation();
-                if (audio.paused) {
-                    setMutedByUser(false);
-                    try { await audio.play(); syncUI(true); } catch (_) { syncUI(false); }
-                } else {
-                    setMutedByUser(true);
-                    audio.pause();
-                    syncUI(false);
-                }
-            });
-
-            audio.addEventListener("play", () => syncUI(true));
-            audio.addEventListener("pause", () => syncUI(false));
         })();
     </script>
 </body>
