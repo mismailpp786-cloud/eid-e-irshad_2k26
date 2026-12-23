@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Event Gallery — EID-E IRSHAD 2K26</title>
+    <title>Smart Face Gallery — EID-E IRSHAD 2K26</title>
     <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 
     <link rel="stylesheet" href="style.css">
     <style>
-        .gallery-header-card {
+        .panel-card {
             background: var(--card-bg);
             border: 1.5px solid var(--border-color);
             border-radius: 14px;
@@ -20,197 +21,102 @@
             margin-bottom: 14px;
             box-shadow: var(--shadow-sm);
         }
-        .gallery-top-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-        }
-        .day-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-        .day-tab-btn {
-            border: 1.5px solid var(--border-color);
-            background: transparent;
-            color: var(--text-color);
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-family: 'Montserrat', 'Anek Malayalam', sans-serif;
-            font-size: 0.76rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-        .day-tab-btn.active {
-            background: #881337;
-            color: #fde047;
-            border-color: #facc15;
-        }
-        .gallery-controls-row {
+        .admin-only-panel { display: none; }
+        body.admin-mode .admin-only-panel { display: block; }
+        .grid-2 {
             display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 10px;
-            align-items: center;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 12px;
         }
-        @media (max-width: 640px) {
-            .gallery-controls-row { grid-template-columns: 1fr; }
-        }
-        .search-input-wrap {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-        .search-input-wrap input {
-            width: 100%;
-            padding: 9px 36px 9px 14px;
-            border-radius: 10px;
-            border: 1.5px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--text-color);
-            font-size: 0.86rem;
-            font-weight: 600;
-        }
-        .clear-search-btn {
-            position: absolute;
-            right: 8px;
-            background: transparent;
-            border: none;
+        .mini-note {
+            font-size: 0.74rem;
             color: var(--text-muted);
-            font-size: 1rem;
-            cursor: pointer;
-            padding: 2px 6px;
+            margin-top: 6px;
         }
-        .type-filter-group {
+        .people-bar {
             display: flex;
-            gap: 6px;
             flex-wrap: wrap;
-        }
-        .type-pill {
-            border: 1px solid var(--border-color);
-            background: rgba(148, 163, 184, 0.14);
-            color: var(--text-color);
-            padding: 7px 12px;
-            border-radius: 8px;
-            font-size: 0.76rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-        .type-pill.active {
-            background: #064e3b;
-            color: #fde047;
-            border-color: #064e3b;
-        }
-        .people-quick-bar {
-            display: flex;
             gap: 6px;
-            flex-wrap: wrap;
             margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px solid var(--border-color);
         }
-        .person-chip {
+        .person-pill {
             border: 1px solid rgba(136, 19, 55, 0.35);
             background: rgba(136, 19, 55, 0.08);
             color: var(--text-color);
-            padding: 4px 10px;
+            padding: 5px 12px;
             border-radius: 999px;
-            font-size: 0.72rem;
-            font-weight: 700;
+            font-size: 0.76rem;
+            font-weight: 800;
             cursor: pointer;
         }
-        .person-chip.active {
+        .person-pill.active {
             background: #881337;
             color: #fde047;
         }
-        .gallery-section-title {
-            font-family: 'Montserrat', 'Anek Malayalam', sans-serif;
-            font-size: 0.96rem;
-            font-weight: 900;
-            margin: 16px 0 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .gallery-grid {
+        .review-grid, .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
             gap: 12px;
+            margin-top: 10px;
         }
         .photo-card {
             background: var(--card-bg);
             border: 1.5px solid var(--border-color);
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: var(--shadow-sm);
-            cursor: pointer;
             display: flex;
             flex-direction: column;
         }
-        .photo-thumb-wrap {
-            aspect-ratio: 4 / 3;
-            background: #0f172a;
-            overflow: hidden;
-            position: relative;
-        }
-        .photo-thumb-wrap img {
+        .photo-card img {
             width: 100%;
-            height: 100%;
+            aspect-ratio: 4 / 3;
             object-fit: cover;
+            background: #0f172a;
             display: block;
+            cursor: pointer;
         }
-        .photo-meta {
-            padding: 9px 10px;
+        .photo-body {
+            padding: 10px;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 7px;
         }
-        .photo-badges {
+        .candidate-row {
             display: flex;
-            gap: 5px;
             flex-wrap: wrap;
-            font-size: 0.65rem;
-            font-weight: 800;
+            gap: 5px;
         }
-        .badge-day {
+        .cand-btn {
+            border: 1px solid #881337;
+            background: #fff1f2;
+            color: #881337;
+            border-radius: 7px;
+            padding: 4px 8px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .cand-btn:hover {
+            background: #881337;
+            color: #fde047;
+        }
+        .tag-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .tag-chip {
             background: #fef3c7;
             color: #78350f;
+            font-size: 0.68rem;
+            font-weight: 800;
             padding: 2px 7px;
-            border-radius: 5px;
-        }
-        .badge-stage {
-            background: #dcfce7;
-            color: #14532d;
-            padding: 2px 7px;
-            border-radius: 5px;
-        }
-        .photo-names {
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: var(--text-color);
-            line-height: 1.35;
-        }
-        .admin-upload-box {
-            display: none;
-            background: var(--card-bg);
-            border: 2px dashed #881337;
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 14px;
-        }
-        body.admin-mode .admin-upload-box { display: block; }
-        .admin-form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-            gap: 8px;
-            margin-top: 8px;
+            border-radius: 999px;
         }
         .lightbox-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(2, 6, 23, 0.9);
+            background: rgba(2, 6, 23, 0.92);
             display: none;
             align-items: center;
             justify-content: center;
@@ -224,22 +130,13 @@
             background: var(--card-bg);
             border-radius: 14px;
             overflow: hidden;
-            border: 1.5px solid var(--border-color);
         }
         .lightbox-card img {
             width: 100%;
-            max-height: 72vh;
+            max-height: 75vh;
             object-fit: contain;
             background: #020617;
             display: block;
-        }
-        .lightbox-footer {
-            padding: 12px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
         }
     </style>
 </head>
@@ -248,14 +145,14 @@
     <div id="adminBar" class="admin-bar">
         <span>⚙️ Admin Mode Active</span>
         <div class="admin-actions">
-            <button class="btn-backup" onclick="exportGalleryJSON()">📥 Export JSON</button>
+            <button class="btn-backup" onclick="exportGalleryBackup()">📥 Backup JSON</button>
             <button class="btn-logout" onclick="logoutAdmin()">🚪 Logout</button>
         </div>
     </div>
 
     <div class="top-nav-bar">
         <button class="back-home-btn" onclick="location.href='index.html'">⬅️ Back</button>
-        <span class="nav-page-title">🖼️ CAMPUS FIESTA GALLERY</span>
+        <span class="nav-page-title">🖼️ SMART GALLERY</span>
         <div style="display:flex; gap:8px;">
             <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">🌙 Dark</button>
             <button class="admin-top-btn" onclick="openAdminLoginModal()" id="adminLoginBtn">🔐 Admin</button>
@@ -263,79 +160,68 @@
     </div>
 
     <div class="container" style="max-width: 1240px; margin: 14px auto;">
-        <div class="admin-upload-box">
-            <strong style="color:#881337;">➕ Admin: Add Gallery Photo (Day 1/2/3 • Stage / Name)</strong>
-            <div class="admin-form-grid">
-                <select id="newPhotoDay" class="form-control">
-                    <option value="day1">Day 1 (Dec 18)</option>
-                    <option value="day2">Day 2 (Dec 19)</option>
-                    <option value="day3">Day 3 (Dec 20)</option>
-                </select>
-                <select id="newPhotoType" class="form-control">
-                    <option value="person">Person / Participant</option>
-                    <option value="stage">Stage Photo</option>
-                </select>
-                <input type="text" id="newPhotoPeople" class="form-control" placeholder="പേരുകൾ (comma separated)">
-                <input type="url" id="newPhotoUrl" class="form-control" placeholder="Photo URL (https://...)">
-                <button type="button" class="btn-submit" style="margin:0; background:#881337; color:#fde047;" onclick="addGalleryPhoto()">Save Photo</button>
-            </div>
-        </div>
 
-        <div class="gallery-header-card">
-            <div class="gallery-top-row">
-                <div class="day-tabs" id="dayTabs">
-                    <button type="button" class="day-tab-btn active" data-day="all">All Days</button>
-                    <button type="button" class="day-tab-btn" data-day="day1">Day 1</button>
-                    <button type="button" class="day-tab-btn" data-day="day2">Day 2</button>
-                    <button type="button" class="day-tab-btn" data-day="day3">Day 3</button>
+        <!-- ADMIN TOOLS -->
+        <div class="admin-only-panel">
+            <div class="grid-2">
+                <div class="panel-card">
+                    <h3 style="margin:0 0 8px; color:#881337;">1️⃣ Model / Reference Faces (2–3 Photos per Person)</h3>
+                    <input type="text" id="modelPersonName" class="form-control" placeholder="പേര് (ഉദാ: Safwan)" style="margin-bottom:8px;">
+                    <input type="file" id="modelPersonFiles" class="form-control" accept="image/*" multiple style="margin-bottom:8px;">
+                    <button type="button" class="btn-submit" style="margin:0; background:#881337; color:#fde047;" onclick="enrollModelFaces()">Save Face Profile</button>
+                    <div id="modelStatusText" class="mini-note">Face models loading...</div>
+                    <div id="enrolledProfilesList" class="people-bar"></div>
                 </div>
-                <span id="galleryCountText" style="font-size:0.78rem; font-weight:800; color:var(--text-muted);">0 photos</span>
-            </div>
 
-            <div class="gallery-controls-row">
-                <div class="search-input-wrap">
-                    <input type="search" id="nameSearchInput" placeholder="പേര് തിരയുക (ഉദാ: Safwan, Ismail, Adil)...">
-                    <button type="button" class="clear-search-btn" id="clearSearchBtn" title="Clear">✕</button>
-                </div>
-                <div class="type-filter-group">
-                    <button type="button" class="type-pill active" data-type="all">All</button>
-                    <button type="button" class="type-pill" data-type="stage">🎭 Stage Photos</button>
-                    <button type="button" class="type-pill" data-type="person">👤 People</button>
+                <div class="panel-card">
+                    <h3 style="margin:0 0 8px; color:#064e3b;">2️⃣ Bulk Upload / Guest & Stage Photo</h3>
+                    <input type="file" id="bulkPhotoFiles" class="form-control" accept="image/*" multiple style="margin-bottom:8px;">
+                    <button type="button" class="btn-submit" style="margin:0 0 10px; background:#064e3b; color:#fde047;" onclick="processBulkUpload()">Scan & Queue Bulk Photos</button>
+
+                    <div style="border-top:1px solid var(--border-color); padding-top:8px;">
+                        <div style="font-size:0.78rem; font-weight:800; margin-bottom:6px;">Guest / Stage / General Photo (പേര് മാത്രം എഴുതി ചേർക്കുക)</div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <input type="text" id="guestLabelInput" class="form-control" placeholder="പേര് / Guest / Stage" style="flex:1; min-width:160px;">
+                            <input type="file" id="guestPhotoFile" class="form-control" accept="image/*" style="flex:1; min-width:160px;">
+                            <button type="button" class="theme-toggle-btn" onclick="addGuestOrStagePhoto()">Add</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="people-quick-bar" id="peopleQuickBar"></div>
+            <div class="panel-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <h3 style="margin:0; color:#881337;">✅ Review Queue — ഇത് സഫ്‌വാൻ ആണോ? (Top 3 Matches)</h3>
+                    <span id="reviewCountBadge" style="font-size:0.78rem; font-weight:800; color:var(--text-muted);">0 pending</span>
+                </div>
+                <div id="reviewQueueGrid" class="review-grid"></div>
+            </div>
         </div>
 
-        <div id="stageSectionBlock">
-            <div class="gallery-section-title">
-                <span>🎭 Stage Photos (സ്റ്റേജ് ഫോട്ടോകൾ)</span>
-                <span id="stageCountBadge" style="font-size:0.74rem; color:var(--text-muted);"></span>
+        <!-- PUBLIC SEARCH & FILTER -->
+        <div class="panel-card">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <input type="search" id="gallerySearchInput" class="form-control" placeholder="പേര് തിരയുക (ക്ലിക്ക് ചെയ്താൽ ആ വ്യക്തിയുടെ ഫോട്ടോകൾ മാത്രം കാണാം)..." style="flex:1; min-width:220px;">
+                <button type="button" class="person-pill" onclick="clearFilters()">Show All</button>
             </div>
-            <div class="gallery-grid" id="stageGrid"></div>
+            <div id="publicPeopleBar" class="people-bar"></div>
         </div>
 
-        <div id="peopleSectionBlock">
-            <div class="gallery-section-title">
-                <span>📸 Participants & Moments (പേര് തിരിച്ചുള്ള ഫോട്ടോകൾ)</span>
-                <span id="peopleCountBadge" style="font-size:0.74rem; color:var(--text-muted);"></span>
+        <div class="panel-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h3 id="galleryHeading" style="margin:0;">📸 All Approved Photos</h3>
+                <span id="approvedCountText" style="font-size:0.78rem; font-weight:800; color:var(--text-muted);">0 photos</span>
             </div>
-            <div class="gallery-grid" id="peopleGrid"></div>
+            <div id="approvedGalleryGrid" class="gallery-grid"></div>
         </div>
     </div>
 
-    <div class="lightbox-backdrop" id="lightboxBackdrop" onclick="closeLightbox(event)">
+    <div class="lightbox-backdrop" id="lightboxBackdrop" onclick="closeLightbox()">
         <div class="lightbox-card" onclick="event.stopPropagation()">
-            <img id="lightboxImg" src="" alt="Gallery preview">
-            <div class="lightbox-footer">
-                <div>
-                    <div id="lightboxMeta" style="font-size:0.76rem; font-weight:800; color:#881337;"></div>
-                    <div id="lightboxNames" style="font-size:0.88rem; font-weight:700;"></div>
-                </div>
-                <div style="display:flex; gap:8px;">
-                    <a id="lightboxDownloadLink" href="#" target="_blank" rel="noopener" class="theme-toggle-btn" style="text-decoration:none;">🔗 Original</a>
-                    <button type="button" class="admin-top-btn" onclick="closeLightbox()">Close</button>
-                </div>
+            <img id="lightboxImg" src="" alt="Preview">
+            <div style="padding:12px; display:flex; justify-content:space-between; align-items:center;">
+                <div id="lightboxCaption" style="font-weight:800; font-size:0.86rem;"></div>
+                <button type="button" class="admin-top-btn" onclick="closeLightbox()">Close</button>
             </div>
         </div>
     </div>
@@ -356,266 +242,338 @@
 
     <script src="app.js"></script>
     <script>
-        const GALLERY_STORAGE_KEY = "eid_irshad_gallery_items_v1";
+        const MODEL_URL = "https://justadudewhohacks.github.io/face-api.js/models";
+        const STORE_PROFILES_KEY = "eid_irshad_face_profiles_v1";
+        const STORE_QUEUE_KEY = "eid_irshad_review_queue_v1";
+        const STORE_APPROVED_KEY = "eid_irshad_approved_photos_v1";
 
-        const SAMPLE_GALLERY_ITEMS = [
-            {
-                id: "s1",
-                day: "day1",
-                type: "stage",
-                people: [],
-                url: "watermarked_img_10443739396175683299.png",
-                verified: true
-            }
-        ];
+        let modelsReady = false;
+        let faceProfiles = loadJSON(STORE_PROFILES_KEY, []);   // [{ name, descriptors: [[...]] }]
+        let reviewQueue = loadJSON(STORE_QUEUE_KEY, []);       // [{ id, dataUrl, candidates: [{name, score}], tags: [] }]
+        let approvedPhotos = loadJSON(STORE_APPROVED_KEY, []); // [{ id, dataUrl, tags: [] }]
+        let selectedPersonFilter = "";
+        let searchQuery = "";
 
-        let galleryState = {
-            items: [],
-            day: "all",
-            type: "all",
-            query: "",
-            selectedPerson: ""
-        };
-
-        function loadLocalGallery() {
+        function loadJSON(key, fallback) {
             try {
-                const raw = localStorage.getItem(GALLERY_STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length) return parsed;
-                }
+                const v = JSON.parse(localStorage.getItem(key) || "null");
+                return Array.isArray(v) ? v : fallback;
+            } catch (_) { return fallback; }
+        }
+        function saveState() {
+            try {
+                localStorage.setItem(STORE_PROFILES_KEY, JSON.stringify(faceProfiles));
+                localStorage.setItem(STORE_QUEUE_KEY, JSON.stringify(reviewQueue));
+                localStorage.setItem(STORE_APPROVED_KEY, JSON.stringify(approvedPhotos));
             } catch (_) {}
-            return [...SAMPLE_GALLERY_ITEMS];
         }
 
-        function saveLocalGallery(items) {
-            try { localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(items)); } catch (_) {}
-        }
-
-        async function loadGalleryFromFirestoreIfAvailable() {
-            galleryState.items = loadLocalGallery();
+        async function initFaceModels() {
+            const el = document.getElementById("modelStatusText");
             try {
-                if (typeof db !== "undefined" && db) {
-                    const snap = await db.collection("fiesta2k26").doc("galleryData").get();
-                    if (snap.exists && Array.isArray(snap.data().items) && snap.data().items.length) {
-                        galleryState.items = snap.data().items;
-                        saveLocalGallery(galleryState.items);
+                if (!window.faceapi) throw new Error("face-api missing");
+                await Promise.all([
+                    faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL_URL),
+                    faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+                    faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
+                ]);
+                modelsReady = true;
+                if (el) el.textContent = "✅ Face recognition ready (browser).";
+            } catch (_) {
+                modelsReady = false;
+                if (el) el.textContent = "⚠️ Face model offline — manual tagging still works.";
+            }
+        }
+
+        function readImageAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function dataUrlToImg(dataUrl) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = reject;
+                img.src = dataUrl;
+            });
+        }
+
+        async function extractDescriptors(dataUrl) {
+            if (!modelsReady || !window.faceapi) return [];
+            const img = await dataUrlToImg(dataUrl);
+            const detections = await faceapi
+                .detectAllFaces(img)
+                .withFaceLandmarks()
+                .withFaceDescriptors();
+            return detections.map(d => Array.from(d.descriptor));
+        }
+
+        function euclideanDist(a, b) {
+            let sum = 0;
+            for (let i = 0; i < a.length; i++) {
+                const diff = a[i] - b[i];
+                sum += diff * diff;
+            }
+            return Math.sqrt(sum);
+        }
+
+        function getTop3Candidates(descriptors) {
+            if (!faceProfiles.length || !descriptors.length) return [];
+            const scored = faceProfiles.map(profile => {
+                let bestDist = 999;
+                for (const refDesc of (profile.descriptors || [])) {
+                    for (const detDesc of descriptors) {
+                        const d = euclideanDist(refDesc, detDesc);
+                        if (d < bestDist) bestDist = d;
                     }
                 }
-            } catch (_) {}
-            renderGallery();
+                const pct = Math.max(0, Math.min(99, Math.round((1 - bestDist / 1.15) * 100)));
+                return { name: profile.name, pct };
+            });
+            return scored.sort((a, b) => b.pct - a.pct).slice(0, 3);
         }
 
-        async function addGalleryPhoto() {
-            const day = document.getElementById("newPhotoDay")?.value || "day1";
-            const type = document.getElementById("newPhotoType")?.value || "person";
-            const url = (document.getElementById("newPhotoUrl")?.value || "").trim();
-            const rawPeople = (document.getElementById("newPhotoPeople")?.value || "").trim();
-
-            if (!url) {
-                alert("ഫോട്ടോയുടെ URL നൽകുക.");
+        async function enrollModelFaces() {
+            const name = (document.getElementById("modelPersonName")?.value || "").trim();
+            const files = Array.from(document.getElementById("modelPersonFiles")?.files || []);
+            if (!name || !files.length) {
+                alert("പേരും 2–3 റെഫറൻസ് ഫോട്ടോകളും തിരഞ്ഞെടുക്കുക.");
                 return;
             }
 
-            const people = type === "stage"
-                ? []
-                : rawPeople.split(",").map(s => s.trim()).filter(Boolean);
+            let profile = faceProfiles.find(p => p.name.toLowerCase() === name.toLowerCase());
+            if (!profile) {
+                profile = { name, descriptors: [] };
+                faceProfiles.push(profile);
+            }
 
-            const item = {
-                id: "g_" + Date.now(),
-                day,
-                type,
-                people,
-                url,
-                verified: true
-            };
-
-            galleryState.items.unshift(item);
-            saveLocalGallery(galleryState.items);
-
-            try {
-                if (typeof db !== "undefined" && db) {
-                    await db.collection("fiesta2k26").doc("galleryData").set(
-                        { items: galleryState.items, updatedAt: new Date().toISOString() },
-                        { merge: true }
-                    );
+            let addedCount = 0;
+            for (const f of files) {
+                const dataUrl = await readImageAsDataUrl(f);
+                const descs = await extractDescriptors(dataUrl);
+                if (descs.length) {
+                    profile.descriptors.push(descs[0]);
+                    addedCount++;
                 }
-            } catch (_) {}
+            }
 
-            document.getElementById("newPhotoUrl").value = "";
-            document.getElementById("newPhotoPeople").value = "";
-            renderGallery();
+            saveState();
+            renderAll();
+            alert(`${name}: ${addedCount} face sample(s) saved.`);
         }
 
-        function exportGalleryJSON() {
-            const blob = new Blob([JSON.stringify(galleryState.items, null, 2)], { type: "application/json" });
+        async function processBulkUpload() {
+            const files = Array.from(document.getElementById("bulkPhotoFiles")?.files || []);
+            if (!files.length) {
+                alert("ബൾക്ക് ഫോട്ടോകൾ തിരഞ്ഞെടുക്കുക.");
+                return;
+            }
+
+            for (const f of files) {
+                const dataUrl = await readImageAsDataUrl(f);
+                const descs = await extractDescriptors(dataUrl);
+                const candidates = getTop3Candidates(descs);
+                reviewQueue.unshift({
+                    id: "q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                    dataUrl,
+                    candidates,
+                    tags: []
+                });
+            }
+
+            saveState();
+            renderAll();
+        }
+
+        async function addGuestOrStagePhoto() {
+            const label = (document.getElementById("guestLabelInput")?.value || "").trim();
+            const file = document.getElementById("guestPhotoFile")?.files?.[0];
+            if (!file) {
+                alert("ഫോട്ടോ തിരഞ്ഞെടുക്കുക.");
+                return;
+            }
+            const dataUrl = await readImageAsDataUrl(file);
+            approvedPhotos.unshift({
+                id: "p_" + Date.now(),
+                dataUrl,
+                tags: label ? [label] : ["Guest / Stage"]
+            });
+            document.getElementById("guestLabelInput").value = "";
+            saveState();
+            renderAll();
+        }
+
+        function assignCandidateToQueueItem(queueId, personName) {
+            const item = reviewQueue.find(q => q.id === queueId);
+            if (!item) return;
+            if (!item.tags.includes(personName)) item.tags.push(personName);
+            saveState();
+            renderReviewQueue();
+        }
+
+        function approveQueueItem(queueId) {
+            const idx = reviewQueue.findIndex(q => q.id === queueId);
+            if (idx === -1) return;
+            const item = reviewQueue[idx];
+            const finalTags = item.tags.length ? item.tags : ["Untagged"];
+            approvedPhotos.unshift({
+                id: "p_" + Date.now() + "_" + idx,
+                dataUrl: item.dataUrl,
+                tags: finalTags
+            });
+            reviewQueue.splice(idx, 1);
+            saveState();
+            renderAll();
+        }
+
+        function discardQueueItem(queueId) {
+            reviewQueue = reviewQueue.filter(q => q.id !== queueId);
+            saveState();
+            renderReviewQueue();
+        }
+
+        function exportGalleryBackup() {
+            const payload = { faceProfiles, reviewQueue, approvedPhotos };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
             const a = document.createElement("a");
             a.href = URL.createObjectURL(blob);
             a.download = "eid-irshad-gallery-backup.json";
             a.click();
         }
 
-        function getUniquePeople(items) {
-            const map = new Map();
-            items.forEach(item => {
-                (item.people || []).forEach(name => {
-                    const clean = String(name).trim();
-                    if (!clean) return;
-                    const key = clean.toLowerCase();
-                    if (!map.has(key)) map.set(key, clean);
-                });
-            });
-            return Array.from(map.values()).sort((a, b) => a.localeCompare(b));
+        function getAllPeopleNames() {
+            const set = new Set(faceProfiles.map(p => p.name));
+            approvedPhotos.forEach(p => (p.tags || []).forEach(t => set.add(t)));
+            return Array.from(set).sort((a, b) => a.localeCompare(b));
         }
 
-        function renderPeopleChips() {
-            const bar = document.getElementById("peopleQuickBar");
-            if (!bar) return;
-            const people = getUniquePeople(galleryState.items);
-            if (!people.length) {
-                bar.innerHTML = `<span style="font-size:0.72rem; color:var(--text-muted);">പേരുകൾ ചേർക്കുമ്പോൾ ഇവിടെ ക്വിക്ക് ഫിൽട്ടർ വരും.</span>`;
-                return;
-            }
-            bar.innerHTML = people.map(name => {
-                const active = galleryState.selectedPerson.toLowerCase() === name.toLowerCase() ? "active" : "";
-                const safe = name.replace(/'/g, "\\'");
-                return `<button type="button" class="person-chip ${active}" onclick="togglePersonFilter('${safe}')">${name}</button>`;
+        function renderProfiles() {
+            const el = document.getElementById("enrolledProfilesList");
+            if (!el) return;
+            el.innerHTML = faceProfiles.map(p =>
+                `<span class="tag-chip">${p.name} (${(p.descriptors || []).length})</span>`
+            ).join("");
+        }
+
+        function renderReviewQueue() {
+            const grid = document.getElementById("reviewQueueGrid");
+            const badge = document.getElementById("reviewCountBadge");
+            if (!grid) return;
+            if (badge) badge.textContent = `${reviewQueue.length} pending`;
+
+            grid.innerHTML = reviewQueue.map(item => {
+                const candHtml = (item.candidates || []).map(c =>
+                    `<button type="button" class="cand-btn" onclick="assignCandidateToQueueItem('${item.id}', '${c.name.replace(/'/g, "\\'")}')">✓ ${c.name} (${c.pct}%)</button>`
+                ).join("");
+                const tagHtml = (item.tags || []).map(t => `<span class="tag-chip">${t}</span>`).join("");
+
+                return `
+                    <div class="photo-card">
+                        <img src="${item.dataUrl}" onclick="openLightbox('${item.dataUrl}', 'Review Queue')">
+                        <div class="photo-body">
+                            <div style="font-size:0.74rem; font-weight:800;">ഇത് ആരാണ്? (Top 3)</div>
+                            <div class="candidate-row">${candHtml || `<span class="mini-note">No match — add below</span>`}</div>
+                            <div class="tag-chips">${tagHtml}</div>
+                            <div style="display:flex; gap:6px;">
+                                <button type="button" class="cand-btn" style="background:#059669; color:#fff; border-color:#059669; flex:1;" onclick="approveQueueItem('${item.id}')">Approve</button>
+                                <button type="button" class="cand-btn" style="background:#dc2626; color:#fff; border-color:#dc2626;" onclick="discardQueueItem('${item.id}')">✕</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
             }).join("");
         }
 
-        function togglePersonFilter(name) {
-            if (galleryState.selectedPerson.toLowerCase() === name.toLowerCase()) {
-                galleryState.selectedPerson = "";
-            } else {
-                galleryState.selectedPerson = name;
-            }
-            renderGallery();
+        function renderPublicPeopleBar() {
+            const bar = document.getElementById("publicPeopleBar");
+            if (!bar) return;
+            const names = getAllPeopleNames();
+            bar.innerHTML = names.map(name => {
+                const active = selectedPersonFilter.toLowerCase() === name.toLowerCase() ? "active" : "";
+                return `<button type="button" class="person-pill ${active}" onclick="togglePerson('${name.replace(/'/g, "\\'")}')">${name}</button>`;
+            }).join("");
         }
 
-        function buildPhotoCard(item) {
-            const dayLabel = item.day === "day1" ? "Day 1" : (item.day === "day2" ? "Day 2" : "Day 3");
-            const typeBadge = item.type === "stage"
-                ? `<span class="badge-stage">🎭 Stage</span>`
-                : `<span class="badge-day">👤 Person</span>`;
-            const namesText = item.type === "stage"
-                ? "സ്റ്റേജ് / പൊതു ഫോട്ടോ"
-                : ((item.people && item.people.length) ? item.people.join(", ") : "പേര് ചേർത്തിട്ടില്ല");
-
-            const card = document.createElement("div");
-            card.className = "photo-card";
-            card.innerHTML = `
-                <div class="photo-thumb-wrap">
-                    <img src="${item.url}" alt="${namesText}" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\\'color:#fff;font-size:0.72rem;padding:16px;text-align:center;\\'>Image load failed</div>';">
-                </div>
-                <div class="photo-meta">
-                    <div class="photo-badges">
-                        <span class="badge-day">${dayLabel}</span>
-                        ${typeBadge}
-                    </div>
-                    <div class="photo-names">${namesText}</div>
-                </div>
-            `;
-            card.addEventListener("click", () => openLightbox(item, dayLabel, namesText));
-            return card;
+        function togglePerson(name) {
+            selectedPersonFilter = selectedPersonFilter.toLowerCase() === name.toLowerCase() ? "" : name;
+            renderApprovedGallery();
+            renderPublicPeopleBar();
         }
 
-        function renderGallery() {
-            renderPeopleChips();
+        function clearFilters() {
+            selectedPersonFilter = "";
+            searchQuery = "";
+            const inp = document.getElementById("gallerySearchInput");
+            if (inp) inp.value = "";
+            renderApprovedGallery();
+            renderPublicPeopleBar();
+        }
 
-            const q = galleryState.query.trim().toLowerCase();
-            const selectedPerson = galleryState.selectedPerson.trim().toLowerCase();
+        function renderApprovedGallery() {
+            const grid = document.getElementById("approvedGalleryGrid");
+            const heading = document.getElementById("galleryHeading");
+            const countEl = document.getElementById("approvedCountText");
+            if (!grid) return;
 
-            const filtered = galleryState.items.filter(item => {
-                if (item.verified === false) return false;
-                if (galleryState.day !== "all" && item.day !== galleryState.day) return false;
-                if (galleryState.type !== "all" && item.type !== galleryState.type) return false;
+            const q = searchQuery.trim().toLowerCase();
+            const sel = selectedPersonFilter.trim().toLowerCase();
 
-                const people = (item.people || []).map(p => String(p).toLowerCase());
-                if (selectedPerson && !people.includes(selectedPerson)) return false;
-
-                if (q) {
-                    const matchPerson = people.some(p => p.includes(q));
-                    const matchStage = item.type === "stage" && ("stage".includes(q) || "സ്റ്റേജ്".includes(q));
-                    const matchDay = String(item.day || "").toLowerCase().includes(q);
-                    if (!matchPerson && !matchStage && !matchDay) return false;
-                }
+            const list = approvedPhotos.filter(p => {
+                const tags = (p.tags || []).map(t => t.toLowerCase());
+                if (sel && !tags.includes(sel)) return false;
+                if (q && !tags.some(t => t.includes(q))) return false;
                 return true;
             });
 
-            const stageItems = filtered.filter(i => i.type === "stage");
-            const personItems = filtered.filter(i => i.type !== "stage");
-
-            const stageGrid = document.getElementById("stageGrid");
-            const peopleGrid = document.getElementById("peopleGrid");
-            const stageBlock = document.getElementById("stageSectionBlock");
-            const peopleBlock = document.getElementById("peopleSectionBlock");
-
-            stageGrid.innerHTML = "";
-            peopleGrid.innerHTML = "";
-
-            stageItems.forEach(item => stageGrid.appendChild(buildPhotoCard(item)));
-            personItems.forEach(item => peopleGrid.appendChild(buildPhotoCard(item)));
-
-            stageBlock.style.display = galleryState.type === "person" ? "none" : "block";
-            peopleBlock.style.display = galleryState.type === "stage" ? "none" : "block";
-
-            if (!stageItems.length && stageBlock.style.display !== "none") {
-                stageGrid.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted); padding:8px;">ഈ ഫിൽട്ടറിൽ സ്റ്റേജ് ഫോട്ടോകളൊന്നുമില്ല.</div>`;
+            if (heading) {
+                heading.textContent = selectedPersonFilter ? `📸 ${selectedPersonFilter} — Photos` : "📸 All Approved Photos";
             }
-            if (!peopleItems.length && peopleBlock.style.display !== "none") {
-                peopleGrid.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted); padding:8px;">ഈ പേരിലോ ദിവസത്തിലോ ഫോട്ടോകളൊന്നുമില്ല.</div>`;
-            }
+            if (countEl) countEl.textContent = `${list.length} photos`;
 
-            document.getElementById("stageCountBadge").textContent = `${stageItems.length}`;
-            document.getElementById("peopleCountBadge").textContent = `${personItems.length}`;
-            document.getElementById("galleryCountText").textContent = `${filtered.length} photos shown`;
+            grid.innerHTML = list.map(p => {
+                const tags = (p.tags || []).map(t => `<span class="tag-chip">${t}</span>`).join("");
+                const cap = (p.tags || []).join(", ");
+                return `
+                    <div class="photo-card">
+                        <img src="${p.dataUrl}" onclick="openLightbox('${p.dataUrl}', '${cap.replace(/'/g, "\\'")}')">
+                        <div class="photo-body">
+                            <div class="tag-chips">${tags}</div>
+                        </div>
+                    </div>
+                `;
+            }).join("") || `<div class="mini-note">ഫോട്ടോകളൊന്നുമില്ല.</div>`;
         }
 
-        function openLightbox(item, dayLabel, namesText) {
-            document.getElementById("lightboxImg").src = item.url;
-            document.getElementById("lightboxMeta").textContent = `${dayLabel} • ${item.type === "stage" ? "Stage Photo" : "Person"}`;
-            document.getElementById("lightboxNames").textContent = namesText;
-            document.getElementById("lightboxDownloadLink").href = item.url;
+        function openLightbox(src, caption) {
+            document.getElementById("lightboxImg").src = src;
+            document.getElementById("lightboxCaption").textContent = caption;
             document.getElementById("lightboxBackdrop").classList.add("open");
         }
-
-        function closeLightbox(event) {
-            if (event && event.target !== document.getElementById("lightboxBackdrop")) return;
+        function closeLightbox() {
             document.getElementById("lightboxBackdrop").classList.remove("open");
         }
 
-        document.querySelectorAll(".day-tab-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-                document.querySelectorAll(".day-tab-btn").forEach(b => b.classList.remove("active"));
-                btn.classList.add("active");
-                galleryState.day = btn.dataset.day;
-                renderGallery();
-            });
+        function renderAll() {
+            renderProfiles();
+            renderReviewQueue();
+            renderPublicPeopleBar();
+            renderApprovedGallery();
+        }
+
+        document.getElementById("gallerySearchInput")?.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderApprovedGallery();
         });
 
-        document.querySelectorAll(".type-pill").forEach(btn => {
-            btn.addEventListener("click", () => {
-                document.querySelectorAll(".type-pill").forEach(b => b.classList.remove("active"));
-                btn.classList.add("active");
-                galleryState.type = btn.dataset.type;
-                renderGallery();
-            });
+        window.addEventListener("DOMContentLoaded", () => {
+            renderAll();
+            initFaceModels();
         });
-
-        const searchInput = document.getElementById("nameSearchInput");
-        searchInput?.addEventListener("input", () => {
-            galleryState.query = searchInput.value;
-            renderGallery();
-        });
-
-        document.getElementById("clearSearchBtn")?.addEventListener("click", () => {
-            searchInput.value = "";
-            galleryState.query = "";
-            galleryState.selectedPerson = "";
-            renderGallery();
-        });
-
-        loadGalleryFromFirestoreIfAvailable();
     </script>
 </body>
 </html>
