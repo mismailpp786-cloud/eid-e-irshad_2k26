@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Face Gallery — EID-E IRSHAD 2K26</title>
+    <title>Smart Gallery — EID-E IRSHAD 2K26</title>
     <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 
     <link rel="stylesheet" href="style.css">
     <style>
@@ -17,28 +16,25 @@
         .admin-only-panel, .admin-only-inline { display: none; }
         body.admin-mode .admin-only-panel { display: block; }
         body.admin-mode .admin-only-inline { display: flex; gap: 6px; flex-wrap: wrap; }
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
         .mini-note { font-size: 0.74rem; color: var(--text-muted); margin-top: 6px; }
         .people-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
         .person-pill { border: 1px solid rgba(136, 19, 55, 0.35); background: rgba(136, 19, 55, 0.08); color: var(--text-color); padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
         .person-pill.active { background: #881337; color: #fde047; }
-        .profile-chip { display: inline-flex; align-items: center; gap: 6px; background: #fef3c7; color: #78350f; font-size: 0.72rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; }
-        .profile-chip button { border: none; background: transparent; cursor: pointer; font-weight: 900; padding: 0 2px; color: #78350f; }
-        .review-grid, .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 10px; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 10px; }
         .photo-card { background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
         .photo-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0f172a; display: block; cursor: pointer; }
         .photo-body { padding: 10px; display: flex; flex-direction: column; gap: 7px; }
-        .candidate-row, .tag-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-        .cand-btn { border: 1px solid #881337; background: #fff1f2; color: #881337; border-radius: 7px; padding: 4px 8px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+        .tag-chips { display: flex; flex-wrap: wrap; gap: 5px; }
         .tag-chip { background: #fef3c7; color: #78350f; font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
-        .btn-mini-edit { border: 1px solid #0284c7; background: #e0f2fe; color: #0369a1; border-radius: 6px; padding: 4px 8px; font-size: 0.7rem; font-weight: 800; cursor: pointer; }
-        .btn-mini-del { border: 1px solid #dc2626; background: #fee2e2; color: #b91c1c; border-radius: 6px; padding: 4px 8px; font-size: 0.7rem; font-weight: 800; cursor: pointer; }
-        .btn-dl-orig { border: 1px solid #064e3b; background: #ecfdf5; color: #064e3b; border-radius: 6px; padding: 4px 8px; font-size: 0.7rem; font-weight: 800; text-decoration: none; display: inline-block; }
+        .btn-dl-exact { border: 1px solid #064e3b; background: #ecfdf5; color: #064e3b; border-radius: 6px; padding: 5px 10px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+        .btn-mini-edit { border: 1px solid #0284c7; background: #e0f2fe; color: #0369a1; border-radius: 6px; padding: 5px 8px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+        .btn-mini-del { border: 1px solid #dc2626; background: #fee2e2; color: #b91c1c; border-radius: 6px; padding: 5px 8px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+        .sync-status { font-size: 0.72rem; font-weight: 800; color: #059669; }
         .lightbox-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92); display: none; align-items: center; justify-content: center; z-index: 9999; padding: 16px; }
         .lightbox-backdrop.open { display: flex; }
-        .lightbox-card { max-width: 900px; width: 100%; background: var(--card-bg); border-radius: 14px; overflow: hidden; }
-        .lightbox-card img { width: 100%; max-height: 75vh; object-fit: contain; background: #020617; display: block; }
-        .sync-status { font-size: 0.72rem; font-weight: 800; color: #059669; }
+        .lightbox-card { max-width: 920px; width: 100%; background: var(--card-bg); border-radius: 14px; overflow: hidden; }
+        .lightbox-card img { width: 100%; max-height: 76vh; object-fit: contain; background: #020617; display: block; }
     </style>
 </head>
 <body>
@@ -46,7 +42,7 @@
     <div id="adminBar" class="admin-bar">
         <span>⚙️ Admin Mode Active</span>
         <div class="admin-actions">
-            <button class="btn-backup" onclick="exportGalleryBackup()">📥 Backup JSON</button>
+            <button class="btn-backup" onclick="clearAllCloudGallery()">🗑️ Clear All</button>
             <button class="btn-logout" onclick="logoutAdmin()">🚪 Logout</button>
         </div>
     </div>
@@ -62,44 +58,19 @@
 
     <div class="container" style="max-width: 1240px; margin: 14px auto;">
         <div class="admin-only-panel">
-            <div class="grid-2">
-                <div class="panel-card">
-                    <h3 style="margin:0 0 8px; color:#881337;">1️⃣ Model / Reference Faces (2–3 Photos)</h3>
-                    <input type="text" id="modelPersonName" class="form-control" placeholder="പേര് (ഉദാ: Safwan)" style="margin-bottom:8px;">
-                    <input type="url" id="modelOriginalUrl" class="form-control" placeholder="Original HQ URL (ഓപ്ഷണൽ - ഡൗൺലോഡിന്)" style="margin-bottom:8px;">
-                    <input type="file" id="modelPersonFiles" class="form-control" accept="image/*" multiple style="margin-bottom:8px;">
-                    <label style="display:flex; align-items:center; gap:6px; font-size:0.75rem; font-weight:700; margin-bottom:8px;">
-                        <input type="checkbox" id="addModelToGalleryChk" checked> ഗാലറിയിലും ഈ ഫോട്ടോകൾ ചേർക്കുക
-                    </label>
-                    <button type="button" id="saveProfileBtn" class="btn-submit" style="margin:0; background:#881337; color:#fde047;" onclick="enrollModelFaces()">Save Face Profile</button>
-                    <div id="modelStatusText" class="mini-note">Face models loading...</div>
-                    <div id="enrolledProfilesList" class="people-bar"></div>
-                </div>
-
-                <div class="panel-card">
-                    <h3 style="margin:0 0 8px; color:#064e3b;">2️⃣ Bulk Upload / Guest & Stage Photo</h3>
-                    <input type="url" id="bulkOriginalUrl" class="form-control" placeholder="Original HQ URL (സിംഗിൾ/ബാച്ച് ലിങ്ക്)" style="margin-bottom:8px;">
-                    <input type="file" id="bulkPhotoFiles" class="form-control" accept="image/*" multiple style="margin-bottom:8px;">
-                    <button type="button" class="btn-submit" style="margin:0 0 10px; background:#064e3b; color:#fde047;" onclick="processBulkUpload()">Scan & Queue Bulk Photos</button>
-
-                    <div style="border-top:1px solid var(--border-color); padding-top:8px;">
-                        <div style="font-size:0.78rem; font-weight:800; margin-bottom:6px;">Guest / Stage Photo (Original URL അല്ലെങ്കിൽ File)</div>
-                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                            <input type="text" id="guestLabelInput" class="form-control" placeholder="പേര് / Guest / Stage" style="flex:1; min-width:140px;">
-                            <input type="url" id="guestUrlInput" class="form-control" placeholder="Original HQ URL (https://...)" style="flex:1; min-width:150px;">
-                            <input type="file" id="guestPhotoFile" class="form-control" accept="image/*" style="flex:1; min-width:140px;">
-                            <button type="button" class="theme-toggle-btn" onclick="addGuestOrStagePhoto()">Add</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <div class="panel-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                    <h3 style="margin:0; color:#881337;">✅ Review Queue — ഇത് ആരാണ്? (Top 3 Matches)</h3>
-                    <span id="reviewCountBadge" style="font-size:0.78rem; font-weight:800; color:var(--text-muted);">0 pending</span>
+                <h3 style="margin:0 0 8px; color:#881337;">➕ Add Original Images (Exact Quality & Size)</h3>
+                <div class="grid-2">
+                    <input type="text" id="imgPersonTags" class="form-control" placeholder="പേരുകൾ (comma separated, ഉദാ: Fayiz, Stage)">
+                    <input type="url" id="imgDirectUrl" class="form-control" placeholder="Original Image URL (ഓപ്ഷണൽ)">
                 </div>
-                <div id="reviewQueueGrid" class="review-grid"></div>
+                <div style="margin-top:8px;">
+                    <input type="file" id="imgOriginalFiles" class="form-control" accept="image/*" multiple>
+                </div>
+                <button type="button" id="uploadOrigBtn" class="btn-submit" style="margin-top:10px; background:#881337; color:#fde047;" onclick="uploadOriginalImages()">Save Original Images</button>
+                <div id="uploadStatusNote" class="mini-note">
+                    കുറിപ്പ്: വലിയ MB ഫയലുകൾ (ഉദാ: 8–20 MB) അതേ സൈസിൽ സേവ് ആകാൻ Cloudinary preset സജ്ജമാക്കുക; അല്ലാത്തപക്ഷം Direct URL ഉപയോഗിക്കുക.
+                </div>
             </div>
         </div>
 
@@ -114,20 +85,20 @@
 
         <div class="panel-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <h3 id="galleryHeading" style="margin:0;">📸 All Approved Photos</h3>
-                <span id="approvedCountText" style="font-size:0.78rem; font-weight:800; color:var(--text-muted);">0 photos</span>
+                <h3 id="galleryHeading" style="margin:0;">📸 Gallery Images</h3>
+                <span id="imgCountText" style="font-size:0.78rem; font-weight:800; color:var(--text-muted);">0 photos</span>
             </div>
-            <div id="approvedGalleryGrid" class="gallery-grid"></div>
+            <div id="galleryGrid" class="gallery-grid"></div>
         </div>
     </div>
 
     <div class="lightbox-backdrop" id="lightboxBackdrop" onclick="closeLightbox()">
         <div class="lightbox-card" onclick="event.stopPropagation()">
-            <img id="lightboxImg" src="" alt="Preview">
+            <img id="lightboxImg" src="" alt="Original preview">
             <div style="padding:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <div id="lightboxCaption" style="font-weight:800; font-size:0.86rem;"></div>
                 <div style="display:flex; gap:8px;">
-                    <a id="lightboxDownloadBtn" href="#" download target="_blank" rel="noopener" class="btn-dl-orig">⬇️ Original</a>
+                    <button type="button" id="lightboxDlBtn" class="btn-dl-exact">⬇️ Original</button>
                     <button type="button" class="admin-top-btn" onclick="closeLightbox()">Close</button>
                 </div>
             </div>
@@ -150,16 +121,15 @@
 
     <script src="app.js"></script>
     <script>
-        const MODEL_URL = "https://justadudewhohacks.github.io/face-api.js/models";
-        const GALLERY_DOC_REF = () => db.collection("fiesta2k26").doc("galleryData");
-        const PROFILES_DOC_REF = () => db.collection("fiesta2k26").doc("galleryProfiles");
+        const CLOUDINARY_CLOUD_NAME = "";   // ഉദാ: "dxxxxxx"
+        const CLOUDINARY_UPLOAD_PRESET = ""; // Unsigned preset പേര്
 
-        let modelsReady = false;
-        let faceProfiles = [];
-        let reviewQueue = [];
-        let approvedPhotos = [];    // [{ id, src, originalUrl, tags, createdAt }]
-        let selectedPersonFilter = "";
+        const GALLERY_DOC_REF = () => db.collection("fiesta2k26").doc("galleryData");
+
+        let galleryImages = [];
+        let selectedPerson = "";
         let searchQuery = "";
+        let activeLightboxItem = null;
 
         function setSyncBadge(text, ok = true) {
             const el = document.getElementById("liveSyncBadge");
@@ -168,460 +138,248 @@
             el.style.color = ok ? "#059669" : "#dc2626";
         }
 
-        async function initFaceModels() {
-            const el = document.getElementById("modelStatusText");
-            try {
-                if (!window.faceapi) throw new Error("face-api missing");
-                await Promise.all([
-                    faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL_URL),
-                    faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
-                    faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
-                ]);
-                modelsReady = true;
-                if (el) el.textContent = "✅ Face recognition ready.";
-            } catch (_) {
-                modelsReady = false;
-                if (el) el.textContent = "⚠️ Model offline — manual tagging works.";
-            }
-        }
-
-        function compressFileToDataUrl(file, maxDim = 560, quality = 0.56) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = () => {
-                    const img = new Image();
-                    img.onload = () => {
-                        let w = img.width, h = img.height;
-                        if (w > maxDim || h > maxDim) {
-                            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-                            else { w = Math.round((w * maxDim) / h); h = maxDim; }
-                        }
-                        const canvas = document.createElement("canvas");
-                        canvas.width = w; canvas.height = h;
-                        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-                        resolve(canvas.toDataURL("image/jpeg", quality));
-                    };
-                    img.onerror = reject;
-                    img.src = reader.result;
-                };
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
-            });
-        }
-
-        async function extractDescriptors(src) {
-            if (!modelsReady || !window.faceapi) return [];
-            try {
-                const img = await new Promise((res, rej) => {
-                    const i = new Image();
-                    i.crossOrigin = "anonymous";
-                    i.onload = () => res(i);
-                    i.onerror = rej;
-                    i.src = src;
-                });
-                const det = await faceapi.detectAllFaces(img).withFaceLandmarks().withFaceDescriptors();
-                return det.map(d => Array.from(d.descriptor));
-            } catch (_) { return []; }
-        }
-
-        function euclideanDist(a, b) {
-            let sum = 0;
-            for (let i = 0; i < a.length; i++) { const d = a[i] - b[i]; sum += d * d; }
-            return Math.sqrt(sum);
-        }
-
-        function getTop3Candidates(descriptors) {
-            if (!faceProfiles.length || !descriptors.length) return [];
-            return faceProfiles.map(profile => {
-                let best = 999;
-                for (const ref of (profile.descriptors || [])) {
-                    for (const det of descriptors) {
-                        const d = euclideanDist(ref, det);
-                        if (d < best) best = d;
-                    }
-                }
-                const pct = Math.max(0, Math.min(99, Math.round((1 - best / 1.15) * 100)));
-                return { name: profile.name, pct };
-            }).sort((a, b) => b.pct - a.pct).slice(0, 3);
-        }
-
-        function serializeProfilesForFirestore(profiles) {
-            return profiles.map(p => ({
-                name: String(p.name || ""),
-                descriptorVectors: (p.descriptors || []).map(vec => JSON.stringify(Array.from(vec || [])))
-            }));
-        }
-
-        function deserializeProfilesFromFirestore(rawList) {
-            return (Array.isArray(rawList) ? rawList : []).map(p => {
-                const vectors = Array.isArray(p.descriptorVectors) ? p.descriptorVectors : [];
-                const descriptors = vectors.map(v => {
-                    if (typeof v === "string") {
-                        try { return JSON.parse(v); } catch (_) { return []; }
-                    }
-                    return Array.isArray(v) ? v : [];
-                }).filter(arr => arr.length > 0);
-                return { name: String(p.name || ""), descriptors };
-            });
+        function formatMB(bytes) {
+            if (!bytes || typeof bytes !== "number") return "";
+            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
         }
 
         async function saveGalleryToCloud() {
             if (typeof db === "undefined" || !db) return;
             try {
-                await GALLERY_DOC_REF().set({
-                    photos: approvedPhotos,
-                    updatedAt: Date.now()
-                }, { merge: true });
+                await GALLERY_DOC_REF().set({ photos: galleryImages, updatedAt: Date.now() }, { merge: true });
                 setSyncBadge("🟢 Live synced", true);
             } catch (err) {
-                setSyncBadge("🔴 Firestore write failed", false);
-                alert("Firestore save error (check size/rules/auth): " + err.message);
+                setSyncBadge("🔴 Save failed", false);
+                alert("Firestore save error: " + err.message);
             }
         }
 
-        async function saveProfilesToCloud() {
-            if (typeof db === "undefined" || !db) return;
-            try {
-                await PROFILES_DOC_REF().set({
-                    profiles: serializeProfilesForFirestore(faceProfiles),
-                    updatedAt: Date.now()
-                }, { merge: true });
-            } catch (err) {
-                alert("Profile save error: " + err.message);
-            }
-        }
-
-        function subscribeLiveGallery() {
+        function subscribeGallery() {
             if (typeof db === "undefined" || !db) {
                 setSyncBadge("⚠️ Offline", false);
                 return;
             }
             GALLERY_DOC_REF().onSnapshot((snap) => {
-                if (snap.exists) {
-                    const data = snap.data() || {};
-                    approvedPhotos = Array.isArray(data.photos) ? data.photos : [];
-                    renderPublicPeopleBar();
-                    renderApprovedGallery();
-                }
+                const data = snap.exists ? (snap.data() || {}) : {};
+                galleryImages = Array.isArray(data.photos) ? data.photos : [];
+                renderPeopleBar();
+                renderGallery();
                 setSyncBadge("🟢 Live synced", true);
             }, () => setSyncBadge("⚠️ Sync error", false));
-
-            PROFILES_DOC_REF().onSnapshot((snap) => {
-                if (snap.exists) {
-                    const data = snap.data() || {};
-                    faceProfiles = deserializeProfilesFromFirestore(data.profiles);
-                    renderProfiles();
-                    renderPublicPeopleBar();
-                }
-            }, () => {});
         }
 
-        async function enrollModelFaces() {
-            const btn = document.getElementById("saveProfileBtn");
-            const name = (document.getElementById("modelPersonName")?.value || "").trim();
-            const origUrl = (document.getElementById("modelOriginalUrl")?.value || "").trim();
-            const addToGallery = !!document.getElementById("addModelToGalleryChk")?.checked;
-            const files = Array.from(document.getElementById("modelPersonFiles")?.files || []);
+        async function uploadFileToCloudinary(file) {
+            if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) {
+                throw new Error("Cloudinary configure ചെയ്തിട്ടില്ല. Direct Image URL നൽകുക.");
+            }
+            const formData = new FormData();
+            formData.append("file", file); // resize ചെയ്യാതെ ഒറിജിനൽ ഫയൽ
+            formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
 
-            if (!name || (!files.length && !origUrl)) {
-                alert("പേരും ഫോട്ടോയോ Original HQ URL-ഓ നൽകുക.");
+            const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+                method: "POST",
+                body: formData
+            });
+            const json = await res.json();
+            if (!res.ok || !json.secure_url) {
+                throw new Error(json.error?.message || "Cloudinary upload failed");
+            }
+            return {
+                url: json.secure_url,
+                fileName: `${json.original_filename || "image"}.${json.format || "jpg"}`,
+                bytes: json.bytes || file.size
+            };
+        }
+
+        async function uploadOriginalImages() {
+            const btn = document.getElementById("uploadOrigBtn");
+            const note = document.getElementById("uploadStatusNote");
+            const rawTags = (document.getElementById("imgPersonTags")?.value || "").trim();
+            const directUrl = (document.getElementById("imgDirectUrl")?.value || "").trim();
+            const files = Array.from(document.getElementById("imgOriginalFiles")?.files || []);
+
+            if (!files.length && !directUrl) {
+                alert("ഇമേജ് ഫയലുകളോ Original Image URL-ഓ നൽകുക.");
                 return;
             }
-            if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
-            try {
-                let profile = faceProfiles.find(p => p.name.toLowerCase() === name.toLowerCase());
-                if (!profile) {
-                    profile = { name, descriptors: [] };
-                    faceProfiles.push(profile);
-                }
 
-                if (origUrl && !files.length) {
-                    const descs = await extractDescriptors(origUrl);
-                    if (descs.length) profile.descriptors.push(descs[0]);
-                    if (addToGallery) {
-                        approvedPhotos.unshift({
-                            id: "p_" + Date.now(),
-                            src: origUrl,
-                            originalUrl: origUrl,
-                            tags: [name],
-                            createdAt: Date.now()
-                        });
-                    }
+            const tags = rawTags ? rawTags.split(",").map(s => s.trim()).filter(Boolean) : ["General"];
+            if (btn) { btn.disabled = true; btn.textContent = "Uploading..."; }
+
+            try {
+                if (directUrl && !files.length) {
+                    galleryImages.unshift({
+                        id: "img_" + Date.now(),
+                        url: directUrl,
+                        fileName: "original-image.jpg",
+                        sizeLabel: "",
+                        tags,
+                        createdAt: Date.now()
+                    });
                 } else {
                     for (let i = 0; i < files.length; i++) {
                         const f = files[i];
-                        const thumb = await compressFileToDataUrl(f, 520, 0.56);
-                        const descs = await extractDescriptors(thumb);
-                        if (descs.length) profile.descriptors.push(descs[0]);
-                        if (addToGallery) {
-                            approvedPhotos.unshift({
-                                id: "p_" + Date.now() + "_" + i,
-                                src: thumb,
-                                originalUrl: i === 0 && origUrl ? origUrl : thumb,
-                                tags: [name],
-                                createdAt: Date.now()
-                            });
-                        }
+                        if (note) note.textContent = `Uploading ${i + 1}/${files.length}: ${f.name}...`;
+                        const uploaded = await uploadFileToCloudinary(f);
+                        galleryImages.unshift({
+                            id: "img_" + Date.now() + "_" + i,
+                            url: uploaded.url,
+                            fileName: uploaded.fileName,
+                            sizeLabel: formatMB(uploaded.bytes),
+                            tags,
+                            createdAt: Date.now()
+                        });
                     }
                 }
 
-                await Promise.all([saveProfilesToCloud(), addToGallery ? saveGalleryToCloud() : Promise.resolve()]);
-                renderAll();
-                alert(`✅ ${name} സേവ് ആയി.`);
+                await saveGalleryToCloud();
+                document.getElementById("imgDirectUrl").value = "";
+                document.getElementById("imgOriginalFiles").value = "";
+                if (note) note.textContent = "✅ ഒറിജിനൽ ഇമേജുകൾ സേവ് ആയി.";
+            } catch (err) {
+                alert(err.message);
             } finally {
-                if (btn) { btn.disabled = false; btn.textContent = "Save Face Profile"; }
+                if (btn) { btn.disabled = false; btn.textContent = "Save Original Images"; }
             }
         }
 
-        async function renameProfile(oldName) {
-            const nextName = prompt("പുതിയ പേര് നൽകുക:", oldName);
-            if (!nextName || !nextName.trim()) return;
-            const clean = nextName.trim();
-            faceProfiles = faceProfiles.map(p => p.name === oldName ? { ...p, name: clean } : p);
-            approvedPhotos = approvedPhotos.map(photo => ({
-                ...photo,
-                tags: (photo.tags || []).map(t => t === oldName ? clean : t)
-            }));
-            await Promise.all([saveProfilesToCloud(), saveGalleryToCloud()]);
-            renderAll();
-        }
-
-        async function deleteProfile(name) {
-            if (!confirm(`"${name}" പ്രൊഫൈൽ ഡിലീറ്റ് ചെയ്യണോ?`)) return;
-            faceProfiles = faceProfiles.filter(p => p.name !== name);
-            await saveProfilesToCloud();
-            renderAll();
-        }
-
-        async function processBulkUpload() {
-            const files = Array.from(document.getElementById("bulkPhotoFiles")?.files || []);
-            const origUrl = (document.getElementById("bulkOriginalUrl")?.value || "").trim();
-            if (!files.length && !origUrl) { alert("ബൾക്ക് ഫോട്ടോകളോ URL-ഓ തിരഞ്ഞെടുക്കുക."); return; }
-
-            if (origUrl && !files.length) {
-                const descs = await extractDescriptors(origUrl);
-                reviewQueue.unshift({
-                    id: "q_" + Date.now(),
-                    src: origUrl,
-                    originalUrl: origUrl,
-                    candidates: getTop3Candidates(descs),
-                    tags: []
-                });
-            } else {
-                for (let i = 0; i < files.length; i++) {
-                    const f = files[i];
-                    const thumb = await compressFileToDataUrl(f, 560, 0.56);
-                    const descs = await extractDescriptors(thumb);
-                    reviewQueue.unshift({
-                        id: "q_" + Date.now() + "_" + i,
-                        src: thumb,
-                        originalUrl: i === 0 && origUrl ? origUrl : thumb,
-                        candidates: getTop3Candidates(descs),
-                        tags: []
-                    });
-                }
-            }
-            renderReviewQueue();
-        }
-
-        async function addGuestOrStagePhoto() {
-            const label = (document.getElementById("guestLabelInput")?.value || "").trim() || "Guest / Stage";
-            const urlInput = (document.getElementById("guestUrlInput")?.value || "").trim();
-            const file = document.getElementById("guestPhotoFile")?.files?.[0];
-
-            let src = urlInput;
-            let originalUrl = urlInput;
-            if (!src && file) {
-                src = await compressFileToDataUrl(file, 560, 0.56);
-                originalUrl = src;
-            }
-            if (!src) { alert("Original HQ URL അല്ലെങ്കിൽ ഫോട്ടോ തിരഞ്ഞെടുക്കുക."); return; }
-
-            approvedPhotos.unshift({
-                id: "p_" + Date.now(),
-                src,
-                originalUrl,
-                tags: [label],
-                createdAt: Date.now()
-            });
-            document.getElementById("guestLabelInput").value = "";
-            document.getElementById("guestUrlInput").value = "";
-            await saveGalleryToCloud();
-            renderAll();
-        }
-
-        function assignCandidateToQueueItem(queueId, personName) {
-            const item = reviewQueue.find(q => q.id === queueId);
+        async function renameImageTags(id) {
+            const item = galleryImages.find(m => m.id === id);
             if (!item) return;
-            if (!item.tags.includes(personName)) item.tags.push(personName);
-            renderReviewQueue();
-        }
-
-        async function approveQueueItem(queueId) {
-            const idx = reviewQueue.findIndex(q => q.id === queueId);
-            if (idx === -1) return;
-            const item = reviewQueue[idx];
-            approvedPhotos.unshift({
-                id: "p_" + Date.now() + "_" + idx,
-                src: item.src,
-                originalUrl: item.originalUrl || item.src,
-                tags: item.tags.length ? item.tags : ["Untagged"],
-                createdAt: Date.now()
-            });
-            reviewQueue.splice(idx, 1);
-            await saveGalleryToCloud();
-            renderAll();
-        }
-
-        function discardQueueItem(queueId) {
-            reviewQueue = reviewQueue.filter(q => q.id !== queueId);
-            renderReviewQueue();
-        }
-
-        async function renamePhotoTags(photoId) {
-            const photo = approvedPhotos.find(p => p.id === photoId);
-            if (!photo) return;
-            const nextVal = prompt("പേരുകൾ എഡിറ്റ് ചെയ്യുക (comma separated):", (photo.tags || []).join(", "));
+            const nextVal = prompt("പേരുകൾ എഡിറ്റ് ചെയ്യുക (comma separated):", (item.tags || []).join(", "));
             if (nextVal === null) return;
-            photo.tags = nextVal.split(",").map(s => s.trim()).filter(Boolean);
+            item.tags = nextVal.split(",").map(s => s.trim()).filter(Boolean);
             await saveGalleryToCloud();
-            renderAll();
         }
 
-        async function deletePhoto(photoId) {
-            if (!confirm("ഈ ഫോട്ടോ ഡിലീറ്റ് ചെയ്യണോ?")) return;
-            approvedPhotos = approvedPhotos.filter(p => p.id !== photoId);
+        async function deleteImageItem(id) {
+            if (!confirm("ഈ ഇമേജ് ഡിലീറ്റ് ചെയ്യണോ?")) return;
+            galleryImages = galleryImages.filter(m => m.id !== id);
             await saveGalleryToCloud();
-            renderAll();
         }
 
-        function exportGalleryBackup() {
-            const blob = new Blob([JSON.stringify({ faceProfiles, approvedPhotos }, null, 2)], { type: "application/json" });
-            const a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = "eid-irshad-gallery-backup.json";
-            a.click();
+        async function clearAllCloudGallery() {
+            if (!confirm("ഗാലറിയിലെ എല്ലാ ഇമേജുകളും ഡിലീറ്റ് ചെയ്യണോ?")) return;
+            galleryImages = [];
+            await saveGalleryToCloud();
         }
 
-        function renderProfiles() {
-            const el = document.getElementById("enrolledProfilesList");
-            if (!el) return;
-            el.innerHTML = faceProfiles.map(p => {
-                const safe = p.name.replace(/'/g, "\\'");
-                return `
-                    <span class="profile-chip">
-                        ${p.name} (${(p.descriptors || []).length})
-                        <button type="button" title="Rename" onclick="renameProfile('${safe}')">✏️</button>
-                        <button type="button" title="Delete" onclick="deleteProfile('${safe}')">🗑️</button>
-                    </span>
-                `;
-            }).join("");
+        async function downloadExactImage(item) {
+            const url = item.url;
+            const name = item.fileName || "original-image.jpg";
+            try {
+                const resp = await fetch(url, { mode: "cors" });
+                if (!resp.ok) throw new Error("fetch failed");
+                const blob = await resp.blob();
+                const blobUrl = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = blobUrl;
+                a.download = name;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+            } catch (_) {
+                window.open(url, "_blank", "noopener");
+            }
         }
 
-        function renderReviewQueue() {
-            const grid = document.getElementById("reviewQueueGrid");
-            const badge = document.getElementById("reviewCountBadge");
-            if (!grid) return;
-            if (badge) badge.textContent = `${reviewQueue.length} pending`;
-            grid.innerHTML = reviewQueue.map(item => {
-                const candHtml = (item.candidates || []).map(c =>
-                    `<button type="button" class="cand-btn" onclick="assignCandidateToQueueItem('${item.id}', '${c.name.replace(/'/g, "\\'")}')">✓ ${c.name} (${c.pct}%)</button>`
-                ).join("");
-                const tagHtml = (item.tags || []).map(t => `<span class="tag-chip">${t}</span>`).join("");
-                return `
-                    <div class="photo-card">
-                        <img src="${item.src}" onclick="openLightbox('${item.src}', '${item.originalUrl || item.src}', 'Review')">
-                        <div class="photo-body">
-                            <div class="candidate-row">${candHtml || `<span class="mini-note">No match</span>`}</div>
-                            <div class="tag-chips">${tagHtml}</div>
-                            <div style="display:flex; gap:6px;">
-                                <button type="button" class="cand-btn" style="background:#059669; color:#fff; border-color:#059669; flex:1;" onclick="approveQueueItem('${item.id}')">Approve</button>
-                                <button type="button" class="cand-btn" style="background:#dc2626; color:#fff; border-color:#dc2626;" onclick="discardQueueItem('${item.id}')">✕</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-        }
-
-        function renderPublicPeopleBar() {
+        function renderPeopleBar() {
             const bar = document.getElementById("publicPeopleBar");
             if (!bar) return;
-            const set = new Set(faceProfiles.map(p => p.name));
-            approvedPhotos.forEach(p => (p.tags || []).forEach(t => set.add(t)));
+            const set = new Set();
+            galleryImages.forEach(m => (m.tags || []).forEach(t => set.add(t)));
             bar.innerHTML = Array.from(set).sort().map(name => {
-                const active = selectedPersonFilter.toLowerCase() === name.toLowerCase() ? "active" : "";
+                const active = selectedPerson.toLowerCase() === name.toLowerCase() ? "active" : "";
                 return `<button type="button" class="person-pill ${active}" onclick="togglePerson('${name.replace(/'/g, "\\'")}')">${name}</button>`;
             }).join("");
         }
 
         function togglePerson(name) {
-            selectedPersonFilter = selectedPersonFilter.toLowerCase() === name.toLowerCase() ? "" : name;
-            renderApprovedGallery();
-            renderPublicPeopleBar();
+            selectedPerson = selectedPerson.toLowerCase() === name.toLowerCase() ? "" : name;
+            renderPeopleBar();
+            renderGallery();
         }
 
         function clearFilters() {
-            selectedPersonFilter = "";
+            selectedPerson = "";
             searchQuery = "";
             const inp = document.getElementById("gallerySearchInput");
             if (inp) inp.value = "";
-            renderApprovedGallery();
-            renderPublicPeopleBar();
+            renderPeopleBar();
+            renderGallery();
         }
 
-        function renderApprovedGallery() {
-            const grid = document.getElementById("approvedGalleryGrid");
+        function renderGallery() {
+            const grid = document.getElementById("galleryGrid");
             const heading = document.getElementById("galleryHeading");
-            const countEl = document.getElementById("approvedCountText");
+            const countEl = document.getElementById("imgCountText");
             if (!grid) return;
+
             const q = searchQuery.trim().toLowerCase();
-            const sel = selectedPersonFilter.trim().toLowerCase();
-            const list = approvedPhotos.filter(p => {
-                const tags = (p.tags || []).map(t => t.toLowerCase());
+            const sel = selectedPerson.trim().toLowerCase();
+
+            const list = galleryImages.filter(m => {
+                const tags = (m.tags || []).map(t => String(t).toLowerCase());
                 if (sel && !tags.includes(sel)) return false;
                 if (q && !tags.some(t => t.includes(q))) return false;
                 return true;
             });
-            if (heading) heading.textContent = selectedPersonFilter ? `📸 ${selectedPersonFilter} — Photos` : "📸 All Approved Photos";
+
+            if (heading) heading.textContent = selectedPerson ? `📸 ${selectedPerson} — Photos` : "📸 Gallery Images";
             if (countEl) countEl.textContent = `${list.length} photos`;
-            grid.innerHTML = list.map(p => {
-                const orig = p.originalUrl || p.src;
-                const tags = (p.tags || []).map(t => `<span class="tag-chip">${t}</span>`).join("");
-                const cap = (p.tags || []).join(", ");
+
+            grid.innerHTML = list.map(m => {
+                const chips = (m.tags || []).map(t => `<span class="tag-chip">${t}</span>`).join("");
+                const sizeChip = m.sizeLabel ? `<span class="tag-chip">${m.sizeLabel}</span>` : "";
                 return `
                     <div class="photo-card">
-                        <img src="${p.src}" onclick="openLightbox('${p.src}', '${orig}', '${cap.replace(/'/g, "\\'")}')">
+                        <img src="${m.url}" alt="${(m.tags || []).join(", ")}" loading="lazy" onclick='openLightboxById("${m.id}")'>
                         <div class="photo-body">
-                            <div class="tag-chips">${tags}</div>
+                            <div class="tag-chips">${chips}${sizeChip}</div>
                             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                                <a href="${orig}" download target="_blank" rel="noopener" class="btn-dl-orig">⬇️ Original</a>
+                                <button type="button" class="btn-dl-exact" onclick='downloadExactImageById("${m.id}")'>⬇️ Original</button>
                                 <div class="admin-only-inline">
-                                    <button type="button" class="btn-mini-edit" onclick="renamePhotoTags('${p.id}')">✏️ Rename</button>
-                                    <button type="button" class="btn-mini-del" onclick="deletePhoto('${p.id}')">🗑️ Delete</button>
+                                    <button type="button" class="btn-mini-edit" onclick="renameImageTags('${m.id}')">✏️ Rename</button>
+                                    <button type="button" class="btn-mini-del" onclick="deleteImageItem('${m.id}')">🗑️ Delete</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 `;
-            }).join("") || `<div class="mini-note">ഫോട്ടോകളൊന്നുമില്ല.</div>`;
+            }).join("") || `<div class="mini-note">ഇപ്പോൾ ഇമേജുകളൊന്നുമില്ല.</div>`;
         }
 
-        function openLightbox(src, origUrl, caption) {
-            document.getElementById("lightboxImg").src = src;
-            document.getElementById("lightboxCaption").textContent = caption;
-            const dl = document.getElementById("lightboxDownloadBtn");
-            dl.href = origUrl || src;
+        function downloadExactImageById(id) {
+            const item = galleryImages.find(m => m.id === id);
+            if (item) downloadExactImage(item);
+        }
+
+        function openLightboxById(id) {
+            const item = galleryImages.find(m => m.id === id);
+            if (!item) return;
+            activeLightboxItem = item;
+            document.getElementById("lightboxImg").src = item.url;
+            document.getElementById("lightboxCaption").textContent = `${(item.tags || []).join(", ")}${item.sizeLabel ? " • " + item.sizeLabel : ""}`;
             document.getElementById("lightboxBackdrop").classList.add("open");
         }
-        function closeLightbox() { document.getElementById("lightboxBackdrop").classList.remove("open"); }
-        function renderAll() { renderProfiles(); renderReviewQueue(); renderPublicPeopleBar(); renderApprovedGallery(); }
 
-        document.getElementById("gallerySearchInput")?.addEventListener("input", e => { searchQuery = e.target.value; renderApprovedGallery(); });
+        function closeLightbox() {
+            activeLightboxItem = null;
+            document.getElementById("lightboxBackdrop").classList.remove("open");
+        }
+
+        document.getElementById("lightboxDlBtn")?.addEventListener("click", () => {
+            if (activeLightboxItem) downloadExactImage(activeLightboxItem);
+        });
+
+        document.getElementById("gallerySearchInput")?.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderGallery();
+        });
+
         window.addEventListener("DOMContentLoaded", () => {
-            renderAll();
-            subscribeLiveGallery();
-            initFaceModels();
+            subscribeGallery();
         });
     </script>
 </body>
