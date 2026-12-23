@@ -14,13 +14,16 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .panel-card { background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: 14px; padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow-sm); }
-        .admin-only-panel { display: none; }
+        .admin-only-panel, .admin-only-inline { display: none; }
         body.admin-mode .admin-only-panel { display: block; }
+        body.admin-mode .admin-only-inline { display: flex; gap: 6px; flex-wrap: wrap; }
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
         .mini-note { font-size: 0.74rem; color: var(--text-muted); margin-top: 6px; }
         .people-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
         .person-pill { border: 1px solid rgba(136, 19, 55, 0.35); background: rgba(136, 19, 55, 0.08); color: var(--text-color); padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
         .person-pill.active { background: #881337; color: #fde047; }
+        .profile-chip { display: inline-flex; align-items: center; gap: 6px; background: #fef3c7; color: #78350f; font-size: 0.72rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; }
+        .profile-chip button { border: none; background: transparent; cursor: pointer; font-weight: 900; padding: 0 2px; color: #78350f; }
         .review-grid, .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 10px; }
         .photo-card { background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
         .photo-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0f172a; display: block; cursor: pointer; }
@@ -28,10 +31,13 @@
         .candidate-row, .tag-chips { display: flex; flex-wrap: wrap; gap: 5px; }
         .cand-btn { border: 1px solid #881337; background: #fff1f2; color: #881337; border-radius: 7px; padding: 4px 8px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
         .tag-chip { background: #fef3c7; color: #78350f; font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+        .btn-mini-edit { border: 1px solid #0284c7; background: #e0f2fe; color: #0369a1; border-radius: 6px; padding: 4px 8px; font-size: 0.7rem; font-weight: 800; cursor: pointer; }
+        .btn-mini-del { border: 1px solid #dc2626; background: #fee2e2; color: #b91c1c; border-radius: 6px; padding: 4px 8px; font-size: 0.7rem; font-weight: 800; cursor: pointer; }
         .lightbox-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92); display: none; align-items: center; justify-content: center; z-index: 9999; padding: 16px; }
         .lightbox-backdrop.open { display: flex; }
         .lightbox-card { max-width: 900px; width: 100%; background: var(--card-bg); border-radius: 14px; overflow: hidden; }
         .lightbox-card img { width: 100%; max-height: 75vh; object-fit: contain; background: #020617; display: block; }
+        .sync-status { font-size: 0.72rem; font-weight: 800; color: #059669; }
     </style>
 </head>
 <body>
@@ -57,7 +63,7 @@
         <div class="admin-only-panel">
             <div class="grid-2">
                 <div class="panel-card">
-                    <h3 style="margin:0 0 8px; color:#881337;">1️⃣ Model / Reference Faces (2–3 Photos per Person)</h3>
+                    <h3 style="margin:0 0 8px; color:#881337;">1️⃣ Model / Reference Faces (2–3 Photos)</h3>
                     <input type="text" id="modelPersonName" class="form-control" placeholder="പേര് (ഉദാ: Safwan)" style="margin-bottom:8px;">
                     <input type="file" id="modelPersonFiles" class="form-control" accept="image/*" multiple style="margin-bottom:8px;">
                     <button type="button" id="saveProfileBtn" class="btn-submit" style="margin:0; background:#881337; color:#fde047;" onclick="enrollModelFaces()">Save Face Profile</button>
@@ -71,10 +77,11 @@
                     <button type="button" class="btn-submit" style="margin:0 0 10px; background:#064e3b; color:#fde047;" onclick="processBulkUpload()">Scan & Queue Bulk Photos</button>
 
                     <div style="border-top:1px solid var(--border-color); padding-top:8px;">
-                        <div style="font-size:0.78rem; font-weight:800; margin-bottom:6px;">Guest / Stage / General Photo</div>
+                        <div style="font-size:0.78rem; font-weight:800; margin-bottom:6px;">Guest / Stage Photo (File അല്ലെങ്കിൽ URL)</div>
                         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                            <input type="text" id="guestLabelInput" class="form-control" placeholder="പേര് / Guest / Stage" style="flex:1; min-width:160px;">
-                            <input type="file" id="guestPhotoFile" class="form-control" accept="image/*" style="flex:1; min-width:160px;">
+                            <input type="text" id="guestLabelInput" class="form-control" placeholder="പേര് / Guest / Stage" style="flex:1; min-width:140px;">
+                            <input type="url" id="guestUrlInput" class="form-control" placeholder="Image URL (https://...)" style="flex:1; min-width:150px;">
+                            <input type="file" id="guestPhotoFile" class="form-control" accept="image/*" style="flex:1; min-width:140px;">
                             <button type="button" class="theme-toggle-btn" onclick="addGuestOrStagePhoto()">Add</button>
                         </div>
                     </div>
@@ -83,7 +90,7 @@
 
             <div class="panel-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                    <h3 style="margin:0; color:#881337;">✅ Review Queue — ഇത് സഫ്‌വാൻ ആണോ? (Top 3 Matches)</h3>
+                    <h3 style="margin:0; color:#881337;">✅ Review Queue — ഇത് ആരാണ്? (Top 3 Matches)</h3>
                     <span id="reviewCountBadge" style="font-size:0.78rem; font-weight:800; color:var(--text-muted);">0 pending</span>
                 </div>
                 <div id="reviewQueueGrid" class="review-grid"></div>
@@ -93,6 +100,7 @@
         <div class="panel-card">
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                 <input type="search" id="gallerySearchInput" class="form-control" placeholder="പേര് തിരയുക..." style="flex:1; min-width:220px;">
+                <span id="liveSyncBadge" class="sync-status">🔄 Syncing...</span>
                 <button type="button" class="person-pill" onclick="clearFilters()">Show All</button>
             </div>
             <div id="publicPeopleBar" class="people-bar"></div>
@@ -134,12 +142,22 @@
     <script src="app.js"></script>
     <script>
         const MODEL_URL = "https://justadudewhohacks.github.io/face-api.js/models";
+        const GALLERY_DOC_REF = () => db.collection("fiesta2k26").doc("galleryData");
+        const PROFILES_DOC_REF = () => db.collection("fiesta2k26").doc("galleryProfiles");
+
         let modelsReady = false;
-        let faceProfiles = [];    // in-memory + Firestore sync (no localStorage quota crash)
-        let reviewQueue = [];
-        let approvedPhotos = [];
+        let faceProfiles = [];    // [{ name, descriptors: [[...]] }]
+        let reviewQueue = [];       // admin local review items
+        let approvedPhotos = [];    // [{ id, src, tags: [], createdAt }]
         let selectedPersonFilter = "";
         let searchQuery = "";
+
+        function setSyncBadge(text, ok = true) {
+            const el = document.getElementById("liveSyncBadge");
+            if (!el) return;
+            el.textContent = text;
+            el.style.color = ok ? "#059669" : "#dc2626";
+        }
 
         async function initFaceModels() {
             const el = document.getElementById("modelStatusText");
@@ -154,11 +172,11 @@
                 if (el) el.textContent = "✅ Face recognition ready.";
             } catch (_) {
                 modelsReady = false;
-                if (el) el.textContent = "⚠️ Model offline — profiles still save manually.";
+                if (el) el.textContent = "⚠️ Model offline — manual tagging works.";
             }
         }
 
-        function compressFileToDataUrl(file, maxDim = 900, quality = 0.72) {
+        function compressFileToDataUrl(file, maxDim = 640, quality = 0.62) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = () => {
@@ -182,14 +200,15 @@
             });
         }
 
-        async function extractDescriptors(dataUrl) {
+        async function extractDescriptors(src) {
             if (!modelsReady || !window.faceapi) return [];
             try {
                 const img = await new Promise((res, rej) => {
                     const i = new Image();
+                    i.crossOrigin = "anonymous";
                     i.onload = () => res(i);
                     i.onerror = rej;
-                    i.src = dataUrl;
+                    i.src = src;
                 });
                 const det = await faceapi.detectAllFaces(img).withFaceLandmarks().withFaceDescriptors();
                 return det.map(d => Array.from(d.descriptor));
@@ -217,16 +236,55 @@
             }).sort((a, b) => b.pct - a.pct).slice(0, 3);
         }
 
-        async function syncGalleryToFirestore() {
+        async function saveGalleryToCloud() {
+            if (typeof db === "undefined" || !db) return;
             try {
-                if (typeof db !== "undefined" && db) {
-                    await db.collection("fiesta2k26").doc("galleryMeta").set({
-                        profiles: faceProfiles.map(p => ({ name: p.name, count: (p.descriptors || []).length })),
-                        approvedCount: approvedPhotos.length,
-                        updatedAt: Date.now()
-                    }, { merge: true });
+                await GALLERY_DOC_REF().set({
+                    photos: approvedPhotos,
+                    updatedAt: Date.now()
+                }, { merge: true });
+                setSyncBadge("🟢 Live synced", true);
+            } catch (err) {
+                setSyncBadge("🔴 Firestore write failed", false);
+                alert("Firestore save error (check Rules/Auth): " + err.message);
+            }
+        }
+
+        async function saveProfilesToCloud() {
+            if (typeof db === "undefined" || !db) return;
+            try {
+                await PROFILES_DOC_REF().set({
+                    profiles: faceProfiles,
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (err) {
+                alert("Profile save error: " + err.message);
+            }
+        }
+
+        function subscribeLiveGallery() {
+            if (typeof db === "undefined" || !db) {
+                setSyncBadge("⚠️ Offline", false);
+                return;
+            }
+            GALLERY_DOC_REF().onSnapshot((snap) => {
+                if (snap.exists) {
+                    const data = snap.data() || {};
+                    approvedPhotos = Array.isArray(data.photos) ? data.photos : [];
+                    renderPublicPeopleBar();
+                    renderApprovedGallery();
                 }
-            } catch (_) {}
+                setSyncBadge("🟢 Live synced", true);
+            }, () => setSyncBadge("⚠️ Sync error", false));
+
+            PROFILES_DOC_REF().onSnapshot((snap) => {
+                if (snap.exists) {
+                    const data = snap.data() || {};
+                    faceProfiles = Array.isArray(data.profiles) ? data.profiles : [];
+                    renderProfiles();
+                    renderPublicPeopleBar();
+                }
+            }, () => {});
         }
 
         async function enrollModelFaces() {
@@ -238,54 +296,82 @@
                 return;
             }
             if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
-
             try {
                 let profile = faceProfiles.find(p => p.name.toLowerCase() === name.toLowerCase());
                 if (!profile) {
-                    profile = { name, descriptors: [], samples: [] };
+                    profile = { name, descriptors: [] };
                     faceProfiles.push(profile);
                 }
-
                 for (const f of files) {
-                    const dataUrl = await compressFileToDataUrl(f);
-                    profile.samples.push(dataUrl);
+                    const dataUrl = await compressFileToDataUrl(f, 520, 0.58);
                     const descs = await extractDescriptors(dataUrl);
                     if (descs.length) profile.descriptors.push(descs[0]);
                 }
-
-                await syncGalleryToFirestore();
-                renderAll();
-                alert(`✅ ${name} സേവ് ആയി (${files.length} photo). Backup JSON എടുത്ത് സൂക്ഷിക്കുക.`);
-            } catch (err) {
-                alert("Save error: " + err.message);
+                await saveProfilesToCloud();
+                renderProfiles();
+                renderPublicPeopleBar();
+                alert(`✅ ${name} പ്രൊഫൈൽ സേവ് ആയി.`);
             } finally {
                 if (btn) { btn.disabled = false; btn.textContent = "Save Face Profile"; }
             }
+        }
+
+        async function renameProfile(oldName) {
+            const nextName = prompt("പുതിയ പേര് നൽകുക:", oldName);
+            if (!nextName || !nextName.trim()) return;
+            const clean = nextName.trim();
+            faceProfiles = faceProfiles.map(p => p.name === oldName ? { ...p, name: clean } : p);
+            approvedPhotos = approvedPhotos.map(photo => ({
+                ...photo,
+                tags: (photo.tags || []).map(t => t === oldName ? clean : t)
+            }));
+            await Promise.all([saveProfilesToCloud(), saveGalleryToCloud()]);
+            renderAll();
+        }
+
+        async function deleteProfile(name) {
+            if (!confirm(`"${name}" പ്രൊഫൈൽ ഡിലീറ്റ് ചെയ്യണോ?`)) return;
+            faceProfiles = faceProfiles.filter(p => p.name !== name);
+            await saveProfilesToCloud();
+            renderAll();
         }
 
         async function processBulkUpload() {
             const files = Array.from(document.getElementById("bulkPhotoFiles")?.files || []);
             if (!files.length) { alert("ബൾക്ക് ഫോട്ടോകൾ തിരഞ്ഞെടുക്കുക."); return; }
             for (const f of files) {
-                const dataUrl = await compressFileToDataUrl(f);
+                const dataUrl = await compressFileToDataUrl(f, 640, 0.6);
                 const descs = await extractDescriptors(dataUrl);
                 reviewQueue.unshift({
                     id: "q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-                    dataUrl,
+                    src: dataUrl,
                     candidates: getTop3Candidates(descs),
                     tags: []
                 });
             }
-            renderAll();
+            renderReviewQueue();
         }
 
         async function addGuestOrStagePhoto() {
-            const label = (document.getElementById("guestLabelInput")?.value || "").trim();
+            const label = (document.getElementById("guestLabelInput")?.value || "").trim() || "Guest / Stage";
+            const urlInput = (document.getElementById("guestUrlInput")?.value || "").trim();
             const file = document.getElementById("guestPhotoFile")?.files?.[0];
-            if (!file) { alert("ഫോട്ടോ തിരഞ്ഞെടുക്കുക."); return; }
-            const dataUrl = await compressFileToDataUrl(file);
-            approvedPhotos.unshift({ id: "p_" + Date.now(), dataUrl, tags: [label || "Guest / Stage"] });
+
+            let src = urlInput;
+            if (!src && file) {
+                src = await compressFileToDataUrl(file, 640, 0.6);
+            }
+            if (!src) { alert("URL അല്ലെങ്കിൽ ഫോട്ടോ തിരഞ്ഞെടുക്കുക."); return; }
+
+            approvedPhotos.unshift({
+                id: "p_" + Date.now(),
+                src,
+                tags: [label],
+                createdAt: Date.now()
+            });
             document.getElementById("guestLabelInput").value = "";
+            document.getElementById("guestUrlInput").value = "";
+            await saveGalleryToCloud();
             renderAll();
         }
 
@@ -296,12 +382,18 @@
             renderReviewQueue();
         }
 
-        function approveQueueItem(queueId) {
+        async function approveQueueItem(queueId) {
             const idx = reviewQueue.findIndex(q => q.id === queueId);
             if (idx === -1) return;
             const item = reviewQueue[idx];
-            approvedPhotos.unshift({ id: "p_" + Date.now(), dataUrl: item.dataUrl, tags: item.tags.length ? item.tags : ["Untagged"] });
+            approvedPhotos.unshift({
+                id: "p_" + Date.now() + "_" + idx,
+                src: item.src,
+                tags: item.tags.length ? item.tags : ["Untagged"],
+                createdAt: Date.now()
+            });
             reviewQueue.splice(idx, 1);
+            await saveGalleryToCloud();
             renderAll();
         }
 
@@ -310,8 +402,25 @@
             renderReviewQueue();
         }
 
+        async function renamePhotoTags(photoId) {
+            const photo = approvedPhotos.find(p => p.id === photoId);
+            if (!photo) return;
+            const nextVal = prompt("പേരുകൾ എഡിറ്റ് ചെയ്യുക (comma separated):", (photo.tags || []).join(", "));
+            if (nextVal === null) return;
+            photo.tags = nextVal.split(",").map(s => s.trim()).filter(Boolean);
+            await saveGalleryToCloud();
+            renderAll();
+        }
+
+        async function deletePhoto(photoId) {
+            if (!confirm("ഈ ഫോട്ടോ ഡിലീറ്റ് ചെയ്യണോ?")) return;
+            approvedPhotos = approvedPhotos.filter(p => p.id !== photoId);
+            await saveGalleryToCloud();
+            renderAll();
+        }
+
         function exportGalleryBackup() {
-            const blob = new Blob([JSON.stringify({ faceProfiles, reviewQueue, approvedPhotos }, null, 2)], { type: "application/json" });
+            const blob = new Blob([JSON.stringify({ faceProfiles, approvedPhotos }, null, 2)], { type: "application/json" });
             const a = document.createElement("a");
             a.href = URL.createObjectURL(blob);
             a.download = "eid-irshad-gallery-backup.json";
@@ -321,7 +430,16 @@
         function renderProfiles() {
             const el = document.getElementById("enrolledProfilesList");
             if (!el) return;
-            el.innerHTML = faceProfiles.map(p => `<span class="tag-chip">${p.name} (${(p.samples || []).length})</span>`).join("");
+            el.innerHTML = faceProfiles.map(p => {
+                const safe = p.name.replace(/'/g, "\\'");
+                return `
+                    <span class="profile-chip">
+                        ${p.name} (${(p.descriptors || []).length})
+                        <button type="button" title="Rename" onclick="renameProfile('${safe}')">✏️</button>
+                        <button type="button" title="Delete" onclick="deleteProfile('${safe}')">🗑️</button>
+                    </span>
+                `;
+            }).join("");
         }
 
         function renderReviewQueue() {
@@ -336,7 +454,7 @@
                 const tagHtml = (item.tags || []).map(t => `<span class="tag-chip">${t}</span>`).join("");
                 return `
                     <div class="photo-card">
-                        <img src="${item.dataUrl}" onclick="openLightbox('${item.dataUrl}', 'Review')">
+                        <img src="${item.src}" onclick="openLightbox('${item.src}', 'Review')">
                         <div class="photo-body">
                             <div class="candidate-row">${candHtml || `<span class="mini-note">No match</span>`}</div>
                             <div class="tag-chips">${tagHtml}</div>
@@ -394,7 +512,18 @@
             grid.innerHTML = list.map(p => {
                 const tags = (p.tags || []).map(t => `<span class="tag-chip">${t}</span>`).join("");
                 const cap = (p.tags || []).join(", ");
-                return `<div class="photo-card"><img src="${p.dataUrl}" onclick="openLightbox('${p.dataUrl}', '${cap.replace(/'/g, "\\'")}')"><div class="photo-body"><div class="tag-chips">${tags}</div></div></div>`;
+                return `
+                    <div class="photo-card">
+                        <img src="${p.src}" onclick="openLightbox('${p.src}', '${cap.replace(/'/g, "\\'")}')">
+                        <div class="photo-body">
+                            <div class="tag-chips">${tags}</div>
+                            <div class="admin-only-inline">
+                                <button type="button" class="btn-mini-edit" onclick="renamePhotoTags('${p.id}')">✏️ Rename</button>
+                                <button type="button" class="btn-mini-del" onclick="deletePhoto('${p.id}')">🗑️ Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
             }).join("") || `<div class="mini-note">ഫോട്ടോകളൊന്നുമില്ല.</div>`;
         }
 
@@ -407,7 +536,11 @@
         function renderAll() { renderProfiles(); renderReviewQueue(); renderPublicPeopleBar(); renderApprovedGallery(); }
 
         document.getElementById("gallerySearchInput")?.addEventListener("input", e => { searchQuery = e.target.value; renderApprovedGallery(); });
-        window.addEventListener("DOMContentLoaded", () => { renderAll(); initFaceModels(); });
+        window.addEventListener("DOMContentLoaded", () => {
+            renderAll();
+            subscribeLiveGallery();
+            initFaceModels();
+        });
     </script>
 </body>
 </html>
